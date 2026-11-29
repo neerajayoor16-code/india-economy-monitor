@@ -1,4 +1,4 @@
-# Update run 29 Nov 2026, 02:23 IST
+# Update run 30 Nov 2026, 02:46 IST
 
 Phase: **Late-stage expansion** (OECD leading index 101.45 is above 100 and rising; prices or credit show overheating signs)
 
