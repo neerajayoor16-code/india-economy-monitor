@@ -1,10 +1,13 @@
-# Update run 01 Dec 2026, 09:19 IST
+# Update run 02 Dec 2026, 03:46 IST
 
 Phase: **Late-stage expansion** (OECD leading index 101.45 is above 100 and rising; prices or credit show overheating signs)
 
 ## Changes
 
-- None
+- repo_rate: updated: 5.50% → 5.50%
+- yield_spread: updated: +178 bps → +181 bps
+- repo_rate: text (template):  → RBI Repo Rate (Policy Rate): 5.50% on Nov 30, 2026.
+- yield_spread: text (template):  → Bond Yield Spread (10Y vs Repo): +181 bps on Nov 30, 2026.
 
 ## Alerts (need a human look)
 
@@ -20,8 +23,8 @@ Phase: **Late-stage expansion** (OECD leading index 101.45 is above 100 and risi
 - oecd_cli: ok
 - rbi_home: ok
 - rbi_bank_credit: no_new_release (WSS extract not in RBI's latest 10 press releases; will retry next run)
-- rbi_consumer_confidence: no_new_release (no new publication matching 'Consumer Confidence Survey' after id 24093)
-- rbi_industrial_outlook: no_new_release (no new publication matching 'Industrial Outlook Survey' after id 24090)
+- rbi_consumer_confidence: no_new_release (no feed item for 'Consumer Confidence Survey'; full search skipped on light runs)
+- rbi_industrial_outlook: no_new_release (no feed item for 'Industrial Outlook Survey'; full search skipped on light runs)
 - pib_core_industries: no_new_release (Core industries release not in PIB's latest feed items; will retry next run)
 - pib_rail_freight: no_new_release (Rail freight release not in PIB's latest feed items; will retry next run)
 - gstn_gst: ok
