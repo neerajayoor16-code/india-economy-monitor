@@ -1,19 +1,11 @@
-# Update run 30 Nov 2026, 20:25 IST
+# Update run 01 Dec 2026, 09:11 IST
 
 Phase: **Late-stage expansion** (OECD leading index 101.45 is above 100 and rising; prices or credit show overheating signs)
 
 ## Changes
 
-- iip: updated: +6.7% YoY → +13.2% YoY
-- gdp: updated: 7.8% YoY → 7.9% YoY
-- repo_rate: updated: 5.50% → 5.50%
-- yield_spread: updated: +174 bps → +178 bps
-- nifty: updated: 25,884.50 → 25,607.20
-- repo_rate: text (template):  → RBI Repo Rate (Policy Rate): 5.50% on Nov 27, 2026.
-- iip: text (template):  → Index of Industrial Production (IIP): +13.2% YoY in Oct 2026, up from 6.3% in Sep 2026.
-- gdp: text (template):  → Real GDP Growth (Reference): 7.9% YoY in Q2 FY27, up from 7.8% in Q1 FY27.
-- nifty: text (template):  → Nifty 50 (Stock Market): 25,607.20 on Nov 27, 2026.
-- yield_spread: text (template):  → Bond Yield Spread (10Y vs Repo): +178 bps on Nov 27, 2026.
+- nifty: updated: 25,607.20 → 26,150.55
+- nifty: text (template):  → Nifty 50 (Stock Market): 26,150.55 on Nov 30, 2026.
 
 ## Alerts (need a human look)
 
