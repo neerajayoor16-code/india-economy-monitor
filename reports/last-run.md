@@ -1,10 +1,11 @@
-# Update run 03 Dec 2026, 08:58 IST
+# Update run 03 Dec 2026, 21:13 IST
 
 Phase: **Late-stage expansion** (OECD leading index 101.45 is above 100 and rising; prices or credit show overheating signs)
 
 ## Changes
 
-- None
+- nifty: updated: 25,893.25 → 25,670.00
+- nifty: text (template):  → Nifty 50 (Stock Market): 25,670.00 on Dec 02, 2026.
 
 ## Alerts (need a human look)
 
