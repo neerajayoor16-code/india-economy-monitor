@@ -1,4 +1,4 @@
-# Update run 05 Dec 2026, 02:55 IST
+# Update run 05 Dec 2026, 02:58 IST
 
 Phase: **Late-stage expansion** (OECD leading index 101.45 is above 100 and rising; prices or credit show overheating signs)
 
@@ -8,6 +8,7 @@ Phase: **Late-stage expansion** (OECD leading index 101.45 is above 100 and risi
 
 ## Alerts (need a human look)
 
+- rbi_consumer_confidence: CCS: page does not mention the Future Expectations Index
 - calendar: only 3 upcoming events left in data/calendar.json; add the next official release dates
 
 ## Sources
@@ -20,8 +21,8 @@ Phase: **Late-stage expansion** (OECD leading index 101.45 is above 100 and risi
 - oecd_cli: ok
 - rbi_home: ok
 - rbi_bank_credit: ok
-- rbi_consumer_confidence: no_new_release (no feed item for 'Consumer Confidence Survey'; full search skipped on light runs)
-- rbi_industrial_outlook: no_new_release (no feed item for 'Industrial Outlook Survey'; full search skipped on light runs)
+- rbi_consumer_confidence: error (CCS: page does not mention the Future Expectations Index)
+- rbi_industrial_outlook: no_new_release (no new publication matching 'Industrial Outlook Survey' after id 24090)
 - pib_core_industries: no_new_release (Core industries release not in PIB's latest feed items; will retry next run)
 - pib_rail_freight: no_new_release (Rail freight release not in PIB's latest feed items; will retry next run)
 - gstn_gst: ok

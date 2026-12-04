@@ -357,9 +357,9 @@
       "seeded_from": "official page saved 22 Nov 2026"
     },
     "consumer_confidence": {
-      "last_checked": "2026-11-22T22:04:00+05:30",
+      "last_checked": "2026-12-05",
       "seeded_from": "official page saved 22 Nov 2026",
-      "last_error": "no feed item for 'Consumer Confidence Survey' and no last known publication id"
+      "last_error": "CCS: page does not mention the Future Expectations Index"
     },
     "industrial_outlook": {
       "last_checked": "2026-11-22T22:04:00+05:30",
@@ -369,7 +369,7 @@
     "vehicles": {
       "last_checked": "2026-12-05",
       "seeded_from": "old dashboard value",
-      "last_error": "SIAM: site not reachable: HTTPSConnectionPool(host='www.siam.in', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.siam.in', port=443) at 0x7be995a23ed0>, 'Connection to www.siam.in timed out. (connect timeout=30)'))"
+      "last_error": "SIAM: site not reachable: HTTPSConnectionPool(host='www.siam.in', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.siam.in', port=443) at 0x7ba14a102ad0>, 'Connection to www.siam.in timed out. (connect timeout=30)'))"
     },
     "cpi": {
       "last_checked": "2026-12-05",
