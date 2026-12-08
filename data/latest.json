@@ -195,71 +195,71 @@
     },
     "oecd_cli": {
       "indicator": "oecd_cli",
-      "value": 101.45,
+      "value": 102.11,
       "unit": "index",
-      "display": "101.45",
-      "period_label": "Oct 2026",
-      "period_end": "2026-10-31",
+      "display": "102.11",
+      "period_label": "Nov 2026",
+      "period_end": "2026-11-30",
       "source_name": "OECD Data Explorer",
       "source_url": "https://www.oecd.org/en/data/indicators/composite-leading-indicator-cli.html",
-      "previous": 101.39,
-      "previous_label": "Sep 2026",
+      "previous": 101.92,
+      "previous_label": "Oct 2026",
       "details": {
         "rising": true,
-        "raw": 101.4458,
-        "raw_previous": 101.389,
+        "raw": 102.1109,
+        "raw_previous": 101.921,
         "history": [
           [
-            "2025-11",
-            100.3986
-          ],
-          [
             "2025-12",
-            100.5277
+            100.2347
           ],
           [
             "2026-01",
-            100.6502
+            100.3806
           ],
           [
             "2026-02",
-            100.7659
+            100.5294
           ],
           [
             "2026-03",
-            100.8753
+            100.6829
           ],
           [
             "2026-04",
-            100.98
+            100.8438
           ],
           [
             "2026-05",
-            101.0794
+            101.0125
           ],
           [
             "2026-06",
-            101.1711
+            101.1874
           ],
           [
             "2026-07",
-            101.2537
+            101.3668
           ],
           [
             "2026-08",
-            101.326
+            101.5491
           ],
           [
             "2026-09",
-            101.389
+            101.7337
           ],
           [
             "2026-10",
-            101.4458
+            101.921
+          ],
+          [
+            "2026-11",
+            102.1109
           ]
         ]
       },
-      "fetched_at": "2026-11-22T16:34:06+00:00"
+      "fetched_at": "2026-12-08T02:57:04+00:00"
     },
     "repo_rate": {
       "indicator": "repo_rate",
@@ -371,7 +371,7 @@
     "vehicles": {
       "last_checked": "2026-12-08",
       "seeded_from": "old dashboard value",
-      "last_error": "SIAM: site not reachable: HTTPSConnectionPool(host='www.siam.in', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.siam.in', port=443) at 0x7f1a2601e850>, 'Connection to www.siam.in timed out. (connect timeout=30)'))"
+      "last_error": "SIAM: site not reachable: HTTPSConnectionPool(host='www.siam.in', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.siam.in', port=443) at 0x734963822850>, 'Connection to www.siam.in timed out. (connect timeout=30)'))"
     },
     "cpi": {
       "last_checked": "2026-12-08",
@@ -395,7 +395,7 @@
     },
     "oecd_cli": {
       "last_checked": "2026-12-08",
-      "last_updated": "2026-11-22T22:04:00+05:30"
+      "last_updated": "2026-12-08"
     },
     "repo_rate": {
       "last_checked": "2026-12-08",
@@ -529,10 +529,10 @@
       "writer": "template"
     },
     "oecd_cli": {
-      "summary": "OECD Leading Index (CLI): 101.45 in Oct 2026, up from 101.39 in Sep 2026.",
+      "summary": "OECD Leading Index (CLI): 102.11 in Nov 2026, up from 101.92 in Oct 2026.",
       "goodOrBadVerdict": "Good right now: above 100 and rising.",
       "everydayIndianExample": "The OECD's leading index combines several early signals into one number. Above 100 means activity is above its long-term trend; the direction shows where it is heading.",
-      "fingerprint": "101.45|2026-10-31|101.39|good|2",
+      "fingerprint": "102.11|2026-11-30|101.92|good|2",
       "writer": "template"
     }
   },
@@ -605,7 +605,7 @@
   "phase": {
     "key": "expansion",
     "headline": "Late-stage expansion",
-    "reason": "OECD leading index 101.45 is above 100 and rising; prices or credit show overheating signs"
+    "reason": "OECD leading index 102.11 is above 100 and rising; prices or credit show overheating signs"
   },
   "last_run": "2026-12-08"
 }

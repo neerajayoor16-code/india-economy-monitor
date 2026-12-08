@@ -1,10 +1,11 @@
-# Update run 08 Dec 2026, 08:21 IST
+# Update run 08 Dec 2026, 08:26 IST
 
-Phase: **Late-stage expansion** (OECD leading index 101.45 is above 100 and rising; prices or credit show overheating signs)
+Phase: **Late-stage expansion** (OECD leading index 102.11 is above 100 and rising; prices or credit show overheating signs)
 
 ## Changes
 
-- None
+- oecd_cli: updated: 101.45 → 102.11
+- oecd_cli: text (template):  → OECD Leading Index (CLI): 102.11 in Nov 2026, up from 101.92 in Oct 2026.
 
 ## Alerts (need a human look)
 
