@@ -1,18 +1,17 @@
-# Update run 07 Dec 2026, 20:12 IST
+# Update run 08 Dec 2026, 08:21 IST
 
 Phase: **Late-stage expansion** (OECD leading index 101.45 is above 100 and rising; prices or credit show overheating signs)
 
 ## Changes
 
-- repo_rate: updated: 6.00% → 6.00%
-- yield_spread: updated: +129 bps → +130 bps
-- nifty: updated: 25,648.50 → 25,698.90
-- repo_rate: text (template):  → RBI Repo Rate (Policy Rate): 6.00% on Dec 04, 2026.
-- nifty: text (template):  → Nifty 50 (Stock Market): 25,698.90 on Dec 04, 2026.
-- yield_spread: text (template):  → Bond Yield Spread (10Y vs Repo): +130 bps on Dec 04, 2026.
+- None
 
 ## Alerts (need a human look)
 
+- rbi_home: could not read https://www.rbi.org.in/home.aspx after 4 tries: HTTP 418 from https://www.rbi.org.in/home.aspx
+- rbi_bank_credit: could not read https://www.rbi.org.in/pressreleases_rss.xml after 4 tries: HTTP 418 from https://www.rbi.org.in/pressreleases_rss.xml
+- rbi_consumer_confidence: could not read https://www.rbi.org.in/pressreleases_rss.xml after 4 tries: HTTP 418 from https://www.rbi.org.in/pressreleases_rss.xml
+- rbi_industrial_outlook: could not read https://www.rbi.org.in/pressreleases_rss.xml after 4 tries: HTTP 418 from https://www.rbi.org.in/pressreleases_rss.xml
 - calendar: only 2 upcoming events left in data/calendar.json; add the next official release dates
 
 ## Sources
@@ -23,10 +22,10 @@ Phase: **Late-stage expansion** (OECD leading index 101.45 is above 100 and risi
 - mospi_unemployment: ok
 - mospi_gdp: ok
 - oecd_cli: ok
-- rbi_home: ok
-- rbi_bank_credit: no_new_release (WSS extract not in RBI's latest 10 press releases; will retry next run)
-- rbi_consumer_confidence: no_new_release (no feed item for 'Consumer Confidence Survey'; full search skipped on light runs)
-- rbi_industrial_outlook: no_new_release (no feed item for 'Industrial Outlook Survey'; full search skipped on light runs)
+- rbi_home: error (could not read https://www.rbi.org.in/home.aspx after 4 tries: HTTP 418 from https://www.rbi.org.in/home.aspx)
+- rbi_bank_credit: error (could not read https://www.rbi.org.in/pressreleases_rss.xml after 4 tries: HTTP 418 from https://www.rbi.org.in/pressreleases_rss.xml)
+- rbi_consumer_confidence: error (could not read https://www.rbi.org.in/pressreleases_rss.xml after 4 tries: HTTP 418 from https://www.rbi.org.in/pressreleases_rss.xml)
+- rbi_industrial_outlook: error (could not read https://www.rbi.org.in/pressreleases_rss.xml after 4 tries: HTTP 418 from https://www.rbi.org.in/pressreleases_rss.xml)
 - pib_core_industries: no_new_release (Core industries release not in PIB's latest feed items; will retry next run)
 - pib_rail_freight: no_new_release (Rail freight release not in PIB's latest feed items; will retry next run)
 - gstn_gst: ok
