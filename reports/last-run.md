@@ -1,11 +1,10 @@
-# Update run 10 Dec 2026, 09:29 IST
+# Update run 10 Dec 2026, 09:36 IST
 
 Phase: **Late-stage expansion** (OECD leading index 102.11 is above 100 and rising; prices or credit show overheating signs)
 
 ## Changes
 
-- nifty: updated: 25,935.35 → 25,963.35
-- nifty: text (template):  → Nifty 50 (Stock Market): 25,963.35 on Dec 09, 2026.
+- None
 
 ## Alerts (need a human look)
 
@@ -21,8 +20,8 @@ Phase: **Late-stage expansion** (OECD leading index 102.11 is above 100 and risi
 - oecd_cli: ok
 - rbi_home: ok
 - rbi_bank_credit: no_new_release (WSS extract not in RBI's latest 10 press releases; will retry next run)
-- rbi_consumer_confidence: no_new_release (no feed item for 'Consumer Confidence Survey'; full search skipped on light runs)
-- rbi_industrial_outlook: no_new_release (no feed item for 'Industrial Outlook Survey'; full search skipped on light runs)
+- rbi_consumer_confidence: no_new_release (no new publication matching 'Consumer Confidence Survey' after id 24134)
+- rbi_industrial_outlook: no_new_release (no new publication matching 'Industrial Outlook Survey' after id 24090)
 - pib_core_industries: no_new_release (Core industries release not in PIB's latest feed items; will retry next run)
 - pib_rail_freight: no_new_release (Rail freight release not in PIB's latest feed items; will retry next run)
 - gstn_gst: ok
