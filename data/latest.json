@@ -266,32 +266,32 @@
       "value": 6.0,
       "unit": "%",
       "display": "6.00%",
-      "period_label": "Dec 08, 2026",
-      "period_end": "2026-12-08",
+      "period_label": "Dec 09, 2026",
+      "period_end": "2026-12-09",
       "source_name": "RBI website (Current Rates)",
       "source_url": "https://www.rbi.org.in/home.aspx",
       "previous": null,
       "previous_label": null,
       "details": {},
-      "fetched_at": "2026-12-09T17:39:51+00:00"
+      "fetched_at": "2026-12-10T19:15:58+00:00"
     },
     "yield_spread": {
       "indicator": "yield_spread",
-      "value": 128.0,
+      "value": 125.0,
       "unit": "bps",
-      "display": "+128 bps",
-      "period_label": "Dec 08, 2026",
-      "period_end": "2026-12-08",
+      "display": "+125 bps",
+      "period_label": "Dec 09, 2026",
+      "period_end": "2026-12-09",
       "source_name": "RBI website (Government Securities Market)",
       "source_url": "https://www.rbi.org.in/home.aspx",
       "previous": null,
       "previous_label": null,
       "details": {
         "ten_year_bond": "6.94% GS 2036",
-        "ten_year_yield": 7.2787,
+        "ten_year_yield": 7.2519,
         "repo_rate": 6.0
       },
-      "fetched_at": "2026-12-09T17:39:51+00:00"
+      "fetched_at": "2026-12-10T19:15:58+00:00"
     },
     "nifty": {
       "indicator": "nifty",
@@ -369,44 +369,44 @@
       "last_error": "could not read https://www.rbi.org.in/pressreleases_rss.xml after 4 tries: HTTP 418 from https://www.rbi.org.in/pressreleases_rss.xml"
     },
     "vehicles": {
-      "last_checked": "2026-12-10",
+      "last_checked": "2026-12-11",
       "seeded_from": "old dashboard value",
-      "last_error": "SIAM: site not reachable: HTTPSConnectionPool(host='www.siam.in', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.siam.in', port=443) at 0x79af25dd6ad0>, 'Connection to www.siam.in timed out. (connect timeout=30)'))"
+      "last_error": "SIAM: site not reachable: HTTPSConnectionPool(host='www.siam.in', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.siam.in', port=443) at 0x7c71fa703ed0>, 'Connection to www.siam.in timed out. (connect timeout=30)'))"
     },
     "cpi": {
-      "last_checked": "2026-12-10",
+      "last_checked": "2026-12-11",
       "last_updated": "2026-11-22T22:04:00+05:30"
     },
     "wpi": {
-      "last_checked": "2026-12-10",
+      "last_checked": "2026-12-11",
       "last_updated": "2026-11-22T22:04:00+05:30"
     },
     "iip": {
-      "last_checked": "2026-12-10",
+      "last_checked": "2026-12-11",
       "last_updated": "2026-11-30"
     },
     "unemployment": {
-      "last_checked": "2026-12-10",
+      "last_checked": "2026-12-11",
       "last_updated": "2026-11-22T22:04:00+05:30"
     },
     "gdp": {
-      "last_checked": "2026-12-10",
+      "last_checked": "2026-12-11",
       "last_updated": "2026-11-30"
     },
     "oecd_cli": {
-      "last_checked": "2026-12-10",
+      "last_checked": "2026-12-11",
       "last_updated": "2026-12-08"
     },
     "repo_rate": {
-      "last_checked": "2026-12-10",
-      "last_updated": "2026-12-09"
+      "last_checked": "2026-12-11",
+      "last_updated": "2026-12-11"
     },
     "yield_spread": {
-      "last_checked": "2026-12-10",
-      "last_updated": "2026-12-09"
+      "last_checked": "2026-12-11",
+      "last_updated": "2026-12-11"
     },
     "nifty": {
-      "last_checked": "2026-12-10",
+      "last_checked": "2026-12-11",
       "last_updated": "2026-12-10"
     },
     "bank_credit": {
@@ -415,7 +415,7 @@
       "last_error": "could not read https://www.rbi.org.in/pressreleases_rss.xml after 4 tries: HTTP 418 from https://www.rbi.org.in/pressreleases_rss.xml"
     },
     "gst": {
-      "last_checked": "2026-12-10",
+      "last_checked": "2026-12-11",
       "last_updated": "2026-11-22T22:04:00+05:30"
     }
   },
@@ -449,10 +449,10 @@
       "writer": "template"
     },
     "repo_rate": {
-      "summary": "RBI Repo Rate (Policy Rate): 6.00% on Dec 08, 2026.",
+      "summary": "RBI Repo Rate (Policy Rate): 6.00% on Dec 09, 2026.",
       "goodOrBadVerdict": "Watch closely right now: real policy rate -0.09 points (repo minus CPI) outside the 0.5 to 2.5 band.",
       "everydayIndianExample": "The repo rate sets the base for loan rates. When RBI raises it, EMIs on new and floating-rate home and car loans usually go up within a few months; when it cuts, they go down.",
-      "fingerprint": "6.0|2026-12-08|None|watch|2",
+      "fingerprint": "6.0|2026-12-09|None|watch|2",
       "writer": "template"
     },
     "core_industries": {
@@ -505,10 +505,10 @@
       "writer": "template"
     },
     "yield_spread": {
-      "summary": "Bond Yield Spread (10Y vs Repo): +128 bps on Dec 08, 2026.",
+      "summary": "Bond Yield Spread (10Y vs Repo): +125 bps on Dec 09, 2026.",
       "goodOrBadVerdict": "Good right now: a 10-year yield well above the repo rate signals normal growth expectations; below zero (inversion) is a warning.",
       "everydayIndianExample": "When long-term government bonds pay clearly more than the repo rate, lenders expect normal growth ahead. If the gap closes or turns negative, markets expect a slowdown.",
-      "fingerprint": "128.0|2026-12-08|None|good|2",
+      "fingerprint": "125.0|2026-12-09|None|good|2",
       "writer": "template"
     },
     "consumer_confidence": {
@@ -604,5 +604,5 @@
     "headline": "Late-stage expansion",
     "reason": "OECD leading index 102.11 is above 100 and rising; prices or credit show overheating signs"
   },
-  "last_run": "2026-12-10"
+  "last_run": "2026-12-11"
 }
