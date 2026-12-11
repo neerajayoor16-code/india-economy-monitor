@@ -371,7 +371,7 @@
     "vehicles": {
       "last_checked": "2026-12-11",
       "seeded_from": "old dashboard value",
-      "last_error": "SIAM: site not reachable: HTTPSConnectionPool(host='www.siam.in', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.siam.in', port=443) at 0x785e7070bed0>, 'Connection to www.siam.in timed out. (connect timeout=30)'))"
+      "last_error": "SIAM: site not reachable: HTTPSConnectionPool(host='www.siam.in', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.siam.in', port=443) at 0x72aef1302ad0>, 'Connection to www.siam.in timed out. (connect timeout=30)'))"
     },
     "cpi": {
       "last_checked": "2026-12-11",
