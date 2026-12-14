@@ -1,15 +1,15 @@
-# Update run 13 Dec 2026, 10:42 IST
+# Update run 14 Dec 2026, 09:52 IST
 
 Phase: **Late-stage expansion** (OECD leading index 102.11 is above 100 and rising; prices or credit show overheating signs)
 
 ## Changes
 
-- None
+- nifty: updated: 25,719.45 → 25,921.80
+- nifty: text (template):  → Nifty 50 (Stock Market): 25,921.80 on Dec 11, 2026.
 
 ## Alerts (need a human look)
 
-- gst: stale, last period ended 2026-10-31 (43 days ago); last error: none
-- rbi_bank_credit: could not read http://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64180 after 4 tries: HTTP 404 from http://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64180
+- gst: stale, last period ended 2026-10-31 (44 days ago); last error: none
 - calendar: only 2 upcoming events left in data/calendar.json; add the next official release dates
 
 ## Sources
@@ -21,7 +21,7 @@ Phase: **Late-stage expansion** (OECD leading index 102.11 is above 100 and risi
 - mospi_gdp: ok
 - oecd_cli: ok
 - rbi_home: ok
-- rbi_bank_credit: error (could not read http://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64180 after 4 tries: HTTP 404 from http://www.rbi.org.in/scripts/BS_PressReleaseDi)
+- rbi_bank_credit: no_new_release (WSS extract not in RBI's latest 10 press releases; will retry next run)
 - rbi_consumer_confidence: no_new_release (no new publication matching 'Consumer Confidence Survey' after id 24134)
 - rbi_industrial_outlook: no_new_release (no new publication matching 'Industrial Outlook Survey' after id 24090)
 - pib_core_industries: no_new_release (Core industries release not in PIB's latest feed items; will retry next run)
