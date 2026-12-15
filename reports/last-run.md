@@ -1,17 +1,15 @@
-# Update run 15 Dec 2026, 01:57 IST
+# Update run 15 Dec 2026, 16:10 IST
 
 Phase: **Late-stage expansion** (OECD leading index 102.11 is above 100 and rising; prices or credit show overheating signs)
 
 ## Changes
 
-- cpi: updated: 6.09% YoY → 6.17% YoY
-- wpi: updated: 12.29% YoY → 11.92% YoY
 - repo_rate: updated: 6.00% → 6.00%
-- yield_spread: updated: +125 bps → +122 bps
-- cpi: text (template):  → CPI Retail Inflation: 6.17% YoY in Nov 2026, up from 6.09% in Oct 2026.
-- wpi: text (template):  → WPI Wholesale Inflation: 11.92% YoY in Nov 2026, down from 12.29% in Oct 2026.
-- repo_rate: text (template):  → RBI Repo Rate (Policy Rate): 6.00% on Dec 11, 2026.
-- yield_spread: text (template):  → Bond Yield Spread (10Y vs Repo): +122 bps on Dec 11, 2026.
+- yield_spread: updated: +122 bps → +121 bps
+- nifty: updated: 25,921.80 → 25,931.50
+- repo_rate: text (template):  → RBI Repo Rate (Policy Rate): 6.00% on Dec 14, 2026.
+- nifty: text (template):  → Nifty 50 (Stock Market): 25,931.50 on Dec 14, 2026.
+- yield_spread: text (template):  → Bond Yield Spread (10Y vs Repo): +121 bps on Dec 14, 2026.
 
 ## Alerts (need a human look)
 
