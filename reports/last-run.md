@@ -1,13 +1,10 @@
-# Update run 16 Dec 2026, 12:01 IST
+# Update run 16 Dec 2026, 20:36 IST
 
 Phase: **Late-stage expansion** (OECD leading index 102.11 is above 100 and rising; prices or credit show overheating signs)
 
 ## Changes
 
-- repo_rate: updated: 6.00% → 6.00%
-- yield_spread: updated: +121 bps → +119 bps
-- repo_rate: text (template):  → RBI Repo Rate (Policy Rate): 6.00% on Dec 15, 2026.
-- yield_spread: text (template):  → Bond Yield Spread (10Y vs Repo): +119 bps on Dec 15, 2026.
+- None
 
 ## Alerts (need a human look)
 
@@ -24,11 +21,11 @@ Phase: **Late-stage expansion** (OECD leading index 102.11 is above 100 and risi
 - oecd_cli: ok
 - rbi_home: ok
 - rbi_bank_credit: no_new_release (WSS extract not in RBI's latest 10 press releases; will retry next run)
-- rbi_consumer_confidence: no_new_release (no new publication matching 'Consumer Confidence Survey' after id 24134)
-- rbi_industrial_outlook: no_new_release (no new publication matching 'Industrial Outlook Survey' after id 24090)
+- rbi_consumer_confidence: no_new_release (no feed item for 'Consumer Confidence Survey'; full search skipped on light runs)
+- rbi_industrial_outlook: no_new_release (no feed item for 'Industrial Outlook Survey'; full search skipped on light runs)
 - pib_core_industries: no_new_release (Core industries release not in PIB's latest feed items; will retry next run)
 - pib_rail_freight: no_new_release (Rail freight release not in PIB's latest feed items; will retry next run)
 - gstn_gst: ok
-- siam_vehicles: error (SIAM: site not reachable: HTTPSConnectionPool(host='www.siam.in', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(ho)
+- siam_vehicles: error (SIAM: site is reachable again, but the page parser is not built yet. Save the press-release page as a test fixture and build parse_vehicles().)
 
 To undo this run: revert its commit in GitHub (Commits → this commit → Revert).
