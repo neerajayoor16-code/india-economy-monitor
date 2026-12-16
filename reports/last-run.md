@@ -1,11 +1,11 @@
-# Update run 16 Dec 2026, 05:32 IST
+# Update run 16 Dec 2026, 11:54 IST
 
 Phase: **Late-stage expansion** (OECD leading index 102.11 is above 100 and rising; prices or credit show overheating signs)
 
 ## Changes
 
-- unemployment: updated: 4.9% → 4.7%
-- unemployment: text (template):  → Unemployment Rate (PLFS): 4.7% in Nov 2026, down from 4.9% in Oct 2026.
+- nifty: updated: 25,931.50 → 25,900.60
+- nifty: text (template):  → Nifty 50 (Stock Market): 25,900.60 on Dec 15, 2026.
 
 ## Alerts (need a human look)
 

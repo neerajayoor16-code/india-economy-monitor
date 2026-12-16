@@ -299,19 +299,19 @@
     },
     "nifty": {
       "indicator": "nifty",
-      "value": 25931.5,
+      "value": 25900.6,
       "unit": "points",
-      "display": "25,931.50",
-      "period_label": "Dec 14, 2026",
-      "period_end": "2026-12-14",
+      "display": "25,900.60",
+      "period_label": "Dec 15, 2026",
+      "period_end": "2026-12-15",
       "source_name": "RBI website (Capital Market; index by NSE)",
       "source_url": "https://www.rbi.org.in/home.aspx",
       "previous": null,
       "previous_label": null,
       "details": {
-        "sensex": 84602.55
+        "sensex": 84459.91
       },
-      "fetched_at": "2026-12-15T10:40:56+00:00"
+      "fetched_at": "2026-12-16T06:24:46+00:00"
     },
     "bank_credit": {
       "indicator": "bank_credit",
@@ -375,7 +375,7 @@
     "vehicles": {
       "last_checked": "2026-12-16",
       "seeded_from": "old dashboard value",
-      "last_error": "SIAM: site not reachable: HTTPSConnectionPool(host='www.siam.in', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.siam.in', port=443) at 0x7bd22230fed0>, 'Connection to www.siam.in timed out. (connect timeout=30)'))"
+      "last_error": "SIAM: site not reachable: HTTPSConnectionPool(host='www.siam.in', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.siam.in', port=443) at 0x72e09a20fed0>, 'Connection to www.siam.in timed out. (connect timeout=30)'))"
     },
     "cpi": {
       "last_checked": "2026-12-16",
@@ -411,7 +411,7 @@
     },
     "nifty": {
       "last_checked": "2026-12-16",
-      "last_updated": "2026-12-15"
+      "last_updated": "2026-12-16"
     },
     "bank_credit": {
       "last_checked": "2026-12-13",
@@ -502,10 +502,10 @@
       "writer": "template"
     },
     "nifty": {
-      "summary": "Nifty 50 (Stock Market): 25,931.50 on Dec 14, 2026.",
+      "summary": "Nifty 50 (Stock Market): 25,900.60 on Dec 15, 2026.",
       "goodOrBadVerdict": "Watch closely right now: not enough history yet to judge the trend; shown as watch closely until it can be judged (kept from the last run: not enough history yet to judge the trend).",
       "everydayIndianExample": "If you put a fixed amount into an index fund every month through a SIP, your fund tracks this index. A rising Nifty lifts the value of those savings; a falling Nifty lowers it.",
-      "fingerprint": "25931.5|2026-12-14|None|watch|2",
+      "fingerprint": "25900.6|2026-12-15|None|watch|2",
       "writer": "template"
     },
     "yield_spread": {
