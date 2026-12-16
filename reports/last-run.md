@@ -1,11 +1,13 @@
-# Update run 16 Dec 2026, 11:54 IST
+# Update run 16 Dec 2026, 12:01 IST
 
 Phase: **Late-stage expansion** (OECD leading index 102.11 is above 100 and rising; prices or credit show overheating signs)
 
 ## Changes
 
-- nifty: updated: 25,931.50 → 25,900.60
-- nifty: text (template):  → Nifty 50 (Stock Market): 25,900.60 on Dec 15, 2026.
+- repo_rate: updated: 6.00% → 6.00%
+- yield_spread: updated: +121 bps → +119 bps
+- repo_rate: text (template):  → RBI Repo Rate (Policy Rate): 6.00% on Dec 15, 2026.
+- yield_spread: text (template):  → Bond Yield Spread (10Y vs Repo): +119 bps on Dec 15, 2026.
 
 ## Alerts (need a human look)
 
@@ -22,8 +24,8 @@ Phase: **Late-stage expansion** (OECD leading index 102.11 is above 100 and risi
 - oecd_cli: ok
 - rbi_home: ok
 - rbi_bank_credit: no_new_release (WSS extract not in RBI's latest 10 press releases; will retry next run)
-- rbi_consumer_confidence: no_new_release (no feed item for 'Consumer Confidence Survey'; full search skipped on light runs)
-- rbi_industrial_outlook: no_new_release (no feed item for 'Industrial Outlook Survey'; full search skipped on light runs)
+- rbi_consumer_confidence: no_new_release (no new publication matching 'Consumer Confidence Survey' after id 24134)
+- rbi_industrial_outlook: no_new_release (no new publication matching 'Industrial Outlook Survey' after id 24090)
 - pib_core_industries: no_new_release (Core industries release not in PIB's latest feed items; will retry next run)
 - pib_rail_freight: no_new_release (Rail freight release not in PIB's latest feed items; will retry next run)
 - gstn_gst: ok
