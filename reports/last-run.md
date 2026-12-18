@@ -1,15 +1,11 @@
-# Update run 18 Dec 2026, 15:50 IST
+# Update run 18 Dec 2026, 21:56 IST
 
 Phase: **Late-stage expansion** (OECD leading index 102.11 is above 100 and rising; prices or credit show overheating signs)
 
 ## Changes
 
-- repo_rate: updated: 6.00% → 6.00%
-- yield_spread: updated: +120 bps → +124 bps
-- nifty: updated: 25,666.70 → 25,660.25
-- repo_rate: text (template):  → RBI Repo Rate (Policy Rate): 6.00% on Dec 17, 2026.
-- nifty: text (template):  → Nifty 50 (Stock Market): 25,660.25 on Dec 17, 2026.
-- yield_spread: text (template):  → Bond Yield Spread (10Y vs Repo): +124 bps on Dec 17, 2026.
+- bank_credit: updated: 19.31% YoY → 20.27% YoY
+- bank_credit: text (template):  → Bank Credit Growth: 20.27% YoY on Nov 30, 2026.
 
 ## Alerts (need a human look)
 
@@ -25,7 +21,7 @@ Phase: **Late-stage expansion** (OECD leading index 102.11 is above 100 and risi
 - mospi_gdp: ok
 - oecd_cli: ok
 - rbi_home: ok
-- rbi_bank_credit: no_new_release (WSS extract not in RBI's latest 10 press releases; will retry next run)
+- rbi_bank_credit: ok
 - rbi_consumer_confidence: no_new_release (no feed item for 'Consumer Confidence Survey'; full search skipped on light runs)
 - rbi_industrial_outlook: no_new_release (no feed item for 'Industrial Outlook Survey'; full search skipped on light runs)
 - pib_core_industries: no_new_release (Core industries release not in PIB's latest feed items; will retry next run)

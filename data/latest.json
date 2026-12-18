@@ -315,21 +315,21 @@
     },
     "bank_credit": {
       "indicator": "bank_credit",
-      "value": 19.31,
+      "value": 20.27,
       "unit": "%",
-      "display": "19.31% YoY",
-      "period_label": "Nov 15, 2026",
-      "period_end": "2026-11-15",
+      "display": "20.27% YoY",
+      "period_label": "Nov 30, 2026",
+      "period_end": "2026-11-30",
       "source_name": "RBI Weekly Statistical Supplement",
-      "source_url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64057",
+      "source_url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64221",
       "previous": null,
       "previous_label": null,
       "details": {
-        "outstanding_crore": 23111541.0,
-        "yoy_change_crore": 3740592.0,
-        "rbi_stated_growth": 19.3
+        "outstanding_crore": 23488536.0,
+        "yoy_change_crore": 3959093.0,
+        "rbi_stated_growth": 20.3
       },
-      "fetched_at": "2026-11-27T13:30:28+00:00"
+      "fetched_at": "2026-12-18T16:26:50+00:00"
     },
     "gst": {
       "indicator": "gst",
@@ -414,9 +414,8 @@
       "last_updated": "2026-12-18"
     },
     "bank_credit": {
-      "last_checked": "2026-12-13",
-      "last_updated": "2026-11-27",
-      "last_error": "could not read http://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64180 after 4 tries: HTTP 404 from http://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64180"
+      "last_checked": "2026-12-18",
+      "last_updated": "2026-12-18"
     },
     "gst": {
       "last_checked": "2026-12-18",
@@ -446,10 +445,10 @@
       "writer": "template"
     },
     "bank_credit": {
-      "summary": "Bank Credit Growth: 19.31% YoY on Nov 15, 2026.",
-      "goodOrBadVerdict": "Watch closely right now: healthy credit growth band 12% to 16%.",
+      "summary": "Bank Credit Growth: 20.27% YoY on Nov 30, 2026.",
+      "goodOrBadVerdict": "Warning sign right now: healthy credit growth band 12% to 16%.",
       "everydayIndianExample": "Fast credit growth means banks are lending freely for homes, cars and businesses. It helps growth, but very fast lending can push up prices and risky loans.",
-      "fingerprint": "19.31|2026-11-15|None|watch|2",
+      "fingerprint": "20.27|2026-11-30|None|warn|2",
       "writer": "template"
     },
     "repo_rate": {
@@ -551,7 +550,7 @@
       "reason": "low and not rising"
     },
     "bank_credit": {
-      "signal": "watch",
+      "signal": "warn",
       "reason": "healthy credit growth band 12% to 16%"
     },
     "repo_rate": {
