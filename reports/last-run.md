@@ -1,11 +1,10 @@
-# Update run 18 Dec 2026, 21:56 IST
+# Update run 18 Dec 2026, 23:30 IST
 
 Phase: **Late-stage expansion** (OECD leading index 102.11 is above 100 and rising; prices or credit show overheating signs)
 
 ## Changes
 
-- bank_credit: updated: 19.31% YoY → 20.27% YoY
-- bank_credit: text (template):  → Bank Credit Growth: 20.27% YoY on Nov 30, 2026.
+- None
 
 ## Alerts (need a human look)
 
