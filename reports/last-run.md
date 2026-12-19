@@ -1,4 +1,4 @@
-# Update run 18 Dec 2026, 23:34 IST
+# Update run 19 Dec 2026, 23:06 IST
 
 Phase: **Late-stage expansion** (OECD leading index 102.11 is above 100 and rising; prices or credit show overheating signs)
 
@@ -8,7 +8,7 @@ Phase: **Late-stage expansion** (OECD leading index 102.11 is above 100 and risi
 
 ## Alerts (need a human look)
 
-- gst: stale, last period ended 2026-10-31 (48 days ago); last error: none
+- gst: stale, last period ended 2026-10-31 (49 days ago); last error: none
 - calendar: only 1 upcoming events left in data/calendar.json; add the next official release dates
 
 ## Sources
