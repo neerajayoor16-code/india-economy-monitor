@@ -2,17 +2,17 @@
   "readings": {
     "core_industries": {
       "indicator": "core_industries",
-      "value": 10.9,
+      "value": 4.5,
       "unit": "%",
-      "display": "+10.9% YoY",
-      "period_label": "Oct 2026",
-      "period_end": "2026-10-31",
+      "display": "+4.5% YoY",
+      "period_label": "Nov 2026",
+      "period_end": "2026-11-30",
       "source_name": "Office of the Economic Adviser, DPIIT (via PIB)",
-      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2339126",
-      "previous": 8.2,
-      "previous_label": "Sep 2026",
+      "source_url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2352445",
+      "previous": 11.6,
+      "previous_label": "Oct 2026",
       "details": {},
-      "fetched_at": "2026-11-22T16:34:00+00:00"
+      "fetched_at": "2026-12-21T11:32:21+00:00"
     },
     "rail_freight": {
       "indicator": "rail_freight",
@@ -270,48 +270,48 @@
       "value": 6.0,
       "unit": "%",
       "display": "6.00%",
-      "period_label": "Dec 17, 2026",
-      "period_end": "2026-12-17",
+      "period_label": "Dec 18, 2026",
+      "period_end": "2026-12-18",
       "source_name": "RBI website (Current Rates)",
       "source_url": "https://www.rbi.org.in/home.aspx",
       "previous": null,
       "previous_label": null,
       "details": {},
-      "fetched_at": "2026-12-18T10:20:56+00:00"
+      "fetched_at": "2026-12-21T11:32:16+00:00"
     },
     "yield_spread": {
       "indicator": "yield_spread",
-      "value": 124.0,
+      "value": 123.0,
       "unit": "bps",
-      "display": "+124 bps",
-      "period_label": "Dec 17, 2026",
-      "period_end": "2026-12-17",
+      "display": "+123 bps",
+      "period_label": "Dec 18, 2026",
+      "period_end": "2026-12-18",
       "source_name": "RBI website (Government Securities Market)",
       "source_url": "https://www.rbi.org.in/home.aspx",
       "previous": null,
       "previous_label": null,
       "details": {
         "ten_year_bond": "6.94% GS 2036",
-        "ten_year_yield": 7.2358,
+        "ten_year_yield": 7.2289,
         "repo_rate": 6.0
       },
-      "fetched_at": "2026-12-18T10:20:56+00:00"
+      "fetched_at": "2026-12-21T11:32:16+00:00"
     },
     "nifty": {
       "indicator": "nifty",
-      "value": 25660.25,
+      "value": 25728.55,
       "unit": "points",
-      "display": "25,660.25",
-      "period_label": "Dec 17, 2026",
-      "period_end": "2026-12-17",
+      "display": "25,728.55",
+      "period_label": "Dec 18, 2026",
+      "period_end": "2026-12-18",
       "source_name": "RBI website (Capital Market; index by NSE)",
       "source_url": "https://www.rbi.org.in/home.aspx",
       "previous": null,
       "previous_label": null,
       "details": {
-        "sensex": 83586.55
+        "sensex": 83654.4
       },
-      "fetched_at": "2026-12-18T10:20:56+00:00"
+      "fetched_at": "2026-12-21T11:32:16+00:00"
     },
     "bank_credit": {
       "indicator": "bank_credit",
@@ -353,8 +353,9 @@
   },
   "status": {
     "core_industries": {
-      "last_checked": "2026-11-22T22:04:00+05:30",
-      "seeded_from": "official page saved 22 Nov 2026"
+      "last_checked": "2026-12-21",
+      "seeded_from": "official page saved 22 Nov 2026",
+      "last_updated": "2026-12-21"
     },
     "rail_freight": {
       "last_checked": "2026-12-06",
@@ -373,52 +374,52 @@
       "last_error": "could not read https://www.rbi.org.in/pressreleases_rss.xml after 4 tries: HTTP 418 from https://www.rbi.org.in/pressreleases_rss.xml"
     },
     "vehicles": {
-      "last_checked": "2026-12-20",
+      "last_checked": "2026-12-21",
       "seeded_from": "old dashboard value",
       "last_error": "SIAM: site is reachable again, but the page parser is not built yet. Save the press-release page as a test fixture and build parse_vehicles()."
     },
     "cpi": {
-      "last_checked": "2026-12-20",
+      "last_checked": "2026-12-21",
       "last_updated": "2026-12-15"
     },
     "wpi": {
-      "last_checked": "2026-12-20",
+      "last_checked": "2026-12-21",
       "last_updated": "2026-12-15"
     },
     "iip": {
-      "last_checked": "2026-12-20",
+      "last_checked": "2026-12-21",
       "last_updated": "2026-11-30"
     },
     "unemployment": {
-      "last_checked": "2026-12-20",
+      "last_checked": "2026-12-21",
       "last_updated": "2026-12-16"
     },
     "gdp": {
-      "last_checked": "2026-12-20",
+      "last_checked": "2026-12-21",
       "last_updated": "2026-11-30"
     },
     "oecd_cli": {
-      "last_checked": "2026-12-20",
+      "last_checked": "2026-12-21",
       "last_updated": "2026-12-08"
     },
     "repo_rate": {
-      "last_checked": "2026-12-20",
-      "last_updated": "2026-12-18"
+      "last_checked": "2026-12-21",
+      "last_updated": "2026-12-21"
     },
     "yield_spread": {
-      "last_checked": "2026-12-20",
-      "last_updated": "2026-12-18"
+      "last_checked": "2026-12-21",
+      "last_updated": "2026-12-21"
     },
     "nifty": {
-      "last_checked": "2026-12-20",
-      "last_updated": "2026-12-18"
+      "last_checked": "2026-12-21",
+      "last_updated": "2026-12-21"
     },
     "bank_credit": {
-      "last_checked": "2026-12-20",
+      "last_checked": "2026-12-21",
       "last_updated": "2026-12-18"
     },
     "gst": {
-      "last_checked": "2026-12-20",
+      "last_checked": "2026-12-21",
       "last_updated": "2026-11-22T22:04:00+05:30"
     }
   },
@@ -452,17 +453,17 @@
       "writer": "template"
     },
     "repo_rate": {
-      "summary": "RBI Repo Rate (Policy Rate): 6.00% on Dec 17, 2026.",
+      "summary": "RBI Repo Rate (Policy Rate): 6.00% on Dec 18, 2026.",
       "goodOrBadVerdict": "Watch closely right now: real policy rate -0.17 points (repo minus CPI) outside the 0.5 to 2.5 band.",
       "everydayIndianExample": "The repo rate sets the base for loan rates. When RBI raises it, EMIs on new and floating-rate home and car loans usually go up within a few months; when it cuts, they go down.",
-      "fingerprint": "6.0|2026-12-17|None|watch|2",
+      "fingerprint": "6.0|2026-12-18|None|watch|2",
       "writer": "template"
     },
     "core_industries": {
-      "summary": "Index of Core Industries (ICI): +10.9% YoY in Oct 2026, up from 8.2% in Sep 2026.",
+      "summary": "Index of Core Industries (ICI): +4.5% YoY in Nov 2026, down from 11.6% in Oct 2026.",
       "goodOrBadVerdict": "Good right now: growth of 4% or more is healthy; below zero is a contraction.",
       "everydayIndianExample": "Coal, electricity, steel, cement and fuel feed almost every other industry. When their output grows, it usually means construction sites, factories and power plants are busy.",
-      "fingerprint": "10.9|2026-10-31|8.2|good|2",
+      "fingerprint": "4.5|2026-11-30|11.6|good|2",
       "writer": "template"
     },
     "iip": {
@@ -501,17 +502,17 @@
       "writer": "template"
     },
     "nifty": {
-      "summary": "Nifty 50 (Stock Market): 25,660.25 on Dec 17, 2026.",
+      "summary": "Nifty 50 (Stock Market): 25,728.55 on Dec 18, 2026.",
       "goodOrBadVerdict": "Watch closely right now: not enough history yet to judge the trend; shown as watch closely until it can be judged (kept from the last run: not enough history yet to judge the trend).",
       "everydayIndianExample": "If you put a fixed amount into an index fund every month through a SIP, your fund tracks this index. A rising Nifty lifts the value of those savings; a falling Nifty lowers it.",
-      "fingerprint": "25660.25|2026-12-17|None|watch|2",
+      "fingerprint": "25728.55|2026-12-18|None|watch|2",
       "writer": "template"
     },
     "yield_spread": {
-      "summary": "Bond Yield Spread (10Y vs Repo): +124 bps on Dec 17, 2026.",
+      "summary": "Bond Yield Spread (10Y vs Repo): +123 bps on Dec 18, 2026.",
       "goodOrBadVerdict": "Good right now: a 10-year yield well above the repo rate signals normal growth expectations; below zero (inversion) is a warning.",
       "everydayIndianExample": "When long-term government bonds pay clearly more than the repo rate, lenders expect normal growth ahead. If the gap closes or turns negative, markets expect a slowdown.",
-      "fingerprint": "124.0|2026-12-17|None|good|2",
+      "fingerprint": "123.0|2026-12-18|None|good|2",
       "writer": "template"
     },
     "consumer_confidence": {
@@ -607,5 +608,5 @@
     "headline": "Late-stage expansion",
     "reason": "OECD leading index 102.11 is above 100 and rising; prices or credit show overheating signs"
   },
-  "last_run": "2026-12-20"
+  "last_run": "2026-12-21"
 }
