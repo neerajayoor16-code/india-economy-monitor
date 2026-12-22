@@ -567,21 +567,17 @@
     },
     "home_building": {
       "indicator": "home_building",
-      "value": -2.7,
+      "value": -6.2,
       "unit": "%",
-      "display": "-2.7% YoY",
-      "period_label": "Oct 2026",
-      "period_end": "2026-10-31",
+      "display": "-6.2% YoY",
+      "period_label": "Nov 2026",
+      "period_end": "2026-11-30",
       "source_name": "OECD, from the US Census Bureau",
       "source_url": "https://data-explorer.oecd.org/",
-      "previous": -5.0,
-      "previous_label": "Sep 2026",
+      "previous": -3.2,
+      "previous_label": "Oct 2026",
       "details": {
         "history": [
-          [
-            "Nov 2024",
-            -5.7
-          ],
           [
             "Dec 2024",
             -5.5
@@ -668,15 +664,19 @@
           ],
           [
             "Sep 2026",
-            -5.0
+            -4.8
           ],
           [
             "Oct 2026",
-            -2.7
+            -3.2
+          ],
+          [
+            "Nov 2026",
+            -6.2
           ]
         ]
       },
-      "fetched_at": "2026-12-22T17:34:10+00:00"
+      "fetched_at": "2026-12-22T23:49:24+00:00"
     },
     "gdp": {
       "indicator": "gdp",
@@ -914,18 +914,14 @@
       "value": 57,
       "unit": "bps",
       "display": "+57 bps",
-      "period_label": "Dec 21, 2026",
-      "period_end": "2026-12-21",
+      "period_label": "Dec 22, 2026",
+      "period_end": "2026-12-22",
       "source_name": "US Treasury, par yields",
       "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
-      "previous": 56,
-      "previous_label": "Dec 18, 2026",
+      "previous": 57,
+      "previous_label": "Dec 21, 2026",
       "details": {
         "history": [
-          [
-            "Nov 17, 2026",
-            77
-          ],
           [
             "Nov 18, 2026",
             73
@@ -1017,10 +1013,14 @@
           [
             "Dec 21, 2026",
             57
+          ],
+          [
+            "Dec 22, 2026",
+            57
           ]
         ]
       },
-      "fetched_at": "2026-12-22T17:34:10+00:00"
+      "fetched_at": "2026-12-22T23:49:25+00:00"
     },
     "household_outlook": {
       "indicator": "household_outlook",
@@ -3669,10 +3669,10 @@
       "writer": "template"
     },
     "home_building": {
-      "summary": "Home building: -2.7% YoY in Oct 2026, up from -5.0% in Sep 2026.",
+      "summary": "Home building: -6.2% YoY in Nov 2026, down from -3.2% in Oct 2026.",
       "goodOrBadVerdict": "Watch closely right now: home building turns early: a fall of more than 10% often comes before a slowdown.",
       "everydayIndianExample": "Every new house keeps carpenters, electricians and truck drivers busy, and later sells a kitchen and a sofa. When mortgage rates rise, builders wait, and all of them feel it.",
-      "fingerprint": "-2.7|2026-10-31|-5.0|watch|3",
+      "fingerprint": "-6.2|2026-11-30|-3.2|watch|3",
       "writer": "template"
     },
     "share_prices": {
@@ -3683,10 +3683,10 @@
       "writer": "template"
     },
     "yield_spread": {
-      "summary": "Yield curve (10-year minus 3-month): +57 bps on Dec 21, 2026, up from +56 bps on Dec 18, 2026.",
+      "summary": "Yield curve (10-year minus 3-month): +57 bps on Dec 22, 2026, the same as on Dec 21, 2026.",
       "goodOrBadVerdict": "Watch closely right now: a 10-year yield well above the 3-month rate signals normal growth; below zero (inversion) came before past recessions.",
       "everydayIndianExample": "Your bank pays you a short-term rate on savings and earns a long-term rate on mortgages. When the long rate is lower than the short one, lending pays less, and the bank gets picky.",
-      "fingerprint": "57|2026-12-21|56|watch|3",
+      "fingerprint": "57|2026-12-22|57|watch|3",
       "writer": "template"
     },
     "household_outlook": {
