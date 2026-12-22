@@ -19,6 +19,7 @@ from pathlib import Path
 from jinja2 import Environment
 from markupsafe import Markup
 
+import countries
 import history
 import pages_tools as tools
 import series
@@ -34,6 +35,26 @@ def texts() -> dict:
     def safe(v):
         return Markup(v) if isinstance(v, str) else type(v)(safe(x) for x in v) if isinstance(v, (list, tuple)) else v
     return {k: safe(v) for k, v in country.T.items()}
+
+
+def switch(path: str) -> list[dict]:
+    """The links of the country switch, seen from a page. A page that the other country has too is linked directly;
+    otherwise the link goes to the other country's home page."""
+    up, here = "../" * (path.count("/") + bool(country.SLUG)) or "./", country.CODE
+    out = []
+    for code in countries.CODES:
+        m = countries.module(code)
+        if code != "ind" and not countries.ready(code):
+            continue
+        same = path if path in {slug for slug, _ in [*m.NAV, *FOOT]} else ""
+        out.append({"code": m.CODE, "name": m.NAME, "href": up + (m.SLUG + "/" if m.SLUG else "") + same, "home": up + (m.SLUG + "/" if m.SLUG else ""), "current": m.CODE == here})
+    return out
+
+
+def script_facts(path: str) -> Markup:
+    """What the page scripts must know about the active country."""
+    links = {s["code"]: s["home"] for s in switch(path)}
+    return compact_json({"code": country.CODE, "name": country.NAME, "folder": country.SLUG, "world": country.T["world_title"], "sites": links, **country.JS})
 
 
 def assets_path(path: str) -> str:
@@ -83,7 +104,7 @@ def compact_json(obj) -> Markup:
     return Markup(text.replace("</", "<\\/").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029"))
 
 
-def write_assets(out: Path, assets: Path, readings: dict) -> str:
+def write_assets(out: Path, assets: Path) -> str:
     """Copy the style, scripts, fonts and map shapes, and write the numbers for the globe. Returns the version of the whole set."""
     folder = out / "assets"
     folder.mkdir(parents=True, exist_ok=True)
@@ -92,7 +113,7 @@ def write_assets(out: Path, assets: Path, readings: dict) -> str:
         shutil.copyfile(f, folder / f.name)
         digest.update(f.read_bytes())
         keep.add(f.name)
-    numbers = tools.world_json(readings)
+    numbers = tools.world_json()
     (folder / "world.json").write_text(numbers, "utf8")
     digest.update(numbers.encode("utf8"))
     for old in folder.iterdir():  # files of an earlier design
@@ -118,7 +139,7 @@ def build_pages(env: Environment, out: Path, version: str, indicators: list[dict
 
     def write(path: str, template: str = "pages.html.j2", **ctx):
         html = env.get_template(template).render(cfg=cfg, site=site, root="../" * path.count("/") or "./", path=path, steps=STEPS,
-                                                 T=words, assets=assets_path(path), nav=country.NAV, foot=FOOT, assets_version=version, **ctx)
+                                                 T=words, assets=assets_path(path), places=switch(path), country_json=script_facts(path), nav=country.NAV, foot=FOOT, assets_version=version, **ctx)
         target = out / path / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(html, "utf8")
@@ -164,15 +185,19 @@ def build_pages(env: Environment, out: Path, version: str, indicators: list[dict
     write("score/", "score.html.j2", wide=True, title="Economic health score (experimental)",
           description=f"One number from 0 to 100 for {T['economy']}, with its weights, its data coverage and an open test against past crises.",
           model_json=compact_json(sc["model"]), bt_series_json=compact_json(sc["bt_series"]), bands_json=compact_json(sc["bands"]), **{
-              k: sc[k] for k in ("s", "b", "detail", "bt_first", "bt_last", "min_coverage")})
-    write("affects-me/", "affects_me.html.j2", wide=True, title="How does this affect me?",
+              k: sc[k] for k in ("verdict", "label", "s", "b", "detail", "bt_first", "bt_last", "min_coverage")})
+    write("affects-me/", country.CALCULATORS, wide=True, country=country.JS["money"], title="How does this affect me?",
           description=T["affects_text"],
           facts=country.facts(readings, site), personas=country.PERSONAS)
-    write("world/", "world.html.j2", wide=True, title="India and the world",
-          description="India next to China, Indonesia, Vietnam, Brazil and the United States: growth, inflation and more, with the period of every number.",
-          **tools.world_page(readings))
+    write("world/", "world.html.j2", wide=True, title=T["world_title"], description=T["world_text"], **tools.world_page())
     states = tools.states_page(readings)
-    write("states/", "states.html.j2", wide=True, title="Inflation by state", description="A 3D map of retail inflation in every Indian state and union territory, from MoSPI, with the full list.",
+    if any(slug == "prices/" for slug, _ in country.NAV):
+        import rates
+        p = rates.page()
+        days = {x for x in (p["us"]["now"], p["us"]["week"], p["us"]["start"])} | {r["high_day"] for t in p["us"]["tables"].values() for r in t} if p["us"] else set()
+        write("prices/", "prices.html.j2", wide=True, title="Prices and rates", description=T["prices_text"],
+              dates={d: dt.date.fromisoformat(d).strftime("%-d %b %Y") for d in days}, **p)
+    write("states/", "states.html.j2", wide=True, title=country.PLACES["page"]["title"], description=country.PLACES["page"]["description"], p={k: Markup(v) for k, v in country.PLACES["page"].items()},
           states_json=compact_json(states.pop("map")), **states)
     write("data/", "data.html.j2", title="Download the data", description=f"Free CSV files of {T['main_indicators']}, back to {T['first_year']}, with their sources.",
           files=tools.write_downloads(out, indicators))
@@ -188,6 +213,11 @@ def build_pages(env: Environment, out: Path, version: str, indicators: list[dict
     sitemap += [f"  <url><loc>{cfg['base_url']}/{u}</loc><lastmod>{today.isoformat()}</lastmod></url>" for u in urls]
     sitemap.append("</urlset>")
     (out / "sitemap.xml").write_text("\n".join(sitemap) + "\n", "utf8")
-    (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {cfg['base_url']}/sitemap.xml\n", "utf8")
-    (out / ".nojekyll").write_text("", "utf8")
-    return written + [out / f for f in ("sitemap.xml", "robots.txt", "feed.xml", "calendar.ics")]
+    extra = ["sitemap.xml", "feed.xml", "calendar.ics"]
+    if not country.SLUG:  # one robots.txt for the whole site
+        others = [countries.module(c).SLUG for c in countries.CODES if c != "ind" and countries.ready(c)]
+        maps = "\n".join(f"Sitemap: {cfg['base_url']}/{f'{s}/' if s else ''}sitemap.xml" for s in ["", *others])
+        (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\n{maps}\n", "utf8")
+        (out / ".nojekyll").write_text("", "utf8")
+        extra.append("robots.txt")
+    return written + [out / f for f in extra]

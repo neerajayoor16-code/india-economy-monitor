@@ -34,6 +34,21 @@ def load() -> dict:
     return json.loads(p.read_text("utf8")) if p.exists() else {}
 
 
+def world() -> dict:
+    """The numbers of all countries for the globe. India's run collects them; every dashboard shows the same ones.
+    The central bank rates of our own three countries come from their own readings, because BIS is a month or more late."""
+    p = countries.ROOT / "data" / "extras.json"
+    out = {k: v for k, v in (json.loads(p.read_text("utf8")) if p.exists() else {}).items() if k.startswith("world_")}
+    rates = (out.get("world_rates") or {}).get("policy_rate", {})
+    for code in countries.CODES:
+        m = countries.module(code)
+        q = countries.ROOT / "data" / m.SLUG / "latest.json"
+        own = json.loads(q.read_text("utf8"))["readings"].get(m.POLICY) if q.exists() else None
+        if own and m.CODE in rates:
+            rates[m.CODE] = {"value": own["value"], "period": dt.date.fromisoformat(own["period_end"]).strftime("%b %Y")}
+    return out
+
+
 def save(obj: dict) -> None:
     (countries.data_dir() / "extras.json").write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", "utf8")
 

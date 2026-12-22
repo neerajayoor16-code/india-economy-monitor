@@ -1,0 +1,203 @@
+{
+  "breakdown": {
+    "divisions": {
+      "Food": 2.0,
+      "Shelter": 1.4,
+      "Household operations, furnishings and equipment": 0.5,
+      "Clothing and footwear": 2.7,
+      "Transportation": 5.5,
+      "Health and personal care": 1.7,
+      "Recreation, education and reading": 3.5,
+      "Alcoholic beverages, tobacco products and recreational cannabis": 1.8
+    },
+    "period_end": "2026-11-30",
+    "period": "Nov 2026"
+  },
+  "prices": [
+    {
+      "name": "Consumer prices (CPI)",
+      "month": {
+        "now": -0.6,
+        "before": 0.2,
+        "period": "Nov 2026",
+        "end": "2026-11-30",
+        "average": 0.2
+      },
+      "year": {
+        "now": 2.4,
+        "before": 3.1,
+        "period": "Nov 2026",
+        "end": "2026-11-30",
+        "average": 2.7
+      },
+      "level": [
+        169.3,
+        170.4
+      ]
+    },
+    {
+      "name": "CPI without food and energy",
+      "month": {
+        "now": -0.3,
+        "before": 0.4,
+        "period": "Nov 2026",
+        "end": "2026-11-30",
+        "average": 0.2
+      },
+      "year": {
+        "now": 1.9,
+        "before": 1.8,
+        "period": "Nov 2026",
+        "end": "2026-11-30",
+        "average": 2.0
+      },
+      "level": [
+        158.9,
+        159.3
+      ]
+    },
+    {
+      "name": "CPI without the 8 most volatile items (CPIX)",
+      "month": {
+        "now": -0.3,
+        "before": 0.4,
+        "period": "Nov 2026",
+        "end": "2026-11-30",
+        "average": 0.1
+      },
+      "year": {
+        "now": 1.8,
+        "before": 2.0,
+        "period": "Nov 2026",
+        "end": "2026-11-30",
+        "average": 2.4
+      },
+      "level": [
+        162.9,
+        163.4
+      ]
+    },
+    {
+      "name": "CPI-median",
+      "month": null,
+      "year": {
+        "now": 2.0,
+        "before": 2.0,
+        "period": "Nov 2026",
+        "end": "2026-11-30",
+        "average": 2.1
+      },
+      "level": []
+    },
+    {
+      "name": "CPI-trim",
+      "month": null,
+      "year": {
+        "now": 1.7,
+        "before": 1.8,
+        "period": "Nov 2026",
+        "end": "2026-11-30",
+        "average": 2.1
+      },
+      "level": []
+    },
+    {
+      "name": "Producer prices (IPPI)",
+      "month": {
+        "now": -2.9,
+        "before": 0.4,
+        "period": "Nov 2026",
+        "end": "2026-11-30",
+        "average": 0.7
+      },
+      "year": {
+        "now": 8.6,
+        "before": 12.7,
+        "period": "Nov 2026",
+        "end": "2026-11-30",
+        "average": 10.2
+      },
+      "level": [
+        146.2,
+        150.5
+      ]
+    },
+    {
+      "name": "Producer prices without energy",
+      "month": {
+        "now": -1.2,
+        "before": 0.2,
+        "period": "Nov 2026",
+        "end": "2026-11-30",
+        "average": 0.4
+      },
+      "year": {
+        "now": 5.0,
+        "before": 6.8,
+        "period": "Nov 2026",
+        "end": "2026-11-30",
+        "average": 7.5
+      },
+      "level": [
+        142.0,
+        143.7
+      ]
+    }
+  ],
+  "states": {
+    "values": {
+      "3": 3.7,
+      "5": 4.0,
+      "7": 4.7,
+      "9": 3.4,
+      "11": 2.8,
+      "14": 1.9,
+      "18": 3.2,
+      "20": 2.7,
+      "23": 2.7,
+      "26": 1.8,
+      "29": 5.3,
+      "30": 4.6,
+      "31": 3.1
+    },
+    "period_end": "2026-11-30",
+    "period": "Nov 2026"
+  },
+  "commodities": [
+    {
+      "name": "All raw materials",
+      "now": 691.59,
+      "period": "Nov 2026",
+      "month": -5.4,
+      "year": 13.4
+    },
+    {
+      "name": "Energy",
+      "now": 1484.04,
+      "period": "Nov 2026",
+      "month": -8.4,
+      "year": 25.1
+    },
+    {
+      "name": "Metals and minerals",
+      "now": 1061.56,
+      "period": "Nov 2026",
+      "month": -3.8,
+      "year": 0.7
+    },
+    {
+      "name": "Farm goods",
+      "now": 344.84,
+      "period": "Nov 2026",
+      "month": -0.9,
+      "year": 6.2
+    },
+    {
+      "name": "Wood and paper",
+      "now": 460.99,
+      "period": "Nov 2026",
+      "month": -0.6,
+      "year": 4.5
+    }
+  ]
+}

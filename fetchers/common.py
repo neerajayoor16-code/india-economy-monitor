@@ -15,7 +15,7 @@ from typing import Any
 
 import requests
 
-USER_AGENT = "IndiaEconomyMonitor/1.0 (open-source dashboard; automated monthly data check)"
+USER_AGENT = "EconomicDataCheck/1.0 (automated check of official statistics)"  # honest, but names no person or project
 TIMEOUT_SECONDS = (15, 45)  # to connect, to answer
 
 MONTHS = ["January", "February", "March", "April", "May", "June", "July",
@@ -89,15 +89,19 @@ def get_once(url: str) -> requests.Response:
     return _once[url]
 
 
-def http_get(url: str, *, params: dict | None = None, retries: int = 4, expect: str | None = None) -> requests.Response:
+def http_get(url: str, *, params: dict | None = None, retries: int = 4, expect: str | None = None, send=None) -> requests.Response:
     """GET with retries. Raises FetchError after the last failure.
+
+    send:   for services that take their question as JSON (BLS, Statistics Canada). It is never written in a message,
+            because it can hold a key.
 
     expect: optional content check: "json", "json-bom" (JSON that may start with a byte-order mark) or "pdf".
     """
     last: Exception | None = None
     for attempt in range(1, retries + 1):
         try:
-            r = session().get(url, params=params, timeout=TIMEOUT_SECONDS)
+            r = (session().get(url, params=params, timeout=TIMEOUT_SECONDS) if send is None
+                 else session().post(url, json=send, timeout=TIMEOUT_SECONDS))
             if r.status_code in (403, 418, 429):
                 raise SourceRefused(f"{url} declined the request (HTTP {r.status_code}); it is asked again in the next run")
             if r.status_code >= 500:

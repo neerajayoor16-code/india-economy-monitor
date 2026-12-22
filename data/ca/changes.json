@@ -1,0 +1,106 @@
+[
+ {
+  "indicator": "factory_output",
+  "kind": "new",
+  "from": null,
+  "to": "-0.2% YoY",
+  "period": "Sep 2026",
+  "time": "2026-12-22T12:24-05:00"
+ },
+ {
+  "indicator": "retail_sales",
+  "kind": "new",
+  "from": null,
+  "to": "+2.5% YoY",
+  "period": "Oct 2026",
+  "time": "2026-12-22T12:24-05:00"
+ },
+ {
+  "indicator": "exports",
+  "kind": "new",
+  "from": null,
+  "to": "+14.3% YoY",
+  "period": "Oct 2026",
+  "time": "2026-12-22T12:24-05:00"
+ },
+ {
+  "indicator": "home_building",
+  "kind": "new",
+  "from": null,
+  "to": "-1.8% YoY",
+  "period": "Nov 2026",
+  "time": "2026-12-22T12:24-05:00"
+ },
+ {
+  "indicator": "gdp",
+  "kind": "new",
+  "from": null,
+  "to": "1.6% YoY",
+  "period": "Q3 2026",
+  "time": "2026-12-22T12:24-05:00"
+ },
+ {
+  "indicator": "bank_credit",
+  "kind": "new",
+  "from": null,
+  "to": "4.1% YoY",
+  "period": "Q2 2026",
+  "time": "2026-12-22T12:24-05:00"
+ },
+ {
+  "indicator": "cpi",
+  "kind": "new",
+  "from": null,
+  "to": "2.4% YoY",
+  "period": "Nov 2026",
+  "time": "2026-12-22T12:24-05:00"
+ },
+ {
+  "indicator": "ppi",
+  "kind": "new",
+  "from": null,
+  "to": "8.6% YoY",
+  "period": "Nov 2026",
+  "time": "2026-12-22T12:24-05:00"
+ },
+ {
+  "indicator": "unemployment",
+  "kind": "new",
+  "from": null,
+  "to": "6.4%",
+  "period": "Nov 2026",
+  "time": "2026-12-22T12:24-05:00"
+ },
+ {
+  "indicator": "jobs",
+  "kind": "new",
+  "from": null,
+  "to": "-0.1% YoY",
+  "period": "Nov 2026",
+  "time": "2026-12-22T12:24-05:00"
+ },
+ {
+  "indicator": "core_cpi",
+  "kind": "new",
+  "from": null,
+  "to": "1.85% YoY",
+  "period": "Nov 2026",
+  "time": "2026-12-22T12:24-05:00"
+ },
+ {
+  "indicator": "household_outlook",
+  "kind": "new",
+  "from": null,
+  "to": "-0.70",
+  "period": "Q3 2026",
+  "time": "2026-12-22T12:24-05:00"
+ },
+ {
+  "indicator": "policy_rate",
+  "kind": "new",
+  "from": null,
+  "to": "2.75%",
+  "period": "Dec 21, 2026",
+  "time": "2026-12-22T12:24-05:00"
+ }
+]

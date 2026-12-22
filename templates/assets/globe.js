@@ -1,17 +1,17 @@
-/* The globe: six countries, one needle each. It opens over the page when the reader selects "Globe" (see site.js).
+/* The globe: seven countries, one needle each. It opens over the page when the reader selects "Globe" (see site.js).
    Numbers: assets/world.json, written by scripts/pages.py from the same data as the table on the world page.
    Land shapes: Natural Earth (free of rights). No country borders are drawn. */
 (function () {
   "use strict";
   const { $, $$, el, tween, clamp, still, file, load } = window.IEM, LOOK = [34, -26];   // the view leans away from the country, so that its needle stands out
   let D = null, opened = null;
-  const PLACE = { IND: [79, 22], CHN: [104, 35], IDN: [114, -2], VNM: [107, 16], BRA: [-52, -11], USA: [-98, 39] };
+  const PLACE = { IND: [79, 22], CHN: [104, 35], IDN: [114, -2], VNM: [107, 16], BRA: [-52, -11], USA: [-98, 39], CAN: [-106, 56] }, HOME = window.COUNTRY.code;
   let landCache;
   async function globe(root, o) {
     const canvas = $("canvas", root), g = canvas.getContext("2d"), geo = window.d3;
     if (!landCache) { const t = await (await fetch(file("land-110m.json"))).json(); landCache = window.topojson.feature(t, t.objects.land); }
     const land = landCache, grat = geo.geoGraticule10(), proj = geo.geoOrthographic().clipAngle(90), path = geo.geoPath(proj, g);
-    let size = 0, zoom = 1, rot = [-70, -18], vel = 0, held = false, spin = !still.matches, open = false, who = "IND", what = D.world.measures[0], flying = () => {}, grow = 1;
+    let size = 0, zoom = 1, rot = [-70, -18], vel = 0, held = false, spin = !still.matches, open = false, who = HOME, what = D.world.measures[0], flying = () => {}, grow = 1;
     const cell = (c) => what.cells[c], facing = (p) => geo.geoDistance(p, [-rot[0], -rot[1]]) < Math.PI / 2 - 0.03;
     function draw() {
       const w = canvas.clientWidth, h = canvas.clientHeight, k = Math.min(2, devicePixelRatio || 1); if (!w) return;
@@ -22,7 +22,7 @@
       fill({ type: "Sphere" }, o.sea); line(grat, o.grid, 0.6);
       proj.clipAngle(180).rotate([rot[0], rot[1]]); g.globalAlpha = 0.16; line(land, o.ink, 1); g.globalAlpha = 1; proj.clipAngle(90); fill(land, o.land); line(land, o.ink, 1.3);
       line({ type: "Sphere" }, o.ink, 1.2);
-      if (who !== "IND") { g.setLineDash([5, 5]); line({ type: "LineString", coordinates: [PLACE.IND, PLACE[who]] }, o.ink, 1.6); g.setLineDash([]); }
+      if (who !== HOME) { g.setLineDash([5, 5]); line({ type: "LineString", coordinates: [PLACE[HOME], PLACE[who]] }, o.ink, 1.6); g.setLineDash([]); }
       const used = [];                                                     // a label that would cover another one is left out
       D.world.countries.slice().sort((a, b) => (b.code === who) - (a.code === who)).forEach((c) => {
         const p = PLACE[c.code], on = c.code === who, has = !!cell(c.code);
@@ -44,9 +44,10 @@
     const card = $("[data-card]", root), chips = $("[data-measures]", root), who$ = $("[data-countries]", root), pause = $("[data-spin]", root);
     const tell = () => { if (pause) pause.textContent = spin ? "Stop turning" : "Turn the globe"; };
     function text() {
-      const c = D.world.countries.find((x) => x.code === who), a = cell(who), i = cell("IND"); card.textContent = "";
+      const c = D.world.countries.find((x) => x.code === who), a = cell(who), i = cell(HOME); card.textContent = "";
       el("h3", {}, card, c.name); el("p", { "class": "big" }, card, a ? a.t : "No data"); el("p", {}, card, a ? `${what.name}, ${a.p}` : `${what.name} is not in the source for ${c.name}`);
-      if (a && who !== "IND") el("p", {}, card, `India: ${i.t}, ${i.p}`);
+      if (a && i && who !== HOME) el("p", {}, card, `${window.COUNTRY.name}: ${i.t}, ${i.p}`);
+      if (who !== HOME && window.COUNTRY.sites[who]) el("a", { href: window.COUNTRY.sites[who] }, el("p", {}, card), `Open the dashboard of ${c.name === "United States" ? "the United States" : c.name}`);
       [...chips.children].forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === what.key))); [...who$.children].forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === who)));
     }
     const pick = (code) => { who = code; fly(code); text(); };
@@ -61,15 +62,15 @@
     canvas.addEventListener("keydown", (e) => { const s = { ArrowLeft: [12, 0], ArrowRight: [-12, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] }[e.key]; if (!s) return; e.preventDefault(); spin = false; tell(); const a = rot.slice(); tween(250, (p) => { rot = [a[0] + s[0] * p, clamp(a[1] + s[1] * p, -80, 80)]; draw(); }); });
     if (pause) pause.addEventListener("click", () => { spin = !spin; tell(); });
     text(); tell();
-    return { show() { if (open) return; open = true; requestAnimationFrame(loop); if (!still.matches) { rot = [-160, -10]; const keep = spin; fly("IND"); spin = keep; tell(); } }, hide() { open = false; } };
+    return { show() { if (open) return; open = true; requestAnimationFrame(loop); if (!still.matches) { rot = [-160, -10]; const keep = spin; fly(HOME); spin = keep; tell(); } }, hide() { open = false; } };
   }
   function markup() {
-    const d = el("dialog", { id: "globe", tabindex: "-1", "class": "globe-box", "aria-label": "India and the world" }, document.body), g = el("div", { "class": "globe" }, d);
-    el("canvas", { tabindex: "0", "aria-label": "Globe with six countries. Turn it with the arrow keys, or choose a country from the list." }, g);
-    const s = el("div", { "class": "side" }, g), h = el("div", { "class": "head" }, s); el("h2", {}, h, "India and the world"); el("button", { type: "button", "class": "chip", "data-close": "" }, h, "Close");
+    const d = el("dialog", { id: "globe", tabindex: "-1", "class": "globe-box", "aria-label": window.COUNTRY.world }, document.body), g = el("div", { "class": "globe" }, d);
+    el("canvas", { tabindex: "0", "aria-label": "Globe with seven countries. Turn it with the arrow keys, or choose a country from the list." }, g);
+    const s = el("div", { "class": "side" }, g), h = el("div", { "class": "head" }, s); el("h2", {}, h, window.COUNTRY.world); el("button", { type: "button", "class": "chip", "data-close": "" }, h, "Close");
     el("div", { "class": "chips", "data-countries": "" }, s); el("div", { "data-card": "", "aria-live": "polite" }, s); el("div", { "class": "chips", "data-measures": "" }, s);
     const b = el("div", { "class": "chips" }, s); el("button", { type: "button", "class": "chip", "data-spin": "" }, b);
-    const p = el("p", { "class": "muted" }, s, "The needles stand on the surface: a longer needle means a bigger number. Land shapes: Natural Earth. "); el("a", { href: file("").replace(/assets\/.*$/, "world/") }, p, "All numbers and sources in one table");
+    const p = el("p", { "class": "muted" }, s, "The needles stand on the surface: a longer needle means a bigger number. Land shapes: Natural Earth. "); el("a", { href: file("").replace(/assets\/.*$/, (window.COUNTRY.folder ? window.COUNTRY.folder + "/" : "") + "world/") }, p, "All numbers and sources in one table");
     d.addEventListener("click", (e) => { if (e.target === d) d.close(); }); $("[data-close]", d).addEventListener("click", () => d.close()); return d;
   }
   window.IEM.openGlobe = async function (from) {

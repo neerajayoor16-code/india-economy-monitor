@@ -17,12 +17,16 @@
   <link rel="preload" href="{{ assets }}chakra-petch-600.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="{{ assets }}plex-sans-400.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="{{ assets }}site.css?v={{ assets_version }}" />
+  <script>window.COUNTRY = {{ country_json }};</script>
   <script src="{{ assets }}site.js?v={{ assets_version }}"></script>
   {{ cfg.analytics_html | safe }}
 </head>
 <body>
   <header class="bar-top"><div class="bar-in">
     <a class="brand" href="{{ root }}">{{ cfg.site_name }}</a>
+    {%- if places | length > 1 %}
+    <nav class="places" aria-label="Country">{% for c in places %}<a href="{{ c.href }}"{% if c.current %} aria-current="true"{% endif %}>{{ c.name }}</a>{% endfor %}</nav>
+    {%- endif %}
     <span class="checked">Data checked {{ site.asOf }}</span>
     <button type="button" class="chip menu-btn" data-menu-toggle aria-expanded="false" aria-controls="siteMenu">Menu</button>
     <div class="menu-panel" id="siteMenu"><nav class="nav-links" aria-label="Main">
@@ -41,6 +45,9 @@
       {%- endfor %}
     </div>
     <p>Data checked {{ site.asOf }}. Numbers come from official sources, linked on each page. For education and information only; not investment advice.</p>
+    {%- for n in T.notices %}
+    <p>{{ n }}</p>
+    {%- endfor %}
   </div></footer>
 {% block scripts %}{% endblock %}
 </body>

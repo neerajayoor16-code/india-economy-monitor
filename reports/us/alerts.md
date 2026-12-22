@@ -1,0 +1,2 @@
+- United States is not shown yet: no number so far for core_cpi, ppi
+- bls: BLS: the daily limit of requests is used up. It is asked again in the next run

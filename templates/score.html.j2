@@ -1,7 +1,7 @@
 {% extends "base.html.j2" %}
 {% block content %}
     <div class="title"><h1>Economic health score</h1>
-    <p class="note"><strong>Experimental.</strong> The score sums up today's official numbers. In the test below it picked out past bad periods well, but it did not predict later growth. Do not read it as a forecast. The weights are this site's own choice, not official.</p></div>
+    <p class="note"><strong>{{ label }}</strong> The score sums up today's official numbers. {{ verdict }} The weights are this site's own choice, not official.</p></div>
     {%- macro ruler(id) %}
       {%- set v = s.score if s.score is not none else 0 %}
       <div class="ruler" aria-hidden="true">
@@ -45,7 +45,7 @@
     </section>
 
     <section class="stack"><div class="title"><h2>Does the score work? The test</h2>
-    <p>The score was rebuilt for {{ b.months }} months, {{ bt_first }} to {{ bt_last }}, and checked in two ways. The checks were fixed before the result was known. Only five series have official history that long: GDP, factory output, retail and wholesale inflation, and the OECD index. They carry {{ b.weightTested }}% of the weight, so the full score of today is not tested.</p></div>
+    <p>The score was rebuilt for {{ b.months }} months, {{ bt_first }} to {{ bt_last }}, and checked in two ways. The checks were fixed before the result was known. {{ T.score_series }} They carry {{ b.weightTested }}% of the weight, so the full score of today is not tested.</p></div>
     <div class="fig">
       <div class="chart-head"><h3>Partial score by month</h3><div class="chart-read" id="btRead"></div></div>
       <div class="chart-box" id="btChart"></div>
@@ -58,7 +58,7 @@
       <tbody>
       {%- for e in b.events %}
         <tr><th scope="row">{{ e.name }}<small>{{ e.period }}</small></th><td class="num">{{ e.average }}</td><td class="num">{{ ("%+d" | format(e.gap)) | replace("-", "−") }}</td>
-          <td>{% if e.expected %}{{ "Shown as a bad period" if e.flagged else "Missed" }}{% else %}{{ "Shown as a bad period" if e.flagged else "Not visible. These five series did not fall, although many cash businesses were hit" }}{% endif %}</td></tr>
+          <td>{% if e.expected %}{{ "Shown as a bad period" if e.flagged else "Missed" }}{% else %}{{ "Shown as a bad period" if e.flagged else T.score_unseen }}{% endif %}</td></tr>
       {%- endfor %}
       </tbody>
     </table></div>
@@ -94,7 +94,7 @@
       for (let i = 1; i < a.length; i++) if (x <= a[i][0]) return a[i - 1][1] + (a[i][1] - a[i - 1][1]) * (x - a[i - 1][0]) / (a[i][0] - a[i - 1][0]);
       return a[a.length - 1][1];
     };
-    // The repo rate is judged after inflation, so its slider holds the plain rate and the CPI slider changes the result too.
+    // The policy rate is judged after inflation, so its slider holds the plain rate and the CPI slider changes the result too.
     const start = (m) => (m.nominal !== undefined ? m.nominal : m.input);
     const used = (m) => (m.nominal !== undefined ? inputs[m.key] - inputs.cpi : inputs[m.key]);
     const now = Object.fromEntries(MODEL.map((m) => [m.key, m.input === null ? null : start(m)])), box = document.getElementById("sliders");

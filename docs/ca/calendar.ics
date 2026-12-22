@@ -1,0 +1,149 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Canada Economic Health Monitor//Release calendar//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Canada economic releases
+BEGIN:VEVENT
+UID:2027-01-08-labour-force-survey@india-economy-monitor
+DTSTAMP:20270108T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:Labour Force Survey
+DESCRIPTION:Unemployment and jobs for December 2026\, from Statistics Can
+ ada. https://neerajayoor16-code.github.io/india-economy-monitor/ca/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-18-consumer-prices--cpi-@india-economy-monitor
+DTSTAMP:20270118T000000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:Consumer prices (CPI)
+DESCRIPTION:Inflation for December 2026\, from Statistics Canada. https:/
+ /neerajayoor16-code.github.io/india-economy-monitor/ca/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-27-bank-of-canada-rate-decision@india-economy-monitor
+DTSTAMP:20270127T000000Z
+DTSTART;VALUE=DATE:20270127
+DTEND;VALUE=DATE:20270128
+SUMMARY:Bank of Canada rate decision
+DESCRIPTION:The Bank says whether it changes its policy rate. The stateme
+ nt comes at 9:45 am Eastern time. https://neerajayoor16-code.github.io/in
+ dia-economy-monitor/ca/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-05-labour-force-survey@india-economy-monitor
+DTSTAMP:20270205T000000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270206
+SUMMARY:Labour Force Survey
+DESCRIPTION:Unemployment and jobs for January 2027\, from Statistics Cana
+ da. https://neerajayoor16-code.github.io/india-economy-monitor/ca/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-16-consumer-prices--cpi-@india-economy-monitor
+DTSTAMP:20270216T000000Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+SUMMARY:Consumer prices (CPI)
+DESCRIPTION:Inflation for January 2027\, from Statistics Canada. https://
+ neerajayoor16-code.github.io/india-economy-monitor/ca/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-03-bank-of-canada-rate-decision@india-economy-monitor
+DTSTAMP:20270303T000000Z
+DTSTART;VALUE=DATE:20270303
+DTEND;VALUE=DATE:20270304
+SUMMARY:Bank of Canada rate decision
+DESCRIPTION:The Bank says whether it changes its policy rate. The stateme
+ nt comes at 9:45 am Eastern time. https://neerajayoor16-code.github.io/in
+ dia-economy-monitor/ca/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-12-labour-force-survey@india-economy-monitor
+DTSTAMP:20270312T000000Z
+DTSTART;VALUE=DATE:20270312
+DTEND;VALUE=DATE:20270313
+SUMMARY:Labour Force Survey
+DESCRIPTION:Unemployment and jobs for February 2027\, from Statistics Can
+ ada. https://neerajayoor16-code.github.io/india-economy-monitor/ca/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-15-consumer-prices--cpi-@india-economy-monitor
+DTSTAMP:20270315T000000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:Consumer prices (CPI)
+DESCRIPTION:Inflation for February 2027\, from Statistics Canada. https:/
+ /neerajayoor16-code.github.io/india-economy-monitor/ca/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-09-labour-force-survey@india-economy-monitor
+DTSTAMP:20270409T000000Z
+DTSTART;VALUE=DATE:20270409
+DTEND;VALUE=DATE:20270410
+SUMMARY:Labour Force Survey
+DESCRIPTION:Unemployment and jobs for March 2027\, from Statistics Canada
+ . https://neerajayoor16-code.github.io/india-economy-monitor/ca/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-28-bank-of-canada-rate-decision@india-economy-monitor
+DTSTAMP:20270428T000000Z
+DTSTART;VALUE=DATE:20270428
+DTEND;VALUE=DATE:20270429
+SUMMARY:Bank of Canada rate decision
+DESCRIPTION:The Bank says whether it changes its policy rate. The stateme
+ nt comes at 9:45 am Eastern time. https://neerajayoor16-code.github.io/in
+ dia-economy-monitor/ca/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-02-bank-of-canada-rate-decision@india-economy-monitor
+DTSTAMP:20270602T000000Z
+DTSTART;VALUE=DATE:20270602
+DTEND;VALUE=DATE:20270603
+SUMMARY:Bank of Canada rate decision
+DESCRIPTION:The Bank says whether it changes its policy rate. The stateme
+ nt comes at 9:45 am Eastern time. https://neerajayoor16-code.github.io/in
+ dia-economy-monitor/ca/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-07-21-bank-of-canada-rate-decision@india-economy-monitor
+DTSTAMP:20270721T000000Z
+DTSTART;VALUE=DATE:20270721
+DTEND;VALUE=DATE:20270722
+SUMMARY:Bank of Canada rate decision
+DESCRIPTION:The Bank says whether it changes its policy rate. The stateme
+ nt comes at 9:45 am Eastern time. https://neerajayoor16-code.github.io/in
+ dia-economy-monitor/ca/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-09-08-bank-of-canada-rate-decision@india-economy-monitor
+DTSTAMP:20270908T000000Z
+DTSTART;VALUE=DATE:20270908
+DTEND;VALUE=DATE:20270909
+SUMMARY:Bank of Canada rate decision
+DESCRIPTION:The Bank says whether it changes its policy rate. The stateme
+ nt comes at 9:45 am Eastern time. https://neerajayoor16-code.github.io/in
+ dia-economy-monitor/ca/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-10-27-bank-of-canada-rate-decision@india-economy-monitor
+DTSTAMP:20271027T000000Z
+DTSTART;VALUE=DATE:20271027
+DTEND;VALUE=DATE:20271028
+SUMMARY:Bank of Canada rate decision
+DESCRIPTION:The Bank says whether it changes its policy rate. The stateme
+ nt comes at 9:45 am Eastern time. https://neerajayoor16-code.github.io/in
+ dia-economy-monitor/ca/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-12-08-bank-of-canada-rate-decision@india-economy-monitor
+DTSTAMP:20271208T000000Z
+DTSTART;VALUE=DATE:20271208
+DTEND;VALUE=DATE:20271209
+SUMMARY:Bank of Canada rate decision
+DESCRIPTION:The Bank says whether it changes its policy rate. The stateme
+ nt comes at 9:45 am Eastern time. https://neerajayoor16-code.github.io/in
+ dia-economy-monitor/ca/
+END:VEVENT
+END:VCALENDAR

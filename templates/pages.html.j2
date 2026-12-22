@@ -99,7 +99,7 @@
     <h2>How numbers are collected</h2>
     <p>A program on GitHub's servers asks every official source for new numbers, usually one to six times a day. GitHub decides the exact times. A new number normally appears here within hours of its release, and at the latest a day or so later. Sources: {{ T.method_sources }}</p>
     <h2>How numbers are checked</h2>
-    <p>A new number goes live only if it is a real number inside a sane range for that indicator, its period is not older than the number already shown, and it did not jump more than a set limit since the last value. If a check fails, the old number stays and the owner gets an alert. Where a source states its own growth rate, the program computes the rate itself and the two must match.</p>
+    <p>A new number goes live only if it is a real number inside a sane range for that indicator, its period is not older than the number already shown, and it did not jump more than a set limit since the last value. If a check fails, the old number stays and the owner gets an alert. {{ T.cross_check }}</p>
     <h2>How the phase is decided</h2>
     <p>{{ phase_doc }}</p>
     <h2>How risks are decided</h2>
@@ -112,7 +112,7 @@
     <h2>Evidence for and against the phase</h2>
     <p>The OECD index sets the phase. The other indicators then count as evidence: in an expansion or recovery a "Good" signal supports the phase and any other signal speaks against it. In a slowdown or contraction it is the other way round. An indicator with insufficient data counts for neither side. {{ T.left_out }} are left out, because they decide whether an expansion is called late-stage.</p>
     <h2>Revisions</h2>
-    <p>Official numbers change after they are first published. The site shows the latest version and keeps the first one next to it. This started in November 2026; for older periods only today's version exists here.</p>
+    <p>Official numbers change after they are first published. The site shows the latest version and keeps the first one next to it. This started in {{ T.started }}; for older periods only today's version exists here.</p>
     <h2>Health score</h2>
     <p>The <a href="{{ root }}score/">health score</a> is experimental. Its page shows the weights, the data coverage and the result of its test.</p>
     <h2>How each signal is decided</h2>

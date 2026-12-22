@@ -58,18 +58,22 @@ def score_page(site: dict, names: dict, readings: dict) -> dict:
     for e in b["events"]:
         e["period"] = f"{mon(e['from'])} to {mon(e['to'])}"
     bands = [{"from": e["from"] + "-01", "to": e["to"] + "-28", "label": e["name"]} for e in b["events"]]
-    return {"s": s, "b": b, "model": model, "detail": detail, "bands": bands, "bt_first": mon(b["first"]), "bt_last": mon(b["last"]),
+    if b["passedEvents"]:
+        found = "In the test below it picked out past bad periods well, " + ("and it said something about later growth. Even so, d" if b["passedLead"] else "but it did not predict later growth. D")
+    else:
+        found = f"In the test below it missed {b['expected'] - b['caught']} of {b['expected']} known bad periods" + (". D" if b["passedLead"] else ", and it did not predict later growth. D")
+    return {"verdict": found + "o not read it as a forecast.", "label": "Experimental." if b["passedEvents"] else "Experimental, and it failed its test.", "s": s, "b": b, "model": model, "detail": detail, "bands": bands, "bt_first": mon(b["first"]), "bt_last": mon(b["last"]),
             "bt_series": [[m + "-28", v] for m, v in b["series"]], "min_coverage": score.MIN_COVERAGE}
 
 
 # --------------------------------------------------------------------------- world
-COUNTRIES = [("IND", "India"), ("CHN", "China"), ("IDN", "Indonesia"), ("VNM", "Vietnam"), ("BRA", "Brazil"), ("USA", "United States")]
+COUNTRIES = [("IND", "India"), ("CHN", "China"), ("IDN", "Indonesia"), ("VNM", "Vietnam"), ("BRA", "Brazil"), ("USA", "United States"), ("CAN", "Canada")]
 MEASURES = [  # (key, block in extras.json, name, how it is defined, how to print it)
     ("gdp_growth", "world_monthly", "GDP growth, latest quarter", "Against the same quarter a year earlier, seasonal effects removed. OECD", "{:.1f}%"),
     ("gdp_growth_year", "world_bank", "GDP growth, full year", "World Bank", "{:.1f}%"),
     ("inflation", "world_monthly", "Inflation, latest month", "Consumer prices against a year earlier. OECD", "{:.1f}%"),
     ("inflation_year", "world_bank", "Inflation, full year", "Consumer prices, yearly average. World Bank", "{:.1f}%"),
-    ("policy_rate", "world_rates", "Central bank rate", "Bank for International Settlements; India from RBI", "{:.2f}%"),
+    ("policy_rate", "world_rates", "Central bank rate", "Bank for International Settlements; India, the US and Canada from their central banks", "{:.2f}%"),
     ("unemployment", "world_bank", "Unemployment", "Share of people who want work, modelled by the International Labour Organization. World Bank", "{:.1f}%"),
     ("debt", "world_debt", "Government debt", "What all levels of government owe, as a share of GDP. Bank for International Settlements", "{:.0f}%"),
     ("gdp_per_person", "world_bank", "GDP per person", "In US dollars of that year. World Bank", "US$ {:,.0f}"),
@@ -82,15 +86,14 @@ WORLD_SOURCES = {
 }
 
 
-def world_page(readings: dict) -> dict:
-    ex, measures, charts, sources = extras.load(), [], [], []
-    repo = readings.get("repo_rate")
-    if repo and (ex.get("world_rates") or {}).get("policy_rate", {}).get("IND"):
-        # BIS is some months late for India. Our own RBI reading is the same rate, and newer.
-        ex["world_rates"]["policy_rate"]["IND"] = {"value": repo["value"], "period": dt.date.fromisoformat(repo["period_end"]).strftime("%b %Y")}
+def world_page(home_code: str | None = None) -> dict:
+    """home_code: the country that stands first and must be in every row; the active one if left out."""
+    here = home_code or cfg.CODE
+    ex, measures, charts, sources = extras.world(), [], [], []
+    home = [c for c in COUNTRIES if c[0] == here] + [c for c in COUNTRIES if c[0] != here]
     for key, block, name, how, fmt in MEASURES:
         cells = (ex.get(block) or {}).get(key) or {}
-        if len(cells) < 3 or "IND" not in cells:   # a row that is mostly empty, or without India, says nothing
+        if len(cells) < 3 or here not in cells:   # a row that is mostly empty, or without this country, says nothing
             continue
         measures.append({"key": key, "name": name, "how": how,
                          "cells": {c: {"text": fmt.format(v["value"]), "period": v["period"], "value": v["value"]} for c, v in cells.items()}})
@@ -104,12 +107,13 @@ def world_page(readings: dict) -> dict:
                        for c, n in COUNTRIES if c in m["cells"]), key=lambda r: -r["value"])
         left_out = [n for c, n in COUNTRIES if c not in m["cells"]]
         charts.append({"name": m["name"], "rows": rows, "note": m["how"] + (f". No data for {', '.join(left_out)}" if left_out else "") + "."})
-    return {"countries": [{"code": c, "name": n} for c, n in COUNTRIES], "measures": measures, "charts": charts, "sources": sources}
+    return {"home": here, "countries": [{"code": c, "name": n} for c, n in home], "measures": measures, "charts": charts, "sources": sources}
 
 
-def world_json(readings: dict) -> str:
-    """The same numbers as the table on the world page, for the globe."""
-    w = world_page(readings)
+def world_json() -> str:
+    """The same numbers as the table on the world page, for the globe. All dashboards share this file, so it is the same
+    no matter which country is being built."""
+    w = world_page("IND")
     return json.dumps({"countries": w["countries"], "measures": [
         {"key": m["key"], "name": m["name"], "cells": {c: {"v": x["value"], "t": x["text"], "p": x["period"]} for c, x in m["cells"].items()}}
         for m in w["measures"]]}, ensure_ascii=False, separators=(",", ":"))
@@ -121,15 +125,16 @@ def world_json(readings: dict) -> str:
 def states_page(readings: dict) -> dict:
     st = extras.load().get("states")
     if not st:
-        raise ValueError("data/extras.json has no state inflation; run scripts/update.py once")
+        raise ValueError(f"{countries.data_dir()}/extras.json has no numbers for states; run scripts/update.py once")
     unknown = set(st["values"]) - set(cfg.STATES)
     if unknown:
-        raise ValueError(f"MoSPI uses a state name this site does not know: {sorted(unknown)}")
-    india = next(r["value"] for r in history.read("cpi") if r["period_end"] == st["period_end"])
+        raise ValueError(f"the source uses a state name this site does not know: {sorted(unknown)}")
+    p = cfg.PLACES
+    nation = next(r["value"] for r in history.read(p["key"]) if r["period_end"] == st["period_end"])
     rows = sorted(({"name": cfg.STATES[k][1], "value": v} for k, v in st["values"].items()), key=lambda r: -r["value"])
     values = [[code, plain, st["values"].get(name)] for name, (code, plain) in cfg.STATES.items()]
-    return {"rows": rows, "india": india, "period": st["period"], "missing": [plain for _, plain, v in values if v is None],
-            "map": {"period": st["period"], "india": india, "states": values}}
+    return {"rows": rows, "nation": nation, "digits": p["digits"], "period": st["period"], "missing": [plain for _, plain, v in values if v is None],
+            "map": {"period": st["period"], "nation": nation, "states": values, **{k: p[k] for k in ("digits", "bins", "range", "text")}}}
 
 
 # --------------------------------------------------------------------------- downloads, feed, calendar

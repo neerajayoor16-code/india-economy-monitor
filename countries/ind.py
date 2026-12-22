@@ -20,6 +20,10 @@ FIRST_YEAR = 2005
 # Which indicator plays which part
 POLICY, SHARES = "repo_rate", "nifty"                       # judged against inflation; judged over three months
 INDEX_KEYS = ("oecd_cli", "consumer_confidence", "industrial_outlook")  # plain index numbers, no % sign
+QUIET_REVISIONS = {"oecd_cli"}                              # worked out again at every release; not listed one by one
+FULL_SERIES = {"oecd_cli"}                                  # the source sends all months again: refresh them all
+SCORE_FROM_HISTORY: dict = {}                               # indicators that the score judges on their history
+SOURCE_SHORT: dict = {}                                     # short source names for the gauges
 NOT_NEWS = ("nifty", "yield_spread", "oecd_cli")            # they move all the time, so they are left out of the news feed
 MAIN_GAUGE = "CPI Retail Inflation"
 
@@ -249,6 +253,7 @@ EVENTS = [  # head: the headline in the time machine; every number next to it co
     {"name": "2022 inflation surge", "month": "2022-04", "head": "Oil and food prices surge", "title": "Inflation surge, 2022",
      "text": "Oil and food prices rose after Russia invaded Ukraine in February 2022. Retail inflation reached 7.79% in April 2022, the highest in about eight years. RBI raised the repo rate in May 2022."},
 ]
+CALCULATORS = "affects_me.html.j2"
 PERSONAS = [("salaried", "I earn a salary"), ("loan", "I have a home loan"), ("student", "I am a student or parent"),
             ("business", "I run a small business"), ("retiree", "I am retired"), ("investor", "I save or invest")]
 EXAMPLE_SPEND = {  # starting amounts in the basket calculator; examples, not averages
@@ -271,6 +276,24 @@ def lead(readings: dict) -> str:
     return f"{growth} {prices}"
 
 SLIDERS = {"gdp", "cpi", "wpi", "unemployment", "iip", "bank_credit", "gst", "repo_rate"}
+PLACES = {"key": "cpi", "digits": 2, "bins": [4, 5, 6, 7], "range": [2.5, 9],  # what the map shows
+          "text": {"country": "India", "place": "state", "measure": "Retail inflation", "nation": "India's", "hint": "Drag to keep only fast price rises", "example": "Shopping of Rs. 5,000 a year ago costs Rs. {} now.", "amount": 5000},
+          "page": {
+              'title': 'Inflation by state',
+              'description': 'A 3D map of retail inflation in every Indian state and union territory, from MoSPI, with the full list.',
+              'heading': 'Inflation by state, to scale',
+              'lead': 'Each state stands as high as its inflation.',
+              'floor': 'Keep only states with at least this inflation',
+              'all': 'All states, highest first',
+              'line': 'Each line on the side of a state is one point of inflation.',
+              'source': 'rural and urban together. Source: MoSPI, consumer price index, base 2024.',
+              'map': 'Small territories are round blocks, and so is Ladakh, because the map is older than 2019. They also have small samples, so their rate can jump from month to month. Map: <a href="https://mapsvg.com/maps/india" rel="nofollow">MapSVG</a>, CC BY 4.0, simplified.',
+              'span': 'retail inflation ran',
+              'column': 'State or union territory',
+              'value': 'Inflation',
+              'against': 'Against India, points',
+              'why': 'Only inflation is shown by state: MoSPI publishes it every month for all of them. State GDP comes once a year and later.',
+          }}
 STATES = {  # MoSPI name: (code on the map, plain name)
     "Jammu And Kashmir": ("JK", "Jammu and Kashmir"), "Ladakh": ("LA", "Ladakh"), "Punjab": ("PB", "Punjab"), "Chandigarh": ("CH", "Chandigarh"),
     "Himachal Pradesh": ("HP", "Himachal Pradesh"), "Uttarakhand": ("UK", "Uttarakhand"), "Rajasthan": ("RJ", "Rajasthan"),
@@ -321,7 +344,20 @@ def facts(readings: dict, site: dict) -> dict:
     }
 
 # --------------------------------------------------------------------------- texts
+JS = {"money": {"sign": "Rs. ", "locale": "en-IN", "name": "rupees", "pay": "month", "emi": "Your monthly payment (EMI)", "twice": False}, "strip": [[-10, 16, 0], [0, 17, 4], [-30, 32, 0], [-65, 85, 0]], "heat": [2, 4, 6, 8], "first": 2005, "cpi": "Retail inflation", "cpiDigits": 2, "output": "iip", "example": "Everyday Indian example", "band": {"lo": 2, "hi": 6, "label": "RBI's band, 2% to 6%"}}  # facts for the page scripts
 T = {  # words and sentences on the pages
+    'prices_lead': '',
+    'prices_note': '',
+    'prices_text': '',
+    'prices_missing': [],
+    'prices_sources': '',
+    "cross_check": "Where a source states its own growth rate, the program computes the rate itself and the two must match.",
+    "started": "November 2026",
+    "score_series": "Only five series have official history that long: GDP, factory output, retail and wholesale inflation, and the OECD index.", "score_unseen": "Not visible. These five series did not fall, although many cash businesses were hit",
+    "world_title": "India and the world", "world_lead": "India next to six large or similar economies.", "world_text": "India next to China, Indonesia, Vietnam, Brazil, the United States and Canada: growth, inflation and more, with the period of every number.",
+    "world_notes": [
+        "India's numbers here can differ from the rest of this site. To compare countries fairly, this page uses one international source per row (only the RBI rate comes from RBI, because it is newer). OECD removes seasonal effects from quarterly GDP; MoSPI's headline figure does not.",
+        "Unemployment uses the International Labour Organization's model, so it differs from India's own survey."],
     'main_gauge': 'CPI Retail Inflation',
     'band': 'RBI’s band',
     'cpi_name': 'Retail inflation',
@@ -357,6 +393,7 @@ T = {  # words and sentences on the pages
     'economy_in': "India's economy in",
     'nodata_example': 'For example, the Nifty 50 rule needs about three months of saved values.',
     'left_out': 'Inflation, bank credit and the repo rate',
+    'notices': [],
     'strip_sources': 'MoSPI, OECD',
     'old_prices': ' Retail inflation before 2014 comes from OECD and uses a different price basket.',
     'compare_notes': ['Retail inflation before 2014 comes from OECD and uses a different price basket. Do not compare it closely with later years.', 'Factory output, GST and car sales swing strongly in 2020 and 2021 because of the lockdown.'],

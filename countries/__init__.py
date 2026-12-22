@@ -18,7 +18,7 @@ import importlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CODES = ("ind",)  # in the order of the country switch
+CODES = ("ind", "usa", "can")  # in the order of the country switch
 _active = "ind"
 
 
@@ -50,6 +50,13 @@ class _Active:
 
 
 cfg = _Active()
+
+
+def ready(code: str) -> bool:
+    """A country has a dashboard only when an update run has written all its numbers."""
+    m = module(code)
+    folder = ROOT / "data" / m.SLUG if m.SLUG else ROOT / "data"
+    return all((folder / f).exists() for f in ("latest.json", "indicators.json", "site.json"))
 
 
 def data_dir() -> Path:

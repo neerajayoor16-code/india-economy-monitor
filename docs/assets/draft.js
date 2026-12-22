@@ -15,11 +15,11 @@
   function dim(g, x1, y1, x2, y2, label, side) { line(g, x1, y1, x2, y2, 0.9); [[x1, y1], [x2, y2]].forEach(([x, y]) => line(g, x - 5, y + 5, x + 5, y - 5, 1, 1.4)); if (x1 === x2) text(g, label, x1 + (side || 8), (y1 + y2) / 2 + 5, { mono: 1, clear: 1, align: side < 0 ? "right" : "left" }); else text(g, label, (x1 + x2) / 2, y1 - 9, { mono: 1, clear: 1, align: "center" }); }
 
 
-  /* ---------- the months: every monthly number since January 2005, in one row per series ---------- */
+  /* ---------- the months: every monthly number since the first year of the country, in one row per series ---------- */
   let D = null, N = 0, STORIES = [];
   function timeline(series, events) {
-    const by = Object.fromEntries(series.map((s) => [s.key, s])); for (const k of ["cpi", "gdp", "iip", "exports", "oecd_cli"]) if (!by[k]) throw new Error("the time machine needs the series " + k);
-    const months = [], last = by.cpi.points[by.cpi.points.length - 1][0].slice(0, 7); for (let y = 2005, m = 1; ; m === 12 ? (y++, m = 1) : m++) { const x = `${y}-${String(m).padStart(2, "0")}`; months.push(x); if (x >= last) break; }
+    const by = Object.fromEntries(series.map((s) => [s.key, s])); by.iip = by.iip || by[window.COUNTRY.output]; for (const k of ["cpi", "gdp", "iip", "exports", "oecd_cli"]) if (!by[k]) throw new Error("the time machine needs the series " + k);
+    const months = [], last = by.cpi.points[by.cpi.points.length - 1][0].slice(0, 7); for (let y = window.COUNTRY.first, m = 1; ; m === 12 ? (y++, m = 1) : m++) { const x = `${y}-${String(m).padStart(2, "0")}`; months.push(x); if (x >= last) break; }
     const rows = {}; for (const k in by) { const seen = {}; by[k].points.forEach(([d, v]) => { const y = +d.slice(0, 4), m = +d.slice(5, 7); for (let b = 0; b < (k === "gdp" ? 3 : 1); b++) if (m - b > 0) seen[`${y}-${String(m - b).padStart(2, "0")}`] = v; }); rows[k] = months.map((x) => (seen[x] === undefined ? null : seen[x])); }
     D = { months, series: rows }; N = months.length - 1; STORIES = events.map((e) => Object.assign({}, e, { chip: e.name, i: months.indexOf(e.month) })).filter((e) => e.i >= 0);
     return { months, N, STORIES };
@@ -28,7 +28,7 @@
   const LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   const month = (i, long) => { const [y, m] = D.months[i].split("-"); return (long ? LONG : MON)[m - 1] + " " + y; };
   const INFO = {
-    cpi: ["Retail inflation", (v) => v.toFixed(2) + "%"], gdp: ["GDP growth", (v) => v.toFixed(1) + "%"], iip: ["Factory output", (v) => sign(v, 1) + "%"],
+    cpi: [window.COUNTRY.cpi, (v) => v.toFixed(window.COUNTRY.cpiDigits) + "%"], gdp: ["GDP growth", (v) => v.toFixed(1) + "%"], iip: ["Factory output", (v) => sign(v, 1) + "%"],
     exports: ["Goods exports", (v) => sign(v, 1) + "%"], oecd_cli: ["Leading index", (v) => v.toFixed(2)], vehicles: ["Car sales", (v) => sign(v, 1) + "%"],
     rail_freight: ["Railway freight", (v) => sign(v, 1) + "%"], usd_inr: ["Rupees per dollar", (v) => v.toFixed(2)], share_index: ["Share prices (2015 = 100)", (v) => v.toFixed(0)],
     repo_rate: ["RBI repo rate", (v) => v.toFixed(2) + "%"], wpi: ["Wholesale inflation", (v) => v.toFixed(2) + "%"],
@@ -59,8 +59,8 @@
   function headline(i) {
     const st = STORIES.find((s) => i === s.i), p = phase(i), c = D.series.cpi[i], x = (k, w) => { const n = at(k, i); return n ? `${w} ${n.text}${k === "gdp" ? ` (${n.when})` : ""}` : ""; };
     const g = { Expansion: "Growth gains speed", Slowdown: "Growth loses speed", Contraction: "The economy weakens", Recovery: "The economy recovers" }[p] || "The first saved month";
-    const h = c === null ? "" : c < 2 ? "prices hardly rise" : c < 4 ? "prices stay calm" : c < 6 ? "prices warm up" : c < 8 ? "prices run hot" : "prices soar";
-    return { head: st ? st.head : g + (h ? ", and " + h : ""), story: st || null, phase: p, text: [x("cpi", "Retail inflation"), x("gdp", "GDP growth"), x("iip", "Factory output"), x("exports", "Goods exports")].filter(Boolean).join(". ") + "." };
+    const h = c === null ? "" : c < 0 ? "prices fall" : ["prices hardly rise", "prices stay calm", "prices warm up", "prices run hot"][window.COUNTRY.heat.findIndex((x) => c < x)] || "prices soar";
+    return { head: st ? st.head : g + (h ? ", and " + h : ""), story: st || null, phase: p, text: [x("cpi", window.COUNTRY.cpi), x("gdp", "GDP growth"), x("iip", "Factory output"), x("exports", "Goods exports")].filter(Boolean).join(". ") + "." };
   }
 
   /* ---------- time player ---------- */
@@ -97,7 +97,7 @@
     });
     p.on((t, i, on) => {
       range.value = i; range.style.setProperty("--done", (t / N) * 100 + "%"); range.setAttribute("aria-valuetext", month(i, true)); if (label) label.textContent = month(i, true);
-      const w = on ? "Pause" : i >= N ? "Play from 2005" : "Play"; if (play.textContent !== w) play.textContent = w; play.setAttribute("aria-pressed", String(on));
+      const w = on ? "Pause" : i >= N ? "Play from " + window.COUNTRY.first : "Play"; if (play.textContent !== w) play.textContent = w; play.setAttribute("aria-pressed", String(on));
       marks.forEach(([b, s]) => b.setAttribute("aria-pressed", String(i === s.i)));
     });
   }
@@ -123,7 +123,7 @@
 
   /* ---------- strip recorder: the paper runs to the left under four pens ---------- */
   function recorder(canvas) {
-    const CH = [["gdp", "GDP growth", -10, 16, 0], ["cpi", "Retail inflation", 0, 17, 4], ["iip", "Factory output", -30, 32, 0], ["exports", "Goods exports", -65, 85, 0]], SPAN = 84; let now = N;
+    const CH = [["gdp", "GDP growth"], ["cpi", window.COUNTRY.cpi], ["iip", "Factory output"], ["exports", "Goods exports"]].map((c, k) => [...c, ...window.COUNTRY.strip[k]]), SPAN = 84; let now = N;
     function draw(t) {
       now = t === undefined ? now : t; const { g, w, h } = sheet(canvas); if (!w) return; const right = 96, end = w - right, per = end / SPAN, row = (h - 28) / 4, X = (i) => end - (now - i) * per;
       g.save(); g.beginPath(); g.rect(0, 0, end, h); g.clip(); for (let i = Math.floor(now - SPAN); i <= now + 1; i++) if (i >= 0 && i % 12 === 0) { line(g, X(i), 0, X(i), h - 26, 0.3); if (X(i) < end - 20) text(g, D.months[i].slice(0, 4), X(i), h - 8, { mono: 1, size: 13, align: "center" }); } else if (i % 3 === 0) line(g, X(i), 0, X(i), h - 26, 0.09); g.restore();

@@ -1,0 +1,61 @@
+{% extends "base.html.j2" %}
+{% block content %}
+{%- macro day(d) %}{{ dates[d] }}{% endmacro %}
+{%- macro num(v, sign=false, digits=2) %}{% if v is none %}<small>No number</small>{% else %}{{ ((("%+." if sign else "%.") ~ digits ~ "f") | format(v)) | replace("-", "−") }}{% endif %}{% endmacro %}
+{%- macro yields(title, rows, note) %}
+    <section class="stack"><div class="title"><h2>{{ title }}</h2><p>{{ note }}</p></div>
+      <div class="table-wrap"><table class="rates">
+        <thead><tr><th scope="col"></th><th scope="col" class="num">{{ day(us.now) }}</th><th scope="col" class="num wide-only">{{ day(us.week) }}</th><th scope="col" class="num">Week</th><th scope="col" class="num wide-only">{{ day(us.start) }}</th><th scope="col" class="num">Year</th><th scope="col" class="num">Highest since 2022</th></tr></thead>
+        <tbody>
+        {%- for r in rows %}
+          <tr><th scope="row">{{ r.name }}</th><td class="num"><strong>{{ num(r.now) }}</strong></td><td class="num wide-only">{{ num(r.week) }}</td><td class="num">{{ num(r.week_change, true) }}</td><td class="num wide-only">{{ num(r.start) }}</td><td class="num">{{ num(r.year_change, true) }}</td><td class="num">{{ num(r.high) }}<small>{{ day(r.high_day) }}</small></td></tr>
+        {%- endfor %}
+        </tbody>
+      </table></div></section>
+{%- endmacro %}
+    <div class="title"><h1>Prices and rates</h1>
+    <p class="lead">{{ T.prices_lead }}</p></div>
+
+    <section class="stack"><div class="title"><h2>Prices in detail</h2>
+      <p>{{ T.prices_note }}</p></div>
+      <div class="table-wrap"><table class="rates">
+        <thead><tr><th scope="col">{{ period }}</th><th scope="col" class="num">On the month</th><th scope="col" class="num">Month before</th><th scope="col" class="num">On the year</th><th scope="col" class="num">Month before</th><th scope="col" class="num wide-only">12-month average</th></tr></thead>
+        <tbody>
+        {%- for r in prices %}
+          <tr><th scope="row">{{ r.name }}{% if r.year.period != period %}<small>{{ r.year.period }}</small>{% endif %}</th>
+            <td class="num">{% if r.month %}{{ num(r.month.now, true, 1) }}%{% else %}<small>Not published</small>{% endif %}</td><td class="num">{% if r.month %}{{ num(r.month.before, true, 1) }}%{% endif %}</td>
+            <td class="num"><strong>{{ num(r.year.now, false, 1) }}%</strong></td><td class="num">{{ num(r.year.before, false, 1) }}%</td><td class="num wide-only">{{ num(r.year.average, false, 1) }}%</td></tr>
+        {%- endfor %}
+        </tbody>
+      </table></div></section>
+{%- if us %}
+    <section class="stack"><div class="title"><h2>What the government pays to borrow</h2>
+      <p>The yield curve: what buyers of US government bonds earn a year, from one month to 30 years. The solid line is the newest day, the dashed line is the last day of last year.</p></div>
+      <div class="fig">{{ curve | safe }}</div></section>
+    {{ yields("Yields, in %", us.tables.yields, "Every loan in the country starts from these numbers. Mortgages follow the 10-year yield, credit cards follow the short ones.") }}
+    {{ yields("Slopes, in points", us.tables.slopes, "A long yield minus a short one. Below zero means that investors expect lower rates, usually because they expect a weaker economy.") }}
+    {{ yields("Yields after inflation, in %", us.tables.real, "What bonds pay on top of inflation. “Years 6 to 10” is the rate that the 5-year and the 10-year bond together set for the second five years. We work it out.") }}
+    {{ yields("Inflation that bond buyers expect, in %", us.tables.breakevens, "The plain yield minus the yield after inflation, for the same number of years. Traders call it the breakeven. We work it out.") }}
+{%- endif %}
+{%- if rates %}
+    <section class="stack"><div class="title"><h2>What money costs, in %</h2><p>The policy rate is the newest one. The other two are monthly averages.</p></div>
+      <div class="table-wrap"><table class="rates">
+        <thead><tr><th scope="col"></th><th scope="col" class="num">Now</th><th scope="col" class="num">A month before</th><th scope="col" class="num">A year before</th></tr></thead>
+        <tbody>{% for r in rates %}<tr><th scope="row">{{ r.name }}<small>{{ r.period }}</small></th><td class="num"><strong>{{ num(r.now) }}</strong></td><td class="num">{{ num(r.month) }}</td><td class="num">{{ num(r.year) }}</td></tr>{% endfor %}</tbody>
+      </table></div></section>
+{%- endif %}
+{%- if commodities %}
+    <section class="stack"><div class="title"><h2>Raw materials</h2><p>The Bank of Canada’s price index of what Canada sells to the world, in US dollars. January 1972 is 100.</p></div>
+      <div class="table-wrap"><table class="rates">
+        <thead><tr><th scope="col">{{ commodities[0].period }}</th><th scope="col" class="num">Index</th><th scope="col" class="num">On the month</th><th scope="col" class="num">On the year</th></tr></thead>
+        <tbody>{% for c in commodities %}<tr><th scope="row">{{ c.name }}</th><td class="num"><strong>{{ "{:,.0f}".format(c.now) }}</strong></td><td class="num">{{ num(c.month, true, 1) }}%</td><td class="num">{{ num(c.year, true, 1) }}%</td></tr>{% endfor %}</tbody>
+      </table></div></section>
+{%- endif %}
+    <section class="stack"><h2>What is not here, and why</h2>
+    <ul>
+      {%- for x in T.prices_missing %}
+      <li>{{ x }}</li>
+      {%- endfor %}
+    </ul>
+    <p class="muted">{{ T.prices_sources }}</p></section>
+{% endblock %}

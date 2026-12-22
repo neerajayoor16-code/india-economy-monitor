@@ -1,0 +1,113 @@
+{% extends "base.html.j2" %}
+{% block content %}
+    <div class="title"><h1>How does this affect me?</h1>
+    <p class="lead">Put in your own numbers. Everything is worked out on your device: nothing you type is sent or saved. The starting amounts are examples. The rates come from the latest official data.</p></div>
+
+    <div class="chips" role="tablist" aria-label="Choose what fits you" id="tabs">
+      {%- for id, label in personas %}
+      <button type="button" class="chip" role="tab" id="tab-{{ id }}" aria-controls="p-{{ id }}" data-tab="{{ id }}" aria-selected="{{ 'true' if loop.first else 'false' }}">{{ label }}</button>
+      {%- endfor %}
+    </div>
+
+    <section class="fig calc" role="tabpanel" id="p-salaried" aria-labelledby="tab-salaried">
+      <h2>Did my raise beat inflation?</h2>
+      <div class="fields">
+        <label>Yearly pay before the raise ($) <input type="number" id="sal" value="65000" min="1" step="1000" inputmode="decimal" /></label>
+        <label>Raise (%) <input type="number" id="hike" value="3" step="0.5" inputmode="decimal" /></label>
+        <label>Inflation (%) <input type="number" data-inflation id="salInf" value="{{ facts.cpi }}" step="0.1" inputmode="decimal" /></label>
+      </div>
+      <div class="result" aria-live="polite" id="outSalaried"></div>
+    </section>
+
+    <section class="fig calc" role="tabpanel" id="p-loan" aria-labelledby="tab-loan">
+      {%- if country.twice %}
+      <h2>What happens when I renew my mortgage?</h2>
+      <p>The Bank of Canada's rate is {{ facts.rate }} ({{ facts.rate_when }}). Variable mortgages follow it. Fixed mortgages follow bond yields, and most have a term of five years or less: at the end you renew at the rate of that day. Put in your old rate and the one your lender offers.</p>
+      <div class="fields">
+        <label>Still to pay at renewal ($) <input type="number" id="lp" value="400000" min="1" step="10000" inputmode="decimal" /></label>
+        <label>Years left until it is paid off <input type="number" id="ly" value="20" min="1" max="40" step="1" inputmode="decimal" /></label>
+        <label>Your old rate (%) <input type="number" id="lr" value="2.5" min="0" step="0.05" inputmode="decimal" /></label>
+        <label>The new rate (%) <input type="number" id="ln" value="4.5" min="0" step="0.05" inputmode="decimal" /></label>
+      </div>
+      {%- else %}
+      <h2>Is it worth it to refinance my mortgage?</h2>
+      <p>The Fed's range is {{ facts.rate }} ({{ facts.rate_when }}). A 30-year fixed mortgage does not follow it directly: it moves with long-term bond yields. If you have a fixed loan, your payment changes only when you take a new one. Put in both rates and the fees of the new loan.</p>
+      <div class="fields">
+        <label>Loan still to pay ($) <input type="number" id="lp" value="320000" min="1" step="10000" inputmode="decimal" /></label>
+        <label>Years left <input type="number" id="ly" value="27" min="1" max="40" step="1" inputmode="decimal" /></label>
+        <label>Your rate now (%) <input type="number" id="lr" value="7" min="0" step="0.05" inputmode="decimal" /></label>
+        <label>The new rate (%) <input type="number" id="ln" value="6" min="0" step="0.05" inputmode="decimal" /></label>
+        <label>Fees of the new loan ($) <input type="number" id="lc" value="6000" min="0" step="500" inputmode="decimal" /></label>
+      </div>
+      {%- endif %}
+      <div class="result" aria-live="polite" id="outLoan"></div>
+    </section>
+
+    <section class="fig calc" role="tabpanel" id="p-student" aria-labelledby="tab-student">
+      <h2>What will college cost later?</h2>
+      <p>Tuition often rises at a different speed than other prices, so ask your college. The unemployment rate is {{ facts.unemployment }}% ({{ facts.unemployment_when }}).</p>
+      <div class="fields">
+        <label>Cost of the whole course today ($) <input type="number" id="cc" value="{{ 40000 if country.twice else 100000 }}" min="1" step="1000" inputmode="decimal" /></label>
+        <label>Years until it starts <input type="number" id="cy" value="5" min="0" max="25" step="1" inputmode="decimal" /></label>
+        <label>Fee increase each year (%) <input type="number" id="cg" value="3" step="0.5" inputmode="decimal" /></label>
+        <label>Return on savings each year (%) <input type="number" id="cr" value="4" step="0.5" inputmode="decimal" /></label>
+      </div>
+      <div class="result" aria-live="polite" id="outStudent"></div>
+    </section>
+
+    <section class="fig calc" role="tabpanel" id="p-business" aria-labelledby="tab-business">
+      <h2>What do higher costs do to my margin?</h2>
+      <p>Producer prices rose {{ facts.ppi }}% in the year to {{ facts.ppi_when }}. That is an average. Your own materials can rise more or less.</p>
+      <div class="fields">
+        <label>Monthly sales ($) <input type="number" id="bs" value="50000" min="1" step="1000" inputmode="decimal" /></label>
+        <label>Monthly costs ($) <input type="number" id="bc" value="42000" min="0" step="1000" inputmode="decimal" /></label>
+        <label>Rise in your costs (%) <input type="number" id="bw" value="{{ facts.ppi }}" step="0.5" inputmode="decimal" /></label>
+        <label>Rise in your prices (%) <input type="number" id="bp" value="3" step="0.5" inputmode="decimal" /></label>
+      </div>
+      <div class="result" aria-live="polite" id="outBusiness"></div>
+    </section>
+
+    <section class="fig calc" role="tabpanel" id="p-retiree" aria-labelledby="tab-retiree">
+      <h2>How long will my savings last?</h2>
+      <div class="fields">
+        <label>Savings ($) <input type="number" id="rs" value="600000" min="1" step="10000" inputmode="decimal" /></label>
+        <label>Monthly spending from savings, today ($) <input type="number" id="rm" value="2500" min="0" step="100" inputmode="decimal" /></label>
+        <label>Interest you earn each year (%) <input type="number" id="ri" value="4" step="0.25" inputmode="decimal" /></label>
+        <label>Inflation (%) <input type="number" data-inflation id="rf" value="{{ facts.cpi }}" step="0.1" inputmode="decimal" /></label>
+      </div>
+      <div class="result" aria-live="polite" id="outRetiree"></div>
+    </section>
+
+    <section class="fig calc" role="tabpanel" id="p-investor" aria-labelledby="tab-investor">
+      <h2>What is my return worth after inflation?</h2>
+      <div class="fields">
+        <label>Amount ($) <input type="number" id="ia" value="10000" min="1" step="1000" inputmode="decimal" /></label>
+        <label>Return each year (%) <input type="number" id="ir" value="6" step="0.5" inputmode="decimal" /></label>
+        <label>Years <input type="number" id="iy" value="10" min="1" max="50" step="1" inputmode="decimal" /></label>
+        <label>Inflation (%) <input type="number" data-inflation id="if" value="{{ facts.cpi }}" step="0.1" inputmode="decimal" /></label>
+      </div>
+      <div class="result" aria-live="polite" id="outInvestor"></div>
+    </section>
+
+    <section class="stack"><div class="title"><h2>My own inflation rate</h2>
+    <p>The official rate is an average. If you spend more on food or eating out than most people, your prices rise faster. Put in what you spend in a month. The rates are official ones for {{ facts.categories_when }}.</p></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">What you spend on</th><th scope="col" class="num">Prices rose</th><th scope="col" class="num">$ a month</th></tr></thead>
+          <tbody id="basket">
+          {%- for c in facts.categories %}
+            <tr><th scope="row"><label for="cat{{ loop.index0 }}">{{ c.name }}</label></th><td class="num">{{ "%.1f" | format(c.rate) }}%</td>
+              <td class="num"><input type="number" id="cat{{ loop.index0 }}" data-rate="{{ c.rate }}" value="{{ c.example }}" min="0" step="10" inputmode="decimal" class="spend" /></td></tr>
+          {%- endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="result" aria-live="polite" id="outBasket"></div>
+      <div class="no-print"><button type="button" class="btn" id="useMine">Use my rate in the calculators above</button></div>
+    <p class="muted">{% if country.twice %}Shelter covers rent, mortgage interest, property tax, water and heating. The part of a mortgage payment that pays back the loan is not a price, so leave it out.{% else %}Housing covers rent, water, electricity and heating. For owners, the index uses the rent that their home would bring, not the mortgage payment.{% endif %}</p>
+    <p class="muted">These are sums, not advice. They leave out tax, fees and changes in your habits.</p></section>
+    <noscript><p class="note">The calculators need JavaScript, because they run on your device.</p></noscript>
+{% endblock %}
+{% block scripts %}
+  <script src="{{ assets }}calculators.js?v={{ assets_version }}"></script>
+{% endblock %}

@@ -32,7 +32,7 @@ SITE = json.loads((ROOT / "data" / "site.json").read_text("utf8"))
 @pytest.fixture(scope="module")
 def out(tmp_path_factory):
     folder = tmp_path_factory.mktemp("docs")
-    build.build(folder)
+    build.build_all(folder)
     return folder
 
 
@@ -148,20 +148,25 @@ def test_policy_rates_from_bis():
 
 def test_world_page_works_when_a_source_is_missing(monkeypatch):
     monthly = {"inflation": {c: {"value": 1.0, "period": "Nov 2026"} for c in ("IND", "CHN", "USA")}}
-    monkeypatch.setattr(extras, "load", lambda: {"world_monthly": monthly, "world_bank": {}})
-    page = tools.world_page({})
+    monkeypatch.setattr(extras, "world", lambda: {"world_monthly": monthly, "world_bank": {}})
+    page = tools.world_page()
     assert [m["key"] for m in page["measures"]] == ["inflation"]
     assert "Vietnam" in page["charts"][0]["note"]          # a missing country is named, not hidden
-    monkeypatch.setattr(extras, "load", lambda: {})
+    monkeypatch.setattr(extras, "world", lambda: {})
     with pytest.raises(ValueError):
-        tools.world_page({})
+        tools.world_page()
 
 
-def test_india_policy_rate_is_the_one_on_the_home_page(monkeypatch):
-    rates = {"policy_rate": {c: {"value": 5.25, "period": "Sep 2026"} for c in ("IND", "USA", "CHN")}}
-    monkeypatch.setattr(extras, "load", lambda: {"world_rates": rates})
-    cell = tools.world_page({"repo_rate": {"value": 6.0, "period_end": "2026-12-21"}})["measures"][0]["cells"]["IND"]
-    assert (cell["text"], cell["period"]) == ("6.00%", "Dec 2026")
+def test_policy_rates_of_our_countries_are_the_ones_on_their_home_pages(tmp_path, monkeypatch):
+    rates = {"policy_rate": {c: {"value": 5.25, "period": "Sep 2026"} for c in ("IND", "USA", "CAN", "CHN")}}
+    for folder, key, value in (("", "repo_rate", 6.0), ("ca", "policy_rate", 2.75)):   # the US has no update run yet
+        (tmp_path / "data" / folder).mkdir(parents=True, exist_ok=True)
+        (tmp_path / "data" / folder / "latest.json").write_text(json.dumps({"readings": {key: {"value": value, "period_end": "2026-12-21"}}}))
+    (tmp_path / "data" / "extras.json").write_text(json.dumps({"world_rates": rates}))
+    monkeypatch.setattr(countries, "ROOT", tmp_path)
+    got = extras.world()["world_rates"]["policy_rate"]
+    assert got["IND"] == {"value": 6.0, "period": "Dec 2026"} and got["CAN"] == {"value": 2.75, "period": "Dec 2026"}
+    assert got["USA"] == got["CHN"] == {"value": 5.25, "period": "Sep 2026"}
 
 
 def test_every_state_has_its_own_place_on_the_map():
@@ -191,7 +196,7 @@ def test_the_sentence_under_the_headline_follows_the_numbers(gdp, cpi, words):
 def test_the_globe_has_the_numbers_of_the_table(out):
     globe = json.loads((out / "assets" / "world.json").read_text("utf8"))
     text = (out / "world" / "index.html").read_text("utf8")
-    assert len(globe["countries"]) == 6 and len(globe["measures"]) >= 5
+    assert len(globe["countries"]) == 7 and len(globe["measures"]) >= 5
     for m in globe["measures"]:
         assert m["name"] in text and all(c["t"] in text for c in m["cells"].values())
 

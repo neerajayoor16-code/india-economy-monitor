@@ -1,4 +1,5 @@
 """The engine works for more than one country, and a country file that is not complete is found here."""
+import re
 import sys
 from pathlib import Path
 
@@ -18,13 +19,16 @@ def country(request):
     countries.use("ind")
 
 
-def public(code):
-    return {n for n in vars(countries.module(code)) if n.isupper()} | {"signal_for", "lead", "facts", "refresh"}
-
-
-def test_every_country_file_has_the_same_parts(country):
-    assert public(country) == public("ind")
+def test_every_part_the_programs_ask_for_is_in_every_country_file(country):
+    """Reads the programs, collects every cfg.X and country.X, and looks each one up."""
+    asked = set()
+    for p in (ROOT / "scripts").glob("*.py"):
+        asked |= set(re.findall(r"\b(?:cfg|country)\.([A-Za-z_]+)", p.read_text("utf8")))
+    asked -= {"get", "items"}
+    missing = [n for n in asked if not hasattr(countries.module(country), n)]
+    assert len(asked) > 40 and missing == []
     assert set(cfg.T) == set(countries.module("ind").T)
+    assert set(cfg.JS) == set(countries.module("ind").JS) and set(cfg.PLACES["page"]) == set(countries.module("ind").PLACES["page"])
 
 
 def test_every_indicator_is_described_everywhere(country):

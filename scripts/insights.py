@@ -85,7 +85,7 @@ def monthly_changes(state: dict, names: dict, signals: dict, today: dt.date) -> 
     for key, name in names.items():
         for r in history.read(key):
             if r["revised_on"] and r["first_value"] is not None and (today - dt.date.fromisoformat(r["revised_on"])).days <= NEW_WITHIN_DAYS \
-                    and key != "oecd_cli" and key not in cfg.DAILY_KEYS:
+                    and key not in cfg.QUIET_REVISIONS and key not in cfg.DAILY_KEYS:
                 revised.append({"name": name, "period": r["period_label"], "from": _show(key, r["first_value"]), "to": _show(key, r["value"])})
     return {"rows": rows, "better": len(better), "worse": len(worse), "text": text, "revised": revised}
 

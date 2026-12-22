@@ -11,11 +11,12 @@
     <section class="stack" aria-label="Four key gauges">
       {%- set main = site.gauges | selectattr("name", "equalto", T.main_gauge) | first %}
       {%- set lo = main.axis[0] | replace("%", "") | float %}{% set hi = main.axis[2] | replace("%", "") | float %}
+      {%- set needle = (main.dotLeft - main.zoneLeft) / main.zoneWidth * 100 %}{# where the needle crosses the zone: the name of the zone keeps clear of it #}
       <button type="button" class="gauge fig squared pick" data-open-indicator="{{ main.id }}" aria-label="{{ main.name }}: {{ main.display }}, {{ main.period }}. {{ main.signalLabel }}. {{ main.refTitle }}. Open the explanation.">
         <span class="big-gauge" style="display:block;">
           <span class="axis">{% for n in range(5) %}<i style="left:{{ n * 25 }}%;"></i><span class="{{ 'first' if loop.first else 'last' if loop.last }}" style="left:{{ n * 25 }}%;">{{ "%g" | format(lo + (hi - lo) * n / 4) }}%</span>{% endfor %}</span>
           <span class="zone-box" style="left:{{ main.zoneLeft }}%;width:{{ main.zoneWidth }}%;"></span>
-          <span class="dim" style="left:{{ main.zoneLeft }}%;width:{{ main.zoneWidth }}%;"><span>{{ T.band }}</span></span>
+          <span class="dim" style="left:{{ main.zoneLeft }}%;width:{{ main.zoneWidth }}%;"><span{% if 0 < needle < 100 %} style="left:{{ (needle / 2 if needle > 50 else needle / 2 + 50) | round(1) }}%;"{% endif %}>{{ T.band }}</span></span>
           <span class="pole" style="left:{{ main.dotLeft }}%;"></span>
           <span class="read{% if main.dotLeft < 50 %} right{% endif %}" style="left:{{ main.dotLeft }}%;"><b>{{ main.display }}</b><span>{{ T.cpi_name }}, {{ main.period.split(' (')[0] }}</span></span>
           <span class="corner">{{ badge(main.signal, main.signalLabel) }}</span>

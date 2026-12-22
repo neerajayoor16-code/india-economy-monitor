@@ -17,6 +17,8 @@ Run:  python scripts/update.py                 (all sources, AI text if ANTHROPI
       python scripts/update.py --no-ai         (fill-in text only)
       python scripts/update.py --light         (skip the slow survey search; used on most runs)
       python scripts/update.py --offline       (no fetching; recompute and rebuild from saved data)
+      python scripts/update.py --country usa   (United States; can = Canada; ind = India, the default)
+GitHub starts scripts/run_all.py, which runs all countries that are due.
 """
 from __future__ import annotations
 
@@ -46,7 +48,7 @@ from countries import cfg  # noqa: E402
 from fetchers import FetchError, NoNewRelease, SourceRefused  # noqa: E402
 
 LOGS = ROOT / "logs"
-REPORTS = ROOT / "reports"
+REPORTS = ROOT / "reports"  # India; the other countries have a folder of their own in it
 
 
 def load(name, default):
@@ -139,7 +141,8 @@ def ensure_history(state: dict, today: str) -> list[dict]:
         if prev_end and r.get("previous") is not None:
             points.append((prev_end, r["previous"], r["previous_label"]))
         points.append((r["period_end"], r["value"], r["period_label"].replace(" (expected)", "")))
-        revisions += (history.refresh if key == "oecd_cli" else history.upsert)(key, points, today)
+        found = (history.refresh if key in cfg.FULL_SERIES else history.upsert)(key, points, today)
+        revisions += [x for x in found if key not in cfg.QUIET_REVISIONS or key == "oecd_cli" or x["period_label"] == r.get("previous_label")]
         if key in cfg.EXTRA_LEVELS:
             name, field = cfg.EXTRA_LEVELS[key]
             level = (r.get("details") or {}).get(field)
@@ -261,7 +264,7 @@ def compose_site(state: dict, explainers: dict, signals: dict, calendar: dict, t
         r, s = readings[g["key"]], signals[g["key"]]["signal"]
         gauges.append({
             "id": explainers[g["key"]]["id"], "name": names[g["key"]], "signal": s, "signalLabel": rules.LABEL[s],
-            "period": f"{r['period_label']} ({r['source_name'].split(' ')[0]})", "display": r["display"].replace(" YoY", ""),
+            "period": f"{r['period_label']} ({cfg.SOURCE_SHORT.get(r['source_name'], r['source_name'].split(' ')[0].rstrip(','))})", "display": r["display"].replace(" YoY", ""),
             "zoneLeft": pct(g["zone"][0], g), "zoneWidth": round(pct(g["zone"][1], g) - pct(g["zone"][0], g), 1),
             "refLeft": pct(g["ref"], g), "refTitle": g["refTitle"], "dotLeft": pct(r["value"], g), "axis": g["axis"],
         })
@@ -298,27 +301,31 @@ def compose_site(state: dict, explainers: dict, signals: dict, calendar: dict, t
         "phaseReason": phase["reason"][0].upper() + phase["reason"][1:] + ".",
         "risks": state.get("risks", []), "evidence": evidence,
         "monthly": insights.monthly_changes(state, names, signals, today),
-        "score": score.current(state["readings"], flat, stale or {}, read_history(cfg.SHARES)),
+        "score": score.current(state["readings"], flat, stale or {}, read_history),
         "context": extras.context_rows(),
     }
+
+
+def reports_dir() -> Path:
+    p = REPORTS / cfg.SLUG if cfg.SLUG else REPORTS
+    p.mkdir(parents=True, exist_ok=True)
+    return p
 
 
 def write_alerts(alerts: list) -> None:
     """reports/alerts.md holds only what is wrong now, without dates or counters. The workflow posts to GitHub
     only when this file changes, and closes the alert issue when it says None."""
-    REPORTS.mkdir(exist_ok=True)
-    (REPORTS / "alerts.md").write_text("\n".join(f"- {a}" for a in sorted(set(alerts))) + "\n" if alerts else "None\n", "utf8")
+    (reports_dir() / "alerts.md").write_text("\n".join(f"- {a}" for a in sorted(set(alerts))) + "\n" if alerts else "None\n", "utf8")
 
 
 def write_report(now: dt.datetime, log: list, changes: list, alerts: list, phase: tuple) -> Path:
-    REPORTS.mkdir(exist_ok=True)
-    lines = [f"# Update run {now.strftime('%d %b %Y, %H:%M')} {cfg.TZ_NAME}", "",
+    lines = [f"# {cfg.NAME}: update run {now.strftime('%d %b %Y, %H:%M')} {cfg.TZ_NAME}", "",
              f"Phase: **{phase[1]}** ({phase[2]})", ""]
     lines += ["## Changes", ""] + ([f"- {c['indicator']}: {c['kind']}: {c.get('from') or ''} → {c['to']}" for c in changes] or ["- None"])
     lines += ["", "## Alerts (need a human look)", ""] + ([f"- {a}" for a in alerts] or ["- None"])
     lines += ["", "## Sources", ""] + [f"- {x['group']}: {x['outcome']}" + (f" ({x.get('message', '')[:160]})" if x.get("message") else "") for x in log]
     lines += ["", "To undo this run: revert its commit in GitHub (Commits → this commit → Revert)."]
-    p = REPORTS / "last-run.md"
+    p = reports_dir() / "last-run.md"
     p.write_text("\n".join(lines) + "\n", "utf8")
     return p
 
@@ -355,6 +362,15 @@ def main() -> int:
         cfg.refresh(state, today, args.light, log)
     for rv in ensure_history(state, now_iso):
         changes.append({"indicator": rv["series"], "kind": f"revised for {rv['period_label']}", "from": rv["from"], "to": rv["to"]})
+    missing = [k for k in cfg.INDICATOR_IDS if k not in state["readings"]]
+    if missing:  # a new country goes live only when all its numbers are there; a page with holes helps nobody
+        alerts.append(f"{cfg.NAME} is not shown yet: no number so far for {', '.join(missing)}")
+        alerts += [f"{x['group']}: {x['message'][:200]}" for x in log if x["outcome"] in ("error", "refused", "bug") and not x["group"].startswith("extra_")]
+        state["last_run"] = now_iso
+        save("latest.json", state)
+        write_alerts(alerts)
+        print("\n".join(alerts), file=sys.stderr)
+        return 2
     signals = compute_signals(state)
     state["signals"] = signals
     stale = stale_flags(state, today, alerts)
@@ -377,7 +393,7 @@ def main() -> int:
     insights.log_changes(changes, now)
     write_alerts(alerts)
     LOGS.mkdir(exist_ok=True)
-    (LOGS / f"run-{now.strftime('%Y%m%d-%H%M')}.json").write_text(
+    (LOGS / f"run-{countries.active()}-{now.strftime('%Y%m%d-%H%M')}.json").write_text(
         json.dumps({"time": now_iso, "sources": log, "changes": changes, "alerts": alerts}, ensure_ascii=False, indent=1), "utf8")
     report = write_report(now, log, changes, alerts, phase)
 

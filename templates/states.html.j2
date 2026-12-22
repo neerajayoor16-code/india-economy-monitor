@@ -1,29 +1,30 @@
 {% extends "base.html.j2" %}
 {% block content %}
-    <div class="title"><h1>Inflation by state, to scale</h1>
-    <p class="lead">Each state stands as high as its inflation. Drag sideways to turn the map. <span class="by-mouse">Drag down until it faces you.</span><span class="by-touch">Slide Tilt until it faces you.</span></p></div>
+{%- macro f(v) %}{{ ("%." ~ digits ~ "f") | format(v) }}{% endmacro %}
+    <div class="title"><h1>{{ p.heading }}</h1>
+    <p class="lead">{{ p.lead }} Drag sideways to turn the map. <span class="by-mouse">Drag down until it faces you.</span><span class="by-touch">Slide Tilt until it faces you.</span></p></div>
     <section class="states js-only" id="states" aria-label="Map and list">
       <div class="fig model" data-map></div>
       <div class="side">
         <div class="picked" aria-live="polite"><p data-name></p><p data-value></p><p data-note></p></div>
-        <div><label for="floor"><span data-count></span></label><input id="floor" type="range" data-floor aria-label="Keep only states with at least this inflation" /></div>
+        <div><label for="floor"><span data-count></span></label><input id="floor" type="range" data-floor aria-label="{{ p.floor }}" /></div>
         <div class="key" data-key></div>
-        <ul class="list" data-list aria-label="All states, highest first"></ul>
+        <ul class="list" data-list aria-label="{{ p.all }}"></ul>
       </div>
     </section>
-    <p class="muted">Each line on the side of a state is one point of inflation. {{ period }}, rural and urban together. Source: MoSPI, consumer price index, base 2024.{% if missing %} No number this month: {{ missing | join(", ") }}.{% endif %} Small territories are round blocks, and so is Ladakh, because the map is older than 2019. They also have small samples, so their rate can jump from month to month. Map: <a href="https://mapsvg.com/maps/india" rel="nofollow">MapSVG</a>, CC BY 4.0, simplified.</p>
+    <p class="muted">{{ p.line }} {{ period }}, {{ p.source }}{% if missing %} No number this month: {{ missing | join(", ") }}.{% endif %} {{ p.map }}</p>
     <section class="stack">
       <div class="title"><h2>All {{ rows | length }}, highest first</h2>
-      <p>In {{ period }}, retail inflation ran from {{ "%.2f" | format(rows[-1].value) }}% in {{ rows[-1].name }} to {{ "%.2f" | format(rows[0].value) }}% in {{ rows[0].name }}. The national rate was {{ "%.2f" | format(india) }}%.</p></div>
+      <p>In {{ period }}, {{ p.span }} from {{ f(rows[-1].value) }}% in {{ rows[-1].name }} to {{ f(rows[0].value) }}% in {{ rows[0].name }}. The national rate was {{ f(nation) }}%.</p></div>
       <div class="table-wrap"><table>
-        <thead><tr><th scope="col">State or union territory</th><th scope="col" class="num">Inflation</th><th scope="col" class="num">Against India, points</th></tr></thead>
+        <thead><tr><th scope="col">{{ p.column }}</th><th scope="col" class="num">{{ p.value }}</th><th scope="col" class="num">{{ p.against }}</th></tr></thead>
         <tbody>
         {%- for r in rows %}
-          <tr><th scope="row">{{ r.name }}</th><td class="num">{{ "%.2f" | format(r.value) }}%</td><td class="num">{{ ("%+.2f" | format(r.value - india)) | replace("-", "−") }}</td></tr>
+          <tr><th scope="row">{{ r.name }}</th><td class="num">{{ f(r.value) }}%</td><td class="num">{{ (("%+." ~ digits ~ "f") | format(r.value - nation)) | replace("-", "−") }}</td></tr>
         {%- endfor %}
         </tbody>
       </table></div>
-      <p class="muted">Only inflation is shown by state: MoSPI publishes it every month for all of them. State GDP comes once a year and later.</p>
+      <p class="muted">{{ p.why }}</p>
     </section>
 {% endblock %}
 {% block scripts %}

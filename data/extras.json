@@ -65,6 +65,10 @@
   },
   "world_monthly": {
     "inflation": {
+      "CAN": {
+        "value": 2.4,
+        "period": "Nov 2026"
+      },
       "USA": {
         "value": 3.7,
         "period": "Nov 2026"
@@ -87,20 +91,24 @@
       }
     },
     "gdp_growth": {
-      "USA": {
-        "value": 2.3,
-        "period": "Jul-Sep 2026"
-      },
       "CHN": {
         "value": 4.5,
+        "period": "Jul-Sep 2026"
+      },
+      "IDN": {
+        "value": 5.6,
         "period": "Jul-Sep 2026"
       },
       "IND": {
         "value": 8.1,
         "period": "Jul-Sep 2026"
       },
-      "IDN": {
-        "value": 5.6,
+      "USA": {
+        "value": 2.3,
+        "period": "Jul-Sep 2026"
+      },
+      "CAN": {
+        "value": 1.6,
         "period": "Jul-Sep 2026"
       },
       "BRA": {
@@ -114,6 +122,10 @@
     "gdp_growth_year": {
       "BRA": {
         "value": 2.3,
+        "period": "2025"
+      },
+      "CAN": {
+        "value": 1.9,
         "period": "2025"
       },
       "CHN": {
@@ -142,6 +154,10 @@
         "value": 5.0,
         "period": "2025"
       },
+      "CAN": {
+        "value": 2.1,
+        "period": "2025"
+      },
       "CHN": {
         "value": 0.1,
         "period": "2025"
@@ -168,6 +184,10 @@
         "value": 6.0,
         "period": "2025"
       },
+      "CAN": {
+        "value": 6.9,
+        "period": "2025"
+      },
       "CHN": {
         "value": 4.6,
         "period": "2025"
@@ -192,6 +212,10 @@
     "gdp_per_person": {
       "BRA": {
         "value": 10713.0,
+        "period": "2025"
+      },
+      "CAN": {
+        "value": 55728.0,
         "period": "2025"
       },
       "CHN": {
@@ -235,6 +259,10 @@
         "value": 115.4,
         "period": "Apr-Jun 2026"
       },
+      "CAN": {
+        "value": 101.9,
+        "period": "Apr-Jun 2026"
+      },
       "IDN": {
         "value": 41.6,
         "period": "Apr-Jun 2026"
@@ -246,6 +274,10 @@
     "policy_rate": {
       "CHN": {
         "value": 3.0,
+        "period": "Nov 2026"
+      },
+      "CAN": {
+        "value": 2.5,
         "period": "Nov 2026"
       },
       "IND": {

@@ -57,7 +57,8 @@ def combine(inputs: dict[str, float | None]) -> dict:
             "raw": total / used if used else None}
 
 
-def current(readings: dict, signals: dict, stale: dict, share_history: list[tuple[str, float]]) -> dict:
+def current(readings: dict, signals: dict, stale: dict, read) -> dict:
+    """read(key) returns the saved history as [(period end, value)]."""
     inputs, detail, weight = {}, [], weights()
     for key in weight:
         r, x, why = readings.get(key), None, ""
@@ -69,9 +70,12 @@ def current(readings: dict, signals: dict, stale: dict, share_history: list[tupl
             why = "not enough history"
         elif key == cfg.POLICY:
             x = round(r["value"] - readings["cpi"]["value"], 2)
+        elif key in cfg.SCORE_FROM_HISTORY:
+            x = cfg.SCORE_FROM_HISTORY[key](read(key))
+            why = "" if x is not None else "not enough history"
         elif key == cfg.SHARES:
             cutoff = (dt.date.fromisoformat(r["period_end"]) - dt.timedelta(days=90)).isoformat()
-            past = [v for d, v in share_history if d <= cutoff]
+            past = [v for d, v in read(key) if d <= cutoff]
             x = round((r["value"] / past[-1] - 1) * 100, 1) if past else None
             why = "" if past else "not enough history"
         else:
@@ -127,6 +131,10 @@ def backtest(read) -> dict:
     1. In each known bad period, is the average score at least 10 points below the median of all months?
     2. Does the score go together with GDP growth two quarters later, better than GDP growth itself does?"""
     hist = {k: {r["period_end"][:7]: r["value"] for r in read(k)} for k in cfg.BACKTEST_SERIES}
+    for k in cfg.SCORE_FROM_HISTORY:  # judged as in current(), with what was known up to each month
+        rows = sorted(hist[k].items())
+        judged = {m: cfg.SCORE_FROM_HISTORY[k]([(d + "-28", v) for d, v in rows[max(0, i - 15):i + 1]]) for i, (m, _) in enumerate(rows)}
+        hist[k] = {m: v for m, v in judged.items() if v is not None}
     scores = monthly_scores(hist)
     if len(scores) < 100:
         raise ValueError(f"backtest needs at least 100 months, got {len(scores)}")
