@@ -1,0 +1,55 @@
+{% extends "base.html.j2" %}
+{% block content %}
+    <h1>India and the world</h1>
+    <p>India next to five large or similar economies. Each cell shows the number and the period it belongs to, because countries publish at different speeds.</p>
+    <div class="table-wrap card" style="padding:8px 12px;">
+      <table>
+        <thead><tr><th scope="col">Measure</th>{% for c in countries %}<th scope="col" class="num">{{ c.name }}</th>{% endfor %}</tr></thead>
+        <tbody>
+        {%- for m in measures %}
+          <tr><th scope="row">{{ m.name }}<small class="muted wide-only" style="font-weight:400;">{{ m.how }}</small></th>
+          {%- for c in countries %}
+            {%- set v = m.cells.get(c.code) %}
+            <td class="num">{% if v %}{{ v.text }}<small>{{ v.period }}</small>{% else %}<span class="muted">No data</span>{% endif %}</td>
+          {%- endfor %}
+          </tr>
+        {%- endfor %}
+        </tbody>
+      </table>
+    </div>
+    {%- if charts %}
+    <h2>Ranked</h2>
+    <div class="two">
+      {%- for ch in charts %}
+      <div class="card">
+        <h3 style="margin-top:0;">{{ ch.name }}</h3>
+        <table><tbody>
+        {%- for r in ch.rows %}
+          <tr><th scope="row"{% if r.code != "IND" %} style="font-weight:400;"{% endif %}>{{ r.name }}</th><td style="width:50%;vertical-align:middle;"><div class="bar" style="background:none;"><span style="width:{{ r.width }}%;"></span></div></td><td class="num">{{ r.text }}</td></tr>
+        {%- endfor %}
+        </tbody></table>
+        <p class="muted">{{ ch.note }}</p>
+      </div>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+    <h2>What you can and cannot compare</h2>
+    <ul>
+      <li>India's numbers here can differ from the rest of this site. To compare countries fairly, this page uses one international source per row (only the RBI rate comes from RBI, because it is newer). OECD removes seasonal effects from quarterly GDP; MoSPI's headline figure does not.</li>
+      {%- set have = measures | map(attribute='key') | list %}
+      {%- if 'unemployment' in have %}
+      <li>Unemployment uses the International Labour Organization's model, so it differs from India's own survey.</li>
+      {%- endif %}
+      <li>A richer country usually grows more slowly. Fast growth does not mean that people are richer.</li>
+      <li>Every price basket is different. Food has a bigger share in India than in the United States.</li>
+      {%- if 'policy_rate' in have %}
+      <li>Policy rates are not the same tool everywhere. China's is its one-year lending rate.</li>
+      {%- endif %}
+    </ul>
+    <h2>Sources</h2>
+    <ul>
+      {%- for name, url in sources %}
+      <li><a href="{{ url }}" rel="nofollow">{{ name }}</a></li>
+      {%- endfor %}
+    </ul>
+{% endblock %}

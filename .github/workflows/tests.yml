@@ -1,0 +1,49 @@
+# Runs every test when code changes. It does not run for automatic data updates (update.yml tests those itself).
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  code:
+    name: Readers, rules and pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+
+  browser:
+    name: Built site in a real browser
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: npm install --no-save playwright@1.63.0
+      - run: npx playwright install --with-deps chromium
+      - name: Build the site from the saved data
+        run: python scripts/build.py
+      - name: Errors, contrast, overflow (light and dark, desktop and phone)
+        run: node tests/tools/check_pages.js
+      - name: Use every tool like a reader
+        run: node tests/tools/check_tools.js

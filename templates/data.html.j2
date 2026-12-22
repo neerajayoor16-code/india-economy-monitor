@@ -1,0 +1,34 @@
+{% extends "base.html.j2" %}
+{% block content %}
+    <h1>Download the data</h1>
+    <p>Every file is a plain CSV that opens in Excel or Google Sheets. New rows appear when the official source publishes.</p>
+    <p class="no-print"><a class="btn" href="latest.csv" download>Latest numbers (CSV)</a> <button type="button" class="btn" onclick="window.print()">Save this page as PDF</button></p>
+    <p class="muted no-print">To save any page as a PDF, open it and choose Print, then "Save as PDF". Menus and buttons are left out of the print.</p>
+    <h2>History files</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Series</th><th scope="col">Covers</th><th scope="col" class="num wide-only">Rows</th><th scope="col">File</th></tr></thead>
+      <tbody>
+      {%- for f in files %}
+        <tr><th scope="row">{{ f.name }}<small class="muted" style="display:block;font-weight:400;">{{ f.sources | join("; ") }}</small></th><td>{{ f.first }} to {{ f.last }}</td><td class="num wide-only">{{ f.rows }}</td><td><a href="{{ f.file }}" download aria-label="Download {{ f.file }}">CSV</a></td></tr>
+      {%- endfor %}
+      </tbody>
+    </table></div>
+    <h2>What the columns mean</h2>
+    <ul>
+      <li><strong>period_end</strong>: last day of the month or quarter.</li>
+      <li><strong>value</strong>: the latest official value.</li>
+      <li><strong>source</strong>: where the row comes from. "live" means this site saved it when it was published.</li>
+      <li><strong>first_value</strong>: the value this site saw first. Empty for older rows, because nobody saved the first version for this site.</li>
+      <li><strong>revised_on</strong>: the day this site saw the value change.</li>
+    </ul>
+    <h2>Not offered as files</h2>
+    <p>Nifty 50 levels belong to NSE Indices and car sales belong to SIAM. The site shows them with credit, but does not hand them out as files.</p>
+    <h2>Before you reuse it</h2>
+    <p>Name the original source (for example MoSPI or OECD), not only this site. Check the source's own terms if you use the data in a product. Numbers can be revised after you download them.</p>
+    <h2>Stay up to date</h2>
+    <ul>
+      <li><a href="{{ root }}feed.xml">News feed (RSS)</a>: a new entry each time an official number changes. Paste this address into a feed reader such as Feedly.</li>
+      <li><a href="{{ root }}calendar.ics">Release calendar (ICS)</a>: add it to Google Calendar, Outlook or your phone. Your calendar can then remind you.</li>
+    </ul>
+    <p class="muted">Both work without giving this site your email address or phone number.</p>
+{% endblock %}

@@ -29,6 +29,8 @@ def test_built_page_holds_exact_data(tmp_path):
     phases = json.loads((ROOT / "data/phases.json").read_text("utf8"))
     site = json.loads((ROOT / "data/site.json").read_text("utf8"))
     phases[site["phaseKey"]]["badge"] = site["youAreHereBadge"]
+    phases[site["phaseKey"]]["title"] += " · India today"  # only the current phase says so
+    assert sum("India today" in p["title"] for p in from_page["PHASES"].values()) == 1
     assert from_page["PHASES"] == phases
     assert from_page["INDICATORS"] == json.loads((ROOT / "data/indicators.json").read_text("utf8"))
     assert from_page["STEP_META"] == json.loads((ROOT / "data/steps.json").read_text("utf8"))

@@ -13,8 +13,10 @@ from __future__ import annotations
 import datetime as dt
 import os
 import re
+import time
 
-from .common import MONTH_NUM, FetchError, NoNewRelease, Reading, html_lines, http_get, parse_xml, to_float
+from .common import (MONTH_NUM, FetchError, NoNewRelease, Reading, SourceRefused, get_once, html_lines, http_get, parse_xml,
+                     to_float)
 
 HOME = "https://www.rbi.org.in/home.aspx"
 FEED = "https://www.rbi.org.in/pressreleases_rss.xml"
@@ -99,7 +101,7 @@ def parse_home(page: str) -> dict[str, Reading]:
 
 
 def fetch_home() -> dict[str, Reading]:
-    return parse_home(http_get(HOME).text)
+    return parse_home(get_once(HOME).text)
 
 
 # --------------------------------------------------------------------------- Feed discovery
@@ -116,7 +118,7 @@ def feed_items(raw: bytes) -> list[tuple[str, str]]:
 
 
 def find_in_feed(pattern: str) -> str | None:
-    for title, link in feed_items(http_get(FEED).content):
+    for title, link in feed_items(get_once(FEED).content):
         if re.search(pattern, title, re.I):
             return link
     return None
@@ -153,7 +155,7 @@ def fetch_bank_credit() -> Reading:
     link = find_in_feed(r"Weekly Statistical Supplement")
     if not link:
         raise NoNewRelease("WSS extract not in RBI's latest 10 press releases; will retry next run")
-    return parse_bank_credit(http_get(link).text, link)
+    return parse_bank_credit(get_once(link).text, link)
 
 
 # --------------------------------------------------------------------------- Consumer confidence (Future Expectations Index)
@@ -176,6 +178,10 @@ def parse_consumer_confidence(page: str, url: str = "") -> Reading:
     price level, income and spending (RBI's definition, stated on the same page).
     Each table's last column is the one-year-ahead net response."""
     lines = html_lines(page)
+    # RBI also publishes a RURAL survey on the same day with the same tables. Only the urban one belongs on this card.
+    if not any(re.match(r"Urban Consumer Confidence Survey", ln, re.I) for ln in lines) or any(
+            re.match(r"Rural Consumer Confidence Survey", ln, re.I) for ln in lines):
+        raise FetchError("CCS: this page is not the Urban Consumer Confidence Survey")
     if not any("Future Expectations Index" in ln for ln in lines):
         raise FetchError("CCS: page does not mention the Future Expectations Index")
     nets, rounds = {}, {}
@@ -221,7 +227,43 @@ def parse_consumer_confidence(page: str, url: str = "") -> Reading:
     )
 
 
+def consumer_confidence_rounds(page: str) -> list[tuple[str, float, str]]:
+    """Every survey round in the same report: (period_end, Future Expectations Index, label). Used by the backfill."""
+    from .common import month_end
+    lines, nets = html_lines(page), {}
+    for i, ln in enumerate(lines):
+        t = _CCS_TITLE.match(ln)
+        if not t:
+            continue
+        for nxt in lines[i + 1:i + 20]:
+            if nxt.startswith("Table "):
+                break
+            m = re.match(r"([A-Z][a-z]{2}-\d{2}) \| (.+)$", nxt)
+            if m:
+                cells = [c.strip() for c in m.group(2).split("|") if c.strip()]
+                nets.setdefault(m.group(1), {})[_CCS_KEY[t.group(1)]] = to_float(cells[-1], "CCS net response")
+    out = []
+    for rnd, vals in nets.items():
+        if len(vals) == 5:  # the index needs all five answers
+            mon, yy = rnd.split("-")
+            out.append((month_end(2000 + int(yy), MONTH_NUM[mon.lower()]).isoformat(), round(100 + sum(vals.values()) / 5, 1), _round_label(rnd)))
+    return out
+
+
 # --------------------------------------------------------------------------- Industrial Outlook Survey (Business Expectations Index)
+def industrial_outlook_rounds(page: str) -> list[tuple[str, float, str]]:
+    """Every quarter in the same report: (period_end, Business Expectations Index, label). Used by the backfill."""
+    out = []
+    for ln in html_lines(page):
+        m = re.match(r"(Q[1-4]):(\d{4})-(\d{2}) \| (.*)$", ln)
+        nums = [c.strip() for c in m.group(4).split("|") if c.strip()] if m else []
+        if not nums or not re.fullmatch(r"\d{2,3}\.\d", nums[-1]) or len(nums) > 3:
+            continue
+        add, mm, dd = {"Q1": (0, 6, 30), "Q2": (0, 9, 30), "Q3": (0, 12, 31), "Q4": (1, 3, 31)}[m.group(1)]
+        out.append((dt.date(int(m.group(2)) + add, mm, dd).isoformat(), float(nums[-1]), f"{m.group(1)} FY{m.group(3)}"))
+    return out
+
+
 def parse_industrial_outlook(page: str, url: str = "") -> Reading:
     lines = html_lines(page)
     start = next((i for i, ln in enumerate(lines)
@@ -252,8 +294,9 @@ def parse_industrial_outlook(page: str, url: str = "") -> Reading:
     )
 
 
-def _find_publication(title_pattern: str, last_known_id: int | None, probe: int = 40) -> tuple[str, str]:
-    """Find a survey page: first via the press-release feed, then by checking the next publication ids."""
+def _find_publication(title_pattern: str, last_known_id: int | None, next_due: dt.date | None = None, probe: int = 40) -> tuple[str, str]:
+    """Find a survey page: first via the press-release feed, then by checking the next publication ids.
+    The second way opens many pages, so it only runs from next_due on (the day a new survey round can exist)."""
     link = find_in_feed(title_pattern)
     if link:
         page = http_get(link).text
@@ -263,12 +306,17 @@ def _find_publication(title_pattern: str, last_known_id: int | None, probe: int 
             return http_get(url).text, url
     if os.environ.get("IEM_SKIP_PROBE"):
         raise NoNewRelease(f"no feed item for {title_pattern!r}; full search skipped on light runs")
+    if next_due and dt.date.today() < next_due:
+        raise NoNewRelease(f"no feed item for {title_pattern!r}; the next round cannot be out before {next_due}")
     if last_known_id is None:
         raise FetchError(f"no feed item for {title_pattern!r} and no last known publication id")
     for pid in range(last_known_id + 1, last_known_id + 1 + probe):
         url = PUBLICATION.format(id=pid)
+        time.sleep(1)  # be gentle: this search opens many pages
         try:
             page = http_get(url, retries=1).text
+        except SourceRefused:
+            raise
         except FetchError:
             continue
         head = " ".join(html_lines(page)[90:110])
@@ -277,11 +325,11 @@ def _find_publication(title_pattern: str, last_known_id: int | None, probe: int 
     raise NoNewRelease(f"no new publication matching {title_pattern!r} after id {last_known_id}")
 
 
-def fetch_consumer_confidence(last_known_id: int | None = None) -> Reading:
-    page, url = _find_publication(r"Consumer Confidence Survey", last_known_id)
+def fetch_consumer_confidence(last_known_id: int | None = None, next_due: dt.date | None = None) -> Reading:
+    page, url = _find_publication(r"Urban Consumer Confidence Survey", last_known_id, next_due)
     return parse_consumer_confidence(page, url)
 
 
-def fetch_industrial_outlook(last_known_id: int | None = None) -> Reading:
-    page, url = _find_publication(r"Industrial Outlook Survey", last_known_id)
+def fetch_industrial_outlook(last_known_id: int | None = None, next_due: dt.date | None = None) -> Reading:
+    page, url = _find_publication(r"Industrial Outlook Survey", last_known_id, next_due)
     return parse_industrial_outlook(page, url)

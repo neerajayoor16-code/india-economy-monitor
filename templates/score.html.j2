@@ -1,0 +1,115 @@
+{% extends "base.html.j2" %}
+{% block content %}
+    <h1>Economic health score</h1>
+    <p class="note"><strong>Experimental.</strong> The score sums up today's official numbers. In the test below it picked out past bad periods well, but it did not predict later growth. Do not read it as a forecast. The weights are this site's own choice, not official.</p>
+    <div class="card">
+      {%- if s.score is not none %}
+      <div class="value">{{ s.score }} <span class="muted" style="font-size:1rem;font-weight:400;">of 100 · {{ s.label }}</span></div>
+      {%- else %}
+      <div class="value">Not shown</div>
+      <p>Too many numbers are missing or too old.</p>
+      {%- endif %}
+      <p class="muted">Based on {{ s.coverage }}% of the total weight. Below {{ min_coverage }}% no score is shown.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Part</th><th scope="col" class="wide-only" style="width:40%;"><span class="muted">0 to 100</span></th><th scope="col" class="num">Score</th><th scope="col" class="num">Weight</th><th scope="col" class="num">Coverage</th></tr></thead>
+        <tbody>
+        {%- for g in s.groups %}
+          <tr><th scope="row">{{ g.name }}</th><td class="wide-only" style="vertical-align:middle;"><div class="bar"><span style="width:{{ g.score or 0 }}%;"></span></div></td>
+            <td class="num">{{ g.score if g.score is not none else "No data" }}</td><td class="num">{{ g.weight }}%</td><td class="num">{{ g.coverage }}%</td></tr>
+        {%- endfor %}
+        </tbody>
+      </table></div>
+    </div>
+    <p class="muted">70 or more: strong. 55 to 69: mixed. 40 to 54: weak. Below 40: poor.</p>
+
+    <h2>What if?</h2>
+    <p>Move a slider to see how the score reacts. This shows how the score is built. It does not say what will happen.</p>
+    <div class="card" id="whatif">
+      <div class="value" aria-live="polite"><span id="wiScore">{{ s.score if s.score is not none else "–" }}</span> <span class="muted" style="font-size:1rem;font-weight:400;" id="wiNote">of 100 · same as today</span></div>
+      <div id="sliders" style="margin-top:12px;"></div>
+      <p style="margin-top:12px;"><button type="button" class="btn" id="wiReset">Back to today's numbers</button></p>
+    </div>
+
+    <h2>Does the score work? The test</h2>
+    <p>The score was rebuilt for {{ b.months }} months, {{ bt_first }} to {{ bt_last }}, and checked in two ways. The checks were fixed before the result was known. Only five series have official history that long: GDP, factory output, retail and wholesale inflation, and the OECD index. They carry {{ b.weightTested }}% of the weight, so the full score of today is not tested.</p>
+    <div class="card">
+      <div class="chart-head"><h3>Partial score by month</h3><div class="chart-read" id="btRead"></div></div>
+      <div class="chart-box" id="btChart"></div>
+      <p class="muted" style="margin-top:8px;">Grey bands: the periods tested below. Middle score of all months: {{ b.median }}.</p>
+    </div>
+    <h3>Check 1: does it fall in bad times? {{ "Passed" if b.passedEvents else "Failed" }}, {{ b.caught }} of {{ b.expected }}</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Period</th><th scope="col" class="num">Average score</th><th scope="col" class="num">Compared with the middle</th><th scope="col">Result</th></tr></thead>
+      <tbody>
+      {%- for e in b.events %}
+        <tr><th scope="row">{{ e.name }}<small class="muted" style="display:block;font-weight:400;">{{ e.period }}</small></th><td class="num">{{ e.average }}</td><td class="num">{{ "%+d" | format(e.gap) }}</td>
+          <td>{% if e.expected %}{{ "Shown as a bad period" if e.flagged else "Missed" }}{% else %}{{ "Shown as a bad period" if e.flagged else "Not visible. These five series did not fall, although many cash businesses were hit" }}{% endif %}</td></tr>
+      {%- endfor %}
+      </tbody>
+    </table></div>
+    <h3>Check 2: does it tell us about GDP two quarters later? {{ "Passed" if b.passedLead else "Failed" }}</h3>
+    <p>Rank correlation goes from −1 to +1. Zero means no link. Without the lockdown quarters, the score reaches {{ "%.2f" | format(b.relationWithoutCovid.score) }} ({{ b.relationWithoutCovid.quarters }} quarters). GDP growth by itself reaches {{ "%.2f" | format(b.relationWithoutCovid.gdp) }}. To pass, the score needed 0.30 or more and a better result than GDP alone.{% if not b.passedLead %} It has neither, so this site does not call the score a forecast.{% endif %}</p>
+    <p class="muted">The test uses today's revised numbers. People at the time saw earlier versions, so a live score could have looked different.</p>
+
+    <h2>How each number becomes points</h2>
+    <p>Each indicator gets 0 to 100 points from a fixed line. 70 points is the border between "Good" and "Watch closely". 40 points is the border between "Watch closely" and "Warning sign". Then the points are averaged with the weights below. A number that is missing or too old is left out, never guessed.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Indicator</th><th scope="col" class="num">Number used</th><th scope="col" class="num">Points</th><th scope="col" class="num">Weight</th><th scope="col">Scale (number: points)</th></tr></thead>
+      <tbody>
+      {%- for d in detail %}
+        <tr><th scope="row">{{ d.name }}{% if d.note %}<small class="muted" style="display:block;font-weight:400;">{{ d.note }}</small>{% endif %}</th>
+          <td class="num">{{ d.input if d.input is not none else "Left out" }}{% if d.why %}<small>{{ d.why }}</small>{% endif %}</td>
+          <td class="num">{{ d.points if d.points is not none else "–" }}</td><td class="num">{{ d.weight }}%</td><td class="muted">{{ d.scale }}</td></tr>
+      {%- endfor %}
+      </tbody>
+    </table></div>
+{% endblock %}
+{% block scripts %}
+  <script src="{{ root }}assets/charts.js?v={{ assets_version }}"></script>
+  <script>
+    const MODEL = {{ model_json }}, SERIES = {{ bt_series_json }}, BANDS = {{ bands_json }};
+    IEM.lineChart(document.getElementById("btChart"), { points: SERIES, unit: "", digits: 0, freq: "monthly", label: "Partial health score", height: 220, bands: BANDS,
+      refs: [{ value: {{ b.median }}, label: "Middle score {{ b.median }}" }],
+      onRead: (r) => { document.getElementById("btRead").textContent = `${r.text} in ${r.when}`; } });
+    // Same sums as scripts/score.py: a straight line between the scale points, then a weighted average.
+    const points = (a, x) => {
+      if (x <= a[0][0]) return a[0][1];
+      for (let i = 1; i < a.length; i++) if (x <= a[i][0]) return a[i - 1][1] + (a[i][1] - a[i - 1][1]) * (x - a[i - 1][0]) / (a[i][0] - a[i - 1][0]);
+      return a[a.length - 1][1];
+    };
+    // The repo rate is judged after inflation, so its slider holds the plain rate and the CPI slider changes the result too.
+    const start = (m) => (m.nominal !== undefined ? m.nominal : m.input);
+    const used = (m) => (m.nominal !== undefined ? inputs[m.key] - inputs.cpi : inputs[m.key]);
+    const now = Object.fromEntries(MODEL.map((m) => [m.key, m.input === null ? null : start(m)])), box = document.getElementById("sliders");
+    let inputs = { ...now };
+    function total() {
+      let w = 0, t = 0;
+      MODEL.forEach((m) => { if (inputs[m.key] !== null) { w += m.weight; t += m.weight * points(m.scale, used(m)); } });
+      return w >= {{ min_coverage }} ? Math.round(t / w) : null;
+    }
+    const base = total();
+    window.iemScore = base;
+    function show() {
+      const v = total(), d = v === null || base === null ? 0 : v - base;
+      document.getElementById("wiScore").textContent = v === null ? "–" : v;
+      document.getElementById("wiNote").textContent = `of 100 · ${d === 0 ? "same as today" : `${Math.abs(d)} ${d > 0 ? "higher" : "lower"} than today`}`;
+    }
+    MODEL.filter((m) => m.slider && m.input !== null).forEach((m) => {
+      const row = document.createElement("div"); row.className = "slider-row";
+      const lab = document.createElement("label"); lab.textContent = m.name; lab.htmlFor = "wi-" + m.key;
+      const r = document.createElement("input"); r.type = "range"; r.id = "wi-" + m.key;
+      const v0 = start(m), lo = m.range ? m.range[0] : m.scale[0][0], hi = m.range ? m.range[1] : m.scale[m.scale.length - 1][0];
+      r.min = Math.floor(Math.min(lo, v0)); r.max = Math.ceil(Math.max(hi, v0)); r.step = "any"; r.value = v0;
+      const out = document.createElement("output"); out.htmlFor = r.id;
+      const set = () => { out.textContent = inputs[m.key].toFixed(1) + m.unit; };
+      r.addEventListener("input", () => { inputs[m.key] = Math.round(Number(r.value) * 10) / 10; set(); show(); });
+      row.append(lab, r, out); box.appendChild(row); set();
+    });
+    document.getElementById("wiReset").addEventListener("click", () => {
+      inputs = { ...now };
+      MODEL.forEach((m) => { const r = document.getElementById("wi-" + m.key); if (r) { r.value = start(m); r.nextElementSibling.textContent = start(m).toFixed(1) + m.unit; } });
+      show();
+    });
+    show();
+  </script>
+{% endblock %}

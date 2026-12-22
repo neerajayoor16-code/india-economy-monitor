@@ -2,11 +2,12 @@
   "asOf": "December 22, 2026",
   "phaseKey": "expansion",
   "phaseHeadline": "Late-stage expansion",
-  "verdictSummary": "OECD leading index 102.11 is above 100 and rising; prices or credit show overheating signs. 11 of 16 indicators are in good shape. Warning signs: CPI Retail Inflation, WPI Wholesale Inflation, Bank Credit Growth. Watch closely: RBI Repo Rate (Policy Rate), Nifty 50 (Stock Market).",
+  "verdictSummary": "OECD leading index 102.11 is above 100 and rising; overheating signs: retail inflation is 6.17% and wholesale inflation is 11.92%, bank credit is growing 20.27%. 11 of 16 indicators are in good shape. Warning signs: CPI Retail Inflation, WPI Wholesale Inflation, Bank Credit Growth. Watch closely: RBI Repo Rate (Policy Rate). Not enough data to judge: Nifty 50 (Stock Market).",
   "counts": {
     "good": 11,
-    "watch": 2,
+    "watch": 1,
     "warn": 3,
+    "nodata": 1,
     "total": 16
   },
   "gauges": [
@@ -85,15 +86,39 @@
   ],
   "signposts": [
     {
+      "start": "2026-12-28",
+      "end": "2026-12-28",
+      "title": "Factory output (IIP) for November",
+      "desc": "Shows whether factories, mines and power plants produced more than a year ago.",
+      "source": "MoSPI Advance Release Calendar 2026-27",
+      "dateLabel": "Dec 28, 2026"
+    },
+    {
       "start": "2027-01-07",
       "end": "2027-01-07",
       "title": "First advance estimate of GDP for FY27",
-      "desc": "The government's first estimate of growth for the full financial year.",
+      "desc": "The government's early estimate of growth for the full financial year.",
       "source": "MoSPI Advance Release Calendar 2026-27",
       "dateLabel": "Jan 7, 2027"
+    },
+    {
+      "start": "2027-01-12",
+      "end": "2027-01-12",
+      "title": "Retail inflation (CPI) for December",
+      "desc": "Shows how fast household prices are rising. RBI's target is 4%, with a 2% to 6% band.",
+      "source": "MoSPI Advance Release Calendar 2026-27",
+      "dateLabel": "Jan 12, 2027"
+    },
+    {
+      "start": "2027-01-15",
+      "end": "2027-01-15",
+      "title": "Unemployment rate for December",
+      "desc": "Shows the share of people who want work and cannot find it.",
+      "source": "MoSPI Advance Release Calendar 2026-27",
+      "dateLabel": "Jan 15, 2027"
     }
   ],
-  "whatsapp": "🇮🇳 *India Economic Health Monitor* (Dec 22, 2026)\n\n📍 *Verdict: Late-stage expansion*\nOECD leading index 102.11 is above 100 and rising; prices or credit show overheating signs.\n\n📊 *Scorecard:* 11 Good | 2 Watch closely | 3 Warning signs\n\n🔎 *Past / lagging:*\n- CPI Retail Inflation: 6.17% YoY (Warning sign)\n- WPI Wholesale Inflation: 11.92% YoY (Warning sign)\n- Unemployment Rate (PLFS): 4.7% (Good)\n- Bank Credit Growth: 20.27% YoY (Warning sign)\n- RBI Repo Rate (Policy Rate): 6.00% (Watch closely)\n\n⚡ *Present / coincident:*\n- Index of Core Industries (ICI): +4.5% YoY (Good)\n- Index of Industrial Production (IIP): +13.2% YoY (Good)\n- Railway Freight Loading: +3.63% YoY (Good)\n- GST Collections: Rs. 2.31 Lakh Cr (Good)\n- Passenger Vehicle Sales: 5.19 Lakh Units (Good)\n- Real GDP Growth (Reference): 7.9% YoY (Good)\n\n🔦 *Future / leading:*\n- Nifty 50 (Stock Market): 25,728.55 (Watch closely)\n- Bond Yield Spread (10Y vs Repo): +123 bps (Good)\n- Consumer Confidence (RBI): 114.8 (Good)\n- Business Expectations (RBI): 126.3 (Good)\n- OECD Leading Index (CLI): 102.11 (Good)\n\n🗓️ *Watch next:* Jan 7, 2027 First advance estimate of GDP for FY27",
+  "whatsapp": "🇮🇳 *India Economic Health Monitor* (Dec 22, 2026)\n\n📍 *Verdict: Late-stage expansion*\nOECD leading index 102.11 is above 100 and rising; overheating signs: retail inflation is 6.17% and wholesale inflation is 11.92%, bank credit is growing 20.27%.\n\n📊 *Scorecard:* 11 Good | 1 Watch closely | 3 Warning signs | 1 Insufficient data\n\n🔎 *Past / lagging:*\n- CPI Retail Inflation: 6.17% YoY (Warning sign)\n- WPI Wholesale Inflation: 11.92% YoY (Warning sign)\n- Unemployment Rate (PLFS): 4.7% (Good)\n- Bank Credit Growth: 20.27% YoY (Warning sign)\n- RBI Repo Rate (Policy Rate): 6.00% (Watch closely)\n\n⚡ *Present / coincident:*\n- Index of Core Industries (ICI): +4.5% YoY (Good)\n- Index of Industrial Production (IIP): +13.2% YoY (Good)\n- Railway Freight Loading: +3.63% YoY (Good)\n- GST Collections: Rs. 2.17 Lakh Cr (Good)\n- Passenger Vehicle Sales: 4.36 Lakh Units (Good)\n- Real GDP Growth (Reference): 7.9% YoY (Good)\n\n🔦 *Future / leading:*\n- Nifty 50 (Stock Market): 25,562.55 (Insufficient data)\n- Bond Yield Spread (10Y vs Repo): +126 bps (Good)\n- Consumer Confidence (RBI): 113.1 (Good)\n- Business Expectations (RBI): 126.3 (Good)\n- OECD Leading Index (CLI): 102.11 (Good)\n\n🗓️ *Watch next:* Dec 28, 2026 Factory output (IIP) for November | Jan 7, 2027 First advance estimate of GDP for FY27 | Jan 12, 2027 Retail inflation (CPI) for December | Jan 15, 2027 Unemployment rate for December",
   "wave": {
     "d": "M 56 212 C 62 216, 66 218, 72 218 C 138 218, 182 184, 247 138 C 312 92, 356 58, 422 58 C 488 58, 532 92, 597 138 C 662 184, 706 218, 772 218 C 782 218, 790 214, 798 208"
   },
@@ -104,5 +129,540 @@
     "lineX": 386,
     "label": "You are here: Late-stage expansion"
   },
-  "youAreHereBadge": "You are here (Dec 2026)"
+  "youAreHereBadge": "You are here (Dec 2026)",
+  "phaseReason": "OECD leading index 102.11 is above 100 and rising; overheating signs: retail inflation is 6.17% and wholesale inflation is 11.92%, bank credit is growing 20.27%.",
+  "risks": [
+    {
+      "key": "inflation_up",
+      "label": "Inflationary pressure",
+      "level": "high",
+      "reason": "retail inflation is 6.17% and wholesale inflation is 11.92%"
+    },
+    {
+      "key": "credit_hot",
+      "label": "Credit overheating",
+      "level": "high",
+      "reason": "bank credit is growing 20.27%"
+    }
+  ],
+  "evidence": {
+    "supports": [
+      {
+        "key": "gdp",
+        "name": "Real GDP Growth (Reference)",
+        "signal": "good"
+      },
+      {
+        "key": "iip",
+        "name": "Index of Industrial Production (IIP)",
+        "signal": "good"
+      },
+      {
+        "key": "core_industries",
+        "name": "Index of Core Industries (ICI)",
+        "signal": "good"
+      },
+      {
+        "key": "rail_freight",
+        "name": "Railway Freight Loading",
+        "signal": "good"
+      },
+      {
+        "key": "gst",
+        "name": "GST Collections",
+        "signal": "good"
+      },
+      {
+        "key": "vehicles",
+        "name": "Passenger Vehicle Sales",
+        "signal": "good"
+      },
+      {
+        "key": "unemployment",
+        "name": "Unemployment Rate (PLFS)",
+        "signal": "good"
+      },
+      {
+        "key": "consumer_confidence",
+        "name": "Consumer Confidence (RBI)",
+        "signal": "good"
+      },
+      {
+        "key": "industrial_outlook",
+        "name": "Business Expectations (RBI)",
+        "signal": "good"
+      },
+      {
+        "key": "yield_spread",
+        "name": "Bond Yield Spread (10Y vs Repo)",
+        "signal": "good"
+      }
+    ],
+    "conflicts": [],
+    "unknown": [
+      {
+        "key": "nifty",
+        "name": "Nifty 50 (Stock Market)",
+        "signal": "nodata"
+      }
+    ]
+  },
+  "monthly": {
+    "rows": [
+      {
+        "key": "bank_credit",
+        "name": "Bank Credit Growth",
+        "move": "worse",
+        "latest": "20.27%",
+        "latestPeriod": "Nov 30, 2026",
+        "previous": "19.31%",
+        "previousPeriod": "Nov 15, 2026",
+        "change": "+0.96 points",
+        "signal": "warn",
+        "isNew": true
+      },
+      {
+        "key": "core_industries",
+        "name": "Index of Core Industries (ICI)",
+        "move": "worse",
+        "latest": "+4.5%",
+        "latestPeriod": "Nov 2026",
+        "previous": "+11.6%",
+        "previousPeriod": "Oct 2026",
+        "change": "-7.1 points",
+        "signal": "good",
+        "isNew": true
+      },
+      {
+        "key": "rail_freight",
+        "name": "Railway Freight Loading",
+        "move": "worse",
+        "latest": "+3.6%",
+        "latestPeriod": "Nov 2026",
+        "previous": "+8.3%",
+        "previousPeriod": "Oct 2026",
+        "change": "-4.7 points",
+        "signal": "good",
+        "isNew": true
+      },
+      {
+        "key": "vehicles",
+        "name": "Passenger Vehicle Sales",
+        "move": "worse",
+        "latest": "+5.7%",
+        "latestPeriod": "Nov 2026",
+        "previous": "+12.4%",
+        "previousPeriod": "Oct 2026",
+        "change": "-6.7 points",
+        "signal": "good",
+        "isNew": true
+      },
+      {
+        "key": "wpi",
+        "name": "WPI Wholesale Inflation",
+        "move": "better",
+        "latest": "11.92%",
+        "latestPeriod": "Nov 2026",
+        "previous": "12.29%",
+        "previousPeriod": "Oct 2026",
+        "change": "-0.37 points",
+        "signal": "warn",
+        "isNew": true
+      },
+      {
+        "key": "unemployment",
+        "name": "Unemployment Rate (PLFS)",
+        "move": "better",
+        "latest": "4.7%",
+        "latestPeriod": "Nov 2026",
+        "previous": "4.9%",
+        "previousPeriod": "Oct 2026",
+        "change": "-0.2 points",
+        "signal": "good",
+        "isNew": true
+      },
+      {
+        "key": "iip",
+        "name": "Index of Industrial Production (IIP)",
+        "move": "better",
+        "latest": "+13.2%",
+        "latestPeriod": "Oct 2026",
+        "previous": "+6.3%",
+        "previousPeriod": "Sep 2026",
+        "change": "+6.9 points",
+        "signal": "good",
+        "isNew": true
+      },
+      {
+        "key": "gst",
+        "name": "GST Collections",
+        "move": "better",
+        "latest": "+27.2%",
+        "latestPeriod": "Nov 2026",
+        "previous": "+22.9%",
+        "previousPeriod": "Oct 2026",
+        "change": "+4.3 points",
+        "signal": "good",
+        "isNew": true
+      },
+      {
+        "key": "oecd_cli",
+        "name": "OECD Leading Index (CLI)",
+        "move": "better",
+        "latest": "102.11",
+        "latestPeriod": "Nov 2026",
+        "previous": "101.92",
+        "previousPeriod": "Oct 2026",
+        "change": "+0.19 points",
+        "signal": "good",
+        "isNew": true
+      },
+      {
+        "key": "repo_rate",
+        "name": "RBI Repo Rate (Policy Rate)",
+        "move": "neutral",
+        "latest": "6.00%",
+        "latestPeriod": "Dec 21, 2026",
+        "previous": "5.50%",
+        "previousPeriod": "Nov 23, 2026",
+        "change": "+0.50 points",
+        "signal": "watch",
+        "isNew": true
+      },
+      {
+        "key": "yield_spread",
+        "name": "Bond Yield Spread (10Y vs Repo)",
+        "move": "neutral",
+        "latest": "+126 bps",
+        "latestPeriod": "Dec 21, 2026",
+        "previous": "+171 bps",
+        "previousPeriod": "Nov 23, 2026",
+        "change": "-45 bps",
+        "signal": "good",
+        "isNew": true
+      },
+      {
+        "key": "cpi",
+        "name": "CPI Retail Inflation",
+        "move": "same",
+        "latest": "6.17%",
+        "latestPeriod": "Nov 2026",
+        "previous": "6.09%",
+        "previousPeriod": "Oct 2026",
+        "change": "+0.08 points",
+        "signal": "warn",
+        "isNew": true
+      },
+      {
+        "key": "gdp",
+        "name": "Real GDP Growth (Reference)",
+        "move": "same",
+        "latest": "7.9%",
+        "latestPeriod": "Q2 FY27",
+        "previous": "7.8%",
+        "previousPeriod": "Q1 FY27",
+        "change": "+0.1 points",
+        "signal": "good",
+        "isNew": true
+      },
+      {
+        "key": "nifty",
+        "name": "Nifty 50 (Stock Market)",
+        "move": "same",
+        "latest": "25,562",
+        "latestPeriod": "Dec 21, 2026",
+        "previous": "25,350",
+        "previousPeriod": "Nov 23, 2026",
+        "change": "+0.8%",
+        "signal": "nodata",
+        "isNew": true
+      },
+      {
+        "key": "consumer_confidence",
+        "name": "Consumer Confidence (RBI)",
+        "move": "same",
+        "latest": "113.1",
+        "latestPeriod": "Nov 2026",
+        "previous": "113.5",
+        "previousPeriod": "Sep 2026",
+        "change": "-0.4 points",
+        "signal": "good",
+        "isNew": true
+      },
+      {
+        "key": "industrial_outlook",
+        "name": "Business Expectations (RBI)",
+        "move": "better",
+        "latest": "126.3",
+        "latestPeriod": "Q3 FY27 (expected)",
+        "previous": "111.1",
+        "previousPeriod": "Q2 FY27",
+        "change": "+15.2 points",
+        "signal": "good",
+        "isNew": false
+      }
+    ],
+    "better": 5,
+    "worse": 4,
+    "text": {
+      "improved": "WPI Wholesale Inflation (12.29% to 11.92%); Unemployment Rate (PLFS) (4.9% to 4.7%); Index of Industrial Production (IIP) (+6.3% to +13.2%); GST Collections (+22.9% to +27.2%); OECD Leading Index (CLI) (101.92 to 102.11)",
+      "worsened": "Bank Credit Growth (19.31% to 20.27%); Index of Core Industries (ICI) (+11.6% to +4.5%); Railway Freight Loading (+8.3% to +3.6%); Passenger Vehicle Sales (+12.4% to +5.7%)",
+      "watch": "Inflationary pressure: retail inflation is 6.17% and wholesale inflation is 11.92%; Credit overheating: bank credit is growing 20.27%",
+      "neutral": "RBI Repo Rate (Policy Rate) (5.50% to 6.00%); Bond Yield Spread (10Y vs Repo) (+171 bps to +126 bps)"
+    },
+    "revised": [
+      {
+        "name": "Index of Core Industries (ICI)",
+        "period": "Oct 2026",
+        "from": "+10.9%",
+        "to": "+11.6%"
+      },
+      {
+        "name": "Index of Industrial Production (IIP)",
+        "period": "Sep 2026",
+        "from": "+6.7%",
+        "to": "+6.3%"
+      }
+    ]
+  },
+  "score": {
+    "groups": [
+      {
+        "id": "growth",
+        "name": "Economic growth",
+        "weight": 30,
+        "coverage": 100,
+        "score": 90
+      },
+      {
+        "id": "jobs",
+        "name": "Employment",
+        "weight": 15,
+        "coverage": 100,
+        "score": 86
+      },
+      {
+        "id": "prices",
+        "name": "Inflation",
+        "weight": 20,
+        "coverage": 100,
+        "score": 33
+      },
+      {
+        "id": "markets",
+        "name": "Financial conditions",
+        "weight": 15,
+        "coverage": 80,
+        "score": 56
+      },
+      {
+        "id": "demand",
+        "name": "Consumer demand",
+        "weight": 20,
+        "coverage": 100,
+        "score": 84
+      }
+    ],
+    "coverage": 97,
+    "score": 72,
+    "detail": [
+      {
+        "key": "gdp",
+        "weight": 8,
+        "input": 7.9,
+        "points": 91,
+        "why": "",
+        "note": ""
+      },
+      {
+        "key": "iip",
+        "weight": 5,
+        "input": 13.2,
+        "points": 100,
+        "why": "",
+        "note": ""
+      },
+      {
+        "key": "core_industries",
+        "weight": 5,
+        "input": 4.5,
+        "points": 72,
+        "why": "",
+        "note": ""
+      },
+      {
+        "key": "rail_freight",
+        "weight": 3,
+        "input": 3.63,
+        "points": 74,
+        "why": "",
+        "note": ""
+      },
+      {
+        "key": "industrial_outlook",
+        "weight": 4,
+        "input": 126.3,
+        "points": 94,
+        "why": "",
+        "note": ""
+      },
+      {
+        "key": "oecd_cli",
+        "weight": 5,
+        "input": 102.11,
+        "points": 100,
+        "why": "",
+        "note": ""
+      },
+      {
+        "key": "unemployment",
+        "weight": 15,
+        "input": 4.7,
+        "points": 86,
+        "why": "",
+        "note": ""
+      },
+      {
+        "key": "cpi",
+        "weight": 14,
+        "input": 6.17,
+        "points": 38,
+        "why": "",
+        "note": ""
+      },
+      {
+        "key": "wpi",
+        "weight": 6,
+        "input": 11.92,
+        "points": 20,
+        "why": "",
+        "note": ""
+      },
+      {
+        "key": "bank_credit",
+        "weight": 5,
+        "input": 20.27,
+        "points": 39,
+        "why": "",
+        "note": ""
+      },
+      {
+        "key": "repo_rate",
+        "weight": 3,
+        "input": -0.17,
+        "points": 57,
+        "why": "",
+        "note": "repo rate minus retail inflation, in points"
+      },
+      {
+        "key": "yield_spread",
+        "weight": 4,
+        "input": 126.0,
+        "points": 78,
+        "why": "",
+        "note": ""
+      },
+      {
+        "key": "nifty",
+        "weight": 3,
+        "input": null,
+        "points": null,
+        "why": "not enough history",
+        "note": "% change over about 3 months"
+      },
+      {
+        "key": "gst",
+        "weight": 8,
+        "input": 27.2,
+        "points": 100,
+        "why": "",
+        "note": ""
+      },
+      {
+        "key": "vehicles",
+        "weight": 6,
+        "input": 5.7,
+        "points": 72,
+        "why": "",
+        "note": ""
+      },
+      {
+        "key": "consumer_confidence",
+        "weight": 6,
+        "input": 113.1,
+        "points": 76,
+        "why": "",
+        "note": ""
+      }
+    ],
+    "label": "Strong"
+  },
+  "context": [
+    {
+      "key": "food_inflation",
+      "name": "Food inflation",
+      "unit": "%",
+      "display": "8.64% YoY",
+      "period": "Nov 2026",
+      "previous": "8.51% YoY",
+      "previousPeriod": "Oct 2026",
+      "source": "MoSPI",
+      "meaning": "How fast food prices are rising. Food is the largest part of most household budgets."
+    },
+    {
+      "key": "rural_inflation",
+      "name": "Rural inflation",
+      "unit": "%",
+      "display": "6.74% YoY",
+      "period": "Nov 2026",
+      "previous": "6.63% YoY",
+      "previousPeriod": "Oct 2026",
+      "source": "MoSPI",
+      "meaning": "Retail inflation in villages. When it is above the national rate, rural budgets are squeezed more."
+    },
+    {
+      "key": "usd_inr",
+      "name": "Rupees per US dollar",
+      "unit": "Rs",
+      "display": "Rs. 92.65",
+      "period": "Dec 22, 2026",
+      "previous": "Rs. 93.58",
+      "previousPeriod": "Nov 2026",
+      "source": "RBI reference rate",
+      "meaning": "A higher number means a weaker rupee: imports such as fuel cost more."
+    },
+    {
+      "key": "fx_reserves",
+      "name": "Foreign exchange reserves",
+      "unit": "US$ bn",
+      "display": "US$ 702.0 bn",
+      "period": "Dec 11, 2026",
+      "previous": "",
+      "previousPeriod": "",
+      "source": "RBI weekly supplement",
+      "meaning": "Dollars, gold and other assets RBI holds. More reserves mean more protection in a crisis."
+    },
+    {
+      "key": "bond_10y",
+      "name": "10-year government bond yield",
+      "unit": "%",
+      "display": "7.28%",
+      "period": "Nov 2026",
+      "previous": "7.39%",
+      "previousPeriod": "Oct 2026",
+      "source": "OECD (monthly average)",
+      "meaning": "The rate the government pays to borrow for 10 years. It guides home loan and company loan rates."
+    },
+    {
+      "key": "exports",
+      "name": "Goods exports",
+      "unit": "%",
+      "display": "+47.3% YoY",
+      "period": "Oct 2026",
+      "previous": "+23.1% YoY",
+      "previousPeriod": "Sep 2026",
+      "source": "OECD (in US dollars)",
+      "meaning": "Growth of goods sold to other countries. Strong exports support factory jobs."
+    }
+  ]
 }

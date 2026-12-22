@@ -1,8 +1,9 @@
 # Fetches new official numbers, checks them, rebuilds the site and publishes it.
 #
-# Schedule (GitHub uses UTC; IST = UTC + 5:30). GitHub may start scheduled runs late at busy times.
-#   - every 30 minutes, 09:30 to 18:30 IST, Monday to Friday  -> light run (feeds only)
-#   - once a day at 18:45 IST                                  -> full run (also searches for new RBI surveys)
+# Schedule (GitHub uses UTC; IST = UTC + 5:30).
+# What we ASK for:  every 30 minutes, 09:30 to 18:30 IST, Monday to Friday (light run), and 18:45 IST daily (full run).
+# What we GET:      GitHub skips most of these at busy times. Seen in practice: 1 to 6 runs a day. So a new number
+#                   appears within hours, sometimes the next day. Asking often is the best way to get some runs.
 # Scheduled runs only happen on the default branch (main).
 name: Update data
 
@@ -111,15 +112,27 @@ jobs:
           } > comment.md
           gh issue comment "$num" --body-file comment.md
 
-      - name: Raise alerts in the "Data alerts" issue
-        if: steps.run.outputs.code == '2'
+      # Alerts reach the owner only when the list of problems CHANGES, not on every run.
+      # When everything is fine again, the open alert issue is closed with a note.
+      - name: Raise or close the "Data alerts" issue
+        if: always() && (steps.run.outputs.code == '0' || steps.run.outputs.code == '2')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh label create data-alert --color d93f0b --description "Something needs a human look" --force
           num=$(gh issue list --label data-alert --state open --json number -q '.[0].number')
+          if [ "${{ steps.run.outputs.code }}" = "0" ]; then
+            if [ -n "$num" ]; then
+              gh issue close "$num" --comment "All checks pass again. Closed automatically by the update run."
+            fi
+            exit 0
+          fi
+          gh label create data-alert --color d93f0b --description "Something needs a human look" --force
+          mark="alerts-$(sha256sum reports/alerts.md | cut -c1-16)"
+          { echo "These checks need a look. The site keeps the last good numbers."; echo; cat reports/alerts.md; echo; echo "<!-- $mark -->"; } > alert.md
           if [ -z "$num" ]; then
-            gh issue create --title "Data alerts" --label data-alert --body-file reports/last-run.md
+            gh issue create --title "Data alerts" --label data-alert --body-file alert.md
+          elif gh issue view "$num" --json body,comments -q '[.body, (.comments[].body)] | last' | grep -q "$mark"; then
+            echo "Same alerts as last time: no new comment."
           else
-            gh issue comment "$num" --body-file reports/last-run.md
+            gh issue comment "$num" --body-file alert.md
           fi

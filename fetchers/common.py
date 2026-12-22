@@ -8,6 +8,7 @@ Rules every fetcher follows:
 from __future__ import annotations
 
 import datetime as dt
+import threading
 import time
 from dataclasses import asdict, dataclass, field
 from typing import Any
@@ -15,7 +16,7 @@ from typing import Any
 import requests
 
 USER_AGENT = "IndiaEconomyMonitor/1.0 (open-source dashboard; automated monthly data check)"
-TIMEOUT_SECONDS = 60
+TIMEOUT_SECONDS = (15, 45)  # to connect, to answer
 
 MONTHS = ["January", "February", "March", "April", "May", "June", "July",
           "August", "September", "October", "November", "December"]
@@ -30,6 +31,11 @@ class FetchError(Exception):
 class NoNewRelease(FetchError):
     """Nothing newer than what we already have has been published yet. Normal between releases;
     the stale-data check (not this error) decides when a missing release becomes a problem."""
+
+
+class SourceRefused(FetchError):
+    """The site declined our request (HTTP 403, 418 or 429). We do not push: the old value stays and the next
+    run asks again. It becomes an alert only when the number on the site gets too old."""
 
 
 @dataclass
@@ -62,34 +68,61 @@ def session() -> requests.Session:
     return _session
 
 
+_once: dict[str, Any] = {}
+_locks: dict[str, threading.Lock] = {}
+_locks_guard = threading.Lock()
+
+
+def get_once(url: str) -> requests.Response:
+    """Like http_get, but each address is asked only once per run (feeds shared by several fetchers).
+    A refusal is remembered too, so one refused feed is not asked again by the next fetcher."""
+    with _locks_guard:
+        lock = _locks.setdefault(url, threading.Lock())
+    with lock:  # two fetchers may ask for the same feed at the same time: the second one waits for the first answer
+        if url not in _once:
+            try:
+                _once[url] = http_get(url)
+            except FetchError as e:
+                _once[url] = e
+    if isinstance(_once[url], Exception):
+        raise _once[url]
+    return _once[url]
+
+
 def http_get(url: str, *, params: dict | None = None, retries: int = 4, expect: str | None = None) -> requests.Response:
     """GET with retries. Raises FetchError after the last failure.
 
-    expect: optional content check, e.g. "json" or "pdf".
+    expect: optional content check: "json", "json-bom" (JSON that may start with a byte-order mark) or "pdf".
     """
     last: Exception | None = None
     for attempt in range(1, retries + 1):
         try:
             r = session().get(url, params=params, timeout=TIMEOUT_SECONDS)
-            if r.status_code >= 500 or r.status_code == 429:
+            if r.status_code in (403, 418, 429):
+                raise SourceRefused(f"{url} declined the request (HTTP {r.status_code}); it is asked again in the next run")
+            if r.status_code >= 500:
                 raise FetchError(f"HTTP {r.status_code}")
             if r.status_code != 200:
                 # 4xx will not get better by retrying
                 raise FetchError(f"HTTP {r.status_code} from {r.url}")
             if expect == "pdf" and not r.content.startswith(b"%PDF"):
                 raise FetchError(f"expected a PDF from {url}, got {r.headers.get('Content-Type')}")
-            if expect == "json":
+            if expect == "json-bom":
+                r.encoding = "utf-8-sig"
+            if expect in ("json", "json-bom"):
                 r.json()  # raises ValueError if not JSON
             return r
+        except SourceRefused:
+            raise
         except FetchError as e:
             last = e
-            if "HTTP 4" in str(e) and "HTTP 429" not in str(e):
+            if "HTTP 4" in str(e):
                 break
         except (requests.RequestException, ValueError) as e:
             last = e
         if attempt < retries:
             time.sleep(min(2 ** attempt, 20))
-    raise FetchError(f"could not read {url} after {retries} tries: {last}")
+    raise FetchError(f"could not read {url} after {attempt} tries: {last}")
 
 
 def month_end(year: int, month: int) -> dt.date:

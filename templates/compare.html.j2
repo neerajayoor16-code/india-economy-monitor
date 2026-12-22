@@ -1,0 +1,92 @@
+{% extends "base.html.j2" %}
+{% block content %}
+    <h1>Compare indicators over time</h1>
+    <p>Choose up to four. Each one gets its own chart and its own scale, on the same time line. Compare the shapes and the turning points, not the heights.</p>
+    <div class="controls">
+      <div>
+        <span class="field-label" id="rangeLabel">Period</span>
+        <div class="chips" role="group" aria-labelledby="rangeLabel" id="ranges">
+          <button type="button" class="chip" data-years="2">2 years</button>
+          <button type="button" class="chip" data-years="5">5 years</button>
+          <button type="button" class="chip" data-years="10">10 years</button>
+          <button type="button" class="chip" data-years="0">All</button>
+        </div>
+      </div>
+      <div style="flex:1 1 100%;">
+        <span class="field-label" id="pickLabel">Indicators <span class="muted" id="pickCount"></span></span>
+        <div class="chips" role="group" aria-labelledby="pickLabel" id="picks" style="margin-top:4px;"></div>
+      </div>
+    </div>
+    <div id="charts"></div>
+    <details>
+      <summary>Show the numbers as a table</summary>
+      <div class="table-wrap"><table id="table"></table></div>
+    </details>
+    <h2>Read this before you compare</h2>
+    <ul>
+      <li>Two lines that move together do not prove that one causes the other.</li>
+      <li>Old numbers are today's revised versions. They are not always what was published at the time.</li>
+      <li>Retail inflation before 2014 comes from OECD and uses a different price basket. Do not compare it closely with later years.</li>
+      <li>Factory output, GST and car sales swing strongly in 2020 and 2021 because of the lockdown.</li>
+      {%- if short %}
+      <li>These have less than {{ min_points }} saved periods, so they are not offered yet: {{ short | join(", ") }}.</li>
+      {%- endif %}
+    </ul>
+    <noscript><p class="note">The charts need JavaScript. The same numbers are on the <a href="{{ root }}data/">data page</a> as files.</p></noscript>
+{% endblock %}
+{% block scripts %}
+  <script src="{{ root }}assets/charts.js?v={{ assets_version }}"></script>
+  <script>
+    const SERIES = {{ series_json }}, SOURCES = {{ sources_json }}, MAX = 4;
+    const byKey = Object.fromEntries(SERIES.map((s) => [s.key, s]));
+    const state = { keys: ["gdp", "cpi", "iip"], years: 5 };
+    // The address keeps the choice (#s=cpi,gdp&y=10), so a comparison can be shared as a link.
+    const hash = new URLSearchParams(location.hash.slice(1));
+    if (hash.get("s")) { const k = hash.get("s").split(",").filter((x) => byKey[x]).slice(0, MAX); if (k.length) state.keys = k; }
+    if (["0", "2", "5", "10"].includes(hash.get("y"))) state.years = Number(hash.get("y"));
+    const picks = document.getElementById("picks"), charts = document.getElementById("charts"), table = document.getElementById("table");
+    SERIES.forEach((s) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.dataset.key = s.key; b.textContent = s.name;
+      b.addEventListener("click", () => {
+        state.keys = state.keys.includes(s.key) ? state.keys.filter((k) => k !== s.key) : [...state.keys, s.key];
+        render();
+      });
+      picks.appendChild(b);
+    });
+    document.querySelectorAll("#ranges .chip").forEach((b) => b.addEventListener("click", () => { state.years = Number(b.dataset.years); render(); }));
+    function sourceOf(s, end) { let t = s.sources[0][1]; s.sources.forEach(([from, tag]) => { if (end >= from) t = tag; }); return SOURCES[t] || t; }
+    function render() {
+      picks.querySelectorAll(".chip").forEach((b) => {
+        const on = state.keys.includes(b.dataset.key);
+        b.setAttribute("aria-pressed", String(on));
+        b.disabled = !on && state.keys.length >= MAX;
+      });
+      document.querySelectorAll("#ranges .chip").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.years) === state.years)));
+      document.getElementById("pickCount").textContent = `(${state.keys.length} of ${MAX})`;
+      history.replaceState(null, "", `#s=${state.keys.join(",")}&y=${state.years}`);
+      charts.textContent = ""; table.textContent = ""; IEM.resetGroup("cmp");
+      if (!state.keys.length) { charts.innerHTML = '<p class="note">Choose at least one indicator.</p>'; return; }
+      const last = SERIES.map((s) => s.points[s.points.length - 1][0]).sort().pop();
+      const from = state.years ? `${Number(last.slice(0, 4)) - state.years}${last.slice(4)}` : state.keys.map((k) => byKey[k].points[0][0]).sort()[0];
+      const to = state.keys.map((k) => byKey[k].points[byKey[k].points.length - 1][0]).sort().pop();
+      const rows = new Map();
+      state.keys.forEach((k, i) => {
+        const s = byKey[k];
+        IEM.panel(charts, { ...s, points: s.points.map((p) => [p[0], p[1], s.revised[p[0]] !== undefined ? `first published ${IEM.fmt(s.revised[p[0]], s.digits, s.unit)}` : ""]) }, { group: "cmp", from, to, height: 180 });
+        s.points.filter((p) => p[0] >= from).forEach((p) => {
+          if (!rows.has(p[0])) rows.set(p[0], []);
+          rows.get(p[0])[i] = { v: IEM.fmt(p[1], s.digits, s.unit), src: sourceOf(s, p[0]) };
+        });
+      });
+      const head = table.createTHead().insertRow();
+      ["Period ended", ...state.keys.map((k) => byKey[k].name)].forEach((t, i) => { const th = document.createElement("th"); th.textContent = t; if (i) th.className = "num"; head.appendChild(th); });
+      const body = table.createTBody();
+      [...rows.keys()].sort().reverse().forEach((end) => {
+        const tr = body.insertRow(); tr.insertCell().textContent = IEM.periodLabel(end, "monthly");
+        state.keys.forEach((_, i) => { const c = tr.insertCell(), x = rows.get(end)[i]; c.className = "num"; c.textContent = x ? x.v : ""; if (x) c.title = x.src; });
+      });
+    }
+    render();
+  </script>
+{% endblock %}

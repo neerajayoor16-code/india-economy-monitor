@@ -13,10 +13,10 @@ from __future__ import annotations
 
 import re
 
-TEXT_VERSION = "2"  # raise this when the wording rules change, so every card is rewritten
+TEXT_VERSION = "3"  # raise this when the wording rules change, so every card is rewritten
 
 STEP_LABEL = {"past": "Step 1: Past / lagging", "present": "Step 2: Present / coincident", "future": "Step 3: Future / leading"}
-SIGNAL_LABEL = {"good": "Good", "watch": "Watch closely", "warn": "Warning sign"}
+SIGNAL_LABEL = {"good": "Good", "watch": "Watch closely", "warn": "Warning sign", "nodata": "Insufficient data"}
 
 # Numbers that may appear in any text without being in the data (thresholds the rules use, and counts).
 ALLOWED_CONSTANTS = {0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 50, 100, 110}

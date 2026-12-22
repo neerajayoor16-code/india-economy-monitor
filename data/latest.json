@@ -34,26 +34,26 @@
     },
     "consumer_confidence": {
       "indicator": "consumer_confidence",
-      "value": 114.8,
+      "value": 113.1,
       "unit": "index",
-      "display": "114.8",
+      "display": "113.1",
       "period_label": "Nov 2026",
       "period_end": "2026-11-30",
       "source_name": "RBI Urban Consumer Confidence Survey",
-      "source_url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=24134",
-      "previous": 112.8,
+      "source_url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=24132",
+      "previous": 113.5,
       "previous_label": "Sep 2026",
       "details": {
         "net_responses_year_ahead": {
-          "economy": 16.2,
-          "employment": 21.1,
-          "prices": -76.6,
-          "income": 34.9,
-          "spending": 78.6
+          "economy": 7.3,
+          "employment": 11.0,
+          "prices": -77.1,
+          "income": 45.2,
+          "spending": 79.3
         },
         "formula": "100 + average of 5 net responses"
       },
-      "fetched_at": "2026-12-06T21:15:20+00:00"
+      "fetched_at": "2026-12-22T08:40:08+00:00"
     },
     "industrial_outlook": {
       "indicator": "industrial_outlook",
@@ -71,20 +71,21 @@
     },
     "vehicles": {
       "indicator": "vehicles",
-      "value": 12.4,
+      "value": 5.7,
       "unit": "%",
-      "display": "5.19 Lakh Units",
-      "period_label": "Oct 2026",
-      "period_end": "2026-10-31",
-      "source_name": "SIAM (entered by hand from the old dashboard; not yet checked by the fetcher)",
-      "source_url": "https://www.siam.in/",
+      "display": "4.36 Lakh Units",
+      "period_label": "Nov 2026",
+      "period_end": "2026-11-30",
+      "source_name": "SIAM monthly release",
+      "source_url": "https://www.siam.in/pressrelease-details.aspx?mpgid=48&pgidtrail=50&pid=626",
       "previous": null,
       "previous_label": null,
       "details": {
-        "entered_by_hand": true,
-        "lakh_units": 5.19
+        "units": 435895,
+        "units_year_ago": 412405,
+        "growth_pct": 5.7
       },
-      "fetched_at": "2026-11-22T16:34:00+00:00"
+      "fetched_at": "2026-12-22T08:37:16+00:00"
     },
     "cpi": {
       "indicator": "cpi",
@@ -270,48 +271,48 @@
       "value": 6.0,
       "unit": "%",
       "display": "6.00%",
-      "period_label": "Dec 18, 2026",
-      "period_end": "2026-12-18",
+      "period_label": "Dec 21, 2026",
+      "period_end": "2026-12-21",
       "source_name": "RBI website (Current Rates)",
       "source_url": "https://www.rbi.org.in/home.aspx",
       "previous": null,
       "previous_label": null,
       "details": {},
-      "fetched_at": "2026-12-21T11:32:16+00:00"
+      "fetched_at": "2026-12-22T08:37:14+00:00"
     },
     "yield_spread": {
       "indicator": "yield_spread",
-      "value": 123.0,
+      "value": 126.0,
       "unit": "bps",
-      "display": "+123 bps",
-      "period_label": "Dec 18, 2026",
-      "period_end": "2026-12-18",
+      "display": "+126 bps",
+      "period_label": "Dec 21, 2026",
+      "period_end": "2026-12-21",
       "source_name": "RBI website (Government Securities Market)",
       "source_url": "https://www.rbi.org.in/home.aspx",
       "previous": null,
       "previous_label": null,
       "details": {
         "ten_year_bond": "6.94% GS 2036",
-        "ten_year_yield": 7.2289,
+        "ten_year_yield": 7.2566,
         "repo_rate": 6.0
       },
-      "fetched_at": "2026-12-21T11:32:16+00:00"
+      "fetched_at": "2026-12-22T08:37:14+00:00"
     },
     "nifty": {
       "indicator": "nifty",
-      "value": 25728.55,
+      "value": 25562.55,
       "unit": "points",
-      "display": "25,728.55",
-      "period_label": "Dec 18, 2026",
-      "period_end": "2026-12-18",
+      "display": "25,562.55",
+      "period_label": "Dec 21, 2026",
+      "period_end": "2026-12-21",
       "source_name": "RBI website (Capital Market; index by NSE)",
       "source_url": "https://www.rbi.org.in/home.aspx",
       "previous": null,
       "previous_label": null,
       "details": {
-        "sensex": 83654.4
+        "sensex": 83277.82
       },
-      "fetched_at": "2026-12-21T11:32:16+00:00"
+      "fetched_at": "2026-12-22T08:37:14+00:00"
     },
     "bank_credit": {
       "indicator": "bank_credit",
@@ -333,22 +334,22 @@
     },
     "gst": {
       "indicator": "gst",
-      "value": 22.9,
+      "value": 27.2,
       "unit": "%",
-      "display": "Rs. 2.31 Lakh Cr",
-      "period_label": "Oct 2026",
-      "period_end": "2026-10-31",
+      "display": "Rs. 2.17 Lakh Cr",
+      "period_label": "Nov 2026",
+      "period_end": "2026-11-30",
       "source_name": "GSTN monthly revenue report",
-      "source_url": "https://tutorial.gst.gov.in/downloads/news/gst_revenue_report_final_for_publishing_oct_2026.pdf",
+      "source_url": "https://tutorial.gst.gov.in/downloads/news/final_monthly_gst_data_for_nov_2026_for_publishing.pdf",
       "previous": null,
       "previous_label": null,
       "details": {
-        "gross_crore": 231290.0,
-        "gross_crore_year_ago": 188125.0,
-        "growth_pct": 22.9,
-        "lakh_crore": 2.31
+        "gross_crore": 216548.0,
+        "gross_crore_year_ago": 170276.0,
+        "growth_pct": 27.2,
+        "lakh_crore": 2.17
       },
-      "fetched_at": "2026-11-22T16:34:10+00:00"
+      "fetched_at": "2026-12-22T08:37:17+00:00"
     }
   },
   "status": {
@@ -376,7 +377,7 @@
     "vehicles": {
       "last_checked": "2026-12-22",
       "seeded_from": "old dashboard value",
-      "last_error": "SIAM: site is reachable again, but the page parser is not built yet. Save the press-release page as a test fixture and build parse_vehicles()."
+      "last_updated": "2026-12-22"
     },
     "cpi": {
       "last_checked": "2026-12-22",
@@ -404,15 +405,15 @@
     },
     "repo_rate": {
       "last_checked": "2026-12-22",
-      "last_updated": "2026-12-21"
+      "last_updated": "2026-12-22"
     },
     "yield_spread": {
       "last_checked": "2026-12-22",
-      "last_updated": "2026-12-21"
+      "last_updated": "2026-12-22"
     },
     "nifty": {
       "last_checked": "2026-12-22",
-      "last_updated": "2026-12-21"
+      "last_updated": "2026-12-22"
     },
     "bank_credit": {
       "last_checked": "2026-12-21",
@@ -420,7 +421,7 @@
     },
     "gst": {
       "last_checked": "2026-12-22",
-      "last_updated": "2026-11-22T22:04:00+05:30"
+      "last_updated": "2026-12-22"
     }
   },
   "texts": {
@@ -428,112 +429,112 @@
       "summary": "CPI Retail Inflation: 6.17% YoY in Nov 2026, up from 6.09% in Oct 2026.",
       "goodOrBadVerdict": "Warning sign right now: RBI target 4%, tolerance band 2% to 6%.",
       "everydayIndianExample": "When retail inflation is high, the same monthly basket of groceries, rent, school fees and medicines costs noticeably more than it did a year ago, so household savings shrink unless salaries rise as fast.",
-      "fingerprint": "6.17|2026-11-30|6.09|warn|2",
+      "fingerprint": "6.17|2026-11-30|6.09|warn|3",
       "writer": "template"
     },
     "wpi": {
       "summary": "WPI Wholesale Inflation: 11.92% YoY in Nov 2026, down from 12.29% in Oct 2026.",
       "goodOrBadVerdict": "Warning sign right now: wholesale inflation above 8% feeds into retail prices.",
       "everydayIndianExample": "Wholesale prices are what shops and factories pay. When diesel, steel or cooking oil gets dearer at the wholesale level, shop prices for those items usually rise a few weeks later.",
-      "fingerprint": "11.92|2026-11-30|12.29|warn|2",
+      "fingerprint": "11.92|2026-11-30|12.29|warn|3",
       "writer": "template"
     },
     "unemployment": {
       "summary": "Unemployment Rate (PLFS): 4.7% in Nov 2026, down from 4.9% in Oct 2026.",
       "goodOrBadVerdict": "Good right now: low and not rising.",
       "everydayIndianExample": "A falling unemployment rate means more people looking for work find it, so fresh graduates get offers sooner and workers have more power to ask for a raise.",
-      "fingerprint": "4.7|2026-11-30|4.9|good|2",
+      "fingerprint": "4.7|2026-11-30|4.9|good|3",
       "writer": "template"
     },
     "bank_credit": {
       "summary": "Bank Credit Growth: 20.27% YoY on Nov 30, 2026.",
       "goodOrBadVerdict": "Warning sign right now: healthy credit growth band 12% to 16%.",
       "everydayIndianExample": "Fast credit growth means banks are lending freely for homes, cars and businesses. It helps growth, but very fast lending can push up prices and risky loans.",
-      "fingerprint": "20.27|2026-11-30|None|warn|2",
+      "fingerprint": "20.27|2026-11-30|None|warn|3",
       "writer": "template"
     },
     "repo_rate": {
-      "summary": "RBI Repo Rate (Policy Rate): 6.00% on Dec 18, 2026.",
+      "summary": "RBI Repo Rate (Policy Rate): 6.00% on Dec 21, 2026.",
       "goodOrBadVerdict": "Watch closely right now: real policy rate -0.17 points (repo minus CPI) outside the 0.5 to 2.5 band.",
       "everydayIndianExample": "The repo rate sets the base for loan rates. When RBI raises it, EMIs on new and floating-rate home and car loans usually go up within a few months; when it cuts, they go down.",
-      "fingerprint": "6.0|2026-12-18|None|watch|2",
+      "fingerprint": "6.0|2026-12-21|None|watch|3",
       "writer": "template"
     },
     "core_industries": {
       "summary": "Index of Core Industries (ICI): +4.5% YoY in Nov 2026, down from 11.6% in Oct 2026.",
       "goodOrBadVerdict": "Good right now: growth of 4% or more is healthy; below zero is a contraction.",
       "everydayIndianExample": "Coal, electricity, steel, cement and fuel feed almost every other industry. When their output grows, it usually means construction sites, factories and power plants are busy.",
-      "fingerprint": "4.5|2026-11-30|11.6|good|2",
+      "fingerprint": "4.5|2026-11-30|11.6|good|3",
       "writer": "template"
     },
     "iip": {
       "summary": "Index of Industrial Production (IIP): +13.2% YoY in Oct 2026, up from 6.3% in Sep 2026.",
       "goodOrBadVerdict": "Good right now: growth of 4% or more is healthy; below zero is a contraction.",
       "everydayIndianExample": "Factory output covers everything from cars to medicines. Rising output means more shifts, more overtime and steadier jobs for factory workers.",
-      "fingerprint": "13.2|2026-10-31|6.3|good|2",
+      "fingerprint": "13.2|2026-10-31|6.3|good|3",
       "writer": "template"
     },
     "rail_freight": {
       "summary": "Railway Freight Loading: +3.63% YoY in Nov 2026.",
       "goodOrBadVerdict": "Good right now: freight growth of 3% or more signals active trade.",
       "everydayIndianExample": "When a steel plant in Odisha gets more orders, it books more rakes of iron ore and coal. That extra loading shows up in the railway freight number weeks before it shows up in factory output data.",
-      "fingerprint": "3.63|2026-11-30|None|good|2",
+      "fingerprint": "3.63|2026-11-30|None|good|3",
       "writer": "template"
     },
     "gst": {
-      "summary": "GST Collections: Rs. 2.31 Lakh Cr in Oct 2026, +22.9% from a year earlier.",
+      "summary": "GST Collections: Rs. 2.17 Lakh Cr in Nov 2026, +27.2% from a year earlier.",
       "goodOrBadVerdict": "Good right now: gross GST growth of 8% or more signals strong spending.",
       "everydayIndianExample": "GST is paid on most things people buy. Higher collections mean more buying and selling across the country, and more money for the government to spend on roads and schemes.",
-      "fingerprint": "22.9|2026-10-31|None|good|2",
+      "fingerprint": "27.2|2026-11-30|None|good|3",
       "writer": "template"
     },
     "vehicles": {
-      "summary": "Passenger Vehicle Sales: 5.19 Lakh Units in Oct 2026, +12.4% from a year earlier.",
+      "summary": "Passenger Vehicle Sales: 4.36 Lakh Units in Nov 2026, +5.7% from a year earlier.",
       "goodOrBadVerdict": "Good right now: sales growth of 5% or more signals strong demand.",
       "everydayIndianExample": "Car and SUV sales show how confident families feel about big purchases. Strong sales usually mean steady incomes and easy loan approvals.",
-      "fingerprint": "12.4|2026-10-31|None|good|2",
+      "fingerprint": "5.7|2026-11-30|None|good|3",
       "writer": "template"
     },
     "gdp": {
       "summary": "Real GDP Growth (Reference): 7.9% YoY in Q2 FY27, up from 7.8% in Q1 FY27.",
       "goodOrBadVerdict": "Good right now: real growth of 6.5% or more is India's recent trend pace.",
       "everydayIndianExample": "GDP growth is the total of all incomes earned in the country. Faster growth usually means more jobs, more business for shops and higher tax collections.",
-      "fingerprint": "7.9|2026-09-30|7.8|good|2",
+      "fingerprint": "7.9|2026-09-30|7.8|good|3",
       "writer": "template"
     },
     "nifty": {
-      "summary": "Nifty 50 (Stock Market): 25,728.55 on Dec 18, 2026.",
-      "goodOrBadVerdict": "Watch closely right now: not enough history yet to judge the trend; shown as watch closely until it can be judged (kept from the last run: not enough history yet to judge the trend).",
+      "summary": "Nifty 50 (Stock Market): 25,562.55 on Dec 21, 2026.",
+      "goodOrBadVerdict": "Insufficient data right now: about 3 months of daily values are needed before the trend can be judged.",
       "everydayIndianExample": "If you put a fixed amount into an index fund every month through a SIP, your fund tracks this index. A rising Nifty lifts the value of those savings; a falling Nifty lowers it.",
-      "fingerprint": "25728.55|2026-12-18|None|watch|2",
+      "fingerprint": "25562.55|2026-12-21|None|nodata|3",
       "writer": "template"
     },
     "yield_spread": {
-      "summary": "Bond Yield Spread (10Y vs Repo): +123 bps on Dec 18, 2026.",
+      "summary": "Bond Yield Spread (10Y vs Repo): +126 bps on Dec 21, 2026.",
       "goodOrBadVerdict": "Good right now: a 10-year yield well above the repo rate signals normal growth expectations; below zero (inversion) is a warning.",
       "everydayIndianExample": "When long-term government bonds pay clearly more than the repo rate, lenders expect normal growth ahead. If the gap closes or turns negative, markets expect a slowdown.",
-      "fingerprint": "123.0|2026-12-18|None|good|2",
+      "fingerprint": "126.0|2026-12-21|None|good|3",
       "writer": "template"
     },
     "consumer_confidence": {
-      "summary": "Consumer Confidence (RBI): 114.8 in Nov 2026, up from 112.8 in Sep 2026.",
+      "summary": "Consumer Confidence (RBI): 113.1 in Nov 2026, down from 113.5 in Sep 2026.",
       "goodOrBadVerdict": "Good right now: index above 100 means more optimists than pessimists; 110 or more is clearly positive.",
       "everydayIndianExample": "A family in Pune that expects a salary rise next year is more likely to book a new two-wheeler or start home renovation now. Many such decisions together move this index.",
-      "fingerprint": "114.8|2026-11-30|112.8|good|2",
+      "fingerprint": "113.1|2026-11-30|113.5|good|3",
       "writer": "template"
     },
     "industrial_outlook": {
       "summary": "Business Expectations (RBI): 126.3 in Q3 FY27 (expected), up from 111.1 in Q2 FY27.",
       "goodOrBadVerdict": "Good right now: index above 100 means more optimists than pessimists; 110 or more is clearly positive.",
       "everydayIndianExample": "When a textile mill in Tiruppur expects more export orders next quarter, it hires workers and buys yarn now. RBI's survey asks companies like this about their plans.",
-      "fingerprint": "126.3|2026-12-31|111.1|good|2",
+      "fingerprint": "126.3|2026-12-31|111.1|good|3",
       "writer": "template"
     },
     "oecd_cli": {
       "summary": "OECD Leading Index (CLI): 102.11 in Nov 2026, up from 101.92 in Oct 2026.",
       "goodOrBadVerdict": "Good right now: above 100 and rising.",
       "everydayIndianExample": "The OECD's leading index combines several early signals into one number. Above 100 means activity is above its long-term trend; the direction shows where it is heading.",
-      "fingerprint": "102.11|2026-11-30|101.92|good|2",
+      "fingerprint": "102.11|2026-11-30|101.92|good|3",
       "writer": "template"
     }
   },
@@ -583,8 +584,8 @@
       "reason": "real growth of 6.5% or more is India's recent trend pace"
     },
     "nifty": {
-      "signal": "watch",
-      "reason": "not enough history yet to judge the trend; shown as watch closely until it can be judged (kept from the last run: not enough history yet to judge the trend)"
+      "signal": "nodata",
+      "reason": "about 3 months of daily values are needed before the trend can be judged"
     },
     "yield_spread": {
       "signal": "good",
@@ -606,7 +607,21 @@
   "phase": {
     "key": "expansion",
     "headline": "Late-stage expansion",
-    "reason": "OECD leading index 102.11 is above 100 and rising; prices or credit show overheating signs"
+    "reason": "OECD leading index 102.11 is above 100 and rising; overheating signs: retail inflation is 6.17% and wholesale inflation is 11.92%, bank credit is growing 20.27%"
   },
-  "last_run": "2026-12-22"
+  "last_run": "2026-12-22",
+  "risks": [
+    {
+      "key": "inflation_up",
+      "label": "Inflationary pressure",
+      "level": "high",
+      "reason": "retail inflation is 6.17% and wholesale inflation is 11.92%"
+    },
+    {
+      "key": "credit_hot",
+      "label": "Credit overheating",
+      "level": "high",
+      "reason": "bank credit is growing 20.27%"
+    }
+  ]
 }

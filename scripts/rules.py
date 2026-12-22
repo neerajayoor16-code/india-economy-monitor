@@ -11,10 +11,15 @@ validate_reading(): a new number is accepted only if
 signal_for(): turns a number into Good / Watch closely / Warning sign with fixed thresholds.
   Sources of the thresholds: the existing gauges (RBI 2-6% inflation band, credit 12-16% healthy,
   OECD CLI 100 line) and, for the rest, the site owner's stated judgment (see methodology page).
-  If a rule cannot be applied (for example, not enough history), it returns None and the
-  previous signal is kept.
+  If a rule cannot be applied (for example, not enough history), the status is "Insufficient data".
+  It is never shown as Good, Watch closely or Warning sign.
 
-phase_for(): the OECD four-phase rule on the CLI.
+risks_for(): the DIRECTION of each risk (too hot or too cold), because a Watch closely signal alone
+  does not say which side of the healthy band the number is on.
+
+phase_for(): the OECD four-phase rule on the CLI. "Late-stage" is added only for overheating risks.
+evidence_for(): which indicators support the phase and which disagree with it.
+improvement(): did a number move in a better or a worse direction?
 """
 from __future__ import annotations
 
@@ -78,8 +83,8 @@ def validate_reading(new: dict, old: dict | None) -> Verdict:
 
 
 # --------------------------------------------------------------------------- signals
-GOOD, WATCH, WARN = "good", "watch", "warn"
-LABEL = {GOOD: "Good", WATCH: "Watch closely", WARN: "Warning sign"}
+GOOD, WATCH, WARN, NODATA = "good", "watch", "warn", "nodata"
+LABEL = {GOOD: "Good", WATCH: "Watch closely", WARN: "Warning sign", NODATA: "Insufficient data"}
 
 
 def _bands(v: float, good: tuple, watch: list[tuple]) -> str:
@@ -112,7 +117,7 @@ def signal_for(key: str, r: dict, latest: dict[str, dict], history: list[tuple[s
     if key == "repo_rate":
         cpi = latest.get("cpi", {}).get("value")
         if cpi is None:
-            return None, "needs CPI to judge the real policy rate"
+            return NODATA, "needs CPI to judge the real policy rate"
         real = round(v - cpi, 2)
         if 0.5 <= real <= 2.5:
             return GOOD, f"real policy rate {real:+.2f} points (repo minus CPI) in the 0.5 to 2.5 band"
@@ -131,11 +136,11 @@ def signal_for(key: str, r: dict, latest: dict[str, dict], history: list[tuple[s
         return _bands(v, (6.5, INF), [(5, 6.5)]), "real growth of 6.5% or more is India's recent trend pace"
     if key == "nifty":
         if not history:
-            return None, "not enough history yet to judge the trend"
+            return NODATA, "about 3 months of daily values are needed before the trend can be judged"
         cutoff = (dt.date.fromisoformat(r["period_end"]) - dt.timedelta(days=90)).isoformat()
         past = [val for d, val in history if d <= cutoff]
         if not past:
-            return None, "not enough history yet to judge the trend"
+            return NODATA, "about 3 months of daily values are needed before the trend can be judged"
         change = v / past[-1] - 1
         if change >= -0.05:
             return GOOD, f"{change:+.1%} over about 3 months"
@@ -166,7 +171,7 @@ RULES_DOC = {
     "gst": "Judged on gross GST growth. Good at 8% or more. Watch closely 0% to 8%. Warning sign below 0%.",
     "vehicles": "Judged on sales growth. Good at 5% or more. Watch closely 0% to 5%. Warning sign below 0%.",
     "gdp": "Good at 6.5% real growth or more. Watch closely 5% to 6.5%. Warning sign below 5%.",
-    "nifty": "Judged on the change over about 3 months. Good when down less than 5% (or up). Watch closely when down 5% to 10%. Warning sign when down more than 10%. Needs 3 months of history; until then it shows Watch closely.",
+    "nifty": "Judged on the change over about 3 months. Good when down less than 5% (or up). Watch closely when down 5% to 10%. Warning sign when down more than 10%. Needs 3 months of history; until then it shows Insufficient data.",
     "yield_spread": "10-year government bond yield minus the repo rate. Good at 100 basis points or more. Watch closely 0 to 100. Warning sign below 0 (an inverted curve).",
     "consumer_confidence": "Good at 110 or more. Watch closely 100 to 110. Warning sign below 100 (more pessimists than optimists).",
     "industrial_outlook": "Good at 110 or more. Watch closely 100 to 110. Warning sign below 100.",
@@ -174,13 +179,58 @@ RULES_DOC = {
 }
 PHASE_DOC = ("The phase follows the OECD's rule on its composite leading indicator (CLI) for India: above 100 and rising means "
              "expansion; above 100 and falling means slowdown; below 100 and falling means contraction; below 100 and rising "
-             "means recovery. During an expansion, if retail inflation, wholesale inflation or bank credit shows Watch closely or "
-             "a Warning sign, the site calls it a late-stage expansion.")
+             "means recovery. An expansion is called late-stage only when there is an overheating risk: inflationary pressure or "
+             "credit overheating. Weak prices or slow credit never count as overheating.")
+RISK_DOC = [
+    ("Inflationary pressure", "Moderate when retail inflation is above 4.5% or wholesale inflation is above 8%. High when retail inflation is above 6%."),
+    ("Weak price growth", "Moderate when retail inflation is below 2%. High when it is below 0%."),
+    ("Credit overheating", "Moderate when bank credit grows by more than 16%. High above 20%."),
+    ("Credit slowdown", "Moderate when bank credit grows by less than 12%. High below 8%."),
+    ("Weak demand", "Counts activity signals that are not Good (GDP, factory output, core industries, railway freight, GST, vehicles). Moderate at 2, high at 4 or when 2 are Warning signs."),
+    ("Employment deterioration", "Moderate when the unemployment signal is Watch closely, high when it is a Warning sign."),
+]
+
+
+# --------------------------------------------------------------------------- risks (with a direction)
+ACTIVITY = ["gdp", "iip", "core_industries", "rail_freight", "gst", "vehicles"]
+OVERHEATING = {"inflation_up", "credit_hot"}
+
+
+def risks_for(readings: dict[str, dict], signals: dict[str, str]) -> list[dict]:
+    """Active risks as [{key, label, level: moderate|high, reason}]. An empty list means none is active."""
+    out = []
+
+    def add(key, label, level, reason):
+        out.append({"key": key, "label": label, "level": level, "reason": reason})
+    cpi, wpi, credit = (readings.get(k, {}).get("value") for k in ("cpi", "wpi", "bank_credit"))
+    hot = []
+    if cpi is not None and cpi > 4.5:
+        hot.append(f"retail inflation is {cpi:g}%")
+    if wpi is not None and wpi > 8:
+        hot.append(f"wholesale inflation is {wpi:g}%")
+    if hot:
+        add("inflation_up", "Inflationary pressure", "high" if cpi is not None and cpi > 6 else "moderate", " and ".join(hot))
+    if cpi is not None and cpi < 2:
+        add("inflation_down", "Weak price growth", "high" if cpi < 0 else "moderate", f"retail inflation is only {cpi:g}%")
+    if credit is not None and credit > 16:
+        add("credit_hot", "Credit overheating", "high" if credit > 20 else "moderate", f"bank credit is growing {credit:g}%")
+    if credit is not None and credit < 12:
+        add("credit_slow", "Credit slowdown", "high" if credit < 8 else "moderate", f"bank credit is growing only {credit:g}%")
+    weak = [k for k in ACTIVITY if signals.get(k) in (WATCH, WARN)]
+    warn = [k for k in weak if signals[k] == WARN]
+    if len(weak) >= 2:
+        add("demand_weak", "Weak demand", "high" if len(weak) >= 4 or len(warn) >= 2 else "moderate",
+            f"{len(weak)} of {len(ACTIVITY)} activity indicators are not in good shape")
+    if signals.get("unemployment") in (WATCH, WARN):
+        add("jobs", "Employment deterioration", "high" if signals["unemployment"] == WARN else "moderate",
+            f"unemployment is {readings['unemployment']['value']:g}%")
+    return out
 
 
 # --------------------------------------------------------------------------- phase
-def phase_for(cli: dict | None, signals: dict[str, str]) -> tuple[str, str, str]:
-    """Return (phase key, headline, reason). OECD rule on the CLI level (vs 100) and direction."""
+def phase_for(cli: dict | None, risks: list[dict]) -> tuple[str, str, str]:
+    """Return (phase key, headline, reason). OECD rule on the CLI level (vs 100) and direction.
+    Only overheating risks (not weak prices or slow credit) make an expansion "late-stage"."""
     if not cli:
         raise ValueError("phase needs the OECD CLI reading")
     v, rising = cli["value"], bool(cli.get("details", {}).get("rising"))
@@ -194,7 +244,50 @@ def phase_for(cli: dict | None, signals: dict[str, str]) -> tuple[str, str, str]
         key = "contraction"
     reason = f"OECD leading index {v:.2f} is {'above' if v >= 100 else 'below'} 100 and {'rising' if rising else 'falling'}"
     headline = {"expansion": "Expansion", "slowdown": "Slowdown", "recovery": "Recovery", "contraction": "Contraction"}[key]
-    if key == "expansion" and any(signals.get(k) in (WATCH, WARN) for k in ("cpi", "wpi", "bank_credit")):
+    heat = [r for r in risks if r["key"] in OVERHEATING]
+    if key == "expansion" and heat:
         headline = "Late-stage expansion"
-        reason += "; prices or credit show overheating signs"
+        reason += "; overheating signs: " + ", ".join(r["reason"] for r in heat)
     return key, headline, reason
+
+
+EVIDENCE_KEYS = ACTIVITY + ["unemployment", "consumer_confidence", "industrial_outlook", "yield_spread", "nifty"]
+
+
+def evidence_for(phase_key: str, signals: dict[str, str]) -> dict[str, list[str]]:
+    """Which other indicators agree with the phase? The CLI itself is left out, because it sets the phase.
+    Good readings support an improving economy; the rest support a weakening one. No data counts for neither side."""
+    improving = phase_key in ("expansion", "recovery")
+    out = {"supports": [], "conflicts": [], "unknown": []}
+    for k in EVIDENCE_KEYS:
+        sig = signals.get(k, NODATA)
+        if sig == NODATA:
+            out["unknown"].append(k)
+        else:
+            out["supports" if (sig == GOOD) == improving else "conflicts"].append(k)
+    return out
+
+
+# --------------------------------------------------------------------------- better or worse?
+TARGET = {"cpi": 4.0, "wpi": 2.0, "bank_credit": 14.0}   # closer to the middle of the healthy band is better
+LOWER_IS_BETTER = {"unemployment"}
+NO_DIRECTION = {"repo_rate", "yield_spread"}             # a change is news, but not good or bad by itself
+
+
+SMALL_MOVE = {  # moves smaller than this are "little changed": they are inside normal month-to-month noise
+    "cpi": 0.1, "wpi": 0.2, "unemployment": 0.1, "gdp": 0.2, "oecd_cli": 0.05,
+    "consumer_confidence": 1.0, "industrial_outlook": 1.0, "nifty": 250.0,
+}
+SMALL_MOVE_DEFAULT = 0.5  # growth rates in %
+
+
+def improvement(key: str, old: float, new: float) -> str:
+    """'better', 'worse', 'same' (little changed) or 'neutral'."""
+    if new == old or (key not in NO_DIRECTION and abs(new - old) < SMALL_MOVE.get(key, SMALL_MOVE_DEFAULT) - 1e-9):
+        return "same"
+    if key in NO_DIRECTION:
+        return "neutral"
+    if key in TARGET:
+        a, b = abs(old - TARGET[key]), abs(new - TARGET[key])
+        return "same" if abs(a - b) < 1e-9 else ("better" if b < a else "worse")
+    return "better" if (new > old) != (key in LOWER_IS_BETTER) else "worse"

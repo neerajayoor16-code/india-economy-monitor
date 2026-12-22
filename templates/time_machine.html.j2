@@ -1,0 +1,102 @@
+{% extends "base.html.j2" %}
+{% block content %}
+    <h1>Economic time machine</h1>
+    <p>Pick a month and see what India's economy looked like. Compare it with today or with any other month.</p>
+    <div class="controls">
+      <div style="flex:1 1 100%;">
+        <span class="field-label" id="evLabel">Jump to an event</span>
+        <div class="chips" role="group" aria-labelledby="evLabel" id="events" style="margin-top:4px;"></div>
+      </div>
+      <label style="flex:1 1 160px;">Month <select id="mA"></select></label>
+      <label style="flex:1 1 160px;">Compare with <select id="mB"></select></label>
+    </div>
+    <div class="card" id="story" hidden><h3 id="storyTitle"></h3><p id="storyText"></p></div>
+    <div class="two">
+      <div class="card"><p class="muted" id="phaseALabel"></p><h3 id="phaseA"></h3><p id="phaseAWhy"></p></div>
+      <div class="card"><p class="muted" id="phaseBLabel"></p><h3 id="phaseB"></h3><p id="phaseBWhy"></p></div>
+    </div>
+    <h2>The numbers, side by side</h2>
+    <div class="table-wrap"><table id="table"></table></div>
+    <p class="muted" id="none" style="margin-top:12px;"></p>
+    <h2>Where the month sits in the long run</h2>
+    <div id="charts"></div>
+    <h2>Original or revised?</h2>
+    <p>Official numbers change after they are first published. This site saves both versions since November 2026: when a number was revised, the table shows the first one too. Older numbers are today's revised versions, because no free official source gives the first versions in one place.</p>
+    <p>The phase is worked out with today's rule and today's OECD numbers. It is a look back, not what people knew at the time. Retail inflation before 2014 comes from OECD and uses a different price basket.</p>
+    <noscript><p class="note">This page needs JavaScript. The same numbers are on the <a href="{{ root }}data/">data page</a> as files.</p></noscript>
+{% endblock %}
+{% block scripts %}
+  <script src="{{ root }}assets/charts.js?v={{ assets_version }}"></script>
+  <script>
+    const SERIES = {{ series_json }}, SOURCES = {{ sources_json }}, EVENTS = {{ events_json }}, SCORE = {{ score_json }};
+    const byKey = Object.fromEntries(SERIES.map((s) => [s.key, s]));
+    const months = byKey.cpi.points.map((p) => p[0].slice(0, 7)), latest = months[months.length - 1];
+    const A = document.getElementById("mA"), B = document.getElementById("mB"), txt = (id, t) => { document.getElementById(id).textContent = t; };
+    const name = (m) => (m === "latest" ? "Latest numbers" : IEM.periodLabel(m + "-01", "monthly"));
+    [A, B].forEach((sel) => [...months].reverse().forEach((m) => sel.add(new Option(name(m), m))));
+    const hash = new URLSearchParams(location.hash.slice(1));
+    A.value = months.includes(hash.get("a")) ? hash.get("a") : EVENTS[EVENTS.length - 1].month;
+    B.add(new Option("Latest numbers", "latest"), 0);
+    B.value = months.includes(hash.get("b")) ? hash.get("b") : "latest";
+    const evBox = document.getElementById("events");
+    EVENTS.forEach((e) => {
+      const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = e.name; b.dataset.month = e.month;
+      b.addEventListener("click", () => { A.value = e.month; render(); }); evBox.appendChild(b);
+    });
+    // The value that covers a month. Quarterly numbers cover three months. Nothing within reach means "No data", never a guess.
+    function at(s, m) {
+      if (m === "latest") return s.points[s.points.length - 1];
+      const span = s.freq === "quarterly" ? 2 : 0;
+      for (const p of s.points) {
+        const d = (Number(p[0].slice(0, 4)) - Number(m.slice(0, 4))) * 12 + Number(p[0].slice(5, 7)) - Number(m.slice(5, 7));
+        if (d >= 0 && d <= span) return p;
+      }
+      return null;
+    }
+    const sourceOf = (s, end) => { let t = s.sources[0][1]; s.sources.forEach(([from, tag]) => { if (end >= from) t = tag; }); return SOURCES[t] || t; };
+    function phase(m) {
+      const pts = byKey.oecd_cli.points, i = m === "latest" ? pts.length - 1 : pts.findIndex((p) => p[0].startsWith(m));
+      if (i < 1) return null;
+      const v = pts[i][1], up = v > pts[i - 1][1];
+      return { name: v >= 100 ? (up ? "Expansion" : "Slowdown") : (up ? "Recovery" : "Contraction"),
+        why: `The OECD leading index was ${v.toFixed(2)}, ${v >= 100 ? "above" : "below"} its long-term trend of 100, and ${up ? "rising" : "falling"}.` };
+    }
+    function render() {
+      const a = A.value, b = B.value, ev = EVENTS.find((e) => e.month === a);
+      history.replaceState(null, "", `#a=${a}&b=${b}`);
+      evBox.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.month === a)));
+      document.getElementById("story").hidden = !ev;
+      if (ev) { txt("storyTitle", ev.title); txt("storyText", ev.text); }
+      [["A", a], ["B", b]].forEach(([id, m]) => {
+        const p = phase(m), sc = SCORE.find((x) => x[0] === m);
+        txt(`phase${id}Label`, name(m));
+        txt(`phase${id}`, p ? p.name : "Phase not known");
+        txt(`phase${id}Why`, (p ? p.why : "The leading index has no value for this month.") + (sc ? ` Partial health score: ${Math.round(sc[1])} of 100.` : ""));
+      });
+      const t = document.getElementById("table"); t.textContent = "";
+      const h = t.createTHead().insertRow();
+      ["Indicator", name(a), name(b), "Difference"].forEach((x, i) => { const th = document.createElement("th"); th.scope = "col"; th.textContent = x; if (i) th.className = "num"; h.appendChild(th); });
+      const body = t.createTBody(), none = [];
+      SERIES.forEach((s) => {
+        const pa = at(s, a), pb = at(s, b);
+        if (!pa) { none.push(s.name); return; }
+        const tr = body.insertRow(), th = document.createElement("th"); th.scope = "row"; th.textContent = s.name;
+        const sub = document.createElement("small"); const sa = sourceOf(s, pa[0]), sb = pb ? sourceOf(s, pb[0]) : sa; sub.textContent = sa === sb ? sa : `${sa}; then ${sb}`; sub.className = "muted"; sub.style.fontWeight = 400; sub.style.display = "block"; th.appendChild(sub); tr.appendChild(th);
+        [pa, pb].forEach((p) => {
+          const c = tr.insertCell(); c.className = "num"; c.textContent = p ? IEM.fmt(p[1], s.digits, s.unit) : "No data";
+          const n = document.createElement("small");
+          if (p && s.revised[p[0]] !== undefined) n.textContent = `first published ${IEM.fmt(s.revised[p[0]], s.digits, s.unit)}`;
+          else if (p && (s.freq === "quarterly" || (b === "latest" && p === pb))) n.textContent = IEM.periodLabel(p[0], s.freq);
+          if (n.textContent) c.appendChild(n);
+        });
+        const d = tr.insertCell(); d.className = "num";
+        d.textContent = pa && pb ? (pb[1] - pa[1] > 0 ? "+" : "") + (pb[1] - pa[1]).toFixed(s.digits) + (s.unit === "%" ? " points" : "") : "";
+      });
+      txt("none", none.length ? `No official monthly number in this site's files for ${name(a)}: ${none.join(", ")}.` : "");
+      const charts = document.getElementById("charts"); charts.textContent = ""; IEM.resetGroup("tm");
+      ["gdp", "cpi", "iip", "oecd_cli"].forEach((k) => IEM.panel(charts, byKey[k], { group: "tm", from: months[0] + "-01", to: latest + "-30", height: 170,
+        marks: (a === b || b === "latest" ? [a] : [a, b]).map((m) => ({ date: m + "-15", label: name(m) })) }));
+    }
+    A.addEventListener("change", render); B.addEventListener("change", render); render();
+  </script>
+{% endblock %}

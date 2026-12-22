@@ -1,0 +1,270 @@
+{
+  "breakdown": {
+    "divisions": {
+      "Food and beverages": 8.64,
+      "Paan, tobacco and intoxicants": 5.15,
+      "Clothing and footwear": 5.7,
+      "Housing, water, electricity, gas and other fuels": 3.22,
+      "Furnishings, household equipment and routine household maintenance": 4.6,
+      "Health": 2.47,
+      "Transport": 5.98,
+      "Information and communication": 3.42,
+      "Recreation, sport and culture": 2.98,
+      "Education services": 3.86,
+      "Restaurants and accommodation services": 10.73,
+      "Personal care, social protection and miscellaneous goods and services": 6.87
+    },
+    "food": 8.64,
+    "rural": 6.74,
+    "urban": 5.46,
+    "headline": 6.17,
+    "period_end": "2026-11-30",
+    "period": "Nov 2026"
+  },
+  "states": {
+    "values": {
+      "Andaman And Nicobar Islands": 3.73,
+      "Andhra Pradesh": 7.02,
+      "Arunachal Pradesh": 4.35,
+      "Assam": 4.97,
+      "Bihar": 6.14,
+      "Chandigarh": 5.66,
+      "Chhattisgarh": 5.06,
+      "Goa": 5.19,
+      "Gujarat": 5.38,
+      "Haryana": 5.11,
+      "Himachal Pradesh": 4.6,
+      "Jammu And Kashmir": 5.21,
+      "Jharkhand": 6.03,
+      "Karnataka": 7.84,
+      "Kerala": 5.89,
+      "Ladakh": 6.25,
+      "Lakshadweep": 5.41,
+      "Madhya Pradesh": 6.74,
+      "Maharashtra": 6.05,
+      "Manipur": 4.74,
+      "Meghalaya": 3.77,
+      "Mizoram": 2.8,
+      "Nagaland": 4.3,
+      "NCT of Delhi": 3.56,
+      "Odisha": 7.28,
+      "Puducherry": 9.13,
+      "Punjab": 5.89,
+      "Rajasthan": 6.12,
+      "Sikkim": 5.6,
+      "Tamil Nadu": 7.41,
+      "Telangana": 6.68,
+      "The Dadra And Nagar Haveli And Daman And Diu": 6.44,
+      "Tripura": 4.41,
+      "Uttar Pradesh": 6.24,
+      "Uttarakhand": 5.58,
+      "West Bengal": 5.23
+    },
+    "period_end": "2026-11-30",
+    "period": "Nov 2026"
+  },
+  "world_monthly": {
+    "inflation": {
+      "USA": {
+        "value": 3.7,
+        "period": "Nov 2026"
+      },
+      "IND": {
+        "value": 6.1,
+        "period": "Oct 2026"
+      },
+      "IDN": {
+        "value": 3.0,
+        "period": "Nov 2026"
+      },
+      "BRA": {
+        "value": 4.8,
+        "period": "Nov 2026"
+      },
+      "CHN": {
+        "value": 0.6,
+        "period": "Nov 2026"
+      }
+    },
+    "gdp_growth": {
+      "USA": {
+        "value": 2.3,
+        "period": "Jul-Sep 2026"
+      },
+      "CHN": {
+        "value": 4.5,
+        "period": "Jul-Sep 2026"
+      },
+      "IND": {
+        "value": 8.1,
+        "period": "Jul-Sep 2026"
+      },
+      "IDN": {
+        "value": 5.6,
+        "period": "Jul-Sep 2026"
+      },
+      "BRA": {
+        "value": 1.1,
+        "period": "Jul-Sep 2026"
+      }
+    },
+    "checked": "2026-12-22"
+  },
+  "world_bank": {
+    "gdp_growth_year": {
+      "BRA": {
+        "value": 2.3,
+        "period": "2025"
+      },
+      "CHN": {
+        "value": 5.0,
+        "period": "2025"
+      },
+      "IDN": {
+        "value": 5.1,
+        "period": "2025"
+      },
+      "IND": {
+        "value": 7.8,
+        "period": "2025"
+      },
+      "USA": {
+        "value": 2.2,
+        "period": "2025"
+      },
+      "VNM": {
+        "value": 8.0,
+        "period": "2025"
+      }
+    },
+    "inflation_year": {
+      "BRA": {
+        "value": 5.0,
+        "period": "2025"
+      },
+      "CHN": {
+        "value": 0.1,
+        "period": "2025"
+      },
+      "IDN": {
+        "value": 1.9,
+        "period": "2025"
+      },
+      "IND": {
+        "value": 2.4,
+        "period": "2025"
+      },
+      "USA": {
+        "value": 2.9,
+        "period": "2024"
+      },
+      "VNM": {
+        "value": 3.3,
+        "period": "2025"
+      }
+    },
+    "unemployment": {
+      "BRA": {
+        "value": 6.0,
+        "period": "2025"
+      },
+      "CHN": {
+        "value": 4.6,
+        "period": "2025"
+      },
+      "IDN": {
+        "value": 3.2,
+        "period": "2025"
+      },
+      "IND": {
+        "value": 4.2,
+        "period": "2025"
+      },
+      "USA": {
+        "value": 4.2,
+        "period": "2025"
+      },
+      "VNM": {
+        "value": 1.5,
+        "period": "2025"
+      }
+    },
+    "gdp_per_person": {
+      "BRA": {
+        "value": 10713.0,
+        "period": "2025"
+      },
+      "CHN": {
+        "value": 13862.0,
+        "period": "2025"
+      },
+      "IDN": {
+        "value": 5060.0,
+        "period": "2025"
+      },
+      "IND": {
+        "value": 2670.0,
+        "period": "2025"
+      },
+      "USA": {
+        "value": 90027.0,
+        "period": "2025"
+      },
+      "VNM": {
+        "value": 5066.0,
+        "period": "2025"
+      }
+    },
+    "checked": "2026-12-22"
+  },
+  "world_debt": {
+    "debt": {
+      "IND": {
+        "value": 83.5,
+        "period": "Apr-Jun 2026"
+      },
+      "BRA": {
+        "value": 95.8,
+        "period": "Apr-Jun 2026"
+      },
+      "CHN": {
+        "value": 101.7,
+        "period": "Apr-Jun 2026"
+      },
+      "USA": {
+        "value": 115.4,
+        "period": "Apr-Jun 2026"
+      },
+      "IDN": {
+        "value": 41.6,
+        "period": "Apr-Jun 2026"
+      }
+    },
+    "checked": "2026-12-22"
+  },
+  "world_rates": {
+    "policy_rate": {
+      "CHN": {
+        "value": 3.0,
+        "period": "Nov 2026"
+      },
+      "IND": {
+        "value": 5.25,
+        "period": "Sep 2026"
+      },
+      "IDN": {
+        "value": 6.0,
+        "period": "Nov 2026"
+      },
+      "USA": {
+        "value": 3.88,
+        "period": "Nov 2026"
+      },
+      "BRA": {
+        "value": 13.75,
+        "period": "Nov 2026"
+      }
+    },
+    "checked": "2026-12-22"
+  }
+}

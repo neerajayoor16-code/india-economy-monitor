@@ -84,11 +84,12 @@ def test_repo_signal_uses_real_rate():
 
 
 def test_repo_signal_needs_cpi():
-    assert rules.signal_for("repo_rate", {"value": 5.5}, {})[0] is None
+    assert rules.signal_for("repo_rate", {"value": 5.5}, {})[0] == "nodata"
 
 
-def test_nifty_without_history_keeps_old_signal():
-    assert rules.signal_for("nifty", {"value": 25514.3, "period_end": "2026-11-19"}, {}, [])[0] is None
+def test_nifty_without_history_says_insufficient_data():
+    assert rules.signal_for("nifty", {"value": 25514.3, "period_end": "2026-11-19"}, {}, [])[0] == "nodata"
+    assert rules.LABEL["nodata"] == "Insufficient data"
 
 
 def test_nifty_drawdown_is_flagged():
@@ -99,20 +100,55 @@ def test_nifty_drawdown_is_flagged():
 
 # --------------------------------------------------------------------- phase
 def test_phase_today_is_late_stage_expansion():
-    key, headline, _ = rules.phase_for({"value": 101.45, "details": {"rising": True}}, {"cpi": "warn"})
+    key, headline, _ = rules.phase_for({"value": 101.45, "details": {"rising": True}},
+                                       [{"key": "inflation_up", "label": "Inflationary pressure", "level": "high", "reason": "x"}])
     assert (key, headline) == ("expansion", "Late-stage expansion")
+
+
+def _risk_keys(cpi, credit, signals=None):
+    readings = {"cpi": {"value": cpi, "display": f"{cpi}%"}, "bank_credit": {"value": credit, "display": f"{credit}%"}}
+    return {r["key"] for r in rules.risks_for(readings, signals or {})}
+
+
+def test_weak_prices_and_weak_credit_are_not_late_stage():
+    """The old rule called 1.2% inflation with 6% credit growth 'late-stage'. That is weakness, not overheating."""
+    keys = _risk_keys(1.2, 6.0)
+    assert keys == {"inflation_down", "credit_slow"} and not keys & rules.OVERHEATING
+    risks = rules.risks_for({"cpi": {"value": 1.2, "display": "1.2%"}, "bank_credit": {"value": 6.0, "display": "6%"}}, {})
+    assert rules.phase_for({"value": 101.0, "details": {"rising": True}}, risks)[1] == "Expansion"
+
+
+def test_high_prices_and_hot_credit_are_overheating():
+    assert _risk_keys(6.17, 20.27) == {"inflation_up", "credit_hot"} == rules.OVERHEATING
+
+
+def test_evidence_puts_no_data_on_neither_side():
+    ev = rules.evidence_for("expansion", {"gdp": "good", "iip": "warn", "nifty": "nodata"})
+    assert "gdp" in ev["supports"] and "iip" in ev["conflicts"] and "nifty" in ev["unknown"]
+    flipped = rules.evidence_for("contraction", {"gdp": "good", "iip": "warn"})
+    assert "gdp" in flipped["conflicts"] and "iip" in flipped["supports"]
+
+
+@pytest.mark.parametrize("key, old, new, expected", [
+    ("cpi", 6.09, 6.17, "same"),       # inside noise
+    ("cpi", 6.0, 5.0, "better"), ("cpi", 2.0, 1.0, "worse"),   # closer to / further from 4%
+    ("unemployment", 4.9, 4.7, "better"), ("unemployment", 4.7, 5.2, "worse"),
+    ("gst", 22.9, 27.2, "better"), ("repo_rate", 5.5, 6.0, "neutral"), ("repo_rate", 6.0, 6.0, "same"),
+])
+def test_improvement_direction(key, old, new, expected):
+    assert rules.improvement(key, old, new) == expected
 
 
 @pytest.mark.parametrize("value, rising, expected", [
     (101.0, True, "expansion"), (101.0, False, "slowdown"), (99.0, False, "contraction"), (99.0, True, "recovery"),
 ])
 def test_phase_four_quadrants(value, rising, expected):
-    assert rules.phase_for({"value": value, "details": {"rising": rising}}, {})[0] == expected
+    assert rules.phase_for({"value": value, "details": {"rising": rising}}, [])[0] == expected
 
 
 def test_phase_without_cli_fails_loudly():
     with pytest.raises(ValueError):
-        rules.phase_for(None, {})
+        rules.phase_for(None, [])
 
 
 # --------------------------------------------------------------------- number reader (textgen)

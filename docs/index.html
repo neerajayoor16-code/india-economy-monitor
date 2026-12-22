@@ -8,9 +8,36 @@
   <link rel="canonical" href="https://neerajayoor16-code.github.io/india-economy-monitor/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="India's economy today: Late-stage expansion" />
-  <meta property="og:description" content="OECD leading index 102.11 is above 100 and rising; prices or credit show overheating signs. 11 of 16 indicators are in good shape. Warning signs: CPI Retail Inflation, WPI Wholesale Inflation, Bank Credit Growth. Watch closely: RBI Repo Rate (Policy Rate), Nifty 50 (Stock Market)." />
+  <meta property="og:description" content="OECD leading index 102.11 is above 100 and rising; overheating signs: retail inflation is 6.17% and wholesale inflation is 11.92%, bank credit is growing 20.27%. 11 of 16 indicators are in good shape. Warning signs: CPI Retail Inflation, WPI Wholesale Inflation, Bank Credit Growth. Watch closely: RBI Repo Rate (Policy Rate). Not enough data to judge: Nifty 50 (Stock Market)." />
   <meta property="og:url" content="https://neerajayoor16-code.github.io/india-economy-monitor/" />
   <meta name="twitter:card" content="summary" />
+  <link rel="alternate" type="application/rss+xml" title="New official numbers" href="https://neerajayoor16-code.github.io/india-economy-monitor/feed.xml" />
+  <script>
+/* Light or dark. First visit: follow the device. After a click: remember the reader's choice in this browser only. */
+(function () {
+  var root = document.documentElement, KEY = "iem-theme", saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) { /* private window: follow the device */ }
+  var media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  function current() { return saved === "light" || saved === "dark" ? saved : media && media.matches ? "dark" : "light"; }
+  function apply() {
+    root.setAttribute("data-theme", current());
+    var btn = document.querySelector("[data-theme-toggle]");
+    if (btn) btn.textContent = current() === "dark" ? "Light mode" : "Dark mode";
+    document.dispatchEvent(new Event("iem-theme"));
+  }
+  apply();
+  if (media && media.addEventListener) media.addEventListener("change", apply);
+  document.addEventListener("DOMContentLoaded", function () {
+    apply();
+    var btn = document.querySelector("[data-theme-toggle]");
+    if (btn) btn.addEventListener("click", function () {
+      saved = current() === "dark" ? "light" : "dark";
+      try { localStorage.setItem(KEY, saved); } catch (e) { /* works until the page closes */ }
+      apply();
+    });
+  });
+})();
+  </script>
   
   <style>
     /* =========================================================================
@@ -30,8 +57,9 @@
 
       --text-primary: #0f172a;
       --text-secondary: #334155;
-      --text-muted: #64748b;
+      --text-muted: #5b6b82;
       --text-inverse: #f8fafc;
+      --ink-strong: #0f172a;
 
       --border-light: #e2e8f0;
       --border-strong: #cbd5e1;
@@ -68,6 +96,23 @@
 
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    /* Dark mode: its own colours, chosen for the dark surface. The switch sets data-theme on <html>. */
+    :root { color-scheme: light; --here-bg: #0f172a; --here-ink: #ffffff; --nodata-bg: #f1f5f9; --nodata-border: #cbd5e1; --nodata-text: #475569; }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg-page: #0d1420; --bg-card: #141c2b; --bg-subtle: #1b2536; --bg-soft: #18202f;
+      --navy-950: #081121; --navy-900: #2b3a55; --navy-800: #35466a; --navy-700: #4a5d80;
+      --ink-strong: #e8edf4; --text-primary: #e8edf4; --text-secondary: #c3ccd9; --text-muted: #93a0b3;
+      --border-light: #273247; --border-strong: #3a4760;
+      --good-bg: #0d2a22; --good-border: #17513f; --good-text: #4ade9f; --good-solid: #1fa97a;
+      --watch-bg: #2c2110; --watch-border: #5a431a; --watch-text: #f5b95b; --watch-solid: #d9902f;
+      --warn-bg: #33141d; --warn-border: #6b2536; --warn-text: #fb8ba0; --warn-solid: #e8506d;
+      --accent-bg: #1d2140; --accent-border: #3a4080; --accent-text: #b4b8fa; --accent-solid: #7c83f0;
+      --nodata-bg: #1b2536; --nodata-border: #3a4760; --nodata-text: #a9b5c6;
+      --here-bg: #e8edf4; --here-ink: #0f172a;
+      --shadow-sm: none; --shadow-md: none; --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.5);
     }
 
     /* =========================================================================
@@ -275,7 +320,7 @@
 
     .btn-white {
       background: #ffffff;
-      color: var(--navy-900);
+      color: #0f172a;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
     }
 
@@ -373,8 +418,9 @@
     /* =========================================================================
        MAIN CONTENT LAYOUT & SHARED CARD STYLES
        ========================================================================= */
-    main {
-      padding: 20px 0 calc(96px + env(safe-area-inset-bottom));
+    main.container {
+      padding-top: 24px;
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
       gap: 24px;
@@ -414,7 +460,7 @@
       font-size: clamp(1.15rem, 3vw, 1.38rem);
       font-weight: 600;
       letter-spacing: 0;
-      color: var(--navy-900);
+      color: var(--ink-strong);
     }
 
     .section-sub {
@@ -453,6 +499,12 @@
       background: var(--warn-bg);
       color: var(--warn-text);
       border-color: var(--warn-border);
+    }
+
+    .badge-nodata {
+      background: var(--nodata-bg);
+      color: var(--nodata-text);
+      border-color: var(--nodata-border);
     }
 
     .badge-accent {
@@ -553,7 +605,7 @@
       margin: 0;
       font-size: 1rem;
       font-weight: 600;
-      color: var(--navy-900);
+      color: var(--ink-strong);
     }
 
     .phase-facts {
@@ -563,7 +615,7 @@
     }
 
     .phase-fact {
-      background: #ffffff;
+      background: var(--bg-card);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-sm);
       padding: 12px 12px;
@@ -630,7 +682,7 @@
     .gauge-name {
       font-size: 0.9375rem;
       font-weight: 500;
-      color: var(--navy-900);
+      color: var(--ink-strong);
       line-height: 1.25;
     }
 
@@ -683,7 +735,7 @@
       width: 16px;
       height: 16px;
       border-radius: 50%;
-      border: 3px solid #ffffff;
+      border: 3px solid var(--bg-card);
       box-shadow: 0 1px 5px rgba(15, 23, 42, 0.38);
       z-index: 3;
     }
@@ -797,7 +849,7 @@
       padding: 12px 48px 12px 44px;
       border-radius: var(--radius-md);
       border: 1.5px solid var(--border-strong);
-      background: #ffffff;
+      background: var(--bg-card);
       color: var(--text-primary);
       font-family: inherit;
       font-size: 16px;
@@ -913,7 +965,7 @@
       width: 100%;
       text-align: left;
       font-family: inherit;
-      background: #ffffff;
+      background: var(--bg-card);
       border: 1.5px solid var(--border-light);
       border-radius: var(--radius-md);
       padding: 16px;
@@ -944,7 +996,7 @@
     .ind-name {
       font-size: 0.9375rem;
       font-weight: 600;
-      color: var(--navy-900);
+      color: var(--ink-strong);
       line-height: 1.25;
     }
 
@@ -957,7 +1009,7 @@
     .ind-value {
       font-size: 1.25rem;
       font-weight: 600;
-      color: var(--navy-900);
+      color: var(--ink-strong);
       letter-spacing: 0;
     }
 
@@ -1010,7 +1062,7 @@
     }
 
     .signpost-card {
-      background: #ffffff;
+      background: var(--bg-card);
       border: 1px solid var(--border-light);
       border-left: 4px solid var(--watch-solid);
       border-radius: var(--radius-md);
@@ -1034,14 +1086,14 @@
     .signpost-date {
       font-size: 0.8125rem;
       font-weight: 600;
-      color: var(--navy-900);
+      color: var(--ink-strong);
     }
 
     .signpost-title {
       margin: 0;
       font-size: 0.9375rem;
       font-weight: 600;
-      color: var(--navy-900);
+      color: var(--ink-strong);
     }
 
     .signpost-desc {
@@ -1075,7 +1127,7 @@
       margin: 2px 0 0;
       font-size: 0.9375rem;
       font-weight: 600;
-      color: var(--navy-900);
+      color: var(--ink-strong);
     }
 
     .cadence-card p {
@@ -1097,8 +1149,8 @@
       padding: 12px 16px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border-light);
-      background: #ffffff;
-      color: var(--navy-900);
+      background: var(--bg-card);
+      color: var(--ink-strong);
       text-decoration: none;
       display: flex;
       align-items: center;
@@ -1119,7 +1171,7 @@
     .portal-title {
       font-size: 0.875rem;
       font-weight: 500;
-      color: var(--navy-900);
+      color: var(--ink-strong);
     }
 
     .portal-sub {
@@ -1142,7 +1194,7 @@
     }
 
     .prompt-head {
-      background: #ffffff;
+      background: var(--bg-card);
       padding: 16px 16px;
       border-bottom: 1px solid var(--border-light);
       display: flex;
@@ -1162,7 +1214,7 @@
       font-family: var(--font-mono);
       font-size: 0.8125rem;
       line-height: 1.55;
-      color: var(--navy-900);
+      color: var(--ink-strong);
       white-space: pre-wrap;
       word-break: break-word;
       max-height: 280px;
@@ -1178,7 +1230,7 @@
        ========================================================================= */
     .site-footer {
       border-top: 1px solid var(--border-light);
-      background: #ffffff;
+      background: var(--bg-card);
       padding: 20px 0 calc(84px + env(safe-area-inset-bottom));
       font-size: 0.8125rem;
       color: var(--text-muted);
@@ -1200,7 +1252,7 @@
       right: 0;
       bottom: 0;
       z-index: 90;
-      background: rgba(255, 255, 255, 0.96);
+      background: var(--bg-card);
       backdrop-filter: blur(12px);
       border-top: 1px solid var(--border-light);
       box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.08);
@@ -1266,7 +1318,7 @@
       width: 100%;
       max-width: 100%;
       max-height: 88dvh;
-      background: #ffffff;
+      background: var(--bg-card);
       border-radius: 24px 24px 0 0;
       box-shadow: var(--shadow-lg);
       display: flex;
@@ -1284,7 +1336,7 @@
     .sheet-drag-zone {
       padding: 12px 20px 12px;
       border-bottom: 1px solid var(--border-light);
-      background: #ffffff;
+      background: var(--bg-card);
       cursor: grab;
       touch-action: none;
       user-select: none;
@@ -1310,7 +1362,7 @@
       margin: 4px 0 0;
       font-size: 1.125rem;
       font-weight: 600;
-      color: var(--navy-900);
+      color: var(--ink-strong);
       line-height: 1.25;
     }
 
@@ -1321,7 +1373,7 @@
       border-radius: 50%;
       border: 1px solid var(--border-light);
       background: var(--bg-soft);
-      color: var(--navy-900);
+      color: var(--ink-strong);
       font-size: 1.25rem;
       font-weight: 500;
       cursor: pointer;
@@ -1394,7 +1446,7 @@
     .modal-reading-val {
       font-size: 1.5rem;
       font-weight: 600;
-      color: var(--navy-900);
+      color: var(--ink-strong);
       line-height: 1.15;
     }
 
@@ -1410,7 +1462,7 @@
       padding: 12px 16px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border-light);
-      background: #ffffff;
+      background: var(--bg-card);
     }
 
     .explainer-block.example-block {
@@ -1457,7 +1509,7 @@
     .sheet-footer {
       flex-shrink: 0;
       padding: 12px 16px calc(16px + env(safe-area-inset-bottom));
-      background: #ffffff;
+      background: var(--bg-card);
       border-top: 1px solid var(--border-light);
       display: grid;
       grid-template-columns: 1fr auto 1fr;
@@ -1471,7 +1523,7 @@
       border-radius: var(--radius-md);
       border: 1.5px solid var(--border-strong);
       background: var(--bg-soft);
-      color: var(--navy-900);
+      color: var(--ink-strong);
       font-family: inherit;
       font-size: 0.875rem;
       font-weight: 500;
@@ -1589,8 +1641,9 @@
         grid-template-columns: repeat(4, minmax(0, 1fr));
       }
 
-      main {
-        padding: 28px 0 calc(36px + env(safe-area-inset-bottom));
+      main.container {
+        padding-top: 32px;
+        padding-bottom: 40px;
         gap: 28px;
       }
 
@@ -1706,6 +1759,64 @@
         grid-template-columns: repeat(4, minmax(0, 1fr));
       }
     }
+
+    /* Menu, monthly changes, evidence */
+    .top-nav { display: flex; gap: 4px 20px; overflow-x: auto; scrollbar-width: none; margin-top: -8px; }
+    .top-nav::-webkit-scrollbar { display: none; }
+    .top-nav a { color: #cbd5e1; text-decoration: none; font-size: 0.875rem; white-space: nowrap; padding: 8px 0; border-bottom: 2px solid transparent; }
+    .top-nav a:hover { color: #ffffff; }
+    .top-nav a[aria-current="page"] { color: #ffffff; border-bottom-color: #cbd5e1; }
+    .theme-btn { font: inherit; font-size: 0.8125rem; color: #e2e8f0; background: transparent; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+    .theme-btn:hover { background: rgba(255, 255, 255, 0.1); }
+    .hero-right { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .hero-note { margin: 0; font-size: 0.875rem; color: #cbd5e1; }
+    .hero-note a, .hero-note button { color: #ffffff; font: inherit; background: none; border: 0; padding: 4px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+    a:focus-visible, button:focus-visible { outline: 2px solid #818cf8; outline-offset: 2px; }
+    .trio { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .trio > div { border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 16px; background: var(--bg-soft); }
+    .trio h3, .why h3 { margin: 0 0 8px; font-size: 0.9375rem; font-weight: 600; color: var(--ink-strong); }
+    .trio ul, .why ul { margin: 0; padding-left: 18px; font-size: 0.875rem; color: var(--text-secondary); }
+    .trio li, .why li { margin-bottom: 4px; }
+    .trio p, .why p { margin: 0 0 8px; font-size: 0.875rem; color: var(--text-secondary); }
+    .table-wrap { overflow-x: auto; margin-top: 16px; }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+    .data-table th, .data-table td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border-light); vertical-align: top; }
+    .data-table thead th { color: var(--text-muted); font-weight: 500; }
+    .data-table tbody th { font-weight: 600; min-width: 128px; }
+    .data-table tbody th a { color: var(--ink-strong); text-decoration: none; }
+    .data-table tbody th a:hover { text-decoration: underline; }
+    .data-table .num { text-align: right; white-space: nowrap; }
+    .data-table small { display: block; color: var(--text-muted); font-weight: 400; }
+    @media (max-width: 560px) {
+      .data-table th, .data-table td { padding: 8px 4px; }
+      .data-table tbody th { min-width: 84px; }
+      .data-table .num { white-space: normal; }
+    }
+    .fold { margin-top: 12px; }
+    .fold summary { cursor: pointer; font-size: 0.875rem; color: var(--text-secondary); padding: 8px 0; }
+    .why { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border-light); }
+    .why-grid { display: grid; grid-template-columns: 1fr; gap: 16px 24px; }
+    .context-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: 12px; }
+    .context-cell { border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 12px 16px; background: var(--bg-card); }
+    .context-cell .n { font-size: 0.875rem; font-weight: 500; color: var(--text-secondary); }
+    .context-cell .v { font-size: 1.25rem; font-weight: 600; color: var(--ink-strong); font-variant-numeric: tabular-nums; }
+    .context-cell .d { font-size: 0.8125rem; color: var(--text-muted); }
+    .context-cell p { margin: 4px 0 0; font-size: 0.8125rem; color: var(--text-secondary); }
+    .link-row { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 16px; font-size: 0.875rem; }
+    .link-row a { color: var(--ink-strong); text-underline-offset: 3px; padding: 4px 0; }
+    .site-footer a { color: var(--text-secondary); }
+    @media (min-width: 768px) {
+      .trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .why-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media print {
+      :root { --bg-page: #fff; --bg-card: #fff; --bg-soft: #fff; --ink-strong: #000; --text-primary: #000; --text-secondary: #222; --text-muted: #444; }
+      .hero-header, .site-header { background: #fff; color: #000; }
+      .hero-title, .verdict-heading, .verdict-summary, .score-tile, .score-label, .brand-kicker, .date-pill, .hero-note { color: #000 !important; }
+      .top-nav, .theme-btn, .hero-actions, .mobile-nav, .controls-stack, .modal-backdrop, .toast, .link-row, .hero-note { display: none !important; }
+      .card, .ind-card, .gauge-card, tr { break-inside: avoid; box-shadow: none; }
+    }
+
   </style>
 </head>
 <body>
@@ -1717,10 +1828,22 @@
     <div class="container hero-inner">
       <div class="hero-top-row">
         <span class="brand-kicker">India Economic Health Monitor</span>
-        <span class="date-pill">
-          Data checked December 22, 2026
+        <span class="hero-right">
+          <span class="date-pill">Data checked December 22, 2026</span>
+          <button type="button" class="theme-btn" data-theme-toggle>Dark mode</button>
         </span>
       </div>
+      <nav class="top-nav" aria-label="Main">
+        <a href="./" aria-current="page">Dashboard</a>
+        <a href="indicators/">Indicators</a>
+        <a href="compare/">Compare</a>
+        <a href="time-machine/">Time machine</a>
+        <a href="score/">Health score</a>
+        <a href="affects-me/">How it affects me</a>
+        <a href="world/">World</a>
+        <a href="states/">States</a>
+        <a href="data/">Data</a>
+      </nav>
 
       <h1 class="hero-title">Business cycle dashboard</h1>
 
@@ -1730,7 +1853,7 @@
           <h2 class="verdict-heading">Late-stage expansion</h2>
         </div>
         <p class="verdict-summary">
-          OECD leading index 102.11 is above 100 and rising; prices or credit show overheating signs. 11 of 16 indicators are in good shape. Warning signs: CPI Retail Inflation, WPI Wholesale Inflation, Bank Credit Growth. Watch closely: RBI Repo Rate (Policy Rate), Nifty 50 (Stock Market).
+          OECD leading index 102.11 is above 100 and rising; overheating signs: retail inflation is 6.17% and wholesale inflation is 11.92%, bank credit is growing 20.27%. 11 of 16 indicators are in good shape. Warning signs: CPI Retail Inflation, WPI Wholesale Inflation, Bank Credit Growth. Watch closely: RBI Repo Rate (Policy Rate). Not enough data to judge: Nifty 50 (Stock Market).
         </p>
 
         <div class="hero-actions">
@@ -1756,7 +1879,7 @@
         </button>
         <button type="button" class="score-tile watch" data-score-filter="watch">
           <div>
-            <div class="score-num tabular-nums">2</div>
+            <div class="score-num tabular-nums">1</div>
             <div class="score-label">Watch closely</div>
           </div>
           <span class="score-arrow" aria-hidden="true">&rarr;</span>
@@ -1776,10 +1899,113 @@
           <span class="score-arrow" aria-hidden="true">&rarr;</span>
         </button>
       </div>
+      <p class="hero-note">Health score 72 of 100, experimental. <a href="score/">See how it is built and tested</a>. <button type="button" data-score-filter="nodata">1 indicator has insufficient data</button>.
+      </p>
     </div>
   </header>
 
   <main class="container">
+
+    <!-- =====================================================================
+         WHAT CHANGED: latest numbers against the ones before
+         ===================================================================== -->
+    <section class="card" id="secChanges" aria-label="What changed in the last 31 days">
+      <div class="card-body">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">What changed in the last 31 days</h2>
+            <p class="section-sub">New official numbers against the ones before them. "Better" and "worse" follow <a href="methodology/" style="color:inherit;">fixed rules</a>: for example, inflation is better when it moves closer to 4%.</p>
+          </div>
+        </div>
+        <div class="trio">
+          <div>
+            <h3>Better</h3>
+            <ul><li>WPI Wholesale Inflation: 12.29% to 11.92%</li><li>Unemployment Rate (PLFS): 4.9% to 4.7%</li><li>Index of Industrial Production (IIP): +6.3% to +13.2%</li><li>GST Collections: +22.9% to +27.2%</li><li>OECD Leading Index (CLI): 101.92 to 102.11</li></ul>
+          </div>
+          <div>
+            <h3>Worse</h3>
+            <ul><li>Bank Credit Growth: 19.31% to 20.27%</li><li>Index of Core Industries (ICI): +11.6% to +4.5%</li><li>Railway Freight Loading: +8.3% to +3.6%</li><li>Passenger Vehicle Sales: +12.4% to +5.7%</li></ul>
+          </div>
+          <div>
+            <h3>To watch</h3>
+            <ul><li>Inflationary pressure (high): retail inflation is 6.17% and wholesale inflation is 11.92%</li><li>Credit overheating (high): bank credit is growing 20.27%</li></ul>
+          </div>
+        </div>
+        <details class="fold">
+          <summary>All 16 indicators: before, now and change</summary>
+          <div class="table-wrap" style="margin-top:4px;"><table class="data-table">
+            <thead><tr><th scope="col">Indicator</th><th scope="col" class="num">Before</th><th scope="col" class="num">Latest</th><th scope="col" class="num">Change</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><a href="indicators/bank_credit/">Bank Credit Growth</a></th>
+                <td class="num">19.31%<small>Nov 15, 2026</small></td>
+                <td class="num">20.27%<small>Nov 30, 2026</small></td>
+                <td class="num">+0.96 points<small>Worse</small></td></tr>
+              <tr><th scope="row"><a href="indicators/core_industries/">Index of Core Industries (ICI)</a></th>
+                <td class="num">+11.6%<small>Oct 2026</small></td>
+                <td class="num">+4.5%<small>Nov 2026</small></td>
+                <td class="num">-7.1 points<small>Worse</small></td></tr>
+              <tr><th scope="row"><a href="indicators/rail_freight/">Railway Freight Loading</a></th>
+                <td class="num">+8.3%<small>Oct 2026</small></td>
+                <td class="num">+3.6%<small>Nov 2026</small></td>
+                <td class="num">-4.7 points<small>Worse</small></td></tr>
+              <tr><th scope="row"><a href="indicators/vehicles/">Passenger Vehicle Sales</a></th>
+                <td class="num">+12.4%<small>Oct 2026</small></td>
+                <td class="num">+5.7%<small>Nov 2026</small></td>
+                <td class="num">-6.7 points<small>Worse</small></td></tr>
+              <tr><th scope="row"><a href="indicators/wpi/">WPI Wholesale Inflation</a></th>
+                <td class="num">12.29%<small>Oct 2026</small></td>
+                <td class="num">11.92%<small>Nov 2026</small></td>
+                <td class="num">-0.37 points<small>Better</small></td></tr>
+              <tr><th scope="row"><a href="indicators/unemployment/">Unemployment Rate (PLFS)</a></th>
+                <td class="num">4.9%<small>Oct 2026</small></td>
+                <td class="num">4.7%<small>Nov 2026</small></td>
+                <td class="num">-0.2 points<small>Better</small></td></tr>
+              <tr><th scope="row"><a href="indicators/iip/">Index of Industrial Production (IIP)</a></th>
+                <td class="num">+6.3%<small>Sep 2026</small></td>
+                <td class="num">+13.2%<small>Oct 2026</small></td>
+                <td class="num">+6.9 points<small>Better</small></td></tr>
+              <tr><th scope="row"><a href="indicators/gst/">GST Collections</a></th>
+                <td class="num">+22.9%<small>Oct 2026</small></td>
+                <td class="num">+27.2%<small>Nov 2026</small></td>
+                <td class="num">+4.3 points<small>Better</small></td></tr>
+              <tr><th scope="row"><a href="indicators/oecd_cli/">OECD Leading Index (CLI)</a></th>
+                <td class="num">101.92<small>Oct 2026</small></td>
+                <td class="num">102.11<small>Nov 2026</small></td>
+                <td class="num">+0.19 points<small>Better</small></td></tr>
+              <tr><th scope="row"><a href="indicators/repo_rate/">RBI Repo Rate (Policy Rate)</a></th>
+                <td class="num">5.50%<small>Nov 23, 2026</small></td>
+                <td class="num">6.00%<small>Dec 21, 2026</small></td>
+                <td class="num">+0.50 points<small>Moved, no rating</small></td></tr>
+              <tr><th scope="row"><a href="indicators/yield_spread/">Bond Yield Spread (10Y vs Repo)</a></th>
+                <td class="num">+171 bps<small>Nov 23, 2026</small></td>
+                <td class="num">+126 bps<small>Dec 21, 2026</small></td>
+                <td class="num">-45 bps<small>Moved, no rating</small></td></tr>
+              <tr><th scope="row"><a href="indicators/cpi/">CPI Retail Inflation</a></th>
+                <td class="num">6.09%<small>Oct 2026</small></td>
+                <td class="num">6.17%<small>Nov 2026</small></td>
+                <td class="num">+0.08 points<small>Little changed</small></td></tr>
+              <tr><th scope="row"><a href="indicators/gdp/">Real GDP Growth (Reference)</a></th>
+                <td class="num">7.8%<small>Q1 FY27</small></td>
+                <td class="num">7.9%<small>Q2 FY27</small></td>
+                <td class="num">+0.1 points<small>Little changed</small></td></tr>
+              <tr><th scope="row"><a href="indicators/nifty/">Nifty 50 (Stock Market)</a></th>
+                <td class="num">25,350<small>Nov 23, 2026</small></td>
+                <td class="num">25,562<small>Dec 21, 2026</small></td>
+                <td class="num">+0.8%<small>Little changed</small></td></tr>
+              <tr><th scope="row"><a href="indicators/consumer_confidence/">Consumer Confidence (RBI)</a></th>
+                <td class="num">113.5<small>Sep 2026</small></td>
+                <td class="num">113.1<small>Nov 2026</small></td>
+                <td class="num">-0.4 points<small>Little changed</small></td></tr>
+              <tr><th scope="row"><a href="indicators/industrial_outlook/">Business Expectations (RBI)</a></th>
+                <td class="num">111.1<small>Q2 FY27</small></td>
+                <td class="num">126.3<small>Q3 FY27 (expected)</small></td>
+                <td class="num">+15.2 points<small>Better, no new number</small></td></tr>
+            </tbody>
+          </table></div>
+          <p style="font-size:0.8125rem;color:var(--text-muted);margin:8px 0 0;">Small moves inside normal monthly noise count as "little changed". Repo rate, bond gap and Nifty are compared with about a month earlier. Revised by the official source: Index of Core Industries (ICI) Oct 2026, +10.9% to +11.6%; Index of Industrial Production (IIP) Sep 2026, +6.7% to +6.3%.</p>
+        </details>
+      </div>
+    </section>
 
     <!-- =====================================================================
          SECTION 1: INTERACTIVE 4-PHASE ECONOMIC CYCLE WAVE
@@ -1797,7 +2023,7 @@
         <div class="wave-layout">
           <div style="display:flex;flex-direction:column;gap:12px;">
             <div class="svg-box">
-              <svg class="cycle-svg" viewBox="0 0 820 290" role="img" aria-label="Economic cycle wave showing India in Late-Stage Expansion near the peak">
+              <svg class="cycle-svg" viewBox="0 0 820 290" role="img" aria-label="Economic cycle wave. You are here: Late-stage expansion.">
                 <defs>
                   <linearGradient id="waveStroke" x1="0" y1="0" x2="1" y2="0">
                     <stop offset="0%" stop-color="#4f46e5" />
@@ -1812,29 +2038,29 @@
                 </defs>
 
                 <!-- 4 Clickable Phase Zones -->
-                <rect id="svgZone-recovery" class="svg-zone" data-phase="recovery" x="72" y="24" width="175" height="218" rx="6" fill="#eef2ff" opacity="0.45" />
-                <rect id="svgZone-expansion" class="svg-zone" data-phase="expansion" x="247" y="24" width="175" height="218" rx="6" fill="#ecfdf5" opacity="0.95" stroke="#059669" stroke-width="1.8" />
-                <rect id="svgZone-slowdown" class="svg-zone" data-phase="slowdown" x="422" y="24" width="175" height="218" rx="6" fill="#fffbeb" opacity="0.45" />
-                <rect id="svgZone-contraction" class="svg-zone" data-phase="contraction" x="597" y="24" width="175" height="218" rx="6" fill="#fff1f2" opacity="0.45" />
+                <rect id="svgZone-recovery" class="svg-zone" data-phase="recovery" x="72" y="24" width="175" height="218" rx="6" fill="var(--accent-bg)" opacity="0.45" />
+                <rect id="svgZone-expansion" class="svg-zone" data-phase="expansion" x="247" y="24" width="175" height="218" rx="6" fill="var(--good-bg)" opacity="0.95" stroke="#059669" stroke-width="1.8" />
+                <rect id="svgZone-slowdown" class="svg-zone" data-phase="slowdown" x="422" y="24" width="175" height="218" rx="6" fill="var(--watch-bg)" opacity="0.45" />
+                <rect id="svgZone-contraction" class="svg-zone" data-phase="contraction" x="597" y="24" width="175" height="218" rx="6" fill="var(--warn-bg)" opacity="0.45" />
 
                 <!-- Vertical Phase Dividers -->
-                <line x1="247" y1="24" x2="247" y2="242" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 4" />
-                <line x1="422" y1="24" x2="422" y2="242" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 4" />
-                <line x1="597" y1="24" x2="597" y2="242" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 4" />
+                <line x1="247" y1="24" x2="247" y2="242" stroke="var(--border-strong)" stroke-width="1.2" stroke-dasharray="4 4" />
+                <line x1="422" y1="24" x2="422" y2="242" stroke="var(--border-strong)" stroke-width="1.2" stroke-dasharray="4 4" />
+                <line x1="597" y1="24" x2="597" y2="242" stroke="var(--border-strong)" stroke-width="1.2" stroke-dasharray="4 4" />
 
                 <!-- Y-Axis & Long-Term Normal Trend Dashed Line -->
-                <line x1="56" y1="20" x2="56" y2="246" stroke="#475569" stroke-width="1.5" />
-                <line x1="56" y1="138" x2="796" y2="138" stroke="#0f172a" stroke-width="1.8" stroke-dasharray="6 5" />
+                <line x1="56" y1="20" x2="56" y2="246" stroke="var(--text-muted)" stroke-width="1.5" />
+                <line x1="56" y1="138" x2="796" y2="138" stroke="var(--ink-strong)" stroke-width="1.8" stroke-dasharray="6 5" />
 
                 <!-- Left Axis Hints -->
-                <text x="10" y="42" font-size="11" font-weight="500" fill="#047857">Above</text>
-                <text x="10" y="55" font-size="11" font-weight="500" fill="#047857">normal</text>
-                <text x="10" y="218" font-size="11" font-weight="500" fill="#be123c">Below</text>
-                <text x="10" y="231" font-size="11" font-weight="500" fill="#be123c">normal</text>
+                <text x="10" y="42" font-size="11" font-weight="500" fill="var(--good-text)">Above</text>
+                <text x="10" y="55" font-size="11" font-weight="500" fill="var(--good-text)">normal</text>
+                <text x="10" y="218" font-size="11" font-weight="500" fill="var(--warn-text)">Below</text>
+                <text x="10" y="231" font-size="11" font-weight="500" fill="var(--warn-text)">normal</text>
 
                 <!-- Trend Line Pill -->
-                <rect x="606" y="125" width="176" height="24" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
-                <text x="694" y="141" text-anchor="middle" font-size="10.5" font-weight="500" fill="#0f172a">Long-term normal trend</text>
+                <rect x="606" y="125" width="176" height="24" rx="12" fill="var(--bg-card)" stroke="var(--border-strong)" stroke-width="1" />
+                <text x="694" y="141" text-anchor="middle" font-size="10.5" font-weight="500" fill="var(--ink-strong)">Long-term normal trend</text>
 
                 <!-- Growth Cycle Sinusoidal Wave -->
                 <path
@@ -1847,31 +2073,31 @@
 
                 <!-- Turning Points -->
                 <circle cx="72" cy="218" r="4.5" fill="#4f46e5" />
-                <text x="86" y="236" font-size="10.5" font-weight="500" fill="#334155">Bottom</text>
+                <text x="86" y="236" font-size="10.5" font-weight="500" fill="var(--text-secondary)">Bottom</text>
 
                 <circle cx="422" cy="58" r="4.5" fill="#d97706" />
-                <text x="422" y="45" text-anchor="middle" font-size="11" font-weight="600" fill="#b45309">Peak</text>
+                <text x="422" y="45" text-anchor="middle" font-size="11" font-weight="600" fill="var(--watch-text)">Peak</text>
 
                 <circle cx="772" cy="218" r="4.5" fill="#e11d48" />
-                <text x="760" y="236" text-anchor="middle" font-size="10.5" font-weight="500" fill="#334155">Bottom</text>
+                <text x="760" y="236" text-anchor="middle" font-size="10.5" font-weight="500" fill="var(--text-secondary)">Bottom</text>
 
                 <!-- YOU ARE HERE Marker (position comes from the phase rule) -->
                 <g class="svg-zone" data-phase="expansion" role="button" aria-label="You are here: Late-stage expansion">
-                  <circle cx="386" cy="61.63" r="8.5" fill="#d97706" stroke="#ffffff" stroke-width="2.5" />
-                  <line x1="386" y1="61.63" x2="386" y2="52" stroke="#0f172a" stroke-width="1.4" />
+                  <circle cx="386" cy="61.63" r="8.5" fill="#d97706" stroke="var(--bg-card)" stroke-width="2.5" />
+                  <line x1="386" y1="61.63" x2="386" y2="52" stroke="var(--ink-strong)" stroke-width="1.4" />
                   <g filter="url(#pillShadow)">
-                    <rect x="315" y="22" width="142" height="30" rx="15" fill="#0f172a" />
+                    <rect x="315" y="22" width="142" height="30" rx="15" fill="var(--here-bg)" />
                     <circle cx="332" cy="37" r="4.5" fill="#34d399" />
-                    <text x="343" y="41" font-size="11.5" font-weight="600" fill="#ffffff">You are here</text>
+                    <text x="343" y="41" font-size="11.5" font-weight="600" fill="var(--here-ink)">You are here</text>
                   </g>
                 </g>
 
                 <!-- Phase Labels Underneath -->
                 <g font-size="12" font-weight="600" text-anchor="middle">
-                  <text x="159" y="268" fill="#4338ca" class="svg-zone" data-phase="recovery">1. Recovery</text>
-                  <text x="334" y="268" fill="#047857" class="svg-zone" data-phase="expansion">2. Expansion / Boom</text>
-                  <text x="509" y="268" fill="#b45309" class="svg-zone" data-phase="slowdown">3. Slowdown</text>
-                  <text x="684" y="268" fill="#be123c" class="svg-zone" data-phase="contraction">4. Contraction</text>
+                  <text x="159" y="268" fill="var(--accent-text)" class="svg-zone" data-phase="recovery">1. Recovery</text>
+                  <text x="334" y="268" fill="var(--good-text)" class="svg-zone" data-phase="expansion">2. Expansion / Boom</text>
+                  <text x="509" y="268" fill="var(--watch-text)" class="svg-zone" data-phase="slowdown">3. Slowdown</text>
+                  <text x="684" y="268" fill="var(--warn-text)" class="svg-zone" data-phase="contraction">4. Contraction</text>
                 </g>
               </svg>
             </div>
@@ -1887,6 +2113,22 @@
 
           <!-- Dynamic Plain-English Phase Explainer Panel -->
           <div class="phase-detail-card" id="phaseDetailCard" aria-live="polite"></div>
+        </div>
+
+        <div class="why">
+          <div class="why-grid">
+            <div>
+              <h3>Why "Late-stage expansion"</h3>
+              <p>OECD leading index 102.11 is above 100 and rising; overheating signs: retail inflation is 6.17% and wholesale inflation is 11.92%, bank credit is growing 20.27%.</p>
+              <p>The OECD index sets the phase. The other indicators show how far to trust it. Prices, bank credit and the repo rate are not in these lists: they decide only whether an expansion is "late-stage".</p>
+            </div>
+            <div>
+              <h3>Evidence for it (10)</h3><ul><li>Real GDP Growth (Reference)</li><li>Index of Industrial Production (IIP)</li><li>Index of Core Industries (ICI)</li><li>Railway Freight Loading</li><li>GST Collections</li><li>Passenger Vehicle Sales</li><li>Unemployment Rate (PLFS)</li><li>Consumer Confidence (RBI)</li><li>Business Expectations (RBI)</li><li>Bond Yield Spread (10Y vs Repo)</li></ul>
+            </div>
+            <div>
+              <h3>Evidence against it (0)</h3><p>No indicator speaks against it now.</p><p style="margin-top:8px;">Cannot say yet: Nifty 50 (Stock Market).</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -2045,8 +2287,9 @@
           <div class="pill-scroll" role="tablist" aria-label="Filter by health signal">
             <button type="button" class="filter-pill active" data-signal-filter="all" role="tab" aria-selected="true">All signals</button>
             <button type="button" class="filter-pill sig-good" data-signal-filter="good" role="tab" aria-selected="false">Good (11)</button>
-            <button type="button" class="filter-pill sig-watch" data-signal-filter="watch" role="tab" aria-selected="false">Watch closely (2)</button>
+            <button type="button" class="filter-pill sig-watch" data-signal-filter="watch" role="tab" aria-selected="false">Watch closely (1)</button>
             <button type="button" class="filter-pill sig-warn" data-signal-filter="warn" role="tab" aria-selected="false">Warning signs (3)</button>
+            <button type="button" class="filter-pill" data-signal-filter="nodata" role="tab" aria-selected="false">Insufficient data (1)</button>
           </div>
 
           <!-- Search Input (16px font to prevent iOS zoom) -->
@@ -2054,7 +2297,7 @@
             <span class="search-icon" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             </span>
-            <input type="search" id="indicatorSearch" class="search-input" placeholder="Search indicator (e.g., inflation, GST, PMI, Sensex)..." autocomplete="off" aria-label="Search indicators" />
+            <input type="search" id="indicatorSearch" class="search-input" placeholder="Search indicator (for example inflation, GST, jobs)" autocomplete="off" aria-label="Search indicators" />
             <button type="button" id="btnClearSearch" class="search-clear" aria-label="Clear search">&times;</button>
           </div>
         </div>
@@ -2070,25 +2313,100 @@
     </section>
 
     <!-- =====================================================================
+         BACKGROUND NUMBERS: no signal, no effect on phase or score
+         ===================================================================== -->
+    <section aria-label="Background numbers">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Background numbers</h2>
+          <p class="section-sub">Useful to know, but not rated. They do not change the phase or the score.</p>
+        </div>
+      </div>
+      <div class="context-grid">
+        <div class="context-cell">
+          <div class="n">Food inflation</div>
+          <div class="v">8.64% YoY</div>
+          <div class="d">Nov 2026 · before: 8.51% YoY</div>
+          <p>How fast food prices are rising. Food is the largest part of most household budgets.</p>
+        </div>
+        <div class="context-cell">
+          <div class="n">Rural inflation</div>
+          <div class="v">6.74% YoY</div>
+          <div class="d">Nov 2026 · before: 6.63% YoY</div>
+          <p>Retail inflation in villages. When it is above the national rate, rural budgets are squeezed more.</p>
+        </div>
+        <div class="context-cell">
+          <div class="n">Rupees per US dollar</div>
+          <div class="v">Rs. 92.65</div>
+          <div class="d">Dec 22, 2026 · before: Rs. 93.58</div>
+          <p>A higher number means a weaker rupee: imports such as fuel cost more.</p>
+        </div>
+        <div class="context-cell">
+          <div class="n">Foreign exchange reserves</div>
+          <div class="v">US$ 702.0 bn</div>
+          <div class="d">Dec 11, 2026</div>
+          <p>Dollars, gold and other assets RBI holds. More reserves mean more protection in a crisis.</p>
+        </div>
+        <div class="context-cell">
+          <div class="n">10-year government bond yield</div>
+          <div class="v">7.28%</div>
+          <div class="d">Nov 2026 · before: 7.39%</div>
+          <p>The rate the government pays to borrow for 10 years. It guides home loan and company loan rates.</p>
+        </div>
+        <div class="context-cell">
+          <div class="n">Goods exports</div>
+          <div class="v">+47.3% YoY</div>
+          <div class="d">Oct 2026 · before: +23.1% YoY</div>
+          <p>Growth of goods sold to other countries. Strong exports support factory jobs.</p>
+        </div>
+      </div>
+      <div class="link-row"><a href="states/">Inflation by state</a><a href="world/">India and the world</a><a href="compare/">Compare over time</a><a href="affects-me/">How it affects me</a></div>
+    </section>
+
+    <!-- =====================================================================
          SECTION 4: 4 EARLY WARNING SIGNPOSTS & UPCOMING DATES
          ===================================================================== -->
     <section aria-label="Early Warning Signposts and Upcoming Dates">
       <div class="section-head">
         <div>
           <div class="section-eyebrow">What to watch next</div>
-          <h2 class="section-title">4 early warning signposts &amp; upcoming dates</h2>
-          <p class="section-sub">Key upcoming releases that will tell us whether India stays in a boom or starts cooling into a slowdown.</p>
+          <h2 class="section-title">The next four releases</h2>
+          <p class="section-sub">Dates come from MoSPI's official calendar and RBI. A public holiday can move one by a day. <a href="calendar.ics" style="color:inherit;">Add all dates to my calendar</a>.</p>
         </div>
       </div>
 
       <div class="signpost-grid">
         <article class="signpost-card">
           <div class="signpost-top">
+            <span class="signpost-date">Dec 28, 2026</span>
+            <span class="badge badge-accent" data-countdown data-start="2026-12-28" data-end="2026-12-28">Dec 28, 2026</span>
+          </div>
+          <h3 class="signpost-title">Factory output (IIP) for November</h3>
+          <p class="signpost-desc">Shows whether factories, mines and power plants produced more than a year ago.</p>
+        </article>
+        <article class="signpost-card">
+          <div class="signpost-top">
             <span class="signpost-date">Jan 7, 2027</span>
             <span class="badge badge-accent" data-countdown data-start="2027-01-07" data-end="2027-01-07">Jan 7, 2027</span>
           </div>
           <h3 class="signpost-title">First advance estimate of GDP for FY27</h3>
-          <p class="signpost-desc">The government&#39;s first estimate of growth for the full financial year.</p>
+          <p class="signpost-desc">The government&#39;s early estimate of growth for the full financial year.</p>
+        </article>
+        <article class="signpost-card">
+          <div class="signpost-top">
+            <span class="signpost-date">Jan 12, 2027</span>
+            <span class="badge badge-accent" data-countdown data-start="2027-01-12" data-end="2027-01-12">Jan 12, 2027</span>
+          </div>
+          <h3 class="signpost-title">Retail inflation (CPI) for December</h3>
+          <p class="signpost-desc">Shows how fast household prices are rising. RBI&#39;s target is 4%, with a 2% to 6% band.</p>
+        </article>
+        <article class="signpost-card">
+          <div class="signpost-top">
+            <span class="signpost-date">Jan 15, 2027</span>
+            <span class="badge badge-accent" data-countdown data-start="2027-01-15" data-end="2027-01-15">Jan 15, 2027</span>
+          </div>
+          <h3 class="signpost-title">Unemployment rate for December</h3>
+          <p class="signpost-desc">Shows the share of people who want work and cannot find it.</p>
         </article>
       </div>
     </section>
@@ -2100,42 +2418,33 @@
       <div class="card-body">
         <div class="section-head">
           <div>
-            <div class="section-eyebrow">Keep it fresh</div>
-            <h2 class="section-title">When to refresh &amp; official data portals</h2>
-            <p class="section-sub">Most Indian economic reports arrive in two monthly waves rather than on the 1st of the month.</p>
+            <h2 class="section-title">When new numbers come out</h2>
+            <p class="section-sub">Official reports arrive through the month, not all on the 1st. This page updates by itself.</p>
           </div>
         </div>
 
-        <!-- 3 Refresh Schedule Cards -->
         <div class="cadence-grid">
           <div class="cadence-card">
-            <span class="badge badge-good" style="align-self:flex-start;">6th to 8th of every month</span>
-            <h4>Primary monthly refresh</h4>
-            <p>Best main check-in. Captures GST collections (1st), HSBC PMIs (1st to 3rd), auto sales (1st to 3rd), Core Industries, and OECD CLI (around the 8th).</p>
+            <h4>1st to 10th</h4>
+            <p>GST collections (1st), railway freight and OECD's leading index (first ten days). RBI's rate decision comes every two months.</p>
           </div>
 
           <div class="cadence-card">
-            <span class="badge badge-watch" style="align-self:flex-start;">16th of every month</span>
-            <h4>Mid-month check</h4>
-            <p>Captures CPI retail inflation (12th), IIP factory output (12th), WPI wholesale inflation (14th), PLFS jobs data (around the 15th), and RBI credit data.</p>
+            <h4>12th to 15th</h4>
+            <p>Retail inflation (12th), wholesale inflation (14th), car sales (about the 14th) and unemployment (15th). A weekend date moves to Monday.</p>
           </div>
 
           <div class="cadence-card">
-            <span class="badge badge-accent" style="align-self:flex-start;">1st week of Mar, Jun, Sep, Dec</span>
-            <h4>Quarterly anchor</h4>
-            <p>Captures MoSPI's quarterly Real GDP report (released on the last working day of Feb, May, Aug, Nov) alongside bi-monthly RBI rate decisions.</p>
+            <h4>20th to month end</h4>
+            <p>Core industries (about the 20th) and factory output (28th). Quarterly GDP comes at the end of February, May, August and November.</p>
           </div>
         </div>
 
         <!-- Official Source Links -->
-        <h3 style="margin:0 0 12px;font-size:0.9375rem;font-weight:600;color:var(--navy-900);">Official public data portals</h3>
+        <h3 style="margin:0 0 12px;font-size:0.9375rem;font-weight:600;color: var(--ink-strong);">Official public data portals</h3>
         <div class="portal-grid">
-          <a class="portal-link" href="https://data.rbi.org.in" target="_blank" rel="noopener noreferrer">
-            <div><div class="portal-title">RBI DBIE</div><div class="portal-sub">Bank credit, yields, money supply</div></div>
-            <span class="portal-ext">Open &nearr;</span>
-          </a>
           <a class="portal-link" href="https://www.rbi.org.in" target="_blank" rel="noopener noreferrer">
-            <div><div class="portal-title">RBI Bulletin &amp; MPC</div><div class="portal-sub">Repo rate &amp; monthly state of economy</div></div>
+            <div><div class="portal-title">Reserve Bank of India</div><div class="portal-sub">Repo rate, bond yields, bank credit, surveys, reserves</div></div>
             <span class="portal-ext">Open &nearr;</span>
           </a>
           <a class="portal-link" href="https://esankhyiki.mospi.gov.in" target="_blank" rel="noopener noreferrer">
@@ -2146,20 +2455,16 @@
             <div><div class="portal-title">DPIIT (OEA)</div><div class="portal-sub">WPI inflation &amp; 8 Core Industries</div></div>
             <span class="portal-ext">Open &nearr;</span>
           </a>
-          <a class="portal-link" href="https://dea.gov.in" target="_blank" rel="noopener noreferrer">
-            <div><div class="portal-title">Ministry of Finance MER</div><div class="portal-sub">Monthly Economic Review &amp; GST</div></div>
-            <span class="portal-ext">Open &nearr;</span>
-          </a>
-          <a class="portal-link" href="https://www.conference-board.org/topics/business-cycle-indicators/india/" target="_blank" rel="noopener noreferrer">
-            <div><div class="portal-title">The Conference Board</div><div class="portal-sub">India LEI &amp; CEI composite indexes</div></div>
-            <span class="portal-ext">Open &nearr;</span>
-          </a>
           <a class="portal-link" href="https://data-explorer.oecd.org" target="_blank" rel="noopener noreferrer">
             <div><div class="portal-title">OECD Data Explorer</div><div class="portal-sub">India Composite Leading Indicator</div></div>
             <span class="portal-ext">Open &nearr;</span>
           </a>
-          <a class="portal-link" href="https://www.pmi.spglobal.com" target="_blank" rel="noopener noreferrer">
-            <div><div class="portal-title">S&amp;P Global PMI</div><div class="portal-sub">HSBC India Mfg &amp; Services PMIs</div></div>
+          <a class="portal-link" href="https://www.gst.gov.in" target="_blank" rel="noopener noreferrer">
+            <div><div class="portal-title">GST portal (GSTN)</div><div class="portal-sub">Monthly GST collections</div></div>
+            <span class="portal-ext">Open &nearr;</span>
+          </a>
+          <a class="portal-link" href="https://www.pib.gov.in" target="_blank" rel="noopener noreferrer">
+            <div><div class="portal-title">Press Information Bureau</div><div class="portal-sub">Core industries, railway freight</div></div>
             <span class="portal-ext">Open &nearr;</span>
           </a>
           <a class="portal-link" href="https://www.siam.in" target="_blank" rel="noopener noreferrer">
@@ -2172,8 +2477,8 @@
         <div class="prompt-card">
           <div class="prompt-head">
             <div>
-              <div style="font-size:0.9375rem;font-weight:600;color:var(--navy-900);">How this page updates</div>
-              <div style="font-size:0.8125rem;color:var(--text-muted);margin-top:4px;">Every 30 minutes on weekdays (10:00 to 18:30 IST), a program reads each official source above. A new number goes live only after automatic checks: it must be a real number in a sane range, not older than the number shown, and not a sudden jump. Every card shows its source and release period. If a source fails, the card keeps its last number and shows a warning when it gets too old. The signals use fixed rules, explained on the methodology page.</div>
+              <div style="font-size:0.9375rem;font-weight:600;color: var(--ink-strong);">How this page updates</div>
+              <div style="font-size:0.8125rem;color:var(--text-muted);margin-top:4px;">A program reads each official source above, usually one to six times a day. New numbers normally appear within hours of their release, at the latest a day or so later. A new number goes live only after automatic checks: it must be a real number in a sane range, not older than the number shown, and not a sudden jump. Every card shows its source and release period. If a source fails, the card keeps its last number and shows a warning when it gets too old. The signals use fixed rules, explained on the <a href="methodology/" style="color:inherit;">methodology page</a>.</div>
             </div>
           </div>
         </div>
@@ -2188,7 +2493,8 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>India Economic Health Monitor: Plain-English Business Cycle Dashboard. Data checked December 22, 2026.</div>
-      <div><a href="indicators/">All indicators</a> · <a href="reviews/">Monthly reviews</a> · <a href="methodology/">Methodology</a> · <a href="about/">About</a> · Educational use only; not investment advice.</div>
+      <div><a href="indicators/">Indicators</a> · <a href="compare/">Compare</a> · <a href="time-machine/">Time machine</a> · <a href="score/">Health score</a> · <a href="affects-me/">How it affects me</a> · <a href="world/">World</a> · <a href="states/">States</a> · <a href="data/">Data</a> · <a href="reviews/">Monthly reviews</a> · <a href="methodology/">Methodology</a> · <a href="about/">About</a> · <a href="data/">Downloads</a> · <a href="feed.xml">News feed (RSS)</a> · <a href="calendar.ics">Release calendar</a> · <a href="hi/">हिन्दी</a></div>
+      <div>For education only; not investment advice.</div>
     </div>
   </footer>
 
@@ -2276,7 +2582,7 @@
           <div class="guide-step">
             <div class="guide-icon">1</div>
             <div>
-              <div style="font-weight:600;color:var(--navy-900);font-size:0.9375rem;">Past / Lagging Indicators = The Rearview Mirror</div>
+              <div style="font-weight:600;color: var(--ink-strong);font-size:0.9375rem;">Past / Lagging Indicators = The Rearview Mirror</div>
               <div style="font-size:0.875rem;color:var(--text-secondary);margin-top:2px;">Inflation, unemployment, and central bank rates change after a trend is already underway. They confirm what the economy has been doing.</div>
             </div>
           </div>
@@ -2284,7 +2590,7 @@
           <div class="guide-step">
             <div class="guide-icon" style="background:#1d4ed8;">2</div>
             <div>
-              <div style="font-weight:600;color:var(--navy-900);font-size:0.9375rem;">Present / Coincident Indicators = The Speedometer</div>
+              <div style="font-weight:600;color: var(--ink-strong);font-size:0.9375rem;">Present / Coincident Indicators = The Speedometer</div>
               <div style="font-size:0.875rem;color:var(--text-secondary);margin-top:2px;">Factory output, GST collections, car sales, and GDP show how fast the economy is moving right now.</div>
             </div>
           </div>
@@ -2292,8 +2598,8 @@
           <div class="guide-step">
             <div class="guide-icon" style="background:#4f46e5;">3</div>
             <div>
-              <div style="font-weight:600;color:var(--navy-900);font-size:0.9375rem;">Future / Leading Indicators = The Headlights</div>
-              <div style="font-size:0.875rem;color:var(--text-secondary);margin-top:2px;">Stock markets, bond yield spreads, business surveys (PMIs), and composite leading indexes point to where the road is turning next.</div>
+              <div style="font-weight:600;color: var(--ink-strong);font-size:0.9375rem;">Future / Leading Indicators = The Headlights</div>
+              <div style="font-size:0.875rem;color:var(--text-secondary);margin-top:2px;">Share prices, bond yields, surveys of households and companies, and the OECD leading index point to where the road is turning next.</div>
             </div>
           </div>
         </div>
@@ -2402,7 +2708,7 @@
           "everyday": "Stores offer good deals, EMIs feel lighter, and stock markets often start rising months before daily news feels cheerful."
         },
         "expansion": {
-          "title": "2. Expansion / boom (India today)",
+          "title": "2. Expansion / boom · India today",
           "badge": "You are here (Dec 2026)",
           "badgeClass": "badge-good",
           "growth": "Business activity climbs above its long-term normal trend. Factories run near full speed and companies build new plants.",
@@ -2434,7 +2740,7 @@
       };
 
       /* ---------------------------------------------------------------------
-         2. ALL 16 INDICATORS (EXACT DATA AS OF NOVEMBER 22, 2026)
+         2. ALL 16 INDICATORS (written here by scripts/build.py)
          --------------------------------------------------------------------- */
       const INDICATORS = [
         {
@@ -2528,17 +2834,17 @@
           "stepLabel": "Step 1: Past / lagging",
           "name": "RBI Repo Rate (Policy Rate)",
           "value": "6.00%",
-          "period": "Dec 18, 2026",
+          "period": "Dec 21, 2026",
           "signal": "watch",
           "signalLabel": "Watch closely",
-          "summary": "RBI Repo Rate (Policy Rate): 6.00% on Dec 18, 2026.",
+          "summary": "RBI Repo Rate (Policy Rate): 6.00% on Dec 21, 2026.",
           "officialSource": "RBI website (Current Rates)",
           "sourceUrl": "https://www.rbi.org.in/home.aspx",
           "plainEnglishDefinition": "The benchmark interest rate at which the Reserve Bank of India lends short-term money to commercial banks.",
           "whyItMatters": "Central banks raise the repo rate to cool down fast-rising prices and slow excessive borrowing. Starting a rate-hike cycle is a classic late-stage boom signal.",
           "everydayIndianExample": "The repo rate sets the base for loan rates. When RBI raises it, EMIs on new and floating-rate home and car loans usually go up within a few months; when it cuts, they go down.",
           "goodOrBadVerdict": "Watch closely right now: real policy rate -0.17 points (repo minus CPI) outside the 0.5 to 2.5 band.",
-          "periodEnd": "2026-12-18",
+          "periodEnd": "2026-12-21",
           "lastChecked": "2026-12-22",
           "stale": ""
         },
@@ -2611,20 +2917,20 @@
           "step": "present",
           "stepLabel": "Step 2: Present / coincident",
           "name": "GST Collections",
-          "value": "Rs. 2.31 Lakh Cr",
-          "period": "Oct 2026",
+          "value": "Rs. 2.17 Lakh Cr",
+          "period": "Nov 2026",
           "signal": "good",
           "signalLabel": "Good",
-          "summary": "GST Collections: Rs. 2.31 Lakh Cr in Oct 2026, +22.9% from a year earlier.",
+          "summary": "GST Collections: Rs. 2.17 Lakh Cr in Nov 2026, +27.2% from a year earlier.",
           "officialSource": "GSTN monthly revenue report",
-          "sourceUrl": "https://tutorial.gst.gov.in/downloads/news/gst_revenue_report_final_for_publishing_oct_2026.pdf",
+          "sourceUrl": "https://tutorial.gst.gov.in/downloads/news/final_monthly_gst_data_for_nov_2026_for_publishing.pdf",
           "plainEnglishDefinition": "The total Goods and Services Tax collected across India each month whenever businesses sell products or services.",
           "whyItMatters": "Because GST is billed on almost every formal sale from restaurant meals to factory shipments, it acts as a live nationwide cash-register reading of consumer and business spending.",
           "everydayIndianExample": "GST is paid on most things people buy. Higher collections mean more buying and selling across the country, and more money for the government to spend on roads and schemes.",
           "goodOrBadVerdict": "Good right now: gross GST growth of 8% or more signals strong spending.",
-          "periodEnd": "2026-10-31",
+          "periodEnd": "2026-11-30",
           "lastChecked": "2026-12-22",
-          "stale": "older than expected (52 days since the period ended)"
+          "stale": ""
         },
         {
           "id": 10,
@@ -2632,20 +2938,20 @@
           "step": "present",
           "stepLabel": "Step 2: Present / coincident",
           "name": "Passenger Vehicle Sales",
-          "value": "5.19 Lakh Units",
-          "period": "Oct 2026",
+          "value": "4.36 Lakh Units",
+          "period": "Nov 2026",
           "signal": "good",
           "signalLabel": "Good",
-          "summary": "Passenger Vehicle Sales: 5.19 Lakh Units in Oct 2026, +12.4% from a year earlier.",
-          "officialSource": "SIAM (entered by hand from the old dashboard; not yet checked by the fetcher)",
-          "sourceUrl": "https://www.siam.in/",
+          "summary": "Passenger Vehicle Sales: 4.36 Lakh Units in Nov 2026, +5.7% from a year earlier.",
+          "officialSource": "SIAM monthly release",
+          "sourceUrl": "https://www.siam.in/pressrelease-details.aspx?mpgid=48&pgidtrail=50&pid=626",
           "plainEnglishDefinition": "Counts how many new cars, SUVs, and vans automakers shipped to Indian dealerships during the month.",
           "whyItMatters": "Buying a car is one of the biggest discretionary purchases a household makes. Families only commit to multi-year car loans when they feel secure about their jobs and incomes.",
           "everydayIndianExample": "Car and SUV sales show how confident families feel about big purchases. Strong sales usually mean steady incomes and easy loan approvals.",
           "goodOrBadVerdict": "Good right now: sales growth of 5% or more signals strong demand.",
-          "periodEnd": "2026-10-31",
+          "periodEnd": "2026-11-30",
           "lastChecked": "2026-12-22",
-          "stale": "older than expected (52 days since the period ended)"
+          "stale": ""
         },
         {
           "id": 11,
@@ -2674,18 +2980,18 @@
           "step": "future",
           "stepLabel": "Step 3: Future / leading",
           "name": "Nifty 50 (Stock Market)",
-          "value": "25,728.55",
-          "period": "Dec 18, 2026",
-          "signal": "watch",
-          "signalLabel": "Watch closely",
-          "summary": "Nifty 50 (Stock Market): 25,728.55 on Dec 18, 2026.",
+          "value": "25,562.55",
+          "period": "Dec 21, 2026",
+          "signal": "nodata",
+          "signalLabel": "Insufficient data",
+          "summary": "Nifty 50 (Stock Market): 25,562.55 on Dec 21, 2026.",
           "officialSource": "RBI website (Capital Market; index by NSE)",
           "sourceUrl": "https://www.rbi.org.in/home.aspx",
           "plainEnglishDefinition": "The closing value of the Nifty 50, an index of 50 large companies listed on the National Stock Exchange, as republished by the Reserve Bank of India.",
           "whyItMatters": "Share prices react to what investors expect for company profits in the coming months. A steady rise often comes before stronger business activity; a sharp fall often comes before a slowdown. One day's move means little, so the signal looks at the change over about three months.",
           "everydayIndianExample": "If you put a fixed amount into an index fund every month through a SIP, your fund tracks this index. A rising Nifty lifts the value of those savings; a falling Nifty lowers it.",
-          "goodOrBadVerdict": "Watch closely right now: not enough history yet to judge the trend; shown as watch closely until it can be judged (kept from the last run: not enough history yet to judge the trend).",
-          "periodEnd": "2026-12-18",
+          "goodOrBadVerdict": "Insufficient data right now: about 3 months of daily values are needed before the trend can be judged.",
+          "periodEnd": "2026-12-21",
           "lastChecked": "2026-12-22",
           "stale": ""
         },
@@ -2695,18 +3001,18 @@
           "step": "future",
           "stepLabel": "Step 3: Future / leading",
           "name": "Bond Yield Spread (10Y vs Repo)",
-          "value": "+123 bps",
-          "period": "Dec 18, 2026",
+          "value": "+126 bps",
+          "period": "Dec 21, 2026",
           "signal": "good",
           "signalLabel": "Good",
-          "summary": "Bond Yield Spread (10Y vs Repo): +123 bps on Dec 18, 2026.",
+          "summary": "Bond Yield Spread (10Y vs Repo): +126 bps on Dec 21, 2026.",
           "officialSource": "RBI website (Government Securities Market)",
           "sourceUrl": "https://www.rbi.org.in/home.aspx",
           "plainEnglishDefinition": "The gap between what the Indian government pays to borrow for 10 years versus short-term borrowing rates (100 bps equals 1%).",
           "whyItMatters": "Normally, long-term interest rates sit comfortably above short-term rates. When that gap shrinks to zero or flips negative (called an inversion), bond markets are warning that a slowdown is approaching.",
           "everydayIndianExample": "When long-term government bonds pay clearly more than the repo rate, lenders expect normal growth ahead. If the gap closes or turns negative, markets expect a slowdown.",
           "goodOrBadVerdict": "Good right now: a 10-year yield well above the repo rate signals normal growth expectations; below zero (inversion) is a warning.",
-          "periodEnd": "2026-12-18",
+          "periodEnd": "2026-12-21",
           "lastChecked": "2026-12-22",
           "stale": ""
         },
@@ -2716,13 +3022,13 @@
           "step": "future",
           "stepLabel": "Step 3: Future / leading",
           "name": "Consumer Confidence (RBI)",
-          "value": "114.8",
+          "value": "113.1",
           "period": "Nov 2026",
           "signal": "good",
           "signalLabel": "Good",
-          "summary": "Consumer Confidence (RBI): 114.8 in Nov 2026, up from 112.8 in Sep 2026.",
+          "summary": "Consumer Confidence (RBI): 113.1 in Nov 2026, down from 113.5 in Sep 2026.",
           "officialSource": "RBI Urban Consumer Confidence Survey",
-          "sourceUrl": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=24134",
+          "sourceUrl": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=24132",
           "plainEnglishDefinition": "The Reserve Bank of India's Future Expectations Index: how households in 19 cities expect the economy, jobs, prices, their income and their spending to change over the next year. Above 100 means more optimists than pessimists.",
           "whyItMatters": "Household spending is more than half of India's economy. When families expect better incomes and jobs, they buy more homes, vehicles and appliances in the months that follow. The index is computed as 100 plus the average of five net responses, the formula RBI publishes with the survey.",
           "everydayIndianExample": "A family in Pune that expects a salary rise next year is more likely to book a new two-wheeler or start home renovation now. Many such decisions together move this index.",
@@ -2794,6 +3100,7 @@
       function getSignalClass(signal) {
         if (signal === "good") return "badge-good";
         if (signal === "watch") return "badge-watch";
+        if (signal === "nodata") return "badge-nodata";
         return "badge-warn";
       }
 
@@ -2870,7 +3177,7 @@
       }
 
       function getWhatsappSummaryText() {
-        return "🇮🇳 *India Economic Health Monitor* (Dec 22, 2026)\n\n📍 *Verdict: Late-stage expansion*\nOECD leading index 102.11 is above 100 and rising; prices or credit show overheating signs.\n\n📊 *Scorecard:* 11 Good | 2 Watch closely | 3 Warning signs\n\n🔎 *Past / lagging:*\n- CPI Retail Inflation: 6.17% YoY (Warning sign)\n- WPI Wholesale Inflation: 11.92% YoY (Warning sign)\n- Unemployment Rate (PLFS): 4.7% (Good)\n- Bank Credit Growth: 20.27% YoY (Warning sign)\n- RBI Repo Rate (Policy Rate): 6.00% (Watch closely)\n\n⚡ *Present / coincident:*\n- Index of Core Industries (ICI): +4.5% YoY (Good)\n- Index of Industrial Production (IIP): +13.2% YoY (Good)\n- Railway Freight Loading: +3.63% YoY (Good)\n- GST Collections: Rs. 2.31 Lakh Cr (Good)\n- Passenger Vehicle Sales: 5.19 Lakh Units (Good)\n- Real GDP Growth (Reference): 7.9% YoY (Good)\n\n🔦 *Future / leading:*\n- Nifty 50 (Stock Market): 25,728.55 (Watch closely)\n- Bond Yield Spread (10Y vs Repo): +123 bps (Good)\n- Consumer Confidence (RBI): 114.8 (Good)\n- Business Expectations (RBI): 126.3 (Good)\n- OECD Leading Index (CLI): 102.11 (Good)\n\n🗓️ *Watch next:* Jan 7, 2027 First advance estimate of GDP for FY27";
+        return "🇮🇳 *India Economic Health Monitor* (Dec 22, 2026)\n\n📍 *Verdict: Late-stage expansion*\nOECD leading index 102.11 is above 100 and rising; overheating signs: retail inflation is 6.17% and wholesale inflation is 11.92%, bank credit is growing 20.27%.\n\n📊 *Scorecard:* 11 Good | 1 Watch closely | 3 Warning signs | 1 Insufficient data\n\n🔎 *Past / lagging:*\n- CPI Retail Inflation: 6.17% YoY (Warning sign)\n- WPI Wholesale Inflation: 11.92% YoY (Warning sign)\n- Unemployment Rate (PLFS): 4.7% (Good)\n- Bank Credit Growth: 20.27% YoY (Warning sign)\n- RBI Repo Rate (Policy Rate): 6.00% (Watch closely)\n\n⚡ *Present / coincident:*\n- Index of Core Industries (ICI): +4.5% YoY (Good)\n- Index of Industrial Production (IIP): +13.2% YoY (Good)\n- Railway Freight Loading: +3.63% YoY (Good)\n- GST Collections: Rs. 2.17 Lakh Cr (Good)\n- Passenger Vehicle Sales: 4.36 Lakh Units (Good)\n- Real GDP Growth (Reference): 7.9% YoY (Good)\n\n🔦 *Future / leading:*\n- Nifty 50 (Stock Market): 25,562.55 (Insufficient data)\n- Bond Yield Spread (10Y vs Repo): +126 bps (Good)\n- Consumer Confidence (RBI): 113.1 (Good)\n- Business Expectations (RBI): 126.3 (Good)\n- OECD Leading Index (CLI): 102.11 (Good)\n\n🗓️ *Watch next:* Dec 28, 2026 Factory output (IIP) for November | Jan 7, 2027 First advance estimate of GDP for FY27 | Jan 12, 2027 Retail inflation (CPI) for December | Jan 15, 2027 Unemployment rate for December";
       }
 
       /* ---------------------------------------------------------------------
@@ -2999,7 +3306,7 @@
         if (filtered.length === 0) {
           container.innerHTML = `
             <div class="empty-state">
-              <div style="font-weight:600;font-size:1rem;color:var(--navy-900);margin-bottom:8px;">No matching indicators found</div>
+              <div style="font-weight:600;font-size:1rem;color: var(--ink-strong);margin-bottom:8px;">No matching indicators found</div>
               <div style="font-size:0.875rem;margin-bottom:16px;">Try clearing your search or switching back to All Indicators.</div>
               <button type="button" class="btn btn-accent" id="btnEmptyReset">Show all 16 indicators</button>
             </div>
@@ -3112,7 +3419,9 @@
           ? "verdict-good"
           : item.signal === "watch"
             ? "verdict-watch"
-            : "verdict-warn";
+            : item.signal === "nodata"
+              ? ""
+              : "verdict-warn";
 
         const contentEl = document.getElementById("indModalContent");
         contentEl.classList.remove("anim-next", "anim-prev");
@@ -3153,6 +3462,7 @@
             <div class="explainer-label">Is Today's Situation Good or Bad?</div>
             <p class="explainer-text">${item.goodOrBadVerdict}</p>
           </div>
+          <p style="margin:16px 0 0;font-size:0.875rem;"><a href="indicators/${item.key}/" style="color:var(--ink-strong);">History chart and source</a></p>
         `;
 
         // Scroll sheet body back to top smoothly on switch
