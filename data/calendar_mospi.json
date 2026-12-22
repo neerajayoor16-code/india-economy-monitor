@@ -1,0 +1,284 @@
+{
+  "events": [
+    {
+      "start": "2026-04-15",
+      "end": "2026-04-15",
+      "title": "Unemployment rate for March",
+      "desc": "Shows the share of people who want work and cannot find it.",
+      "source": "MoSPI Advance Release Calendar 2026-27"
+    },
+    {
+      "start": "2026-04-28",
+      "end": "2026-04-28",
+      "title": "Factory output (IIP) for March",
+      "desc": "Shows whether factories, mines and power plants produced more than a year ago.",
+      "source": "MoSPI Advance Release Calendar 2026-27"
+    },
+    {
+      "start": "2026-05-12",
+      "end": "2026-05-12",
+      "title": "Retail inflation (CPI) for April",
+      "desc": "Shows how fast household prices are rising. RBI's target is 4%, with a 2% to 6% band.",
+      "source": "MoSPI Advance Release Calendar 2026-27"
+    },
+    {
+      "start": "2026-05-15",
+      "end": "2026-05-15",
+      "title": "Unemployment rate for April",
+      "desc": "Shows the share of people who want work and cannot find it.",
+      "source": "MoSPI Advance Release Calendar 2026-27"
+    },
+    {
+      "start": "2026-06-01",
+      "end": "2026-06-01",
+      "title": "Factory output (IIP) for May",
+      "desc": "Shows whether factories, mines and power plants produced more than a year ago.",
+      "source": "MoSPI Advance Release Calendar 2026-27"
+    },
+    {
+      "start": "2026-06-05",
+      "end": "2026-06-05",
+      "title": "GDP growth for Q4 FY26",
+      "desc": "The main measure of how fast the whole economy grew in the quarter.",
+      "source": "MoSPI Advance Release Calendar 2026-27"
+    },
+    {
+      "start": "2026-06-12",
+      "end": "2026-06-12",
+      "title": "Retail inflation (CPI) for May",
+      "desc": "Shows how fast household prices are rising. RBI's target is 4%, with a 2% to 6% band.",
+      "source": "MoSPI Advance Release Calendar 2026-27"
+    },
+    {
+      "start": "2026-06-15",
+      "end": "2026-06-15",
+      "title": "Unemployment rate for May",
+      "desc": "Shows the share of people who want work and cannot find it.",
+      "source": "MoSPI Advance Release Calendar 2026-27"
+    },
+    {
+      "start": "2026-06-29",
+      "end": "2026-06-29",
+      "title": "Factory output (IIP) for May",
+      "desc": "Shows whether factories, mines and power plants produced more than a year ago.",
+      "source": "MoSPI Advance Release Calendar 2026-27"
+    },
+    {
+      "start": "2026-07-13",
+      "end": "2026-07-13",
+      "title": "Retail inflation (CPI) for June",
+      "desc": "Shows how fast household prices are rising. RBI's target is 4%, with a 2% to 6% band.",
+      "source": "MoSPI Advance Release Calendar 2026-27"
+    },
+    {
+      "start": "2026-07-15",
+      "end": "2026-07-15",
+      "title": "Unemployment rate for June",
+      "desc": "Shows the share of people who want work and cannot find it.",
+      "source": "MoSPI Advance Release Calendar 2026-27"
+    },
+    {
+      "start": "2026-07-28",
+      "end": "2026-07-28",
+      "title": "Factory output (IIP) for June",
+      "desc": "Shows whether factories, mines and power plants produced more than a year ago.",
+      "source": "MoSPI Advance Release Calendar 2026-27"
+    },
+    {
+      "start": "2026-08-12",
+      "end": "2026-08-12",
+      "title": "Retail inflation (CPI) for July",
+      "desc": "Shows how fast household prices are rising. RBI's target is 4%, with a 2% to 6% band.",
+      "source": "MoSPI Advance Release Calendar 2026-27"
+    },
+    {
+      "start": "2026-08-17",
+      "end": "2026-08-17",
+      "title": "Unemployment rate for July",
+      "desc": "Shows the share of people who want work and cannot find it.",
+      "source": "MoSPI Advance Release Calendar 2026-27"
+    },
+    {
+      "start": "2026-08-28",
+      "end": "2026-08-28",
+      "title": "Factory output (IIP) for July",
+      "desc": "Shows whether factories, mines and power plants produced more than a year ago.",
+      "source": "MoSPI Advance Release Calendar 2026-27"
+    },
+    {
+      "start": "2026-08-31",
+      "end": "2026-08-31",
+      "title": "GDP growth for Q1 FY27",
+      "desc": "The main measure of how fast the whole economy grew in the quarter.",
+      "source": "MoSPI Advance Release Calendar 2026-27"
+    },
+    {
+      "start": "2026-09-14",
+      "end": "2026-09-14",
+      "title": "Retail inflation (CPI) for August",
+      "desc": "Shows how fast household prices are rising. RBI's target is 4%, with a 2% to 6% band.",
+      "source": "MoSPI Advance Release Calendar 2026-27"
+    },
+    {
+      "start": "2026-09-15",
+      "end": "2026-09-15",
+      "title": "Unemployment rate for August",
+      "desc": "Shows the share of people who want work and cannot find it.",
+      "source": "MoSPI Advance Release Calendar 2026-27"
+    },
+    {
+      "start": "2026-09-28",
+      "end": "2026-09-28",
+      "title": "Factory output (IIP) for August",
+      "desc": "Shows whether factories, mines and power plants produced more than a year ago.",
+      "source": "MoSPI Advance Release Calendar 2026-27"
+    },
+    {
+      "start": "2026-10-12",
+      "end": "2026-10-12",
+      "title": "Retail inflation (CPI) for September",
+      "desc": "Shows how fast household prices are rising. RBI's target is 4%, with a 2% to 6% band.",
+      "source": "MoSPI Advance Release Calendar 2026-27"
+    },
+    {
+      "start": "2026-10-15",
+      "end": "2026-10-15",
+      "title": "Unemployment rate for September",
+      "desc": "Shows the share of people who want work and cannot find it.",
+      "source": "MoSPI Advance Release Calendar 2026-27"
+    },
+    {
+      "start": "2026-10-28",
+      "end": "2026-10-28",
+      "title": "Factory output (IIP) for September",
+      "desc": "Shows whether factories, mines and power plants produced more than a year ago.",
+      "source": "MoSPI Advance Release Calendar 2026-27"
+    },
+    {
+      "start": "2026-11-12",
+      "end": "2026-11-12",
+      "title": "Retail inflation (CPI) for October",
+      "desc": "Shows how fast household prices are rising. RBI's target is 4%, with a 2% to 6% band.",
+      "source": "MoSPI Advance Release Calendar 2026-27"
+    },
+    {
+      "start": "2026-11-16",
+      "end": "2026-11-16",
+      "title": "Unemployment rate for October",
+      "desc": "Shows the share of people who want work and cannot find it.",
+      "source": "MoSPI Advance Release Calendar 2026-27"
+    },
+    {
+      "start": "2026-11-30",
+      "end": "2026-11-30",
+      "title": "Factory output (IIP) for October",
+      "desc": "Shows whether factories, mines and power plants produced more than a year ago.",
+      "source": "MoSPI Advance Release Calendar 2026-27"
+    },
+    {
+      "start": "2026-11-30",
+      "end": "2026-11-30",
+      "title": "GDP growth for Q2 FY27",
+      "desc": "The main measure of how fast the whole economy grew in the quarter.",
+      "source": "MoSPI Advance Release Calendar 2026-27"
+    },
+    {
+      "start": "2026-12-14",
+      "end": "2026-12-14",
+      "title": "Retail inflation (CPI) for November",
+      "desc": "Shows how fast household prices are rising. RBI's target is 4%, with a 2% to 6% band.",
+      "source": "MoSPI Advance Release Calendar 2026-27"
+    },
+    {
+      "start": "2026-12-15",
+      "end": "2026-12-15",
+      "title": "Unemployment rate for November",
+      "desc": "Shows the share of people who want work and cannot find it.",
+      "source": "MoSPI Advance Release Calendar 2026-27"
+    },
+    {
+      "start": "2026-12-28",
+      "end": "2026-12-28",
+      "title": "Factory output (IIP) for November",
+      "desc": "Shows whether factories, mines and power plants produced more than a year ago.",
+      "source": "MoSPI Advance Release Calendar 2026-27"
+    },
+    {
+      "start": "2027-01-07",
+      "end": "2027-01-07",
+      "title": "First advance estimate of GDP for FY27",
+      "desc": "The government's early estimate of growth for the full financial year.",
+      "source": "MoSPI Advance Release Calendar 2026-27"
+    },
+    {
+      "start": "2027-01-12",
+      "end": "2027-01-12",
+      "title": "Retail inflation (CPI) for December",
+      "desc": "Shows how fast household prices are rising. RBI's target is 4%, with a 2% to 6% band.",
+      "source": "MoSPI Advance Release Calendar 2026-27"
+    },
+    {
+      "start": "2027-01-15",
+      "end": "2027-01-15",
+      "title": "Unemployment rate for December",
+      "desc": "Shows the share of people who want work and cannot find it.",
+      "source": "MoSPI Advance Release Calendar 2026-27"
+    },
+    {
+      "start": "2027-01-28",
+      "end": "2027-01-28",
+      "title": "Factory output (IIP) for December",
+      "desc": "Shows whether factories, mines and power plants produced more than a year ago.",
+      "source": "MoSPI Advance Release Calendar 2026-27"
+    },
+    {
+      "start": "2027-02-12",
+      "end": "2027-02-12",
+      "title": "Retail inflation (CPI) for January",
+      "desc": "Shows how fast household prices are rising. RBI's target is 4%, with a 2% to 6% band.",
+      "source": "MoSPI Advance Release Calendar 2026-27"
+    },
+    {
+      "start": "2027-02-15",
+      "end": "2027-02-15",
+      "title": "Unemployment rate for January",
+      "desc": "Shows the share of people who want work and cannot find it.",
+      "source": "MoSPI Advance Release Calendar 2026-27"
+    },
+    {
+      "start": "2027-02-26",
+      "end": "2027-02-26",
+      "title": "GDP growth for Q3 FY27",
+      "desc": "The main measure of how fast the whole economy grew in the quarter.",
+      "source": "MoSPI Advance Release Calendar 2026-27"
+    },
+    {
+      "start": "2027-03-01",
+      "end": "2027-03-01",
+      "title": "Factory output (IIP) for January",
+      "desc": "Shows whether factories, mines and power plants produced more than a year ago.",
+      "source": "MoSPI Advance Release Calendar 2026-27"
+    },
+    {
+      "start": "2027-03-12",
+      "end": "2027-03-12",
+      "title": "Retail inflation (CPI) for February",
+      "desc": "Shows how fast household prices are rising. RBI's target is 4%, with a 2% to 6% band.",
+      "source": "MoSPI Advance Release Calendar 2026-27"
+    },
+    {
+      "start": "2027-03-15",
+      "end": "2027-03-15",
+      "title": "Unemployment rate for February",
+      "desc": "Shows the share of people who want work and cannot find it.",
+      "source": "MoSPI Advance Release Calendar 2026-27"
+    },
+    {
+      "start": "2027-03-29",
+      "end": "2027-03-29",
+      "title": "Factory output (IIP) for February",
+      "desc": "Shows whether factories, mines and power plants produced more than a year ago.",
+      "source": "MoSPI Advance Release Calendar 2026-27"
+    }
+  ]
+}

@@ -8,7 +8,7 @@ from __future__ import annotations
 import datetime as dt
 import re
 
-from .common import MONTH_NUM, FetchError, NoNewRelease, Reading, html_lines, http_get, month_end, parse_xml
+from .common import MONTH_NUM, FetchError, NoNewRelease, Reading, get_once, html_lines, http_get, month_end, parse_xml
 
 FEED = "https://www.pib.gov.in/RssMain.aspx?ModId=6&reg=3&lang=1"
 
@@ -21,7 +21,7 @@ def _month(name: str, year: str) -> tuple[int, int]:
 
 
 def find_release(title_pattern: str) -> str | None:
-    root = parse_xml(http_get(FEED).content, "PIB feed")
+    root = parse_xml(get_once(FEED).content, "PIB feed")
     for it in root.iter("item"):
         if re.search(title_pattern, it.findtext("title") or "", re.I):
             return (it.findtext("link") or "").strip()

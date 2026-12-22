@@ -30,7 +30,7 @@ REQUIRED_INDICATOR_KEYS = {
     "everydayIndianExample", "goodOrBadVerdict",
 }
 VALID_STEPS = {"past", "present", "future"}
-VALID_SIGNALS = {"good", "watch", "warn"}
+VALID_SIGNALS = {"good", "watch", "warn", "nodata"}
 PHASE_KEYS = {"recovery", "expansion", "slowdown", "contraction"}
 
 
@@ -81,14 +81,15 @@ def js_json(obj) -> Markup:
 
 
 def check_site(site: dict, phases: dict) -> None:
-    need = {"asOf", "phaseKey", "phaseHeadline", "verdictSummary", "counts", "gauges", "signposts", "whatsapp", "marker", "youAreHereBadge", "wave"}
+    need = {"asOf", "phaseKey", "phaseHeadline", "verdictSummary", "counts", "gauges", "signposts", "whatsapp", "marker", "youAreHereBadge", "wave",
+            "phaseReason", "risks", "evidence", "monthly", "score", "context"}
     missing = need - set(site)
     if missing:
         raise BuildError(f"site.json is missing {sorted(missing)}")
     if site["phaseKey"] not in phases:
         raise BuildError(f"site.json phaseKey {site['phaseKey']!r} is not a phase")
     c = site["counts"]
-    if c["good"] + c["watch"] + c["warn"] != c["total"]:
+    if c["good"] + c["watch"] + c["warn"] + c["nodata"] != c["total"]:
         raise BuildError(f"signal counts do not add up: {c}")
     if not str(site["wave"].get("d", "")).startswith("M "):
         raise BuildError("site.json wave.d must be an SVG path text")

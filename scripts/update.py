@@ -21,12 +21,13 @@ Run:  python scripts/update.py                 (all sources, AI text if ANTHROPI
 from __future__ import annotations
 
 import argparse
-import csv
 import datetime as dt
 import json
 import os
 import sys
+import time
 import traceback
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -34,12 +35,15 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import cyclecurve  # noqa: E402
+import extras  # noqa: E402
+import history  # noqa: E402
+import insights  # noqa: E402
 import rules  # noqa: E402
+import score  # noqa: E402
 import textgen  # noqa: E402
-from fetchers import GROUP_INDICATORS, GROUPS, INDICATOR_IDS, FetchError, NoNewRelease  # noqa: E402
+from fetchers import GROUP_INDICATORS, GROUPS, INDICATOR_IDS, FetchError, NoNewRelease, SourceRefused  # noqa: E402
 
 DATA = ROOT / "data"
-HISTORY = DATA / "history"
 LOGS = ROOT / "logs"
 REPORTS = ROOT / "reports"
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
@@ -50,7 +54,6 @@ MAX_AGE_DAYS = {
     "iip": 75, "rail_freight": 40, "gst": 40, "vehicles": 50, "gdp": 160, "nifty": 10, "yield_spread": 10,
     "consumer_confidence": 100, "industrial_outlook": 130, "oecd_cli": 70,
 }
-SLOW_GROUPS = {"rbi_consumer_confidence", "rbi_industrial_outlook"}  # they search many pages when the feed misses
 
 
 def load(name, default):
@@ -63,27 +66,7 @@ def save(name, obj):
 
 
 def read_history(key: str) -> list[tuple[str, float]]:
-    p = HISTORY / f"{key}.csv"
-    if not p.exists():
-        return []
-    with p.open(newline="") as f:
-        return [(row["period_end"], float(row["value"])) for row in csv.DictReader(f)]
-
-
-def append_history(key: str, reading: dict) -> None:
-    HISTORY.mkdir(parents=True, exist_ok=True)
-    p = HISTORY / f"{key}.csv"
-    rows = {}
-    if p.exists():
-        with p.open(newline="") as f:
-            rows = {r["period_end"]: r for r in csv.DictReader(f)}
-    rows[reading["period_end"]] = {"period_end": reading["period_end"], "value": reading["value"],
-                                   "period_label": reading["period_label"]}
-    with p.open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=["period_end", "value", "period_label"])
-        w.writeheader()
-        for k in sorted(rows):
-            w.writerow(rows[k])
+    return [(r["period_end"], r["value"]) for r in history.read(key)]
 
 
 def fingerprint(r: dict) -> str:
@@ -92,25 +75,35 @@ def fingerprint(r: dict) -> str:
 
 # --------------------------------------------------------------------------- steps
 def fetch_all(state: dict, light: bool, log: list) -> dict[str, dict]:
-    """Return new readings by indicator. Records every group's outcome in log."""
-    found = {}
-    for name, fn in GROUPS.items():
+    """Return new readings by indicator. Sources are asked side by side (4 at a time), so one slow site does not
+    hold up the others. Every source's outcome and time in seconds goes into the log."""
+    if light:
+        os.environ["IEM_SKIP_PROBE"] = "1"  # light runs only read the feeds; the full survey search runs once a day
+
+    def one(item):
+        name, fn = item
+        t0 = time.monotonic()
+        entry, readings = {"group": name}, {}
         try:
-            if light and name in SLOW_GROUPS:
-                os.environ["IEM_SKIP_PROBE"] = "1"  # light runs only read the feed; the full search runs once a day
             readings = fn(state.get("readings", {}))
+            entry.update(outcome="ok", indicators=sorted(readings))
+        except NoNewRelease as e:
+            entry.update(outcome="no_new_release", message=str(e))
+        except SourceRefused as e:
+            entry.update(outcome="refused", message=str(e))
+        except FetchError as e:
+            entry.update(outcome="error", message=str(e))
+        except Exception as e:  # a bug, not a source problem: record it loudly
+            entry.update(outcome="bug", message=f"{type(e).__name__}: {e}", trace=traceback.format_exc(limit=3))
+        entry["seconds"] = round(time.monotonic() - t0, 1)
+        print(f"  {entry['seconds']:>6}s  {name}: {entry['outcome']}", file=sys.stderr, flush=True)
+        return entry, readings
+    found = {}
+    with ThreadPoolExecutor(4) as ex:
+        for entry, readings in ex.map(one, GROUPS.items()):
+            log.append(entry)
             for k, r in readings.items():
                 found[k] = r.to_dict()
-            log.append({"group": name, "outcome": "ok", "indicators": sorted(readings)})
-        except NoNewRelease as e:
-            log.append({"group": name, "outcome": "no_new_release", "message": str(e)})
-        except FetchError as e:
-            log.append({"group": name, "outcome": "error", "message": str(e)})
-        except Exception as e:  # a bug, not a source problem: record it loudly
-            log.append({"group": name, "outcome": "bug", "message": f"{type(e).__name__}: {e}",
-                        "trace": traceback.format_exc(limit=3)})
-        finally:
-            os.environ.pop("IEM_SKIP_PROBE", None)
     return found
 
 
@@ -130,47 +123,48 @@ def apply_readings(state: dict, found: dict, now_iso: str, changes: list, alerts
             continue  # nothing new
         readings[key] = new
         st["last_updated"] = now_iso
-        append_history(key, new)
         what = "revised" if verdict.revised else ("new" if not old else "updated")
         changes.append({"indicator": key, "kind": what, "from": old and old["display"], "to": new["display"],
                         "period": new["period_label"]})
 
 
-def ensure_history(state: dict) -> None:
-    """Every shown reading is in data/history/<key>.csv. Series that a source returns in full
-    (OECD CLI: 12 months; unemployment: 6 months) are added too. Writing is idempotent."""
+EXTRA_LEVELS = {"vehicles": ("vehicles_units", "units"), "gst": ("gst_crore", "gross_crore")}
+
+
+def ensure_history(state: dict, today: str) -> list[dict]:
+    """Save every shown reading, the source's current version of the previous period, and any series the source
+    returns in full (OECD CLI: 12 months; unemployment: 6 months). Returns the revisions found.
+    A revision keeps the first value we saw (see scripts/history.py)."""
+    revisions = []
     for key, r in state.get("readings", {}).items():
-        append_history(key, r)
-        hist = (r.get("details") or {}).get("history") or []
-        for label, value in hist:
-            try:
-                if key == "oecd_cli":            # "2026-10"
-                    y, m = map(int, label.split("-"))
-                else:                            # "Oct 2026"
-                    d = dt.datetime.strptime(label, "%b %Y")
-                    y, m = d.year, d.month
-            except ValueError:
-                continue
-            end = (dt.date(y + (m == 12), m % 12 + 1, 1) - dt.timedelta(days=1)).isoformat()
-            append_history(key, {"period_end": end, "value": round(float(value), 2),
-                                 "period_label": dt.date(y, m, 1).strftime("%b %Y")})
+        points = []
+        for label, value in (r.get("details") or {}).get("history") or []:
+            if key == "oecd_cli":  # "2026-10"
+                y, m = map(int, label.split("-"))
+                label = dt.date(y, m, 1).strftime("%b %Y")
+            end = history.label_to_end(label)
+            if end:
+                points.append((end, round(float(value), 2), label))
+        prev_end = history.label_to_end(r.get("previous_label") or "")
+        if prev_end and r.get("previous") is not None:
+            points.append((prev_end, r["previous"], r["previous_label"]))
+        points.append((r["period_end"], r["value"], r["period_label"].replace(" (expected)", "")))
+        revisions += history.upsert(key, points, today)
+        if key in EXTRA_LEVELS:
+            name, field = EXTRA_LEVELS[key]
+            level = (r.get("details") or {}).get(field)
+            if level:
+                history.upsert(name, [(r["period_end"], level, r["period_label"])], today)
+    return revisions
 
 
 def compute_signals(state: dict) -> dict[str, dict]:
     readings, out = state["readings"], {}
-    previous = state.get("signals", {})
     for key in INDICATOR_IDS:
         r = readings.get(key)
-        if not r:
-            continue
-        sig, reason = rules.signal_for(key, r, readings, read_history(key))
-        if sig is None:
-            keep = previous.get(key)
-            if keep:
-                sig, reason = keep["signal"], keep["reason"].split(" (kept")[0] + f" (kept from the last run: {reason})"
-            else:
-                sig, reason = "watch", f"{reason}; shown as watch closely until it can be judged"
-        out[key] = {"signal": sig, "reason": reason}
+        if r:
+            sig, reason = rules.signal_for(key, r, readings, read_history(key))
+            out[key] = {"signal": sig, "reason": reason}
     return out
 
 
@@ -185,7 +179,7 @@ def stale_flags(state: dict, today: dt.date, alerts: list) -> dict[str, str]:
         age = (today - dt.date.fromisoformat(r["period_end"])).days
         if age > MAX_AGE_DAYS[key]:
             flags[key] = f"older than expected ({age} days since the period ended)"
-            alerts.append(f"{key}: stale, last period ended {r['period_end']} ({age} days ago); "
+            alerts.append(f"{key}: too old, the last period ended {r['period_end']} (limit {MAX_AGE_DAYS[key]} days); "
                           f"last error: {state['status'].get(key, {}).get('last_error', 'none')}")
     return flags
 
@@ -266,14 +260,19 @@ def marker_xy(phase: str) -> tuple[int, float]:
 STEP_HEAD = {"past": "🔎 *Past / lagging:*", "present": "⚡ *Present / coincident:*", "future": "🔦 *Future / leading:*"}
 
 
-def compose_site(state: dict, explainers: dict, signals: dict, calendar: dict, today: dt.date, alerts: list) -> dict:
+def compose_site(state: dict, explainers: dict, signals: dict, calendar: dict, today: dt.date, alerts: list,
+                 stale: dict | None = None) -> dict:
     readings, phase = state["readings"], state["phase"]
     names = {k: explainers[k]["name"] for k in INDICATOR_IDS}
-    by = {s: [k for k in INDICATOR_IDS if signals.get(k, {}).get("signal") == s] for s in ("good", "watch", "warn")}
-    counts = {"good": len(by["good"]), "watch": len(by["watch"]), "warn": len(by["warn"]), "total": len(INDICATOR_IDS)}
+    by = {s: [k for k in INDICATOR_IDS if signals.get(k, {}).get("signal") == s] for s in ("good", "watch", "warn", "nodata")}
+    counts = {**{s: len(by[s]) for s in by}, "total": len(INDICATOR_IDS)}
     summary = (f"{phase['reason'][0].upper() + phase['reason'][1:]}. {counts['good']} of {counts['total']} indicators are in good shape."
                + (f" Warning signs: {', '.join(names[k] for k in by['warn'])}." if by["warn"] else "")
-               + (f" Watch closely: {', '.join(names[k] for k in by['watch'])}." if by["watch"] else ""))
+               + (f" Watch closely: {', '.join(names[k] for k in by['watch'])}." if by["watch"] else "")
+               + (f" Not enough data to judge: {', '.join(names[k] for k in by['nodata'])}." if by["nodata"] else ""))
+    flat = {k: v["signal"] for k, v in signals.items()}
+    evidence = {side: [{"key": k, "name": names[k], "signal": flat.get(k, rules.NODATA)} for k in keys]
+                for side, keys in rules.evidence_for(phase["key"], flat).items()}
 
     def pct(x, g):
         return round(min(max((x - g["min"]) / (g["max"] - g["min"]) * 100, 0), 100), 1)
@@ -289,7 +288,7 @@ def compose_site(state: dict, explainers: dict, signals: dict, calendar: dict, t
 
     upcoming = [e for e in calendar["events"] if dt.date.fromisoformat(e["end"]) >= today - dt.timedelta(days=2)]
     if len(upcoming) < 4:
-        alerts.append(f"calendar: only {len(upcoming)} upcoming events left in data/calendar.json; add the next official release dates")
+        alerts.append(f"calendar: only {len(upcoming)} upcoming release dates known; MoSPI's calendar may not list the next year yet")
     signposts = []
     for e in upcoming[:4]:
         s, en = dt.date.fromisoformat(e["start"]), dt.date.fromisoformat(e["end"])
@@ -302,7 +301,8 @@ def compose_site(state: dict, explainers: dict, signals: dict, calendar: dict, t
     as_of = today.strftime("%B %-d, %Y")
     wa = [f"🇮🇳 *India Economic Health Monitor* ({today.strftime('%b %-d, %Y')})", "",
           f"📍 *Verdict: {phase['headline']}*", phase["reason"][0].upper() + phase["reason"][1:] + ".", "",
-          f"📊 *Scorecard:* {counts['good']} Good | {counts['watch']} Watch closely | {counts['warn']} Warning signs"]
+          f"📊 *Scorecard:* {counts['good']} Good | {counts['watch']} Watch closely | {counts['warn']} Warning signs"
+          + (f" | {counts['nodata']} Insufficient data" if counts["nodata"] else "")]
     for step in ("past", "present", "future"):
         wa += ["", STEP_HEAD[step]]
         wa += [f"- {names[k]}: {readings[k]['display']} ({rules.LABEL[signals[k]['signal']]})"
@@ -315,7 +315,19 @@ def compose_site(state: dict, explainers: dict, signals: dict, calendar: dict, t
         "wave": {"d": cyclecurve.path_d()},
         "marker": {"x": mx, "y": my, "pillX": pill_x, "lineX": pill_x + 71, "label": f"You are here: {phase['headline']}"},
         "youAreHereBadge": f"You are here ({today.strftime('%b %Y')})",
+        "phaseReason": phase["reason"][0].upper() + phase["reason"][1:] + ".",
+        "risks": state.get("risks", []), "evidence": evidence,
+        "monthly": insights.monthly_changes(state, names, signals, today),
+        "score": score.current(state["readings"], flat, stale or {}, read_history("nifty")),
+        "context": extras.context_rows(),
     }
+
+
+def write_alerts(alerts: list) -> None:
+    """reports/alerts.md holds only what is wrong now, without dates or counters. The workflow posts to GitHub
+    only when this file changes, and closes the alert issue when it says None."""
+    REPORTS.mkdir(exist_ok=True)
+    (REPORTS / "alerts.md").write_text("\n".join(f"- {a}" for a in sorted(set(alerts))) + "\n" if alerts else "None\n", "utf8")
 
 
 def write_report(now: dt.datetime, log: list, changes: list, alerts: list, phase: tuple) -> Path:
@@ -354,16 +366,20 @@ def main() -> int:
         found = fetch_all(state, args.light, log)
         apply_readings(state, found, now_iso, changes, alerts)
         for x in log:
-            if x["outcome"] in ("error", "bug"):
+            if x["outcome"] in ("error", "refused", "bug"):
                 for k in GROUP_INDICATORS[x["group"]]:
                     st = state["status"].setdefault(k, {})
                     st["last_error"], st["last_checked"] = x["message"], now_iso
-    ensure_history(state)
+        extras.refresh(state["readings"].get("cpi"), today, args.light, log, (state["readings"].get("bank_credit") or {}).get("source_url", ""))
+        history.HISTORY.mkdir(parents=True, exist_ok=True)
+    for rv in ensure_history(state, now_iso):
+        changes.append({"indicator": rv["series"], "kind": f"revised for {rv['period_label']}", "from": rv["from"], "to": rv["to"]})
     signals = compute_signals(state)
     state["signals"] = signals
     stale = stale_flags(state, today, alerts)
-    flat_signals = {k: v["signal"] for k, v in signals.items()}
-    phase = rules.phase_for(state["readings"].get("oecd_cli"), flat_signals)
+    risks = rules.risks_for(state["readings"], {k: v["signal"] for k, v in signals.items()})
+    phase = rules.phase_for(state["readings"].get("oecd_cli"), risks)
+    state["risks"] = risks
     use_ai = not args.no_ai and bool(os.environ.get("ANTHROPIC_API_KEY"))
     write_texts(state, explainers, signals, use_ai, alerts, changes)
     state["phase"] = {"key": phase[0], "headline": phase[1], "reason": phase[2]}
@@ -372,11 +388,13 @@ def main() -> int:
     for x in log:
         if x["outcome"] == "bug":
             alerts.append(f"BUG in {x['group']}: {x['message']}")
-        elif x["outcome"] == "error" and x["group"] != "siam_vehicles":
+        elif x["outcome"] == "error" and not x["group"].startswith("extra_"):
             alerts.append(f"{x['group']}: {x['message'][:200]}")
     save("latest.json", state)
     save("indicators.json", compose_page_data(state, explainers, signals, stale))
-    save("site.json", compose_site(state, explainers, signals, load("calendar.json", {"events": []}), today, alerts))
+    save("site.json", compose_site(state, explainers, signals, extras.calendar(), today, alerts, stale))
+    insights.log_changes(changes, now)
+    write_alerts(alerts)
     LOGS.mkdir(exist_ok=True)
     (LOGS / f"run-{now.strftime('%Y%m%d-%H%M')}.json").write_text(
         json.dumps({"time": now_iso, "sources": log, "changes": changes, "alerts": alerts}, ensure_ascii=False, indent=1), "utf8")

@@ -1,7 +1,7 @@
 """Monthly GST revenue report (PDF) published by GSTN.
 
-The PDF's file name changes from month to month, so we try the known name patterns.
-If none works, the fetcher fails and the alert asks for the new pattern to be added here.
+The PDF's file name changes from month to month. GSTN's public news feed links to each report,
+so the feed is asked first; the file names seen before are only a backup.
 """
 from __future__ import annotations
 
@@ -12,10 +12,13 @@ import re
 
 import pdfplumber
 
-from .common import MONTH_NUM, FetchError, Reading, http_get, month_end
+from .common import MONTH_NUM, FetchError, NoNewRelease, Reading, http_get, month_end
 
 BASE = "https://tutorial.gst.gov.in/downloads/news/"
+NEWS_FEED = "https://www.gst.gov.in/fomessage/newsupdates/"
+REPORT_DUE_DAY = 5  # the report normally comes out on the 1st
 NAME_PATTERNS = [
+    "final_monthly_gst_data_for_{mon}_{year}_for_publishing.pdf",
     "gst_revenue_report_final_for_publishing_{mon}_{year}.pdf",
     "final_gst_revenue_report_for_publishing_monthly_{mon}_{year}.pdf",
     "final_gst_revenue_report_for_publishing_{mon}_{year}.pdf",
@@ -72,21 +75,44 @@ def parse_gst(pdf_bytes: bytes, url: str = "") -> Reading:
     )
 
 
+def report_links(feed: dict) -> dict[tuple[int, int], str]:
+    """{(year, month): PDF address} from GSTN's news feed (items titled 'Gross and Net GST revenue collections ...')."""
+    items = feed.get("data")
+    if not isinstance(items, list) or not items:
+        raise FetchError("GST news feed: no items (its format may have changed)")
+    out = {}
+    for it in items:
+        m = re.search(r"GST revenue collections? for the month of ([A-Za-z]+),? (\d{4})", it.get("title") or "", re.I)
+        link = re.search(r"https://tutorial\.gst\.gov\.in/downloads/news/[^\s\"'<>]+\.pdf", (it.get("content") or "") + " " + (it.get("linkURl") or ""))
+        month = m and MONTH_NUM.get(m.group(1).lower())
+        if month and link:
+            out[(int(m.group(2)), month)] = link.group(0)
+    return out
+
+
 def fetch_gst(today: dt.date | None = None) -> Reading:
+    """1. GSTN's own news feed names each month's report. 2. If last month is not in it, try the known file names.
+    A missing report is normal in the first days of a month and an error after REPORT_DUE_DAY."""
     today = today or dt.date.today()
-    tried = []
-    y, m = today.year, today.month
-    for _ in range(2):  # last month, then the month before
-        m -= 1
-        if m == 0:
-            y, m = y - 1, 12
-        mon = dt.date(y, m, 1).strftime("%b").lower()
-        for pat in NAME_PATTERNS:
-            url = BASE + pat.format(mon=mon, year=y)
-            tried.append(url)
-            try:
-                r = http_get(url, retries=3, expect="pdf")
-            except FetchError:
-                continue
-            return parse_gst(r.content, url)
-    raise FetchError("GST report not found under any known file name. Tried: " + ", ".join(tried))
+    first = today.replace(day=1)
+    want = first - dt.timedelta(days=1)
+    try:
+        url = report_links(http_get(NEWS_FEED, expect="json-bom").json()).get((want.year, want.month))
+        feed_problem = ""
+    except FetchError as e:
+        url, feed_problem = None, f" News feed problem: {e}."
+    if url:
+        r = parse_gst(http_get(url, expect="pdf").content, url)
+        if r.period_end != want.isoformat():
+            raise FetchError(f"GST: the feed says {want:%b %Y}, but the PDF is for {r.period_label}")
+        return r
+    mon = want.strftime("%b").lower()
+    for pat in NAME_PATTERNS:
+        url = BASE + pat.format(mon=mon, year=want.year)
+        try:
+            return parse_gst(http_get(url, retries=2, expect="pdf").content, url)
+        except FetchError as e:
+            if "HTTP 404" not in str(e):
+                raise
+    msg = f"GST report for {want:%b %Y} is not in GSTN's news feed or under a known file name.{feed_problem}"
+    raise (FetchError if today.day >= REPORT_DUE_DAY else NoNewRelease)(msg)

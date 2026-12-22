@@ -1,16 +1,14 @@
-# Update run 22 Dec 2026, 03:09 IST
+# Update run 22 Dec 2026, 14:10 IST
 
-Phase: **Late-stage expansion** (OECD leading index 102.11 is above 100 and rising; prices or credit show overheating signs)
+Phase: **Late-stage expansion** (OECD leading index 102.11 is above 100 and rising; overheating signs: retail inflation is 6.17% and wholesale inflation is 11.92%, bank credit is growing 20.27%)
 
 ## Changes
 
-- None
+- consumer_confidence: text (template):  → Consumer Confidence (RBI): 113.1 in Nov 2026, down from 113.5 in Sep 2026.
 
 ## Alerts (need a human look)
 
-- gst: stale, last period ended 2026-10-31 (52 days ago); last error: none
-- vehicles: stale, last period ended 2026-10-31 (52 days ago); last error: SIAM: site is reachable again, but the page parser is not built yet. Save the press-release page as a test fixture and build parse_vehicles().
-- calendar: only 1 upcoming events left in data/calendar.json; add the next official release dates
+- None
 
 ## Sources
 
@@ -22,11 +20,16 @@ Phase: **Late-stage expansion** (OECD leading index 102.11 is above 100 and risi
 - oecd_cli: ok
 - rbi_home: ok
 - rbi_bank_credit: no_new_release (WSS extract not in RBI's latest 10 press releases; will retry next run)
-- rbi_consumer_confidence: no_new_release (no new publication matching 'Consumer Confidence Survey' after id 24134)
-- rbi_industrial_outlook: no_new_release (no new publication matching 'Industrial Outlook Survey' after id 24090)
+- rbi_consumer_confidence: no_new_release (no feed item for 'Urban Consumer Confidence Survey'; the next round cannot be out before 2027-01-24)
+- rbi_industrial_outlook: no_new_release (no feed item for 'Industrial Outlook Survey'; the next round cannot be out before 2027-01-01)
 - pib_core_industries: no_new_release (Core industries release not in PIB's latest feed items; will retry next run)
 - pib_rail_freight: no_new_release (Rail freight release not in PIB's latest feed items; will retry next run)
 - gstn_gst: ok
-- siam_vehicles: error (SIAM: site is reachable again, but the page parser is not built yet. Save the press-release page as a test fixture and build parse_vehicles().)
+- siam_vehicles: ok
+- extra_rupee: ok
+- extra_reserves: no_new_release (weekly supplement not in RBI's latest press releases)
+- extra_oecd_series: ok
+- extra_world_monthly: ok
+- extra_release_calendar: ok
 
 To undo this run: revert its commit in GitHub (Commits → this commit → Revert).
