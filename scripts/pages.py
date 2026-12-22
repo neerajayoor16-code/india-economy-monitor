@@ -99,7 +99,7 @@ def old_review(html: str) -> dict:
     title, desc = re.search(r"<title>(.*?) \| ", html, re.S), re.search(r'<meta name="description" content="([^"]*)"', html)
     if not (text and title and desc):
         raise ValueError("a saved monthly review has lost its title, description or text")
-    return {"content": Markup(text.group(1).strip("\n")), "title": Markup(title.group(1)), "description": Markup(desc.group(1))}
+    return {"content": Markup(text.group(1).strip("\n").rstrip()), "title": Markup(title.group(1)), "description": Markup(desc.group(1))}
 
 
 def build_pages(env: Environment, out: Path, version: str, indicators: list[dict], site: dict, cfg: dict, readings: dict) -> list[Path]:

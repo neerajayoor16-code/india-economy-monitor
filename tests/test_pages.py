@@ -274,11 +274,14 @@ def test_an_old_review_gets_the_new_frame_and_keeps_every_word(tmp_path):
     words = '<p class="muted">Monthly review</p>\n    <h1>India\'s economy in January 2026: Recovery</h1>\n    <h3><a href="../../indicators/cpi/">CPI</a></h3><p>Prices rose 2.75% &amp; more.</p>'
     (folder / "index.html").write_text(f'''<!DOCTYPE html><html><head><title>India&#39;s economy in January 2026 | India Economic Health Monitor</title>
       <meta name="description" content="January 2026: Recovery." /><script src="../../assets/theme.js"></script></head><body><main class="wrap">\n{words}\n</main></body></html>''', "utf8")
-    for _ in range(2):       # the second build must find the text again and change nothing
+    seen = []
+    for _ in range(3):       # a later build must find the text again and change nothing
         build.build(tmp_path)
         page = (folder / "index.html").read_text("utf8")
+        seen.append(page)
         assert words in page and page.count("Prices rose 2.75%") == 1 and page.count("<!--review-->") == 1
         assert "theme.js" not in page and "assets/site.css" in page and "<title>India&#39;s economy in January 2026 | " in page and 'content="January 2026: Recovery."' in page
+    assert seen[0] == seen[1] == seen[2]
     (folder / "index.html").write_text("<p>damaged</p>", "utf8")
     with pytest.raises(build.BuildError, match="monthly review"):
         build.build(tmp_path)
