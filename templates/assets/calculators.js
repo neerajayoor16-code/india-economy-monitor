@@ -3,7 +3,7 @@
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
   var rs = function (v) { return "Rs. " + Math.round(v).toLocaleString("en-IN"); };
-  var pc = function (v, d) { return (v > 0 ? "+" : "") + v.toFixed(d === undefined ? 2 : d) + "%"; };
+  var pc = function (v, d) { return (v > 0 ? "+" : v < 0 ? "\u2212" : "") + Math.abs(v).toFixed(d === undefined ? 2 : d) + "%"; };
 
   /* ---- the sums (also used by the tests in tests/tools) ---- */
   var calc = {

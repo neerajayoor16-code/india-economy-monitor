@@ -62,9 +62,9 @@ def test_built_page_draws_exactly_this_path(tmp_path):
     page = (tmp_path / "index.html").read_text("utf8")
     assert f'd="{cyclecurve.path_d()}"' in page
     # and the dot on the page sits on the curve
-    m = re.search(r'<circle cx="([\d.]+)" cy="([\d.]+)" r="8.5" fill="#d97706"', page)
-    assert m, "the You are here dot was not found on the page"
-    assert abs(float(m.group(2)) - cyclecurve.curve_y(float(m.group(1)))) < 0.1
+    m = re.search(r'<span class="here" style="left:([\d.]+)%;top:([\d.]+)%;"', page)     # in percent of the 820 by 290 drawing
+    assert m, "the You are here mark was not found on the page"
+    assert abs(float(m.group(2)) * 2.9 - cyclecurve.curve_y(float(m.group(1)) * 8.2)) < 0.1
 
 
 def test_site_check_requires_the_wave():

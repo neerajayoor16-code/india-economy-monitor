@@ -3,50 +3,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{{ title }} | {{ cfg.site_name }}</title>
+  <title>{% block title %}{{ title }} | {{ cfg.site_name }}{% endblock %}</title>
   <meta name="description" content="{{ description }}" />
+  <meta name="theme-color" content="#0d3970" />
   <link rel="canonical" href="{{ cfg.base_url }}/{{ path }}" />
   <link rel="alternate" type="application/rss+xml" title="New official numbers" href="{{ cfg.base_url }}/feed.xml" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="{{ cfg.site_name }}" />
   <meta property="og:title" content="{{ title }}" />
-  <meta property="og:description" content="{{ description }}" />
+  <meta property="og:description" content="{{ og_text | default(description) }}" />
   <meta property="og:url" content="{{ cfg.base_url }}/{{ path }}" />
   <meta name="twitter:card" content="summary" />
-  <script src="{{ root }}assets/theme.js?v={{ assets_version }}"></script>
+  <link rel="preload" href="{{ root }}assets/chakra-petch-600.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="{{ root }}assets/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="{{ root }}assets/site.css?v={{ assets_version }}" />
+  <script src="{{ root }}assets/site.js?v={{ assets_version }}"></script>
   {{ cfg.analytics_html | safe }}
 </head>
 <body>
-  <header class="site-head">
-    <div class="wrap wide">
-      <div class="head-row">
-        <a class="brand" href="{{ root }}">{{ cfg.site_name }}</a>
-        <button type="button" class="theme-btn menu-btn" data-menu-toggle aria-expanded="false" aria-controls="siteMenu">Menu</button>
-        <div class="menu-panel" id="siteMenu">
-      <nav class="nav-links" aria-label="Main">
-        {%- for slug, label in nav %}
-        <a href="{{ root }}{{ slug }}"{% if slug == path %} aria-current="page"{% endif %}>{{ label }}</a>
-        {%- endfor %}
-      </nav>
-          <button type="button" class="theme-btn" data-theme-toggle>Dark mode</button>
-        </div>
-      </div>
-    </div>
-  </header>
-  <main class="wrap{% if wide | default(false) %} wide{% endif %}">
+  <header class="bar-top"><div class="bar-in">
+    <a class="brand" href="{{ root }}">{{ cfg.site_name }}</a>
+    <span class="checked">Data checked {{ site.asOf }}</span>
+    <button type="button" class="chip menu-btn" data-menu-toggle aria-expanded="false" aria-controls="siteMenu">Menu</button>
+    <div class="menu-panel" id="siteMenu"><nav class="nav-links" aria-label="Main">
+      {%- for slug, label in nav %}
+      <a href="{{ root }}{{ slug }}"{% if slug == path %} aria-current="page"{% endif %}{% if slug == "world/" %} data-globe{% endif %}>{{ label }}</a>
+      {%- endfor %}
+    </nav></div>
+  </div></header>
+  <main class="sheet{% if not wide | default(false) %} text{% endif %}">
 {% block content %}{% endblock %}
   </main>
-  <footer class="site-foot">
-    <div class="wrap wide">
-      <div class="foot-links">
-        {%- for slug, label in foot %}
-        <a href="{{ root }}{{ slug }}">{{ label }}</a>
-        {%- endfor %}
-      </div>
-      <p>Data checked {{ site.asOf }}. Numbers come from official sources, linked on each page. For education and information only; not investment advice.</p>
+  <footer class="site-foot"><div>
+    <div class="foot-links">
+      {%- for slug, label in foot %}
+      <a href="{{ root }}{{ slug }}"{% if slug == "hi/" %} lang="hi"{% endif %}>{{ label }}</a>
+      {%- endfor %}
     </div>
-  </footer>
+    <p>Data checked {{ site.asOf }}. Numbers come from official sources, linked on each page. For education and information only; not investment advice.</p>
+  </div></footer>
 {% block scripts %}{% endblock %}
 </body>
 </html>

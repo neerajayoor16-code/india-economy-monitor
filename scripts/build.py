@@ -109,7 +109,7 @@ def build(out_dir: Path) -> list[Path]:
     check_site(site, phases)
     phases = {k: dict(v) for k, v in phases.items()}
     phases[site["phaseKey"]]["badge"] = site["youAreHereBadge"]
-    phases[site["phaseKey"]]["title"] += " · India today"
+    phases[site["phaseKey"]]["title"] += ": India today"
     if [e for e in phases.values() if "today)" in e["title"]]:
         raise BuildError("phases.json titles must not say 'today': the build adds it to the current phase")
 
@@ -120,25 +120,28 @@ def build(out_dir: Path) -> list[Path]:
         undefined=StrictUndefined,  # a missing value is an error, not an empty string
         keep_trailing_newline=True,
     )
+    latest = load_json("latest.json")
+    readings = latest.get("readings", {})
+    try:
+        version = pages.write_assets(out_dir, TEMPLATES / "assets", readings)
+        lead, chart = pages.tools.lead(readings), pages.tools.home_chart(pages.series.catalog()[0])
+    except (ValueError, KeyError, StopIteration) as e:
+        raise BuildError(f"{type(e).__name__}: {e}") from e
     html = env.get_template("index.html.j2").render(
         phases_json=js_json(phases),
         indicators_json=js_json(indicators),
         step_meta_json=js_json(steps),
         whatsapp_json=js_json(site["whatsapp"]),
         phase_key_json=js_json(site["phaseKey"]),
-        site=site,
-        cfg=cfg,
-        nav=pages.NAV,
-        foot=pages.FOOT,
-        theme_js=Markup((TEMPLATES / "assets" / "theme.js").read_text("utf8")),
+        phases=phases, indicators=indicators, step_meta=steps, lead=lead, chart_json=pages.compact_json(chart),
+        site=site, cfg=cfg, nav=pages.NAV, foot=pages.FOOT, root="./", path="", wide=True, assets_version=version,
+        title=f"India's economy today: {site['phaseHeadline']}", description=cfg["description"],
     )
-    out_dir.mkdir(parents=True, exist_ok=True)
     target = out_dir / "index.html"
     target.write_text(html, "utf8")
 
-    latest = load_json("latest.json")
     try:
-        written = pages.build_pages(env, out_dir, TEMPLATES / "assets", indicators, site, cfg, latest.get("readings", {}))
+        written = pages.build_pages(env, out_dir, version, indicators, site, cfg, readings)
     except (ValueError, KeyError, StopIteration) as e:
         raise BuildError(f"{type(e).__name__}: {e}") from e
     leftover = [p for p in [target, *written] if p.suffix == ".html" and ("{{" in p.read_text("utf8") or "{%" in p.read_text("utf8"))]

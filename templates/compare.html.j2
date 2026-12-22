@@ -1,7 +1,7 @@
 {% extends "base.html.j2" %}
 {% block content %}
-    <h1>Compare indicators over time</h1>
-    <p>Choose up to four. Each one gets its own chart and its own scale, on the same time line. Compare the shapes and the turning points, not the heights.</p>
+    <div class="title"><h1>Compare indicators over time</h1>
+    <p class="lead">Choose up to four. Each one gets its own chart and its own scale, on the same time line. Compare the shapes and the turning points, not the heights.</p></div>
     <div class="controls">
       <div>
         <span class="field-label" id="rangeLabel">Period</span>
@@ -12,17 +12,17 @@
           <button type="button" class="chip" data-years="0">All</button>
         </div>
       </div>
-      <div style="flex:1 1 100%;">
+      <div class="wide-field">
         <span class="field-label" id="pickLabel">Indicators <span class="muted" id="pickCount"></span></span>
-        <div class="chips" role="group" aria-labelledby="pickLabel" id="picks" style="margin-top:4px;"></div>
+        <div class="chips" role="group" aria-labelledby="pickLabel" id="picks"></div>
       </div>
     </div>
-    <div id="charts"></div>
+    <div id="charts" class="panels"></div>
     <details>
       <summary>Show the numbers as a table</summary>
       <div class="table-wrap"><table id="table"></table></div>
     </details>
-    <h2>Read this before you compare</h2>
+    <section class="stack"><h2>Read this before you compare</h2>
     <ul>
       <li>Two lines that move together do not prove that one causes the other.</li>
       <li>Old numbers are today's revised versions. They are not always what was published at the time.</li>
@@ -31,7 +31,7 @@
       {%- if short %}
       <li>These have less than {{ min_points }} saved periods, so they are not offered yet: {{ short | join(", ") }}.</li>
       {%- endif %}
-    </ul>
+    </ul></section>
     <noscript><p class="note">The charts need JavaScript. The same numbers are on the <a href="{{ root }}data/">data page</a> as files.</p></noscript>
 {% endblock %}
 {% block scripts %}

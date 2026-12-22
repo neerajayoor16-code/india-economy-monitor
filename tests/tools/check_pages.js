@@ -1,12 +1,13 @@
 /* Opens every built page in a real browser and fails loudly on: script errors, missing files, sideways scrolling,
-   unreadable text (contrast below 4.5) and empty charts. Checks 1440 px and 390 px, light and dark.
+   unreadable text (contrast below 4.5) and empty charts. Checks 1440 px and 390 px. The site has one look, also for readers
+   whose device asks for light or dark.
    Run:  node tests/tools/check_pages.js [folder for screenshots] [page ...] */
 const { chromium } = require("playwright");
 const http = require("http"), fs = require("fs"), path = require("path");
 const DOCS = path.resolve(__dirname, "../../docs"), shots = process.argv[2] || "", only = process.argv.slice(3);
 const PAGES = ["", "indicators/", "indicators/cpi/", "indicators/nifty/", "indicators/yield_spread/", "compare/", "time-machine/", "score/", "affects-me/", "world/",
-  "states/", "data/", "hi/", "methodology/", "about/", "reviews/"].filter((p) => !only.length || only.includes(p || "home"));
-const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".csv": "text/csv", ".xml": "text/xml", ".ics": "text/calendar" };
+  "states/", "data/", "hi/", "methodology/", "about/", "reviews/", ...fs.readdirSync(path.join(DOCS, "reviews")).filter((n) => /^20/.test(n)).map((n) => `reviews/${n}/`)].filter((p) => !only.length || only.includes(p || "home"));
+const TYPES = { ".html": "text/html", ".svg": "image/svg+xml", ".json": "application/json", ".woff2": "font/woff2", ".css": "text/css", ".js": "text/javascript", ".csv": "text/csv", ".xml": "text/xml", ".ics": "text/calendar" };
 const server = http.createServer((q, r) => {
   let f = path.join(DOCS, decodeURIComponent(q.url.split("?")[0])); if (f.endsWith("/") || !path.extname(f)) f = path.join(f, "index.html");
   fs.readFile(f, (e, b) => { r.writeHead(e ? 404 : 200, { "content-type": TYPES[path.extname(f)] || "text/plain" }); r.end(b || ""); });
@@ -32,30 +33,29 @@ const contrastCheck = () => {
   await new Promise((ok) => server.listen(0, ok));
   const base = `http://localhost:${server.address().port}/`, browser = await chromium.launch(), problems = [];
   const jobs = [];
-  for (const p of PAGES) for (const width of [1440, 390]) for (const theme of ["light", "dark"]) jobs.push({ p, width, theme });
+  for (const p of PAGES) for (const width of [1440, 390]) jobs.push({ p, width });
   async function worker() {
     for (let j; (j = jobs.shift());) {
-      const tag = `${j.p || "home"} ${j.width} ${j.theme}`, ctx = await browser.newContext({ viewport: { width: j.width, height: 900 }, colorScheme: j.theme });
+      const tag = `${j.p || "home"} ${j.width}`, ctx = await browser.newContext({ viewport: { width: j.width, height: 900 } });
       const page = await ctx.newPage();
       page.on("console", (m) => { if (m.type() === "error") problems.push(`${tag}: console: ${m.text()}`); });
       page.on("pageerror", (e) => problems.push(`${tag}: script error: ${e.message}`));
       page.on("response", (r) => { if (r.status() >= 400 && !r.url().includes("favicon")) problems.push(`${tag}: ${r.status()} ${r.url()}`); });
       await page.goto(base + j.p, { waitUntil: "load" });
-      await page.waitForTimeout(150);
+      await page.waitForTimeout(j.p === "states/" ? 2600 : 500);
       const wide = await page.evaluate(() => {
         const w = document.documentElement.clientWidth;
         if (document.documentElement.scrollWidth <= w + 1 && document.body.scrollWidth <= w + 1) return [];
-        return [...document.querySelectorAll("body *")].filter((e) => e.getBoundingClientRect().right > w + 1 && !e.closest(".table-wrap, .nav-links, .pill-scroll, svg")).slice(0, 4).map((e) => `${e.tagName}.${e.className}`);
+        return [...document.querySelectorAll("body *")].filter((e) => e.getBoundingClientRect().right > w + 1 && !e.closest(".table-wrap, .scroll-x, .low, svg")).slice(0, 4).map((e) => `${e.tagName}.${e.className}`);
       });
       if (wide.length) problems.push(`${tag}: wider than the screen: ${wide.join(", ")}`);
       const cut = await page.evaluate(() => [...document.querySelectorAll(".table-wrap")].filter((w) => w.offsetWidth && w.scrollWidth > w.clientWidth + 2).map((w) => `${w.scrollWidth - w.clientWidth}px: ${(w.querySelector("th") || {}).textContent}`));
       if (cut.length && !["world/", "compare/"].includes(j.p)) problems.push(`${tag}: table cut off by ${cut.join("; ")}`); // 7 countries and 4 series may scroll
-      const theme = await page.evaluate(() => document.documentElement.dataset.theme);
-      if (theme !== j.theme) problems.push(`${tag}: theme is ${theme}`);
+      const fonts = await page.evaluate(() => [...document.fonts].filter((f) => f.status === "loaded").map((f) => f.family)); if (!fonts.some((f) => /Chakra|Deva/.test(f))) problems.push(`${tag}: the heading font did not load`);
       (await page.evaluate(contrastCheck)).forEach((b) => problems.push(`${tag}: low contrast ${b}`));
       const empty = await page.evaluate(() => [...document.querySelectorAll(".chart-box")].filter((b) => !b.querySelector("svg")).length);
       if (empty) problems.push(`${tag}: ${empty} empty chart(s)`);
-      if (shots) await page.screenshot({ path: path.join(shots, `${(j.p || "home").replace(/\//g, "_")}${j.width}_${j.theme}.png`), fullPage: true });
+      if (shots) await page.screenshot({ path: path.join(shots, `${(j.p || "home").replace(/\//g, "_")}${j.width}.png`), fullPage: true });
       await ctx.close();
     }
   }

@@ -1,81 +1,81 @@
 {% extends "base.html.j2" %}
 {% block content %}
 {%- if kind == "indicator" %}
-    <p class="muted">{{ ind.stepLabel }}</p>
-    <h1>{{ ind.name }}</h1>
-    <div class="card">
-      <div class="value">{{ ind.value }}</div>
-      <p class="muted">{{ ind.period }} · <a href="{{ ind.sourceUrl }}" rel="nofollow">{{ ind.officialSource }}</a></p>
-      <span class="badge badge-{{ ind.signal }}">{{ ind.signalLabel }}</span>
+    <div class="title"><h1>{{ ind.name }}</h1><p class="lead">{{ ind.stepLabel }}. {{ ind.plainEnglishDefinition }}</p></div>
+    <div class="card fig"><div class="stack">
+      <div class="row-between"><div class="value">{{ ind.value }}</div><span class="badge badge-{{ ind.signal }}">{{ ind.signalLabel }}</span></div>
+      <p class="muted">{{ ind.period }}. Source: <a href="{{ ind.sourceUrl }}" rel="nofollow">{{ ind.officialSource }}</a></p>
       {%- if ind.stale %}
-      <p class="stale" style="margin-top:12px;">This number is {{ ind.stale }}. The site keeps the last official value until a new one passes its checks.</p>
+      <p class="note">This number is {{ ind.stale }}. The site keeps the last official value until a new one passes its checks.</p>
       {%- endif %}
-      <p style="margin-top:12px;">{{ ind.summary }}</p>
+      <p>{{ ind.summary }}</p>
       <p>{{ ind.goodOrBadVerdict }}</p>
+    </div></div>
+    <div class="two">
+      <section class="stack tight"><h2>Why it matters</h2><p>{{ ind.whyItMatters }}</p></section>
+      <section class="stack tight"><h2>For a household</h2><p>{{ ind.everydayIndianExample }}</p></section>
     </div>
-    <h2>What it is</h2>
-    <p>{{ ind.plainEnglishDefinition }}</p>
-    <h2>Why it matters</h2>
-    <p>{{ ind.whyItMatters }}</p>
-    <h2>What it means for a household</h2>
-    <p>{{ ind.everydayIndianExample }}</p>
-    <h2>History</h2>
+    <section class="stack"><h2>History</h2>
     {%- if chart %}
-    <div class="card">
+    <div class="fig">
       <div class="chart-head"><h3>{{ chart_name }}</h3><div class="chart-read"><b id="readValue"></b> <span id="readWhen"></span></div></div>
       <div class="chart-box" id="historyChart">{{ chart | safe }}</div>
     </div>
     {%- else %}
     <p class="muted">History builds up as new official releases come in.</p>
     {%- endif %}
-    <p class="no-print">{% if download %}<a class="btn" href="{{ root }}data/{{ ind.key }}.csv" download>Download as CSV</a> {% endif %}{% if history | length >= 6 and download %}<a class="btn" href="{{ root }}compare/#s={{ ind.key }}&amp;y=10">Compare with others</a>{% endif %}</p>
+    <div class="chips no-print">{% if download %}<a class="btn" href="{{ root }}data/{{ ind.key }}.csv" download>Download as CSV</a> {% endif %}{% if history | length >= 6 and download %}<a class="btn" href="{{ root }}compare/#s={{ ind.key }}&amp;y=10">Compare with others</a>{% endif %}</div>
     <details{% if history | length <= 12 %} open{% endif %}>
       <summary>All {{ history | length }} saved values as a table</summary>
-      <table>
+      <div class="table-wrap"><table>
         <thead><tr><th scope="col">Period</th><th scope="col" class="num">Value{% if unit %} ({{ unit }}){% endif %}</th><th scope="col" class="num">First published</th></tr></thead>
         <tbody>
         {%- for row in history %}
           <tr><td>{{ row.period_label }}</td><td class="num">{{ row.text }}</td><td class="num">{{ row.first }}</td></tr>
         {%- endfor %}
         </tbody>
-      </table>
+      </table></div>
     </details>
-    <p class="muted">"First published" is filled in only when the source later revised the number. Where the rows come from: {{ source_notes | join("; ") }}.</p>
-    <h2>How the signal is decided</h2>
+    <p class="muted">"First published" is filled in only when the source later revised the number. Where the rows come from: {{ source_notes | join("; ") }}.</p></section>
+    <section class="stack tight"><h2>How the signal is decided</h2>
     <p>{{ rule }}</p>
-    <p class="muted">Last checked {{ ind.lastChecked }}.</p>
+    <p class="muted">Last checked {{ ind.lastChecked }}.</p></section>
 {%- elif kind == "indicators" %}
-    <h1>All indicators</h1>
-    <p>16 indicators decide the signals and the phase. Each page shows the latest official number, what it means, and its history.</p>
+    <div class="title"><h1>All indicators</h1>
+    <p class="lead">16 indicators decide the signals and the phase. Each page shows the latest official number, what it means, and its history.</p></div>
     {%- for step, label in steps %}
-    <h2>{{ label }}</h2>
-    <div class="grid">
+    <section class="stack"><h2>{{ label }}</h2>
+    <div class="cells">
       {%- for i in indicators if i.step == step %}
-      <a class="tile" href="{{ root }}indicators/{{ i.key }}/">
-        <div class="name">{{ i.name }}</div>
-        <div class="muted">{{ i.value }} · {{ i.period }}</div>
-        <span class="badge badge-{{ i.signal }}">{{ i.signalLabel }}</span>
+      <a class="ind-card pick" href="{{ root }}indicators/{{ i.key }}/">
+        <span class="ind-top"><span><span class="ind-name">{{ i.name }}</span><br><span class="muted">{{ i.period }}</span></span><span class="badge badge-{{ i.signal }}">{{ i.signalLabel }}</span></span>
+        <span class="ind-value">{{ i.value }}</span>
+        <span class="ind-foot"><span>{{ i.officialSource }}</span><span class="link">Meaning and history</span></span>
       </a>
       {%- endfor %}
-    </div>
+    </div></section>
     {%- endfor %}
-    <h2>Background numbers</h2>
+    <section class="stack"><h2>Background numbers</h2>
     <p>These give context. They have no signal and do not change the phase or the score.</p>
-    <div class="grid">
+    <div class="cells">
       {%- for c in context %}
       <div class="tile">
-        <div class="name">{{ c.name }}</div>
-        <div>{{ c.display }} <span class="muted">{{ c.period }}</span></div>
+        <span class="name">{{ c.name }}</span>
+        <b>{{ c.display }}</b><span class="muted">{{ c.period }}</span>
         <div class="muted">{% if c.previous %}Before: {{ c.previous }} ({{ c.previousPeriod }}). {% endif %}Source: {{ c.source }}.</div>
-        <div class="muted" style="margin-top:4px;">{{ c.meaning }}</div>
+        <div class="muted">{{ c.meaning }}</div>
       </div>
       {%- endfor %}
-    </div>
+    </div></section>
+{%- elif kind == "old_review" %}
+    <div class="prose"><!--review-->
+{{ content }}
+    <!--/review--></div>
 {%- elif kind == "review" %}
-    <p class="muted">Monthly review · {{ month_label }}</p>
-    <h1>India's economy in {{ month_label }}: {{ site.phaseHeadline }}</h1>
-    <p>{{ site.verdictSummary }}</p>
-    <p class="muted">This page is rebuilt from the official numbers until the month ends, then it stays as the record for {{ month_label }}. Last rebuilt {{ site.asOf }}.</p>
+    <div class="prose"><!--review-->
+    <div class="title"><h1>India's economy in {{ month_label }}: {{ site.phaseHeadline }}</h1>
+    <p class="lead">{{ site.verdictSummary }}</p>
+    <p class="muted">This page is rebuilt from the official numbers until the month ends, then it stays as the record for {{ month_label }}. Last rebuilt {{ site.asOf }}.</p></div>
     {%- for step, label in steps %}
     <h2>{{ label }}</h2>
     {%- for i in indicators if i.step == step %}
@@ -83,17 +83,19 @@
     <p>{{ i.summary }} {{ i.goodOrBadVerdict }}</p>
     {%- endfor %}
     {%- endfor %}
+    <!--/review--></div>
 {%- elif kind == "reviews" %}
-    <h1>Monthly reviews</h1>
-    <p>One page per month: the phase of the business cycle and what each indicator showed.</p>
+    <div class="title"><h1>Monthly reviews</h1>
+    <p class="lead">One page per month: the phase of the business cycle and what each indicator showed.</p></div>
     <ul>
     {%- for r in reviews %}
       <li><a href="{{ root }}reviews/{{ r.slug }}/">{{ r.label }}</a></li>
     {%- endfor %}
     </ul>
 {%- elif kind == "methodology" %}
+    <div class="prose">
     <h1>Methodology</h1>
-    <p>This page explains where every number comes from, how it is checked, and how the signals are decided. The rules below are the same rules the code uses.</p>
+    <p class="lead">This page explains where every number comes from, how it is checked, and how the signals are decided. The rules below are the same rules the code uses.</p>
     <h2>How numbers are collected</h2>
     <p>A program on GitHub's servers asks every official source for new numbers, usually one to six times a day. GitHub decides the exact times. A new number normally appears here within hours of its release, and at the latest a day or so later. Sources: MoSPI (CPI, WPI, factory output, unemployment, GDP), the Reserve Bank of India (repo rate, bond yields, Nifty 50 as republished by RBI, bank credit, consumer and business surveys), OECD (leading indicator), PIB (core industries, railway freight), GSTN (GST revenue) and SIAM (vehicle sales).</p>
     <h2>How numbers are checked</h2>
@@ -123,9 +125,11 @@
     <p>The short texts on each card are written from the numbers. When AI writing is on, an AI model drafts the text, and it goes live only if every number in it is in the official data, it gives no investment advice and no certain predictions, it describes the direction of change correctly, and a second independent check confirms it matches the data. Otherwise the card uses plain fill-in sentences.</p>
     <h2>Limits</h2>
     <p>Signals are simple rules, not forecasts. Nothing on this site is investment advice.</p>
+    </div>
 {%- elif kind == "about" %}
+    <div class="prose">
     <h1>About this site</h1>
-    <p>{{ cfg.site_name }} explains where India's economy stands in the business cycle, in plain English. It tracks 16 official indicators in three steps: what already happened (lagging), what is happening now (coincident), and what may come next (leading). You can also <a href="{{ root }}compare/">compare them</a> back to 2005, <a href="{{ root }}time-machine/">visit an earlier month</a>, and <a href="{{ root }}affects-me/">work out what it means for you</a>.</p>
+    <p class="lead">{{ cfg.site_name }} explains where India's economy stands in the business cycle, in plain English. It tracks 16 official indicators in three steps: what already happened (lagging), what is happening now (coincident), and what may come next (leading). You can also <a href="{{ root }}compare/">compare them</a> back to 2005, <a href="{{ root }}time-machine/">visit an earlier month</a>, and <a href="{{ root }}affects-me/">work out what it means for you</a>.</p>
     <p>Every number is taken from an official source and linked on its page. Numbers update automatically after each official release and pass automatic checks first. See the <a href="{{ root }}methodology/">methodology</a> for the exact rules.</p>
     {%- if cfg.owner_name %}
     <h2>Who runs it</h2>
@@ -137,6 +141,7 @@
     {%- endif %}
     <h2>Disclaimer</h2>
     <p>This site is for education and information only. It is not investment, tax or financial advice. Check the official source before you act on any number.</p>
+    </div>
 {%- endif %}
 {% endblock %}
 {% block scripts %}

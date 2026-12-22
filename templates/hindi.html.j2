@@ -1,24 +1,24 @@
 {% extends "base.html.j2" %}
 {% block content %}
-    <h1>भारत की अर्थव्यवस्था: आज की स्थिति</h1>
-    <p class="muted">यह पेज एक प्रोग्राम ने आधिकारिक आँकड़ों से बनाया है। इसकी हिंदी अभी किसी हिंदी संपादक ने नहीं जाँची है। (This Hindi page has not been checked by a Hindi editor yet.)</p>
-    <div class="card">
+    <div class="title"><h1>भारत की अर्थव्यवस्था: आज की स्थिति</h1>
+    <p class="muted">यह पेज एक प्रोग्राम ने आधिकारिक आँकड़ों से बनाया है। इसकी हिंदी अभी किसी हिंदी संपादक ने नहीं जाँची है। (This Hindi page has not been checked by a Hindi editor yet.)</p></div>
+    <div class="card fig">
       <p class="muted">अभी का चरण</p>
       <div class="value">{{ phase_hi }}</div>
-      <p style="margin-top:8px;">{{ phase_text_hi }}</p>
+      <p style="margin-top:12px;">{{ phase_text_hi }}</p>
       <p>16 में से {{ site.counts.good }} संकेतक अच्छे हैं, {{ site.counts.watch }} पर नज़र रखें, {{ site.counts.warn }} चेतावनी दे रहे हैं{% if site.counts.nodata %} और {{ site.counts.nodata }} के लिए पर्याप्त आँकड़े नहीं हैं{% endif %}।</p>
       {%- if risks_hi %}
       <p><strong>मुख्य जोखिम:</strong> {{ risks_hi | join(", ") }}</p>
       {%- endif %}
     </div>
-    <h2>सभी 16 संकेतक</h2>
+    <section class="stack"><h2>सभी 16 संकेतक</h2>
     <div class="table-wrap"><table>
       <thead><tr><th scope="col">संकेतक</th><th scope="col" class="num">ताज़ा आँकड़ा</th><th scope="col">संकेत</th></tr></thead>
       <tbody>
       {%- for r in rows %}
-        <tr><th scope="row">{{ r.name }}<small class="muted" style="display:block;font-weight:400;">{{ r.meaning }}</small></th><td class="num">{{ r.value }}<small>{{ r.period }}</small></td><td><span class="badge badge-{{ r.signal }}">{{ r.label }}</span></td></tr>
+        <tr><th scope="row">{{ r.name }}<small>{{ r.meaning }}</small></th><td class="num">{{ r.value }}<small>{{ r.period }}</small></td><td><span class="badge badge-{{ r.signal }}">{{ r.label }}</span></td></tr>
       {%- endfor %}
       </tbody>
     </table></div>
-    <p class="muted" style="margin-top:12px;">आँकड़े जाँचे गए: {{ site.asOf }}। स्रोत: MoSPI, RBI, OECD, PIB, GSTN, SIAM। यह पेज केवल जानकारी के लिए है, निवेश की सलाह नहीं।</p>
+    <p class="muted">आँकड़े जाँचे गए: {{ site.asOf }}। स्रोत: MoSPI, RBI, OECD, PIB, GSTN, SIAM। यह पेज केवल जानकारी के लिए है, निवेश की सलाह नहीं।</p></section>
 {% endblock %}

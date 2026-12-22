@@ -1,5 +1,6 @@
 /* Line charts for the site. No outside library.
    IEM.lineChart(box, { points: [["2026-11-30", 6.17], ...], unit, digits, refs, marks, bands, from, height, label, group, onRead })
+     - zone: { lo, hi, label } shades a range of values, for example RBI's band.
      - one series per chart and one vertical scale. Different units go in separate charts, never on two scales.
      - pointer, touch or arrow keys move the line that reads the values; charts with the same group move together.
      - a gap in the data stays a gap: the line breaks, it does not pretend. */
@@ -14,7 +15,7 @@
   }
   function day(iso) { return Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) / 86400000; }
   function fmt(v, digits, unit) {
-    var s = Number(v).toLocaleString("en-IN", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+    var s = Number(v).toLocaleString("en-IN", { minimumFractionDigits: digits, maximumFractionDigits: digits }).replace("-", "\u2212");
     return unit === "Rs" ? "Rs. " + s : unit === "US$ bn" ? "US$ " + s + " bn" : s + (unit === "%" ? "%" : unit ? " " + unit : "");
   }
   var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -38,7 +39,7 @@
     var maxGap = Math.max(12, gaps[Math.floor(gaps.length / 2)] * 1.9);
     function draw() {
       var W = Math.max(260, box.clientWidth || 600), L = 48, R = 16, T = 12, B = 28;
-      var vals = pts.map(function (p) { return p[1]; }).concat((o.refs || []).map(function (r) { return r.value; }));
+      var vals = pts.map(function (p) { return p[1]; }).concat((o.refs || []).map(function (r) { return r.value; })).concat(o.zone ? [o.zone.hi, Math.min(o.zone.lo, 0)] : []);
       var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
       if (hi === lo) { hi += 1; lo -= 1; }
       var t = ticks(lo, hi, 4), y0 = t.at[0], y1 = t.at[t.at.length - 1];
@@ -47,9 +48,10 @@
       function Y(v) { return T + (H - T - B) * (1 - (v - y0) / (y1 - y0)); }
       box.textContent = "";
       svg = el("svg", { viewBox: "0 0 " + W + " " + H, height: H, tabindex: 0, role: "img", "aria-label": (o.label || "Line chart") + ", " + label(pts[0][0], o.freq) + " to " + label(pts[pts.length - 1][0], o.freq) + ". Use the left and right arrow keys to read values." }, box);
+      if (o.zone) el("rect", { "class": "zone", x: L, width: W - L - R, y: Y(o.zone.hi), height: Y(o.zone.lo) - Y(o.zone.hi) }, svg);
       t.at.forEach(function (v) {
         el("line", { "class": "grid-line", x1: L, x2: W - R, y1: Y(v), y2: Y(v) }, svg);
-        el("text", { "class": "axis-text", x: L - 8, y: Y(v) + 4, "text-anchor": "end" }, svg).textContent = Number(v).toLocaleString("en-IN", { minimumFractionDigits: t.digits, maximumFractionDigits: t.digits });
+        el("text", { "class": "axis-text", x: L - 8, y: Y(v) + 4, "text-anchor": "end" }, svg).textContent = fmt(v, t.digits, "");
       });
       var years = (d1 - d0) / 365.25, ya = new Date(d0 * 86400000).getUTCFullYear(), yb = new Date(d1 * 86400000).getUTCFullYear();
       if (years > 2.2) {
@@ -74,9 +76,9 @@
       pts.forEach(function (p, i) { path += (i && days[i] - days[i - 1] <= maxGap ? "L" : "M") + X(days[i]).toFixed(1) + " " + Y(p[1]).toFixed(1); });
       el("path", { "class": "data-line", d: path }, svg);
       // The name of a reference line goes to the corner where the data line is farthest away.
-      (o.refs || []).forEach(function (r) {
-        var w = r.label.length * 6.4, best = null;
-        [L + 6, W - R - 6 - w, L + (W - L - R) / 2 - w / 2].forEach(function (x) { [Y(r.value) - 6, Y(r.value) + 16].forEach(function (y) {
+      (o.refs || []).concat(o.zone ? [{ value: o.zone.lo, label: o.zone.label, up: 1 }] : []).forEach(function (r) {
+        var w = r.label.length * 6.9, best = null;
+        [L + 6, W - R - 6 - w, L + (W - L - R) / 2 - w / 2].forEach(function (x) { (r.up ? [Y(r.value) - 8] : [Y(r.value) - 6, Y(r.value) + 16]).forEach(function (y) {
           if (y < T + 8 || y > H - B - 2) return;
           var room = 999;
           pts.forEach(function (p, i) {
@@ -139,7 +141,7 @@
   }
   /* A titled chart with a live reading in its corner. */
   function panel(parent, s, opts) {
-    var card = document.createElement("section"); card.className = "card";
+    var card = document.createElement("section"); card.className = "card fig";
     var head = document.createElement("div"); head.className = "chart-head";
     var h = document.createElement("h3"); h.textContent = s.name;
     var read = document.createElement("div"); read.className = "chart-read"; read.setAttribute("aria-live", "off");
@@ -151,5 +153,5 @@
       onRead: function (r) { b.textContent = r.text; t.textContent = r.when + (r.latest ? " (latest)" : "") + (r.extra ? ", " + r.extra : ""); } }, opts || {}));
     return card;
   }
-  window.IEM = { lineChart: lineChart, panel: panel, fmt: fmt, periodLabel: label, resetGroup: function (g) { groups[g] = []; } };
+  Object.assign(window.IEM, { lineChart: lineChart, panel: panel, fmt: fmt, periodLabel: label, resetGroup: function (g) { groups[g] = []; } });
 })();
