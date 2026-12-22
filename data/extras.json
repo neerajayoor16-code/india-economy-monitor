@@ -109,5 +109,162 @@
       }
     },
     "checked": "2026-12-22"
+  },
+  "world_bank": {
+    "gdp_growth_year": {
+      "BRA": {
+        "value": 2.3,
+        "period": "2025"
+      },
+      "CHN": {
+        "value": 5.0,
+        "period": "2025"
+      },
+      "IDN": {
+        "value": 5.1,
+        "period": "2025"
+      },
+      "IND": {
+        "value": 7.8,
+        "period": "2025"
+      },
+      "USA": {
+        "value": 2.2,
+        "period": "2025"
+      },
+      "VNM": {
+        "value": 8.0,
+        "period": "2025"
+      }
+    },
+    "inflation_year": {
+      "BRA": {
+        "value": 5.0,
+        "period": "2025"
+      },
+      "CHN": {
+        "value": 0.1,
+        "period": "2025"
+      },
+      "IDN": {
+        "value": 1.9,
+        "period": "2025"
+      },
+      "IND": {
+        "value": 2.4,
+        "period": "2025"
+      },
+      "USA": {
+        "value": 2.9,
+        "period": "2024"
+      },
+      "VNM": {
+        "value": 3.3,
+        "period": "2025"
+      }
+    },
+    "unemployment": {
+      "BRA": {
+        "value": 6.0,
+        "period": "2025"
+      },
+      "CHN": {
+        "value": 4.6,
+        "period": "2025"
+      },
+      "IDN": {
+        "value": 3.2,
+        "period": "2025"
+      },
+      "IND": {
+        "value": 4.2,
+        "period": "2025"
+      },
+      "USA": {
+        "value": 4.2,
+        "period": "2025"
+      },
+      "VNM": {
+        "value": 1.5,
+        "period": "2025"
+      }
+    },
+    "gdp_per_person": {
+      "BRA": {
+        "value": 10713.0,
+        "period": "2025"
+      },
+      "CHN": {
+        "value": 13862.0,
+        "period": "2025"
+      },
+      "IDN": {
+        "value": 5060.0,
+        "period": "2025"
+      },
+      "IND": {
+        "value": 2670.0,
+        "period": "2025"
+      },
+      "USA": {
+        "value": 90027.0,
+        "period": "2025"
+      },
+      "VNM": {
+        "value": 5066.0,
+        "period": "2025"
+      }
+    },
+    "checked": "2026-12-22"
+  },
+  "world_debt": {
+    "debt": {
+      "IND": {
+        "value": 83.5,
+        "period": "Apr-Jun 2026"
+      },
+      "BRA": {
+        "value": 95.8,
+        "period": "Apr-Jun 2026"
+      },
+      "CHN": {
+        "value": 101.7,
+        "period": "Apr-Jun 2026"
+      },
+      "USA": {
+        "value": 115.4,
+        "period": "Apr-Jun 2026"
+      },
+      "IDN": {
+        "value": 41.6,
+        "period": "Apr-Jun 2026"
+      }
+    },
+    "checked": "2026-12-22"
+  },
+  "world_rates": {
+    "policy_rate": {
+      "CHN": {
+        "value": 3.0,
+        "period": "Nov 2026"
+      },
+      "IND": {
+        "value": 5.25,
+        "period": "Sep 2026"
+      },
+      "IDN": {
+        "value": 6.0,
+        "period": "Nov 2026"
+      },
+      "USA": {
+        "value": 3.88,
+        "period": "Nov 2026"
+      },
+      "BRA": {
+        "value": 13.75,
+        "period": "Nov 2026"
+      }
+    },
+    "checked": "2026-12-22"
   }
 }

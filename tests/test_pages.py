@@ -122,11 +122,19 @@ def test_world_bank_uses_the_newest_year_with_a_number():
         fx.parse_world_bank([{"message": "error"}], 1)
 
 
-def test_debt_never_uses_a_forecast_year():
-    reply = {"values": {"GGXWDG_NGDP": {"IND": {"2024": 81.0, "2025": 80.4, "2026": 79.9, "2030": 75}}}}
-    assert fx.parse_debt(reply, dt.date(2026, 12, 22)) == {"IND": {"value": 80.4, "period": "2025"}}
-    with pytest.raises(FetchError):
-        fx.parse_debt({"values": {}}, dt.date(2026, 12, 22))
+def test_debt_from_bis(monkeypatch):
+    text = "BORROWERS_CTY,TIME_PERIOD,OBS_VALUE\nIN,2026-Q1,83.4\nIN,2026-Q2,83.5\nUS,2026-Q2,115.4\n"
+    monkeypatch.setattr(fx, "http_get", lambda url, **k: type("R", (), {"text": text}))
+    assert fx.world_debt(dt.date(2026, 12, 22)) == {"debt": {"IND": {"value": 83.5, "period": "Apr-Jun 2026"}, "USA": {"value": 115.4, "period": "Apr-Jun 2026"}}}
+
+
+def test_repo_history_fills_only_missing_months(monkeypatch):
+    seen = {}
+    monkeypatch.setattr(history, "read", lambda k: [{"period_end": "2026-11-19"}])
+    monkeypatch.setattr(history, "backfill", lambda k, p: seen.setdefault(k, p) and len(p))
+    monkeypatch.setattr(fx, "india_policy_rate", lambda: [("2026-10", 5.5), ("2026-11", 5.5)])
+    assert extras.fill_repo_history() == 1
+    assert seen["repo_rate"] == [("2026-10-31", 5.5, "Oct 2026", "bis")]
 
 
 def test_policy_rates_from_bis():
@@ -139,12 +147,19 @@ def test_policy_rates_from_bis():
 def test_world_page_works_when_a_source_is_missing(monkeypatch):
     monthly = {"inflation": {c: {"value": 1.0, "period": "Nov 2026"} for c in ("IND", "CHN", "USA")}}
     monkeypatch.setattr(extras, "load", lambda: {"world_monthly": monthly, "world_bank": {}})
-    page = tools.world_page()
+    page = tools.world_page({})
     assert [m["key"] for m in page["measures"]] == ["inflation"]
     assert "Vietnam" in page["charts"][0]["note"]          # a missing country is named, not hidden
     monkeypatch.setattr(extras, "load", lambda: {})
     with pytest.raises(ValueError):
-        tools.world_page()
+        tools.world_page({})
+
+
+def test_india_policy_rate_is_the_one_on_the_home_page(monkeypatch):
+    rates = {"policy_rate": {c: {"value": 5.25, "period": "Sep 2026"} for c in ("IND", "USA", "CHN")}}
+    monkeypatch.setattr(extras, "load", lambda: {"world_rates": rates})
+    cell = tools.world_page({"repo_rate": {"value": 6.0, "period_end": "2026-12-21"}})["measures"][0]["cells"]["IND"]
+    assert (cell["text"], cell["period"]) == ("6.00%", "Dec 2026")
 
 
 def test_every_state_has_its_own_tile():
@@ -156,6 +171,20 @@ def test_unknown_state_name_stops_the_build(monkeypatch):
     monkeypatch.setattr(extras, "load", lambda: {"states": {"values": {"New State": 5.0}, "period": "Nov 2026", "period_end": "2026-11-30"}})
     with pytest.raises(ValueError, match="New State"):
         tools.states_page({})
+
+
+def test_a_renamed_state_does_not_stop_the_site(tmp_path, monkeypatch):
+    good = {"states": {"values": {"Goa": 5.0}, "period_end": "2026-10-31", "period": "Oct 2026"}, "breakdown": {"period_end": "2026-11-30"}}
+    (tmp_path / "extras.json").write_text(json.dumps(good), "utf8")
+    monkeypatch.setattr(extras, "DATA", tmp_path)
+    monkeypatch.setattr(fx, "state_cpi", lambda y, m: {"Goa Renamed": 5.1})
+    monkeypatch.setattr(extras, "get_once", lambda *a: (_ for _ in ()).throw(FetchError("offline test")))
+    monkeypatch.setattr(extras.rbi, "find_in_feed", lambda *a: None)
+    log = []
+    extras.refresh({"period_end": "2026-11-30", "period_label": "Nov 2026", "value": 6.17}, dt.date(2026, 12, 22), True, log)
+    assert [x["outcome"] for x in log if x["group"] == "extra_cpi_states"] == ["error"]
+    assert "Goa Renamed" in next(x["message"] for x in log if x["group"] == "extra_cpi_states")
+    assert json.loads((tmp_path / "extras.json").read_text("utf8"))["states"] == good["states"]   # last good table kept
 
 
 # --------------------------------------------------------------------- Hindi
@@ -202,3 +231,31 @@ def test_history_chart_needs_two_points():
     row = lambda d, v: {"period_end": d, "value": v, "period_label": d}  # noqa: E731
     assert pages.svg_chart([row("2026-01-31", 1)]) == ""
     assert pages.svg_chart([row("2026-01-31", 1), row("2026-02-28", 1)]).count("<circle") == 2
+
+
+# --------------------------------------------------------------------- states the site has not shown yet
+def _site(**changes):
+    return {**json.loads(json.dumps(SITE)), **changes}
+
+
+NO_EVIDENCE = {"supports": [], "conflicts": [], "unknown": []}
+SCENES = {
+    "contraction with evidence against": dict(phaseKey="contraction", phaseHeadline="Contraction", evidence={**NO_EVIDENCE, "conflicts": SITE["evidence"]["supports"]}),
+    "no risks at all": dict(risks=[], phaseHeadline="Expansion"),
+    "no score because of missing data": dict(score={**SITE["score"], "score": None, "coverage": 55, "label": "Not enough data",
+                                                    "groups": [{**g, "score": None, "coverage": 0} for g in SITE["score"]["groups"]],
+                                                    "detail": [{**d, "input": None, "points": None, "why": "too old"} for d in SITE["score"]["detail"]]}),
+    "nothing new this month": dict(monthly={**SITE["monthly"], "rows": [{**r, "isNew": False} for r in SITE["monthly"]["rows"]], "better": 0, "worse": 0, "revised": []}),
+    "a revised number": dict(monthly={**SITE["monthly"], "revised": [{"name": "GDP", "period": "Q1 FY27", "from": "7.8%", "to": "7.6%"}]}),
+    "no background numbers": dict(context=[]),
+    "no evidence either way": dict(evidence=NO_EVIDENCE),
+}
+
+
+@pytest.mark.parametrize("name", SCENES)
+def test_every_state_of_the_economy_can_be_shown(name, tmp_path, monkeypatch):
+    load = build.load_json
+    monkeypatch.setattr(build, "load_json", lambda f: _site(**SCENES[name]) if f == "site.json" else load(f))
+    assert len(build.build(tmp_path)) > 25
+    text = (tmp_path / "index.html").read_text("utf8")
+    assert "None of 100" not in text and "None of 100" not in (tmp_path / "score" / "index.html").read_text("utf8")

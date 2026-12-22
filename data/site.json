@@ -632,6 +632,17 @@
       "meaning": "A higher number means a weaker rupee: imports such as fuel cost more."
     },
     {
+      "key": "fx_reserves",
+      "name": "Foreign exchange reserves",
+      "unit": "US$ bn",
+      "display": "US$ 702.0 bn",
+      "period": "Dec 11, 2026",
+      "previous": "",
+      "previousPeriod": "",
+      "source": "RBI weekly supplement",
+      "meaning": "Dollars, gold and other assets RBI holds. More reserves mean more protection in a crisis."
+    },
+    {
       "key": "bond_10y",
       "name": "10-year government bond yield",
       "unit": "%",

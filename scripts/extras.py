@@ -7,7 +7,7 @@ in the run report but never stops the update. The old number stays, with its own
   - inflation by category and by state: fetched again when MoSPI publishes a new CPI month
   - rupee and reserves: every run
   - OECD series, monthly country numbers and MoSPI's release calendar: once a day (full runs)
-  - World Bank, IMF and BIS country numbers: once a month
+  - World Bank and BIS country numbers: once a month. BIS also fills months missing in the repo rate history
 """
 from __future__ import annotations
 
@@ -55,7 +55,28 @@ def _add(key: str, points: list[tuple[str, float, str]], today: str) -> None:
     history.upsert(key, points, today)
 
 
+def fill_repo_history() -> int:
+    """Month-end repo rates since 2005 for months in which this site saved nothing itself. Returns the months added."""
+    have = {r["period_end"][:7] for r in history.read("repo_rate")}
+    points = []
+    for month, value in fx.india_policy_rate():
+        if month not in have:
+            first = dt.date.fromisoformat(month + "-01")
+            end = (first + dt.timedelta(days=32)).replace(day=1) - dt.timedelta(days=1)
+            points.append((end.isoformat(), value, first.strftime("%b %Y"), "bis"))
+    return history.backfill("repo_rate", points)
+
+
+def check_names(what: str, got, known) -> None:
+    """A renamed state or category is refused here. The last good table stays on the page, and the rest of the site
+    still updates. (The build checks the same thing again and stops, but that must never be needed.)"""
+    unknown = sorted(set(got) - set(known))
+    if unknown:
+        raise FetchError(f"MoSPI uses unknown {what}: {unknown}. Add them in scripts/pages_tools.py")
+
+
 def refresh(cpi: dict | None, today: dt.date, light: bool, log: list, bank_credit_url: str = "") -> None:
+    import pages_tools  # here, because pages_tools itself imports this file
     state, iso = load(), today.isoformat()
 
     def step(name, fn):
@@ -82,12 +103,15 @@ def refresh(cpi: dict | None, today: dt.date, light: bool, log: list, bank_credi
             b = fx.cpi_breakdown(year, month)
             if abs(b["headline"] - cpi["value"]) > 0.005:
                 raise FetchError(f"category table says {b['headline']}%, the headline is {cpi['value']}%")
+            check_names("price categories", b["divisions"], pages_tools.EXAMPLE_SPEND)
             state["breakdown"] = {**b, "period_end": end, "period": label}
             _add("food_inflation", [(end, b["food"], label)], iso)
             _add("rural_inflation", [(end, b["rural"], label)], iso)
 
         def states():
-            state["states"] = {"values": fx.state_cpi(year, month), "period_end": end, "period": label}
+            values = fx.state_cpi(year, month)
+            check_names("states", values, pages_tools.TILES)
+            state["states"] = {"values": values, "period_end": end, "period": label}
         if (state.get("breakdown") or {}).get("period_end") != end:
             step("cpi_categories", breakdown)
         if (state.get("states") or {}).get("period_end") != end:
@@ -123,6 +147,8 @@ def refresh(cpi: dict | None, today: dt.date, light: bool, log: list, bank_credi
         for name, fn in (("world_bank", fx.world_bank), ("world_debt", fx.world_debt), ("world_rates", fx.world_rates)):
             if (state.get(name) or {}).get("checked", "")[:7] != iso[:7]:
                 step(name, lambda name=name, fn=fn: state.__setitem__(name, {**fn(), "checked": iso}))
+                if name == "world_rates":
+                    step("repo_rate history", fill_repo_history)
     save(state)
 
 

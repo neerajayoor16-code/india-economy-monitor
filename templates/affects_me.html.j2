@@ -33,7 +33,7 @@
 
     <section class="card" role="tabpanel" id="p-student" aria-labelledby="tab-student">
       <h2 style="margin-top:0;">What will my course cost later?</h2>
-      <p>Prices of education services rose {{ facts.education }}% in the year to {{ facts.cpi_when }}. Your college can raise its fees faster. The unemployment rate is {{ facts.unemployment }}% ({{ facts.unemployment_when }}).</p>
+      <p>Prices of education services rose {{ facts.education }}% in the year to {{ facts.categories_when }}. Your college can raise its fees faster. The unemployment rate is {{ facts.unemployment }}% ({{ facts.unemployment_when }}).</p>
       <div class="fields">
         <label>Cost of the course today (Rs.) <input type="number" id="cc" value="500000" min="1" step="10000" inputmode="decimal" /></label>
         <label>Years until it starts <input type="number" id="cy" value="5" min="0" max="25" step="1" inputmode="decimal" /></label>
@@ -78,7 +78,7 @@
     </section>
 
     <h2>My own inflation rate</h2>
-    <p>The official rate is an average. If you spend more on food or eating out than most people, your prices rise faster. Put in what you spend in a month. The rates are MoSPI's for {{ facts.cpi_when }}.</p>
+    <p>The official rate is an average. If you spend more on food or eating out than most people, your prices rise faster. Put in what you spend in a month. The rates are MoSPI's for {{ facts.categories_when }}.</p>
     <div class="card">
       <div class="table-wrap">
         <table>

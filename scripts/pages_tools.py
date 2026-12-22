@@ -68,7 +68,7 @@ def facts(readings: dict, site: dict) -> dict:
         "wpi": readings["wpi"]["value"], "wpi_when": readings["wpi"]["period_label"],
         "repo": f"{readings['repo_rate']['value']:.2f}", "repo_when": readings["repo_rate"]["period_label"], "repo_change": change or 0.25,
         "unemployment": readings["unemployment"]["value"], "unemployment_when": readings["unemployment"]["period_label"],
-        "education": b["divisions"]["Education services"],
+        "education": b["divisions"]["Education services"], "categories_when": b["period"],
         "categories": [{"name": k, "rate": v, "example": EXAMPLE_SPEND[k]} for k, v in b["divisions"].items()],
     }
 
@@ -105,21 +105,25 @@ MEASURES = [  # (key, block in extras.json, name, how it is defined, how to prin
     ("gdp_growth_year", "world_bank", "GDP growth, full year", "World Bank", "{:.1f}%"),
     ("inflation", "world_monthly", "Inflation, latest month", "Consumer prices against a year earlier. OECD", "{:.1f}%"),
     ("inflation_year", "world_bank", "Inflation, full year", "Consumer prices, yearly average. World Bank", "{:.1f}%"),
-    ("policy_rate", "world_rates", "Central bank rate", "Bank for International Settlements", "{:.2f}%"),
+    ("policy_rate", "world_rates", "Central bank rate", "Bank for International Settlements; India from RBI", "{:.2f}%"),
     ("unemployment", "world_bank", "Unemployment", "Share of people who want work, modelled by the International Labour Organization. World Bank", "{:.1f}%"),
-    ("debt", "world_debt", "Government debt", "All levels of government, as a share of GDP. IMF", "{:.0f}%"),
+    ("debt", "world_debt", "Government debt", "What all levels of government owe, as a share of GDP. Bank for International Settlements", "{:.0f}%"),
     ("gdp_per_person", "world_bank", "GDP per person", "In US dollars of that year. World Bank", "US$ {:,.0f}"),
 ]
 WORLD_SOURCES = {
     "world_monthly": ("OECD Data Explorer (G20 prices and quarterly growth)", "https://data-explorer.oecd.org/"),
     "world_bank": ("World Bank, World Development Indicators", "https://data.worldbank.org/"),
     "world_rates": ("Bank for International Settlements, central bank policy rates", "https://data.bis.org/topics/CBPOL"),
-    "world_debt": ("International Monetary Fund, World Economic Outlook", "https://www.imf.org/external/datamapper/GGXWDG_NGDP"),
+    "world_debt": ("Bank for International Settlements, credit to general government", "https://data.bis.org/topics/TOTAL_CREDIT"),
 }
 
 
-def world_page() -> dict:
+def world_page(readings: dict) -> dict:
     ex, measures, charts, sources = extras.load(), [], [], []
+    repo = readings.get("repo_rate")
+    if repo and (ex.get("world_rates") or {}).get("policy_rate", {}).get("IND"):
+        # BIS is some months late for India. Our own RBI reading is the same rate, and newer.
+        ex["world_rates"]["policy_rate"]["IND"] = {"value": repo["value"], "period": dt.date.fromisoformat(repo["period_end"]).strftime("%b %Y")}
     for key, block, name, how, fmt in MEASURES:
         cells = (ex.get(block) or {}).get(key) or {}
         if len(cells) < 3 or "IND" not in cells:   # a row that is mostly empty, or without India, says nothing

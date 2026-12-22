@@ -136,7 +136,7 @@ def build_pages(env: Environment, out: Path, assets: Path, indicators: list[dict
           facts=tools.facts(readings, site), personas=tools.PERSONAS)
     write("world/", "world.html.j2", wide=True, title="India and the world",
           description="India next to China, Indonesia, Vietnam, Brazil and the United States: growth, inflation and more, with the period of every number.",
-          **tools.world_page())
+          **tools.world_page(readings))
     write("states/", "states.html.j2", title="Inflation by state", description="Retail inflation in every Indian state and union territory, from MoSPI, highest first.",
           **tools.states_page(readings))
     write("data/", "data.html.j2", title="Download the data", description="Free CSV files of India's main economic indicators, back to 2005, with their sources.",
