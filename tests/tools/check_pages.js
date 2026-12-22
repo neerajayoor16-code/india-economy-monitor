@@ -6,7 +6,7 @@ const { chromium } = require("playwright");
 const http = require("http"), fs = require("fs"), path = require("path");
 const DOCS = path.resolve(__dirname, "../../docs"), shots = process.argv[2] || "", only = process.argv.slice(3);
 const PAGES = ["", "indicators/", "indicators/cpi/", "indicators/nifty/", "indicators/yield_spread/", "compare/", "time-machine/", "score/", "affects-me/", "world/",
-  "states/", "data/", "hi/", "methodology/", "about/", "reviews/", ...fs.readdirSync(path.join(DOCS, "reviews")).filter((n) => /^20/.test(n)).map((n) => `reviews/${n}/`)].filter((p) => !only.length || only.includes(p || "home"));
+  "states/", "data/", "methodology/", "about/", "reviews/", ...fs.readdirSync(path.join(DOCS, "reviews")).filter((n) => /^20/.test(n)).map((n) => `reviews/${n}/`)].filter((p) => !only.length || only.includes(p || "home"));
 const TYPES = { ".html": "text/html", ".svg": "image/svg+xml", ".json": "application/json", ".woff2": "font/woff2", ".css": "text/css", ".js": "text/javascript", ".csv": "text/csv", ".xml": "text/xml", ".ics": "text/calendar" };
 const server = http.createServer((q, r) => {
   let f = path.join(DOCS, decodeURIComponent(q.url.split("?")[0])); if (f.endsWith("/") || !path.extname(f)) f = path.join(f, "index.html");
@@ -51,7 +51,7 @@ const contrastCheck = () => {
       if (wide.length) problems.push(`${tag}: wider than the screen: ${wide.join(", ")}`);
       const cut = await page.evaluate(() => [...document.querySelectorAll(".table-wrap")].filter((w) => w.offsetWidth && w.scrollWidth > w.clientWidth + 2).map((w) => `${w.scrollWidth - w.clientWidth}px: ${(w.querySelector("th") || {}).textContent}`));
       if (cut.length && !["world/", "compare/"].includes(j.p)) problems.push(`${tag}: table cut off by ${cut.join("; ")}`); // 7 countries and 4 series may scroll
-      const fonts = await page.evaluate(() => [...document.fonts].filter((f) => f.status === "loaded").map((f) => f.family)); if (!fonts.some((f) => /Chakra|Deva/.test(f))) problems.push(`${tag}: the heading font did not load`);
+      const fonts = await page.evaluate(() => [...document.fonts].filter((f) => f.status === "loaded").map((f) => f.family)); if (!fonts.some((f) => /Chakra/.test(f))) problems.push(`${tag}: the heading font did not load`);
       (await page.evaluate(contrastCheck)).forEach((b) => problems.push(`${tag}: low contrast ${b}`));
       const empty = await page.evaluate(() => [...document.querySelectorAll(".chart-box")].filter((b) => !b.querySelector("svg")).length);
       if (empty) problems.push(`${tag}: ${empty} empty chart(s)`);

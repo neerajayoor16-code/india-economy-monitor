@@ -8,15 +8,13 @@
 @font-face { font-family: "IBM Plex Sans"; font-weight: 400; font-display: swap; src: url("plex-sans-400.woff2") format("woff2"); }
 @font-face { font-family: "IBM Plex Sans"; font-weight: 500 600; font-display: swap; src: url("plex-sans-500.woff2") format("woff2"); }
 @font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-display: swap; src: url("plex-mono-500.woff2") format("woff2"); }
-@font-face { font-family: "Plex Deva"; font-weight: 400; font-display: swap; src: url("plex-deva-400.woff2") format("woff2"); }
-@font-face { font-family: "Plex Deva"; font-weight: 500 600; font-display: swap; src: url("plex-deva-500.woff2") format("woff2"); }
 :root {
   color-scheme: dark;
   --paper: #0d3970; --paper-2: #062f61; --paper-3: #012352; --ink: #eef6fd; --ink-2: #d0e1ee; --muted: #a6c2d9; --on-ink: #06346a;
   --rule: rgba(220, 234, 244, 0.85); --rule-2: rgba(220, 234, 244, 0.32); --grid: rgba(239, 246, 251, 0.09); --grid-2: rgba(239, 246, 251, 0.2);
   --band: rgba(239, 246, 251, 0.13); --hatch: rgba(239, 246, 251, 0.24); --land: rgba(239, 246, 251, 0.12); --shade: rgba(11, 18, 26, 0.6);
   --series: var(--ink); --deep: 5px; --wall: #4470a3; --wall-lit: #86a5c6;
-  --display: "Chakra Petch", ui-sans-serif, sans-serif; --body: "IBM Plex Sans", ui-sans-serif, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace; --hindi-link: "Nirmala UI", "Noto Sans Devanagari", "Devanagari Sangam MN", sans-serif;
+  --display: "Chakra Petch", ui-sans-serif, sans-serif; --body: "IBM Plex Sans", ui-sans-serif, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
   --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 40px; --s-7: 64px;
   --side: max(2.6vw, var(--s-4)); --keyline: 5px; --tick: 14px;
   --t-small: 0.9375rem; --t-lead: 1.2rem; --t-h1: clamp(1.9rem, 1.2rem + 2.4vw, 3.4rem); --t-h2: clamp(1.4rem, 1.1rem + 1vw, 2rem); --t-h3: 1.15rem;
@@ -26,8 +24,6 @@
 html, body { overflow-x: clip; }
 html { scrollbar-color: var(--muted) var(--paper); }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 1rem; line-height: 1.55; font-synthesis: none; -webkit-font-smoothing: antialiased; }
-html:lang(hi) main h1, html:lang(hi) main h2, html:lang(hi) .value { line-height: 1.4; }
-:lang(hi) { --body: "IBM Plex Sans", "Plex Deva", "Nirmala UI", sans-serif; --display: "Plex Deva", "Nirmala UI", sans-serif; }
 ::selection { background: var(--ink); color: var(--on-ink); }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 [hidden] { display: none !important; }
@@ -185,7 +181,7 @@ dialog[open], dialog[open]::backdrop { opacity: 1; transform: none; } dialog[ope
 .ruler { position: relative; height: 128px; } .ruler .axis { bottom: 34px; } .ruler .pole { position: absolute; height: 58px; } .ruler .part { position: absolute; bottom: 35px; height: 34px; border-left: 1px solid var(--rule-2); display: flex; align-items: center; justify-content: center; font-size: var(--t-small); } .ruler .part.on { background: var(--band); font-weight: 500; } .ruler .tag { position: absolute; bottom: 96px; translate: -50% 0; background: var(--ink); color: var(--on-ink); padding: 0 var(--s-2); font: 500 1rem/1.6 var(--mono); }
 
 /* foot */
-.site-foot { border-top: 1px solid var(--rule); } .site-foot > div { max-width: 1440px; margin-inline: auto; padding: var(--s-4) var(--side) var(--s-5); display: flex; flex-direction: column; gap: var(--s-2); font-size: var(--t-small); color: var(--ink-2); } .site-foot p { max-width: none; } .foot-links { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); } .foot-links a { min-height: 44px; display: inline-flex; align-items: center; } html:not(:lang(hi)) .foot-links a:lang(hi) { font-family: var(--hindi-link); }
+.site-foot { border-top: 1px solid var(--rule); } .site-foot > div { max-width: 1440px; margin-inline: auto; padding: var(--s-4) var(--side) var(--s-5); display: flex; flex-direction: column; gap: var(--s-2); font-size: var(--t-small); color: var(--ink-2); } .site-foot p { max-width: none; } .foot-links { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); } .foot-links a { min-height: 44px; display: inline-flex; align-items: center; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; scroll-behavior: auto !important; } }
 @media print {

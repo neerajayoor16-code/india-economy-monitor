@@ -4,7 +4,7 @@ Plain-English summary
 ---------------------
 build_pages() writes, inside docs/:
   indicators/ (one page per indicator, with its history chart), reviews/ (one page a month; older months stay as they were),
-  compare/, time-machine/, score/, affects-me/, world/, states/, data/ (downloads), hi/ (Hindi), methodology/, about/,
+  compare/, time-machine/, score/, affects-me/, world/, states/, data/ (downloads), methodology/, about/,
   assets/ (style and scripts), feed.xml, calendar.ics, sitemap.xml, robots.txt and .nojekyll.
 Every page gets a title, a description and a canonical address for search engines.
 """
@@ -28,7 +28,7 @@ STEPS = [("past", "Step 1: Past / lagging"), ("present", "Step 2: Present / coin
 NAV = [("", "Dashboard"), ("indicators/", "Indicators"), ("compare/", "Compare"), ("time-machine/", "Time machine"), ("score/", "Health score"),
        ("affects-me/", "How it affects me"), ("world/", "Globe"), ("states/", "States"), ("data/", "Data")]
 FOOT = [("reviews/", "Monthly reviews"), ("methodology/", "Methodology"), ("about/", "About"), ("data/", "Downloads"),
-        ("feed.xml", "News feed (RSS)"), ("calendar.ics", "Release calendar"), ("hi/", "हिन्दी")]
+        ("feed.xml", "News feed (RSS)"), ("calendar.ics", "Release calendar")]
 DAILY = {"nifty": ("Nifty 50", "", 0, "daily", None), "yield_spread": ("10-year bond yield minus repo rate", "bps", 0, "daily", (0, "Zero: a warning below"))}
 
 
@@ -167,8 +167,6 @@ def build_pages(env: Environment, out: Path, version: str, indicators: list[dict
           states_json=compact_json(states.pop("map")), **states)
     write("data/", "data.html.j2", title="Download the data", description="Free CSV files of India's main economic indicators, back to 2005, with their sources.",
           files=tools.write_downloads(out, indicators))
-    write("hi/", "hindi.html.j2", lang="hi", title="भारत की अर्थव्यवस्था: आज की स्थिति",
-          description="भारत के 16 आधिकारिक आर्थिक संकेतक सरल हिंदी में।", **tools.hindi_page(site, indicators))
 
     write("methodology/", kind="methodology", indicators=indicators, rules_doc=rules.RULES_DOC, phase_doc=rules.PHASE_DOC, risk_doc=rules.RISK_DOC,
           title="Methodology", description="Where every number comes from, how it is checked, and how the signals are decided.")

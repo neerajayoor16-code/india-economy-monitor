@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ lang | default('en') }}">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -37,7 +37,7 @@
   <footer class="site-foot"><div>
     <div class="foot-links">
       {%- for slug, label in foot %}
-      <a href="{{ root }}{{ slug }}"{% if slug == "hi/" %} lang="hi"{% endif %}>{{ label }}</a>
+      <a href="{{ root }}{{ slug }}">{{ label }}</a>
       {%- endfor %}
     </div>
     <p>Data checked {{ site.asOf }}. Numbers come from official sources, linked on each page. For education and information only; not investment advice.</p>

@@ -1,4 +1,4 @@
-"""Tests for the reader pages: calculators, downloads, feed, calendar, world, states, Hindi, and the built files."""
+"""Tests for the reader pages: calculators, downloads, feed, calendar, world, states, and the built files."""
 import csv
 import datetime as dt
 import json
@@ -222,17 +222,12 @@ def test_a_renamed_state_does_not_stop_the_site(tmp_path, monkeypatch):
     assert json.loads((tmp_path / "extras.json").read_text("utf8"))["states"] == good["states"]   # last good table kept
 
 
-# --------------------------------------------------------------------- Hindi
-def test_hindi_covers_everything_the_site_can_say():
-    assert {i["key"] for i in build.load_json("indicators.json")} == set(tools.HI_NAMES)
-    assert set(tools.HI_SIGNAL) == set(rules.LABEL)
-    r = lambda cpi, wpi, credit: {"cpi": {"value": cpi}, "wpi": {"value": wpi}, "bank_credit": {"value": credit}, "unemployment": {"value": 9}}  # noqa: E731
-    bad = {k: "warn" for k in rules.ACTIVITY + ["unemployment"]}
-    risks = [x for v in ((7, 9, 25), (-1, 1, 5)) for x in rules.risks_for(r(*v), bad)]
-    assert {x["key"] for x in risks} == set(tools.HI_RISK)
-    heads = {rules.phase_for({"value": v, "details": {"rising": up}}, risks if hot else [])[1]
-             for v in (99, 101) for up in (True, False) for hot in (True, False)}
-    assert heads == set(tools.HI_PHASE)
+def test_the_site_is_in_english_only(out):
+    """No link may lead to a page in another language that the reader cannot leave."""
+    assert not (out / "hi").exists() and "/hi/" not in (out / "sitemap.xml").read_text("utf8")
+    for p in out.rglob("*.html"):
+        text = p.read_text("utf8")
+        assert '<html lang="en">' in text and not re.search(r"[\u0900-\u097f]", text), p
 
 
 # --------------------------------------------------------------------- built files
