@@ -64,7 +64,7 @@
     return { show() { if (open) return; open = true; requestAnimationFrame(loop); if (!still.matches) { rot = [-160, -10]; const keep = spin; fly("IND"); spin = keep; tell(); } }, hide() { open = false; } };
   }
   function markup() {
-    const d = el("dialog", { id: "globe", "class": "globe-box", "aria-label": "India and the world" }, document.body), g = el("div", { "class": "globe" }, d);
+    const d = el("dialog", { id: "globe", tabindex: "-1", "class": "globe-box", "aria-label": "India and the world" }, document.body), g = el("div", { "class": "globe" }, d);
     el("canvas", { tabindex: "0", "aria-label": "Globe with six countries. Turn it with the arrow keys, or choose a country from the list." }, g);
     const s = el("div", { "class": "side" }, g), h = el("div", { "class": "head" }, s); el("h2", {}, h, "India and the world"); el("button", { type: "button", "class": "chip", "data-close": "" }, h, "Close");
     el("div", { "class": "chips", "data-countries": "" }, s); el("div", { "data-card": "", "aria-live": "polite" }, s); el("div", { "class": "chips", "data-measures": "" }, s);
@@ -73,7 +73,7 @@
     d.addEventListener("click", (e) => { if (e.target === d) d.close(); }); $("[data-close]", d).addEventListener("click", () => d.close()); return d;
   }
   window.IEM.openGlobe = async function (from) {
-    const d = $("#globe") || markup(), r = from.getBoundingClientRect(); d.style.setProperty("--ox", r.left + r.width / 2 + "px"); d.style.setProperty("--oy", r.top + r.height / 2 + "px"); d.showModal();
+    const d = $("#globe") || markup(), r = from.getBoundingClientRect(); d.style.setProperty("--ox", r.left + r.width / 2 + "px"); d.style.setProperty("--oy", r.top + r.height / 2 + "px"); d.showModal(); d.focus({ preventScroll: true });
     if (!opened) {
       try {
         await load("d3-array.min.js"); await Promise.all([load("d3-geo.min.js"), load("topojson-client.min.js")]);

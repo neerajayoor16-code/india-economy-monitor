@@ -143,6 +143,11 @@ const tests = {
     await page.goto(base); await page.locator(".ind-card").first().click(); await page.waitForTimeout(400); const y = [], next = btn(page, "Next"); for (let n = 0; n < 16; n++) { y.push(Math.round((await page.locator("#indicatorModal .box-foot").boundingBox()).y)); await next.click(); } assert.strictEqual(new Set(y).size, 1, `the button moved: ${[...new Set(y)]}`);
     await page.locator("#indicatorModal [data-close]").click(); await page.locator("[data-signal-filter=good]").click({ timeout: 1500 }); assert.strictEqual(await page.locator(".ind-card:visible").count(), site.counts.good); await page.waitForTimeout(400); assert.strictEqual(await page.locator("#indicatorModal").isVisible(), false);
   },
+  async "phone: the globe opens without a frame through its title"(page, base) {
+    await page.setViewportSize({ width: 393, height: 740 }); await page.goto(base); await page.locator("[data-menu-toggle]").focus(); await page.keyboard.press("Enter"); await page.locator("#siteMenu [data-globe]").focus(); await page.keyboard.press("Enter"); await page.waitForTimeout(1500);
+    assert.strictEqual(await page.evaluate(() => document.activeElement.id), "globe", "the window takes the focus, not one of its parts"); assert.strictEqual(await page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle), "none");
+    const c = await page.locator("#globe canvas").boundingBox(), h = await page.locator("#globe h2").boundingBox(); assert(h.y - (c.y + c.height) >= 12, `the title needs space above it: ${h.y - c.y - c.height}`);
+  },
   async "without JavaScript the numbers are still there"(page, base, browser) {
     const ctx = await browser.newContext({ javaScriptEnabled: false }), p = await ctx.newPage();
     await p.goto(base + "indicators/cpi/"); assert.strictEqual(await p.locator("#historyChart svg").count(), 1);
