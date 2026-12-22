@@ -1,4 +1,4 @@
-"""Pages where the reader does something: compare, time machine, calculators, score, world, states, downloads, Hindi,
+"""Pages where the reader does something: compare, time machine, calculators, score, world, states, downloads,
 plus the news feed and the release calendar file.
 
 Plain-English summary: each function below collects the numbers one page needs from data/ and returns them.
@@ -267,33 +267,3 @@ def calendar_ics(cfg: dict, today: dt.date) -> str:
                   f"DTSTART;VALUE=DATE:{start:%Y%m%d}", f"DTEND;VALUE=DATE:{end + dt.timedelta(days=1):%Y%m%d}",
                   f"SUMMARY:{esc(e['title'])}", f"DESCRIPTION:{esc(e['desc'])} {esc(cfg['base_url'])}/", "END:VEVENT"]
     return "\r\n".join(fold(x) for x in lines + ["END:VCALENDAR"]) + "\r\n"
-
-
-# --------------------------------------------------------------------------- Hindi (needs a check by a Hindi editor)
-HI_NAMES = {
-    "cpi": ("खुदरा महंगाई (CPI)", "घर के सामान के दाम एक साल में कितने बढ़े"), "wpi": ("थोक महंगाई (WPI)", "थोक बाज़ार के दाम एक साल में कितने बढ़े"),
-    "unemployment": ("बेरोज़गारी दर (PLFS)", "काम चाहने वालों में कितने लोगों के पास काम नहीं है"), "bank_credit": ("बैंक कर्ज़ की वृद्धि", "बैंकों का दिया कर्ज़ एक साल में कितना बढ़ा"),
-    "repo_rate": ("रेपो दर (RBI)", "जिस दर पर RBI बैंकों को उधार देता है"), "core_industries": ("मुख्य उद्योग", "कोयला, बिजली, सीमेंट, स्टील जैसे उद्योगों का उत्पादन"),
-    "iip": ("औद्योगिक उत्पादन (IIP)", "कारखानों, खदानों और बिजलीघरों का उत्पादन"), "rail_freight": ("रेल माल ढुलाई", "रेल से ढोया गया माल"),
-    "gst": ("GST वसूली", "सरकार को GST से मिली रकम"), "vehicles": ("यात्री वाहनों की बिक्री", "कार जैसी गाड़ियों की बिक्री"),
-    "gdp": ("GDP वृद्धि", "देश की कुल कमाई कितनी तेज़ी से बढ़ी"), "nifty": ("निफ्टी 50 (शेयर बाज़ार)", "50 बड़ी कंपनियों के शेयरों का सूचकांक"),
-    "yield_spread": ("बॉन्ड यील्ड का अंतर", "10 साल के सरकारी बॉन्ड और रेपो दर का अंतर"), "consumer_confidence": ("उपभोक्ता भरोसा (RBI)", "परिवारों को अगले साल से कितनी उम्मीद है"),
-    "industrial_outlook": ("कंपनियों की उम्मीद (RBI)", "कंपनियाँ अगली तिमाही से क्या उम्मीद करती हैं"), "oecd_cli": ("OECD अग्रणी सूचकांक", "अर्थव्यवस्था के अगले मोड़ का संकेत"),
-}
-HI_SIGNAL = {"good": "अच्छा", "watch": "नज़र रखें", "warn": "चेतावनी", "nodata": "पर्याप्त आँकड़े नहीं"}
-HI_PHASE = {
-    "Late-stage expansion": ("तेज़ी का आख़िरी दौर", "विकास अब भी तेज़ है, लेकिन दाम या कर्ज़ बहुत तेज़ी से बढ़ रहे हैं।"),
-    "Expansion": ("तेज़ी", "अर्थव्यवस्था सामान्य से ऊपर है और आगे बढ़ रही है।"), "Slowdown": ("सुस्ती", "अर्थव्यवस्था सामान्य से ऊपर है, लेकिन रफ़्तार घट रही है।"),
-    "Contraction": ("मंदी", "अर्थव्यवस्था सामान्य से नीचे है और कमज़ोर हो रही है।"), "Recovery": ("सुधार", "अर्थव्यवस्था सामान्य से नीचे है, लेकिन सुधर रही है।"),
-}
-HI_RISK = {"inflation_up": "बढ़ती महंगाई", "inflation_down": "दामों में कमज़ोरी", "credit_hot": "कर्ज़ की बहुत तेज़ वृद्धि", "credit_slow": "कर्ज़ की धीमी वृद्धि",
-           "demand_weak": "कमज़ोर माँग", "jobs": "रोज़गार में गिरावट"}
-
-
-def hindi_page(site: dict, indicators: list[dict]) -> dict:
-    if site["phaseHeadline"] not in HI_PHASE:
-        raise ValueError(f"no Hindi text for the phase {site['phaseHeadline']!r}")
-    p = HI_PHASE[site["phaseHeadline"]]
-    return {"phase_hi": p[0], "phase_text_hi": p[1], "risks_hi": [HI_RISK[r["key"]] for r in site["risks"]],
-            "rows": [{"name": HI_NAMES[i["key"]][0], "meaning": HI_NAMES[i["key"]][1], "value": i["value"], "period": i["period"],
-                      "signal": i["signal"], "label": HI_SIGNAL[i["signal"]]} for i in indicators]}

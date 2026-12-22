@@ -103,7 +103,6 @@ node tests/tools/check_tools.js       # uses each tool like a reader
 - **Short histories.** Bank credit, core industries, railway freight and foreign exchange reserves have no free official file with old values that this site can read. They get longer with each release.
 - **Nifty 50** needs about three months of saved values. Until then it says "Insufficient data".
 - **The health score** covers 38% of its weight in the long test, and it did not predict GDP. Read it as a summary, not a forecast.
-- **The Hindi page** was not yet checked by a Hindi editor.
 - **The state map** is older than 2019, so Ladakh is drawn as a round block. Its borders come from MapSVG, not from the Survey of India.
 - **RBI meeting dates** are typed in by hand, because RBI publishes them only as text.
 

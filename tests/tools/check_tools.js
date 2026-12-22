@@ -68,7 +68,7 @@ const tests = {
     assert.deepStrictEqual(seen, ["rgb(13, 57, 112)", "rgb(13, 57, 112)"]);
   },
   async "phone menu: closed at first, opens to every page, closes with Escape"(page, base, browser) {
-    for (const p of ["", "world/", "hi/"]) {
+    for (const p of ["", "world/", "about/"]) {
       await page.setViewportSize({ width: 360, height: 800 }); await page.goto(base + p);
       const btn = page.locator("[data-menu-toggle]"), links = page.locator("#siteMenu nav a");
       assert.strictEqual(await links.first().isVisible(), false); await btn.click();
