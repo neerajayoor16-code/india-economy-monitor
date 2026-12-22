@@ -53,7 +53,7 @@
     part("Latest update", i.summary); part("What is it?", i.plainEnglishDefinition); part("What it tells us about the economy", i.whyItMatters); part("Everyday Indian example", i.everydayIndianExample); part("Is it good or bad today?", i.goodOrBadVerdict, "verdict");
     el("a", { href: `${H.root}indicators/${i.key}/` }, el("p", {}, body), "History chart and source"); body.scrollTop = 0;
   }
-  function open(id, every) { list = every || !shown.includes(id) ? all.map((i) => i.id) : shown.slice(); at = Math.max(0, list.indexOf(id)); show(); box.showModal(); }
+  function open(id, every) { list = every || !shown.includes(id) ? all.map((i) => i.id) : shown.slice(); at = Math.max(0, list.indexOf(id)); show(); box.showModal(); box.focus({ preventScroll: true }); }
   const step = (d) => { at = (at + d + list.length) % list.length; smooth(show, { come: () => [body.parentNode.querySelector("#indTitle"), ...body.children], x: d * 18 }); };
   $$("[data-open-indicator]").forEach((b) => b.addEventListener("click", () => open(+b.dataset.openIndicator, true)));
   $$("[data-open-card]").forEach((a) => a.addEventListener("click", (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); open(+a.dataset.openCard, false); }));
@@ -66,7 +66,7 @@
     $("[data-close]", d).addEventListener("click", () => d.close()); d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
     let y = null; const head = $("[data-drag]", d); head.addEventListener("touchstart", (e) => { y = e.target.closest("button") ? null : e.touches[0].clientY; }, { passive: true }); head.addEventListener("touchend", (e) => { if (y !== null && e.changedTouches[0].clientY - y > 60) d.close(); y = null; });
   });
-  $("#btnOpenGuide").addEventListener("click", () => $("#guideModal").showModal());
+  $("#btnOpenGuide").addEventListener("click", () => { const g = $("#guideModal"); g.showModal(); g.focus({ preventScroll: true }); });
 
   /* ---------- the cycle ---------- */
   $$("[data-phase]").forEach((b) => b.addEventListener("click", () => { const panels = $$("[data-phase-panel]"), to = panels.find((p) => p.dataset.phasePanel === b.dataset.phase); if (!to.hidden) return; $$("[data-phase]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); smooth(() => panels.forEach((p) => { p.hidden = p !== to; }), { stay: below(panels[panels.length - 1]), come: () => [to] }); }));
