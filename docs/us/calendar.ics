@@ -1,0 +1,139 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//United States Economic Health Monitor//Release calendar//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:United States economic releases
+BEGIN:VEVENT
+UID:2027-01-08-jobs-report@india-economy-monitor
+DTSTAMP:20270108T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:Jobs report
+DESCRIPTION:Unemployment and payrolls for December 2026\, from BLS. https
+ ://neerajayoor16-code.github.io/india-economy-monitor/us/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-13-consumer-prices--cpi-@india-economy-monitor
+DTSTAMP:20270113T000000Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:Consumer prices (CPI)
+DESCRIPTION:Inflation for December 2026\, from BLS. https://neerajayoor16
+ -code.github.io/india-economy-monitor/us/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-14-producer-prices--ppi-@india-economy-monitor
+DTSTAMP:20270114T000000Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:Producer prices (PPI)
+DESCRIPTION:Producer prices for December 2026\, from BLS. https://neeraja
+ yoor16-code.github.io/india-economy-monitor/us/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-27-fed-rate-decision@india-economy-monitor
+DTSTAMP:20270127T000000Z
+DTSTART;VALUE=DATE:20270127
+DTEND;VALUE=DATE:20270128
+SUMMARY:Fed rate decision
+DESCRIPTION:The Fed says whether it changes its target range. The stateme
+ nt comes at 2 pm Eastern time. https://neerajayoor16-code.github.io/india
+ -economy-monitor/us/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-11-consumer-prices--cpi-@india-economy-monitor
+DTSTAMP:20270211T000000Z
+DTSTART;VALUE=DATE:20270211
+DTEND;VALUE=DATE:20270212
+SUMMARY:Consumer prices (CPI)
+DESCRIPTION:Inflation for January 2027\, from BLS. https://neerajayoor16-
+ code.github.io/india-economy-monitor/us/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-12-producer-prices--ppi-@india-economy-monitor
+DTSTAMP:20270212T000000Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:Producer prices (PPI)
+DESCRIPTION:Producer prices for January 2027\, from BLS. https://neerajay
+ oor16-code.github.io/india-economy-monitor/us/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-05-jobs-report@india-economy-monitor
+DTSTAMP:20270305T000000Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270306
+SUMMARY:Jobs report
+DESCRIPTION:Unemployment and payrolls for February 2027\, from BLS. https
+ ://neerajayoor16-code.github.io/india-economy-monitor/us/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-10-consumer-prices--cpi-@india-economy-monitor
+DTSTAMP:20270310T000000Z
+DTSTART;VALUE=DATE:20270310
+DTEND;VALUE=DATE:20270311
+SUMMARY:Consumer prices (CPI)
+DESCRIPTION:Inflation for February 2027\, from BLS. https://neerajayoor16
+ -code.github.io/india-economy-monitor/us/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-17-fed-rate-decision@india-economy-monitor
+DTSTAMP:20270317T000000Z
+DTSTART;VALUE=DATE:20270317
+DTEND;VALUE=DATE:20270318
+SUMMARY:Fed rate decision
+DESCRIPTION:The Fed says whether it changes its target range. The stateme
+ nt comes at 2 pm Eastern time. https://neerajayoor16-code.github.io/india
+ -economy-monitor/us/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-28-fed-rate-decision@india-economy-monitor
+DTSTAMP:20270428T000000Z
+DTSTART;VALUE=DATE:20270428
+DTEND;VALUE=DATE:20270429
+SUMMARY:Fed rate decision
+DESCRIPTION:The Fed says whether it changes its target range. The stateme
+ nt comes at 2 pm Eastern time. https://neerajayoor16-code.github.io/india
+ -economy-monitor/us/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-09-fed-rate-decision@india-economy-monitor
+DTSTAMP:20270609T000000Z
+DTSTART;VALUE=DATE:20270609
+DTEND;VALUE=DATE:20270610
+SUMMARY:Fed rate decision
+DESCRIPTION:The Fed says whether it changes its target range. The stateme
+ nt comes at 2 pm Eastern time. https://neerajayoor16-code.github.io/india
+ -economy-monitor/us/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-07-28-fed-rate-decision@india-economy-monitor
+DTSTAMP:20270728T000000Z
+DTSTART;VALUE=DATE:20270728
+DTEND;VALUE=DATE:20270729
+SUMMARY:Fed rate decision
+DESCRIPTION:The Fed says whether it changes its target range. The stateme
+ nt comes at 2 pm Eastern time. https://neerajayoor16-code.github.io/india
+ -economy-monitor/us/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-09-15-fed-rate-decision@india-economy-monitor
+DTSTAMP:20270915T000000Z
+DTSTART;VALUE=DATE:20270915
+DTEND;VALUE=DATE:20270916
+SUMMARY:Fed rate decision
+DESCRIPTION:The Fed says whether it changes its target range. The stateme
+ nt comes at 2 pm Eastern time. https://neerajayoor16-code.github.io/india
+ -economy-monitor/us/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-11-17-fed-rate-decision@india-economy-monitor
+DTSTAMP:20271117T000000Z
+DTSTART;VALUE=DATE:20271117
+DTEND;VALUE=DATE:20271118
+SUMMARY:Fed rate decision
+DESCRIPTION:The Fed says whether it changes its target range. The stateme
+ nt comes at 2 pm Eastern time. https://neerajayoor16-code.github.io/india
+ -economy-monitor/us/
+END:VEVENT
+END:VCALENDAR

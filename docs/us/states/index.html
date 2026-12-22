@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unemployment by state | United States Economic Health Monitor</title>
+  <meta name="description" content="A 3D map of the unemployment rate in every US state, from BLS, with the full list." />
+  <meta name="theme-color" content="#0d3970" />
+  <link rel="canonical" href="https://neerajayoor16-code.github.io/india-economy-monitor/us/states/" />
+  <link rel="alternate" type="application/rss+xml" title="New official numbers" href="https://neerajayoor16-code.github.io/india-economy-monitor/us/feed.xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="United States Economic Health Monitor" />
+  <meta property="og:title" content="Unemployment by state" />
+  <meta property="og:description" content="A 3D map of the unemployment rate in every US state, from BLS, with the full list." />
+  <meta property="og:url" content="https://neerajayoor16-code.github.io/india-economy-monitor/us/states/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="preload" href="../../assets/chakra-petch-600.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../../assets/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../assets/site.css?v=cccc05fac0" />
+  <script>window.COUNTRY = {"code":"USA","name":"United States","folder":"us","world":"The US and the world","sites":{"IND":"../../","USA":"../../us/","CAN":"../../ca/"},"money":{"sign":"$","locale":"en-US","name":"dollars","pay":"year","emi":"Your monthly payment","twice":false},"strip":[[-9,14,0],[-3,11,2],[-22,24,0],[-40,65,0]],"heat":[1,3,4,6],"first":1985,"cpi":"Consumer inflation","cpiDigits":1,"output":"factory_output","example":"Everyday example","band":{"lo":1,"hi":3,"label":"Healthy range, 1% to 3%"}};</script>
+  <script src="../../assets/site.js?v=cccc05fac0"></script>
+  
+</head>
+<body>
+  <header class="bar-top"><div class="bar-in">
+    <a class="brand" href="../">United States Economic Health Monitor</a>
+    <nav class="places" aria-label="Country"><a href="../../states/">India</a><a href="../../us/states/" aria-current="true">United States</a><a href="../../ca/states/">Canada</a></nav>
+    <span class="checked">Data checked December 22, 2026</span>
+    <button type="button" class="chip menu-btn" data-menu-toggle aria-expanded="false" aria-controls="siteMenu">Menu</button>
+    <div class="menu-panel" id="siteMenu"><nav class="nav-links" aria-label="Main">
+      <a href="../">Dashboard</a>
+      <a href="../indicators/">Indicators</a>
+      <a href="../compare/">Compare</a>
+      <a href="../time-machine/">Time machine</a>
+      <a href="../score/">Health score</a>
+      <a href="../affects-me/">How it affects me</a>
+      <a href="../world/" data-globe>Globe</a>
+      <a href="../prices/">Prices</a>
+      <a href="../states/" aria-current="page">States</a>
+      <a href="../data/">Data</a>
+    </nav></div>
+  </div></header>
+  <main class="sheet">
+
+    <div class="title"><h1>Unemployment by state, to scale</h1>
+    <p class="lead">Each state stands as high as its unemployment rate. Drag sideways to turn the map. <span class="by-mouse">Drag down until it faces you.</span><span class="by-touch">Slide Tilt until it faces you.</span></p></div>
+    <section class="states js-only" id="states" aria-label="Map and list">
+      <div class="fig model" data-map></div>
+      <div class="side">
+        <div class="picked" aria-live="polite"><p data-name></p><p data-value></p><p data-note></p></div>
+        <div><label for="floor"><span data-count></span></label><input id="floor" type="range" data-floor aria-label="Keep only states with at least this rate" /></div>
+        <div class="key" data-key></div>
+        <ul class="list" data-list aria-label="All states, highest first"></ul>
+      </div>
+    </section>
+    <p class="muted">Each line on the side of a state is one point of unemployment. Nov 2026, seasonal effects removed. Source: Bureau of Labor Statistics, local area statistics. Rhode Island, Delaware and Washington, D.C. are round blocks, because their real shapes would be too small to select. Alaska and Hawaii stand at the lower left, not at their real place or size. State shapes: US Census Bureau, simplified.</p>
+    <section class="stack">
+      <div class="title"><h2>All 51, highest first</h2>
+      <p>In Nov 2026, the unemployment rate ran from 2.0% in South Dakota to 5.2% in District of Columbia. The national rate was 4.0%.</p></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">State</th><th scope="col" class="num">Unemployment</th><th scope="col" class="num">Against the US, points</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">District of Columbia</th><td class="num">5.2%</td><td class="num">+1.2</td></tr>
+          <tr><th scope="row">Connecticut</th><td class="num">5.1%</td><td class="num">+1.1</td></tr>
+          <tr><th scope="row">California</th><td class="num">5.0%</td><td class="num">+1.0</td></tr>
+          <tr><th scope="row">Arizona</th><td class="num">4.9%</td><td class="num">+0.9</td></tr>
+          <tr><th scope="row">Michigan</th><td class="num">4.9%</td><td class="num">+0.9</td></tr>
+          <tr><th scope="row">Minnesota</th><td class="num">4.7%</td><td class="num">+0.7</td></tr>
+          <tr><th scope="row">New Mexico</th><td class="num">4.7%</td><td class="num">+0.7</td></tr>
+          <tr><th scope="row">Oregon</th><td class="num">4.7%</td><td class="num">+0.7</td></tr>
+          <tr><th scope="row">Delaware</th><td class="num">4.6%</td><td class="num">+0.6</td></tr>
+          <tr><th scope="row">Nevada</th><td class="num">4.6%</td><td class="num">+0.6</td></tr>
+          <tr><th scope="row">Washington</th><td class="num">4.6%</td><td class="num">+0.6</td></tr>
+          <tr><th scope="row">Colorado</th><td class="num">4.4%</td><td class="num">+0.4</td></tr>
+          <tr><th scope="row">Alaska</th><td class="num">4.3%</td><td class="num">+0.3</td></tr>
+          <tr><th scope="row">Illinois</th><td class="num">4.3%</td><td class="num">+0.3</td></tr>
+          <tr><th scope="row">Kentucky</th><td class="num">4.3%</td><td class="num">+0.3</td></tr>
+          <tr><th scope="row">Texas</th><td class="num">4.3%</td><td class="num">+0.3</td></tr>
+          <tr><th scope="row">Florida</th><td class="num">4.1%</td><td class="num">+0.1</td></tr>
+          <tr><th scope="row">Massachusetts</th><td class="num">4.1%</td><td class="num">+0.1</td></tr>
+          <tr><th scope="row">New Jersey</th><td class="num">4.1%</td><td class="num">+0.1</td></tr>
+          <tr><th scope="row">New York</th><td class="num">4.1%</td><td class="num">+0.1</td></tr>
+          <tr><th scope="row">Oklahoma</th><td class="num">4.0%</td><td class="num">+0.0</td></tr>
+          <tr><th scope="row">Kansas</th><td class="num">3.9%</td><td class="num">−0.1</td></tr>
+          <tr><th scope="row">South Carolina</th><td class="num">3.9%</td><td class="num">−0.1</td></tr>
+          <tr><th scope="row">West Virginia</th><td class="num">3.9%</td><td class="num">−0.1</td></tr>
+          <tr><th scope="row">Arkansas</th><td class="num">3.8%</td><td class="num">−0.2</td></tr>
+          <tr><th scope="row">Louisiana</th><td class="num">3.8%</td><td class="num">−0.2</td></tr>
+          <tr><th scope="row">Idaho</th><td class="num">3.7%</td><td class="num">−0.3</td></tr>
+          <tr><th scope="row">Maryland</th><td class="num">3.7%</td><td class="num">−0.3</td></tr>
+          <tr><th scope="row">Alabama</th><td class="num">3.6%</td><td class="num">−0.4</td></tr>
+          <tr><th scope="row">Missouri</th><td class="num">3.6%</td><td class="num">−0.4</td></tr>
+          <tr><th scope="row">Virginia</th><td class="num">3.6%</td><td class="num">−0.4</td></tr>
+          <tr><th scope="row">Indiana</th><td class="num">3.5%</td><td class="num">−0.5</td></tr>
+          <tr><th scope="row">Mississippi</th><td class="num">3.5%</td><td class="num">−0.5</td></tr>
+          <tr><th scope="row">Tennessee</th><td class="num">3.5%</td><td class="num">−0.5</td></tr>
+          <tr><th scope="row">Georgia</th><td class="num">3.4%</td><td class="num">−0.6</td></tr>
+          <tr><th scope="row">North Carolina</th><td class="num">3.4%</td><td class="num">−0.6</td></tr>
+          <tr><th scope="row">Ohio</th><td class="num">3.4%</td><td class="num">−0.6</td></tr>
+          <tr><th scope="row">Pennsylvania</th><td class="num">3.4%</td><td class="num">−0.6</td></tr>
+          <tr><th scope="row">Rhode Island</th><td class="num">3.4%</td><td class="num">−0.6</td></tr>
+          <tr><th scope="row">Utah</th><td class="num">3.4%</td><td class="num">−0.6</td></tr>
+          <tr><th scope="row">Iowa</th><td class="num">3.3%</td><td class="num">−0.7</td></tr>
+          <tr><th scope="row">Maine</th><td class="num">3.3%</td><td class="num">−0.7</td></tr>
+          <tr><th scope="row">Wisconsin</th><td class="num">3.3%</td><td class="num">−0.7</td></tr>
+          <tr><th scope="row">Wyoming</th><td class="num">3.2%</td><td class="num">−0.8</td></tr>
+          <tr><th scope="row">Montana</th><td class="num">3.0%</td><td class="num">−1.0</td></tr>
+          <tr><th scope="row">Nebraska</th><td class="num">2.8%</td><td class="num">−1.2</td></tr>
+          <tr><th scope="row">Hawaii</th><td class="num">2.7%</td><td class="num">−1.3</td></tr>
+          <tr><th scope="row">Vermont</th><td class="num">2.6%</td><td class="num">−1.4</td></tr>
+          <tr><th scope="row">New Hampshire</th><td class="num">2.3%</td><td class="num">−1.7</td></tr>
+          <tr><th scope="row">North Dakota</th><td class="num">2.3%</td><td class="num">−1.7</td></tr>
+          <tr><th scope="row">South Dakota</th><td class="num">2.0%</td><td class="num">−2.0</td></tr>
+        </tbody>
+      </table></div>
+      <p class="muted">Why not inflation? No agency measures consumer prices for each US state. BLS publishes them for four regions, nine divisions and some large cities only.</p>
+    </section>
+
+  </main>
+  <footer class="site-foot"><div>
+    <div class="foot-links">
+      <a href="../reviews/">Monthly reviews</a>
+      <a href="../methodology/">Methodology</a>
+      <a href="../about/">About</a>
+      <a href="../data/">Downloads</a>
+      <a href="../feed.xml">News feed (RSS)</a>
+      <a href="../calendar.ics">Release calendar</a>
+    </div>
+    <p>Data checked December 22, 2026. Numbers come from official sources, linked on each page. For education and information only; not investment advice.</p>
+    <p>BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.</p>
+    <p>Source: Survey of Consumer Expectations, © 2013-2026 Federal Reserve Bank of New York (FRBNY). The SCE data are available without charge at http://www.newyorkfed.org/microeconomics/sce and may be used subject to license terms posted there. FRBNY disclaims any responsibility for this analysis and interpretation of Survey of Consumer Expectations data.</p>
+  </div></footer>
+
+  <script>window.STATES = {"period":"Nov 2026","nation":4.0,"states":[["AL","Alabama",3.6],["AK","Alaska",4.3],["AZ","Arizona",4.9],["AR","Arkansas",3.8],["CA","California",5.0],["CO","Colorado",4.4],["CT","Connecticut",5.1],["DE","Delaware",4.6],["DC","District of Columbia",5.2],["FL","Florida",4.1],["GA","Georgia",3.4],["HI","Hawaii",2.7],["ID","Idaho",3.7],["IL","Illinois",4.3],["IN","Indiana",3.5],["IA","Iowa",3.3],["KS","Kansas",3.9],["KY","Kentucky",4.3],["LA","Louisiana",3.8],["ME","Maine",3.3],["MD","Maryland",3.7],["MA","Massachusetts",4.1],["MI","Michigan",4.9],["MN","Minnesota",4.7],["MS","Mississippi",3.5],["MO","Missouri",3.6],["MT","Montana",3.0],["NE","Nebraska",2.8],["NV","Nevada",4.6],["NH","New Hampshire",2.3],["NJ","New Jersey",4.1],["NM","New Mexico",4.7],["NY","New York",4.1],["NC","North Carolina",3.4],["ND","North Dakota",2.3],["OH","Ohio",3.4],["OK","Oklahoma",4.0],["OR","Oregon",4.7],["PA","Pennsylvania",3.4],["RI","Rhode Island",3.4],["SC","South Carolina",3.9],["SD","South Dakota",2.0],["TN","Tennessee",3.5],["TX","Texas",4.3],["UT","Utah",3.4],["VT","Vermont",2.6],["VA","Virginia",3.6],["WA","Washington",4.6],["WV","West Virginia",3.9],["WI","Wisconsin",3.3],["WY","Wyoming",3.2]],"digits":1,"bins":[3,4,5,6],"range":[1.5,8],"text":{"country":"the United States","place":"state","measure":"Unemployment","nation":"the US rate of","hint":"Drag to keep only high rates","example":"","amount":0}};</script>
+  <script src="../../assets/draft.js?v=cccc05fac0"></script>
+  <script src="../../assets/earcut.min.js?v=cccc05fac0"></script>
+  <script src="../../assets/map3d.js?v=cccc05fac0"></script>
+
+</body>
+</html>

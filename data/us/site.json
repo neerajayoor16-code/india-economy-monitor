@@ -1,0 +1,633 @@
+{
+  "asOf": "December 22, 2026",
+  "phaseKey": "expansion",
+  "phaseHeadline": "Late-stage expansion",
+  "verdictSummary": "OECD leading index 100.94 is above 100 and rising; overheating signs: consumer inflation is 3.7%. 10 of 16 indicators are in good shape. Watch closely: Consumer inflation (CPI), Producer prices (PPI), Job growth, Home building, Yield curve (10-year minus 3-month), Household outlook (New York Fed).",
+  "counts": {
+    "good": 10,
+    "watch": 6,
+    "warn": 0,
+    "nodata": 0,
+    "total": 16
+  },
+  "gauges": [
+    {
+      "id": 11,
+      "name": "GDP growth",
+      "signal": "good",
+      "signalLabel": "Good",
+      "period": "Q3 2026 (OECD)",
+      "display": "2.3%",
+      "zoneLeft": 50.0,
+      "zoneWidth": 12.5,
+      "refLeft": 50.0,
+      "refTitle": "Normal pace 2% to 3%",
+      "dotLeft": 53.8,
+      "axis": [
+        "-2%",
+        "Normal: 2% to 3%",
+        "6%"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "Consumer inflation (CPI)",
+      "signal": "watch",
+      "signalLabel": "Watch closely",
+      "period": "Nov 2026 (OECD)",
+      "display": "3.7%",
+      "zoneLeft": 12.5,
+      "zoneWidth": 25.0,
+      "refLeft": 37.5,
+      "refTitle": "Healthy range 1% to 3%; the Fed aims for 2%",
+      "dotLeft": 46.2,
+      "axis": [
+        "0%",
+        "Healthy: 1% to 3%",
+        "8%"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Bank credit growth",
+      "signal": "good",
+      "signalLabel": "Good",
+      "period": "Q2 2026 (BIS)",
+      "display": "4.7%",
+      "zoneLeft": 35.0,
+      "zoneWidth": 25.0,
+      "refLeft": 60.0,
+      "refTitle": "Upper healthy limit 8%",
+      "dotLeft": 43.5,
+      "axis": [
+        "-4%",
+        "Healthy: 3% to 8%",
+        "16%"
+      ]
+    },
+    {
+      "id": 16,
+      "name": "OECD leading index (CLI)",
+      "signal": "good",
+      "signalLabel": "Good",
+      "period": "Nov 2026 (OECD)",
+      "display": "100.94",
+      "zoneLeft": 40.0,
+      "zoneWidth": 60.0,
+      "refLeft": 40.0,
+      "refTitle": "Normal trend line 100.0",
+      "dotLeft": 58.8,
+      "axis": [
+        "98.0",
+        "Normal line: 100.0",
+        "103.0"
+      ]
+    }
+  ],
+  "signposts": [
+    {
+      "start": "2027-01-08",
+      "end": "2027-01-08",
+      "title": "Jobs report",
+      "desc": "Unemployment and payrolls for December 2026, from BLS.",
+      "source": "BLS release schedule 2027",
+      "dateLabel": "Jan 8, 2027"
+    },
+    {
+      "start": "2027-01-13",
+      "end": "2027-01-13",
+      "title": "Consumer prices (CPI)",
+      "desc": "Inflation for December 2026, from BLS.",
+      "source": "BLS release schedule 2027",
+      "dateLabel": "Jan 13, 2027"
+    },
+    {
+      "start": "2027-01-14",
+      "end": "2027-01-14",
+      "title": "Producer prices (PPI)",
+      "desc": "Producer prices for December 2026, from BLS.",
+      "source": "BLS release schedule 2027",
+      "dateLabel": "Jan 14, 2027"
+    },
+    {
+      "start": "2027-01-27",
+      "end": "2027-01-27",
+      "title": "Fed rate decision",
+      "desc": "The Fed says whether it changes its target range. The statement comes at 2 pm Eastern time.",
+      "source": "Federal Reserve, revised 2027 calendar, 12 Nov 2026",
+      "dateLabel": "Jan 27, 2027"
+    }
+  ],
+  "whatsapp": "🇺🇸 *United States Economic Health Monitor* (Dec 22, 2026)\n\n📍 *Verdict: Late-stage expansion*\nOECD leading index 100.94 is above 100 and rising; overheating signs: consumer inflation is 3.7%.\n\n📊 *Scorecard:* 10 Good | 6 Watch closely | 0 Warning signs\n\n🔎 *Past / lagging:*\n- Consumer inflation (CPI): 3.7% YoY (Watch closely)\n- Core inflation (without food and energy): 2.9% YoY (Good)\n- Producer prices (PPI): 5.7% YoY (Watch closely)\n- Unemployment rate: 4.0% (Good)\n- Bank credit growth: 4.7% YoY (Good)\n- Fed policy rate: 4.00% to 4.25% (Good)\n\n⚡ *Present / coincident:*\n- Factory output: +2.0% YoY (Good)\n- Retail sales (after inflation): +2.7% YoY (Good)\n- Goods exports: +11.4% YoY (Good)\n- Job growth: +0.5% YoY (Watch closely)\n- GDP growth: 2.3% YoY (Good)\n\n🔦 *Future / leading:*\n- Home building: -2.7% YoY (Watch closely)\n- Share prices: 224.1 (Good)\n- Yield curve (10-year minus 3-month): +57 bps (Watch closely)\n- Household outlook (New York Fed): 96.8 (Watch closely)\n- OECD leading index (CLI): 100.94 (Good)\n\n🗓️ *Watch next:* Jan 8, 2027 Jobs report | Jan 13, 2027 Consumer prices (CPI) | Jan 14, 2027 Producer prices (PPI) | Jan 27, 2027 Fed rate decision",
+  "wave": {
+    "d": "M 56 212 C 62 216, 66 218, 72 218 C 138 218, 182 184, 247 138 C 312 92, 356 58, 422 58 C 488 58, 532 92, 597 138 C 662 184, 706 218, 772 218 C 782 218, 790 214, 798 208"
+  },
+  "marker": {
+    "x": 386,
+    "y": 61.63,
+    "pillX": 315,
+    "lineX": 386,
+    "label": "You are here: Late-stage expansion"
+  },
+  "youAreHereBadge": "You are here (Dec 2026)",
+  "phaseReason": "OECD leading index 100.94 is above 100 and rising; overheating signs: consumer inflation is 3.7%.",
+  "risks": [
+    {
+      "key": "inflation_up",
+      "label": "Inflationary pressure",
+      "level": "moderate",
+      "reason": "consumer inflation is 3.7%"
+    }
+  ],
+  "evidence": {
+    "supports": [
+      {
+        "key": "gdp",
+        "name": "GDP growth",
+        "signal": "good"
+      },
+      {
+        "key": "factory_output",
+        "name": "Factory output",
+        "signal": "good"
+      },
+      {
+        "key": "retail_sales",
+        "name": "Retail sales (after inflation)",
+        "signal": "good"
+      },
+      {
+        "key": "exports",
+        "name": "Goods exports",
+        "signal": "good"
+      },
+      {
+        "key": "unemployment",
+        "name": "Unemployment rate",
+        "signal": "good"
+      },
+      {
+        "key": "share_prices",
+        "name": "Share prices",
+        "signal": "good"
+      }
+    ],
+    "conflicts": [
+      {
+        "key": "home_building",
+        "name": "Home building",
+        "signal": "watch"
+      },
+      {
+        "key": "jobs",
+        "name": "Job growth",
+        "signal": "watch"
+      },
+      {
+        "key": "household_outlook",
+        "name": "Household outlook (New York Fed)",
+        "signal": "watch"
+      },
+      {
+        "key": "yield_spread",
+        "name": "Yield curve (10-year minus 3-month)",
+        "signal": "watch"
+      }
+    ],
+    "unknown": []
+  },
+  "monthly": {
+    "rows": [
+      {
+        "key": "core_cpi",
+        "name": "Core inflation (without food and energy)",
+        "move": "worse",
+        "latest": "2.9%",
+        "latestPeriod": "Nov 2026",
+        "previous": "2.6%",
+        "previousPeriod": "Sep 2026",
+        "change": "+0.3 points",
+        "signal": "good",
+        "isNew": true
+      },
+      {
+        "key": "exports",
+        "name": "Goods exports",
+        "move": "worse",
+        "latest": "+11.4%",
+        "latestPeriod": "Oct 2026",
+        "previous": "+12.5%",
+        "previousPeriod": "Sep 2026",
+        "change": "-1.1 points",
+        "signal": "good",
+        "isNew": true
+      },
+      {
+        "key": "ppi",
+        "name": "Producer prices (PPI)",
+        "move": "better",
+        "latest": "5.7%",
+        "latestPeriod": "Nov 2026",
+        "previous": "6.3%",
+        "previousPeriod": "Oct 2026",
+        "change": "-0.6 points",
+        "signal": "watch",
+        "isNew": true
+      },
+      {
+        "key": "unemployment",
+        "name": "Unemployment rate",
+        "move": "better",
+        "latest": "4.0%",
+        "latestPeriod": "Nov 2026",
+        "previous": "4.1%",
+        "previousPeriod": "Oct 2026",
+        "change": "-0.1 points",
+        "signal": "good",
+        "isNew": true
+      },
+      {
+        "key": "bank_credit",
+        "name": "Bank credit growth",
+        "move": "better",
+        "latest": "4.7%",
+        "latestPeriod": "Q2 2026",
+        "previous": "4.2%",
+        "previousPeriod": "Q1 2026",
+        "change": "+0.5 points",
+        "signal": "good",
+        "isNew": true
+      },
+      {
+        "key": "home_building",
+        "name": "Home building",
+        "move": "better",
+        "latest": "-2.7%",
+        "latestPeriod": "Oct 2026",
+        "previous": "-5.0%",
+        "previousPeriod": "Sep 2026",
+        "change": "+2.3 points",
+        "signal": "watch",
+        "isNew": true
+      },
+      {
+        "key": "household_outlook",
+        "name": "Household outlook (New York Fed)",
+        "move": "better",
+        "latest": "96.8",
+        "latestPeriod": "Nov 2026",
+        "previous": "88.6",
+        "previousPeriod": "Oct 2026",
+        "change": "+8.2 points",
+        "signal": "watch",
+        "isNew": true
+      },
+      {
+        "key": "policy_rate",
+        "name": "Fed policy rate",
+        "move": "neutral",
+        "latest": "4.12%",
+        "latestPeriod": "Dec 21, 2026",
+        "previous": "3.88%",
+        "previousPeriod": "Oct 2026",
+        "change": "+0.24 points",
+        "signal": "good",
+        "isNew": true
+      },
+      {
+        "key": "yield_spread",
+        "name": "Yield curve (10-year minus 3-month)",
+        "move": "neutral",
+        "latest": "+57 bps",
+        "latestPeriod": "Dec 21, 2026",
+        "previous": "+55 bps",
+        "previousPeriod": "Nov 23, 2026",
+        "change": "+2 bps",
+        "signal": "watch",
+        "isNew": true
+      },
+      {
+        "key": "cpi",
+        "name": "Consumer inflation (CPI)",
+        "move": "same",
+        "latest": "3.7%",
+        "latestPeriod": "Nov 2026",
+        "previous": "3.7%",
+        "previousPeriod": "Sep 2026",
+        "change": "0",
+        "signal": "watch",
+        "isNew": true
+      },
+      {
+        "key": "factory_output",
+        "name": "Factory output",
+        "move": "same",
+        "latest": "+2.0%",
+        "latestPeriod": "Nov 2026",
+        "previous": "+2.0%",
+        "previousPeriod": "Oct 2026",
+        "change": "0",
+        "signal": "good",
+        "isNew": true
+      },
+      {
+        "key": "retail_sales",
+        "name": "Retail sales (after inflation)",
+        "move": "same",
+        "latest": "+2.7%",
+        "latestPeriod": "Sep 2026",
+        "previous": "+2.3%",
+        "previousPeriod": "Aug 2026",
+        "change": "+0.4 points",
+        "signal": "good",
+        "isNew": true
+      },
+      {
+        "key": "jobs",
+        "name": "Job growth",
+        "move": "same",
+        "latest": "+0.5%",
+        "latestPeriod": "Nov 2026",
+        "previous": "+0.5%",
+        "previousPeriod": "Oct 2026",
+        "change": "0",
+        "signal": "watch",
+        "isNew": true
+      },
+      {
+        "key": "gdp",
+        "name": "GDP growth",
+        "move": "same",
+        "latest": "2.3%",
+        "latestPeriod": "Q3 2026",
+        "previous": "2.2%",
+        "previousPeriod": "Q2 2026",
+        "change": "+0.1 points",
+        "signal": "good",
+        "isNew": true
+      },
+      {
+        "key": "share_prices",
+        "name": "Share prices",
+        "move": "same",
+        "latest": "224.1",
+        "latestPeriod": "Nov 2026",
+        "previous": "225.0",
+        "previousPeriod": "Oct 2026",
+        "change": "-0.4%",
+        "signal": "good",
+        "isNew": true
+      },
+      {
+        "key": "oecd_cli",
+        "name": "OECD leading index (CLI)",
+        "move": "same",
+        "latest": "100.94",
+        "latestPeriod": "Nov 2026",
+        "previous": "100.93",
+        "previousPeriod": "Oct 2026",
+        "change": "+0.01 points",
+        "signal": "good",
+        "isNew": true
+      }
+    ],
+    "better": 5,
+    "worse": 2,
+    "text": {
+      "improved": "Producer prices (PPI) (6.3% to 5.7%); Unemployment rate (4.1% to 4.0%); Bank credit growth (4.2% to 4.7%); Home building (-5.0% to -2.7%); Household outlook (New York Fed) (88.6 to 96.8)",
+      "worsened": "Core inflation (without food and energy) (2.6% to 2.9%); Goods exports (+12.5% to +11.4%)",
+      "watch": "Inflationary pressure: consumer inflation is 3.7%",
+      "neutral": "Fed policy rate (3.88% to 4.12%); Yield curve (10-year minus 3-month) (+55 bps to +57 bps)"
+    },
+    "revised": []
+  },
+  "score": {
+    "groups": [
+      {
+        "id": "growth",
+        "name": "Economic growth",
+        "weight": 27,
+        "coverage": 100,
+        "score": 80
+      },
+      {
+        "id": "jobs",
+        "name": "Employment",
+        "weight": 18,
+        "coverage": 100,
+        "score": 85
+      },
+      {
+        "id": "prices",
+        "name": "Inflation",
+        "weight": 22,
+        "coverage": 100,
+        "score": 57
+      },
+      {
+        "id": "markets",
+        "name": "Financial conditions",
+        "weight": 15,
+        "coverage": 100,
+        "score": 80
+      },
+      {
+        "id": "demand",
+        "name": "Consumer demand",
+        "weight": 18,
+        "coverage": 100,
+        "score": 72
+      }
+    ],
+    "coverage": 100,
+    "score": 75,
+    "detail": [
+      {
+        "key": "gdp",
+        "weight": 10,
+        "input": 2.3,
+        "points": 74,
+        "why": "",
+        "note": ""
+      },
+      {
+        "key": "factory_output",
+        "weight": 8,
+        "input": 2.0,
+        "points": 78,
+        "why": "",
+        "note": ""
+      },
+      {
+        "key": "exports",
+        "weight": 3,
+        "input": 11.4,
+        "points": 100,
+        "why": "",
+        "note": ""
+      },
+      {
+        "key": "oecd_cli",
+        "weight": 6,
+        "input": 100.94,
+        "points": 84,
+        "why": "",
+        "note": ""
+      },
+      {
+        "key": "unemployment",
+        "weight": 12,
+        "input": 0,
+        "points": 100,
+        "why": "",
+        "note": "rise of the 3-month average above its 12-month low, in points"
+      },
+      {
+        "key": "jobs",
+        "weight": 6,
+        "input": 0.5,
+        "points": 55,
+        "why": "",
+        "note": ""
+      },
+      {
+        "key": "cpi",
+        "weight": 12,
+        "input": 3.7,
+        "points": 49,
+        "why": "",
+        "note": ""
+      },
+      {
+        "key": "core_cpi",
+        "weight": 6,
+        "input": 2.9,
+        "points": 74,
+        "why": "",
+        "note": ""
+      },
+      {
+        "key": "ppi",
+        "weight": 4,
+        "input": 5.7,
+        "points": 57,
+        "why": "",
+        "note": ""
+      },
+      {
+        "key": "bank_credit",
+        "weight": 4,
+        "input": 4.7,
+        "points": 100,
+        "why": "",
+        "note": ""
+      },
+      {
+        "key": "policy_rate",
+        "weight": 3,
+        "input": 0.42,
+        "points": 95,
+        "why": "",
+        "note": "policy rate minus consumer inflation, in points"
+      },
+      {
+        "key": "yield_spread",
+        "weight": 5,
+        "input": 57,
+        "points": 57,
+        "why": "",
+        "note": ""
+      },
+      {
+        "key": "share_prices",
+        "weight": 3,
+        "input": -2.9,
+        "points": 76,
+        "why": "",
+        "note": "% change over about 3 months"
+      },
+      {
+        "key": "retail_sales",
+        "weight": 10,
+        "input": 2.7,
+        "points": 83,
+        "why": "",
+        "note": ""
+      },
+      {
+        "key": "household_outlook",
+        "weight": 4,
+        "input": 96.8,
+        "points": 54,
+        "why": "",
+        "note": ""
+      },
+      {
+        "key": "home_building",
+        "weight": 4,
+        "input": -2.7,
+        "points": 62,
+        "why": "",
+        "note": ""
+      }
+    ],
+    "label": "Strong"
+  },
+  "context": [
+    {
+      "key": "real_10y",
+      "name": "10-year yield after inflation",
+      "unit": "%",
+      "display": "2.87%",
+      "period": "Dec 21, 2026",
+      "previous": "2.78%",
+      "previousPeriod": "Nov 30, 2026",
+      "source": "US Treasury, real par yields",
+      "meaning": "What the government pays for 10 years on top of inflation. When it rises, every long loan gets dearer."
+    },
+    {
+      "key": "breakeven_10y",
+      "name": "Inflation that bond buyers expect",
+      "unit": "%",
+      "display": "2.15%",
+      "period": "Dec 21, 2026",
+      "previous": "2.15%",
+      "previousPeriod": "Nov 30, 2026",
+      "source": "Computed from US Treasury yields",
+      "meaning": "The 10-year yield minus the real 10-year yield: average yearly inflation that makes both bonds equal."
+    },
+    {
+      "key": "inflation_expected",
+      "name": "Inflation that households expect",
+      "unit": "%",
+      "display": "3.5%",
+      "period": "Nov 2026",
+      "previous": "3.9%",
+      "previousPeriod": "Oct 2026",
+      "source": "New York Fed, Survey of Consumer Expectations",
+      "meaning": "The middle answer for the next 12 months. When households expect high inflation, they ask for higher wages."
+    },
+    {
+      "key": "dollar",
+      "name": "Dollar against other currencies",
+      "unit": "",
+      "display": "118.2",
+      "period": "Nov 2026",
+      "previous": "117.6",
+      "previousPeriod": "Oct 2026",
+      "source": "OECD, real effective rate (2015 = 100)",
+      "meaning": "Above 100, the dollar buys more abroad than in 2015. Imports are cheaper, and exports are harder to sell."
+    },
+    {
+      "key": "stress",
+      "name": "Financial stress index",
+      "unit": "",
+      "display": "-2.02",
+      "period": "Dec 18, 2026",
+      "previous": "-1.66",
+      "previousPeriod": "Nov 30, 2026",
+      "source": "US Treasury, Office of Financial Research",
+      "meaning": "Zero is normal. Above zero, markets are more nervous than on average; the 2008 crisis reached about 30."
+    }
+  ]
+}

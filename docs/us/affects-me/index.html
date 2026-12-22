@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How does this affect me? | United States Economic Health Monitor</title>
+  <meta name="description" content="Work out your real raise, your mortgage payment, your own inflation rate and more. Runs on your device." />
+  <meta name="theme-color" content="#0d3970" />
+  <link rel="canonical" href="https://neerajayoor16-code.github.io/india-economy-monitor/us/affects-me/" />
+  <link rel="alternate" type="application/rss+xml" title="New official numbers" href="https://neerajayoor16-code.github.io/india-economy-monitor/us/feed.xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="United States Economic Health Monitor" />
+  <meta property="og:title" content="How does this affect me?" />
+  <meta property="og:description" content="Work out your real raise, your mortgage payment, your own inflation rate and more. Runs on your device." />
+  <meta property="og:url" content="https://neerajayoor16-code.github.io/india-economy-monitor/us/affects-me/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="preload" href="../../assets/chakra-petch-600.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../../assets/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../assets/site.css?v=cccc05fac0" />
+  <script>window.COUNTRY = {"code":"USA","name":"United States","folder":"us","world":"The US and the world","sites":{"IND":"../../","USA":"../../us/","CAN":"../../ca/"},"money":{"sign":"$","locale":"en-US","name":"dollars","pay":"year","emi":"Your monthly payment","twice":false},"strip":[[-9,14,0],[-3,11,2],[-22,24,0],[-40,65,0]],"heat":[1,3,4,6],"first":1985,"cpi":"Consumer inflation","cpiDigits":1,"output":"factory_output","example":"Everyday example","band":{"lo":1,"hi":3,"label":"Healthy range, 1% to 3%"}};</script>
+  <script src="../../assets/site.js?v=cccc05fac0"></script>
+  
+</head>
+<body>
+  <header class="bar-top"><div class="bar-in">
+    <a class="brand" href="../">United States Economic Health Monitor</a>
+    <nav class="places" aria-label="Country"><a href="../../affects-me/">India</a><a href="../../us/affects-me/" aria-current="true">United States</a><a href="../../ca/affects-me/">Canada</a></nav>
+    <span class="checked">Data checked December 22, 2026</span>
+    <button type="button" class="chip menu-btn" data-menu-toggle aria-expanded="false" aria-controls="siteMenu">Menu</button>
+    <div class="menu-panel" id="siteMenu"><nav class="nav-links" aria-label="Main">
+      <a href="../">Dashboard</a>
+      <a href="../indicators/">Indicators</a>
+      <a href="../compare/">Compare</a>
+      <a href="../time-machine/">Time machine</a>
+      <a href="../score/">Health score</a>
+      <a href="../affects-me/" aria-current="page">How it affects me</a>
+      <a href="../world/" data-globe>Globe</a>
+      <a href="../prices/">Prices</a>
+      <a href="../states/">States</a>
+      <a href="../data/">Data</a>
+    </nav></div>
+  </div></header>
+  <main class="sheet">
+
+    <div class="title"><h1>How does this affect me?</h1>
+    <p class="lead">Put in your own numbers. Everything is worked out on your device: nothing you type is sent or saved. The starting amounts are examples. The rates come from the latest official data.</p></div>
+
+    <div class="chips" role="tablist" aria-label="Choose what fits you" id="tabs">
+      <button type="button" class="chip" role="tab" id="tab-salaried" aria-controls="p-salaried" data-tab="salaried" aria-selected="true">I earn a salary</button>
+      <button type="button" class="chip" role="tab" id="tab-loan" aria-controls="p-loan" data-tab="loan" aria-selected="false">I have a mortgage</button>
+      <button type="button" class="chip" role="tab" id="tab-student" aria-controls="p-student" data-tab="student" aria-selected="false">I am a student or parent</button>
+      <button type="button" class="chip" role="tab" id="tab-business" aria-controls="p-business" data-tab="business" aria-selected="false">I run a small business</button>
+      <button type="button" class="chip" role="tab" id="tab-retiree" aria-controls="p-retiree" data-tab="retiree" aria-selected="false">I am retired</button>
+      <button type="button" class="chip" role="tab" id="tab-investor" aria-controls="p-investor" data-tab="investor" aria-selected="false">I save or invest</button>
+    </div>
+
+    <section class="fig calc" role="tabpanel" id="p-salaried" aria-labelledby="tab-salaried">
+      <h2>Did my raise beat inflation?</h2>
+      <div class="fields">
+        <label>Yearly pay before the raise ($) <input type="number" id="sal" value="65000" min="1" step="1000" inputmode="decimal" /></label>
+        <label>Raise (%) <input type="number" id="hike" value="3" step="0.5" inputmode="decimal" /></label>
+        <label>Inflation (%) <input type="number" data-inflation id="salInf" value="3.7" step="0.1" inputmode="decimal" /></label>
+      </div>
+      <div class="result" aria-live="polite" id="outSalaried"></div>
+    </section>
+
+    <section class="fig calc" role="tabpanel" id="p-loan" aria-labelledby="tab-loan">
+      <h2>Is it worth it to refinance my mortgage?</h2>
+      <p>The Fed's range is 4.00% to 4.25% (Dec 21, 2026). A 30-year fixed mortgage does not follow it directly: it moves with long-term bond yields. If you have a fixed loan, your payment changes only when you take a new one. Put in both rates and the fees of the new loan.</p>
+      <div class="fields">
+        <label>Loan still to pay ($) <input type="number" id="lp" value="320000" min="1" step="10000" inputmode="decimal" /></label>
+        <label>Years left <input type="number" id="ly" value="27" min="1" max="40" step="1" inputmode="decimal" /></label>
+        <label>Your rate now (%) <input type="number" id="lr" value="7" min="0" step="0.05" inputmode="decimal" /></label>
+        <label>The new rate (%) <input type="number" id="ln" value="6" min="0" step="0.05" inputmode="decimal" /></label>
+        <label>Fees of the new loan ($) <input type="number" id="lc" value="6000" min="0" step="500" inputmode="decimal" /></label>
+      </div>
+      <div class="result" aria-live="polite" id="outLoan"></div>
+    </section>
+
+    <section class="fig calc" role="tabpanel" id="p-student" aria-labelledby="tab-student">
+      <h2>What will college cost later?</h2>
+      <p>Tuition often rises at a different speed than other prices, so ask your college. The unemployment rate is 4.0% (Nov 2026).</p>
+      <div class="fields">
+        <label>Cost of the whole course today ($) <input type="number" id="cc" value="100000" min="1" step="1000" inputmode="decimal" /></label>
+        <label>Years until it starts <input type="number" id="cy" value="5" min="0" max="25" step="1" inputmode="decimal" /></label>
+        <label>Fee increase each year (%) <input type="number" id="cg" value="3" step="0.5" inputmode="decimal" /></label>
+        <label>Return on savings each year (%) <input type="number" id="cr" value="4" step="0.5" inputmode="decimal" /></label>
+      </div>
+      <div class="result" aria-live="polite" id="outStudent"></div>
+    </section>
+
+    <section class="fig calc" role="tabpanel" id="p-business" aria-labelledby="tab-business">
+      <h2>What do higher costs do to my margin?</h2>
+      <p>Producer prices rose 5.7% in the year to Nov 2026. That is an average. Your own materials can rise more or less.</p>
+      <div class="fields">
+        <label>Monthly sales ($) <input type="number" id="bs" value="50000" min="1" step="1000" inputmode="decimal" /></label>
+        <label>Monthly costs ($) <input type="number" id="bc" value="42000" min="0" step="1000" inputmode="decimal" /></label>
+        <label>Rise in your costs (%) <input type="number" id="bw" value="5.7" step="0.5" inputmode="decimal" /></label>
+        <label>Rise in your prices (%) <input type="number" id="bp" value="3" step="0.5" inputmode="decimal" /></label>
+      </div>
+      <div class="result" aria-live="polite" id="outBusiness"></div>
+    </section>
+
+    <section class="fig calc" role="tabpanel" id="p-retiree" aria-labelledby="tab-retiree">
+      <h2>How long will my savings last?</h2>
+      <div class="fields">
+        <label>Savings ($) <input type="number" id="rs" value="600000" min="1" step="10000" inputmode="decimal" /></label>
+        <label>Monthly spending from savings, today ($) <input type="number" id="rm" value="2500" min="0" step="100" inputmode="decimal" /></label>
+        <label>Interest you earn each year (%) <input type="number" id="ri" value="4" step="0.25" inputmode="decimal" /></label>
+        <label>Inflation (%) <input type="number" data-inflation id="rf" value="3.7" step="0.1" inputmode="decimal" /></label>
+      </div>
+      <div class="result" aria-live="polite" id="outRetiree"></div>
+    </section>
+
+    <section class="fig calc" role="tabpanel" id="p-investor" aria-labelledby="tab-investor">
+      <h2>What is my return worth after inflation?</h2>
+      <div class="fields">
+        <label>Amount ($) <input type="number" id="ia" value="10000" min="1" step="1000" inputmode="decimal" /></label>
+        <label>Return each year (%) <input type="number" id="ir" value="6" step="0.5" inputmode="decimal" /></label>
+        <label>Years <input type="number" id="iy" value="10" min="1" max="50" step="1" inputmode="decimal" /></label>
+        <label>Inflation (%) <input type="number" data-inflation id="if" value="3.7" step="0.1" inputmode="decimal" /></label>
+      </div>
+      <div class="result" aria-live="polite" id="outInvestor"></div>
+    </section>
+
+    <section class="stack"><div class="title"><h2>My own inflation rate</h2>
+    <p>The official rate is an average. If you spend more on food or eating out than most people, your prices rise faster. Put in what you spend in a month. The rates are official ones for Nov 2026.</p></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">What you spend on</th><th scope="col" class="num">Prices rose</th><th scope="col" class="num">$ a month</th></tr></thead>
+          <tbody id="basket">
+            <tr><th scope="row"><label for="cat0">Food and beverages</label></th><td class="num">3.2%</td>
+              <td class="num"><input type="number" id="cat0" data-rate="3.2" value="900" min="0" step="10" inputmode="decimal" class="spend" /></td></tr>
+            <tr><th scope="row"><label for="cat1">Housing</label></th><td class="num">3.6%</td>
+              <td class="num"><input type="number" id="cat1" data-rate="3.6" value="2200" min="0" step="10" inputmode="decimal" class="spend" /></td></tr>
+            <tr><th scope="row"><label for="cat2">Apparel</label></th><td class="num">3.8%</td>
+              <td class="num"><input type="number" id="cat2" data-rate="3.8" value="130" min="0" step="10" inputmode="decimal" class="spend" /></td></tr>
+            <tr><th scope="row"><label for="cat3">Transportation</label></th><td class="num">5.5%</td>
+              <td class="num"><input type="number" id="cat3" data-rate="5.5" value="800" min="0" step="10" inputmode="decimal" class="spend" /></td></tr>
+            <tr><th scope="row"><label for="cat4">Medical care</label></th><td class="num">1.6%</td>
+              <td class="num"><input type="number" id="cat4" data-rate="1.6" value="450" min="0" step="10" inputmode="decimal" class="spend" /></td></tr>
+            <tr><th scope="row"><label for="cat5">Recreation</label></th><td class="num">4.3%</td>
+              <td class="num"><input type="number" id="cat5" data-rate="4.3" value="250" min="0" step="10" inputmode="decimal" class="spend" /></td></tr>
+            <tr><th scope="row"><label for="cat6">Education and communication</label></th><td class="num">2.2%</td>
+              <td class="num"><input type="number" id="cat6" data-rate="2.2" value="350" min="0" step="10" inputmode="decimal" class="spend" /></td></tr>
+            <tr><th scope="row"><label for="cat7">Other goods and services</label></th><td class="num">4.2%</td>
+              <td class="num"><input type="number" id="cat7" data-rate="4.2" value="120" min="0" step="10" inputmode="decimal" class="spend" /></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="result" aria-live="polite" id="outBasket"></div>
+      <div class="no-print"><button type="button" class="btn" id="useMine">Use my rate in the calculators above</button></div>
+    <p class="muted">Housing covers rent, water, electricity and heating. For owners, the index uses the rent that their home would bring, not the mortgage payment.</p>
+    <p class="muted">These are sums, not advice. They leave out tax, fees and changes in your habits.</p></section>
+    <noscript><p class="note">The calculators need JavaScript, because they run on your device.</p></noscript>
+
+  </main>
+  <footer class="site-foot"><div>
+    <div class="foot-links">
+      <a href="../reviews/">Monthly reviews</a>
+      <a href="../methodology/">Methodology</a>
+      <a href="../about/">About</a>
+      <a href="../data/">Downloads</a>
+      <a href="../feed.xml">News feed (RSS)</a>
+      <a href="../calendar.ics">Release calendar</a>
+    </div>
+    <p>Data checked December 22, 2026. Numbers come from official sources, linked on each page. For education and information only; not investment advice.</p>
+    <p>BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.</p>
+    <p>Source: Survey of Consumer Expectations, © 2013-2026 Federal Reserve Bank of New York (FRBNY). The SCE data are available without charge at http://www.newyorkfed.org/microeconomics/sce and may be used subject to license terms posted there. FRBNY disclaims any responsibility for this analysis and interpretation of Survey of Consumer Expectations data.</p>
+  </div></footer>
+
+  <script src="../../assets/calculators.js?v=cccc05fac0"></script>
+
+</body>
+</html>

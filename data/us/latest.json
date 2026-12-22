@@ -3527,13 +3527,11 @@
   "status": {
     "cpi": {
       "last_checked": "2026-12-22",
-      "last_updated": "2026-12-22",
-      "last_error": "BLS: the daily limit of requests is used up. It is asked again in the next run"
+      "last_updated": "2026-12-22"
     },
     "unemployment": {
       "last_checked": "2026-12-22",
-      "last_updated": "2026-12-22",
-      "last_error": "BLS: the daily limit of requests is used up. It is asked again in the next run"
+      "last_updated": "2026-12-22"
     },
     "factory_output": {
       "last_checked": "2026-12-22",
@@ -3581,18 +3579,15 @@
     },
     "core_cpi": {
       "last_checked": "2026-12-22",
-      "last_updated": "2026-12-22",
-      "last_error": "BLS: the daily limit of requests is used up. It is asked again in the next run"
+      "last_updated": "2026-12-22"
     },
     "ppi": {
       "last_checked": "2026-12-22",
-      "last_updated": "2026-12-22",
-      "last_error": "BLS: the daily limit of requests is used up. It is asked again in the next run"
+      "last_updated": "2026-12-22"
     },
     "jobs": {
       "last_checked": "2026-12-22",
-      "last_updated": "2026-12-22",
-      "last_error": "BLS: the daily limit of requests is used up. It is asked again in the next run"
+      "last_updated": "2026-12-22"
     }
   },
   "texts": {
