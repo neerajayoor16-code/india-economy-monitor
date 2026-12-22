@@ -1,39 +1,113 @@
 # India Economic Health Monitor
 
-A plain-English dashboard of India's business cycle. 16 official indicators update automatically from MoSPI, RBI, OECD, PIB and GSTN.
+[![Tests](https://github.com/neerajayoor16-code/india-economy-monitor/actions/workflows/tests.yml/badge.svg)](https://github.com/neerajayoor16-code/india-economy-monitor/actions/workflows/tests.yml)
+[![Update data](https://github.com/neerajayoor16-code/india-economy-monitor/actions/workflows/update.yml/badge.svg)](https://github.com/neerajayoor16-code/india-economy-monitor/actions/workflows/update.yml)
+
+**[Open the live dashboard](https://neerajayoor16-code.github.io/india-economy-monitor/)**
+
+Where does India's economy stand today, and what does it mean for you? This site answers in plain English. It reads 16 official indicators, checks them, and updates itself. No person types in a number.
+
+![The dashboard on a computer](.github/images/dashboard-desktop.png)
+
+<p>
+  <img src=".github/images/dashboard-phone.png" width="260" alt="The dashboard on a phone">
+  <img src=".github/images/calculator-phone.png" width="260" alt="The raise calculator on a phone, dark mode">
+</p>
+
+## What you can do with it
+
+| Page | What it answers |
+|---|---|
+| [Dashboard](https://neerajayoor16-code.github.io/india-economy-monitor/) | Which phase is India in, what changed this month, what speaks for and against the phase |
+| [Compare](https://neerajayoor16-code.github.io/india-economy-monitor/compare/) | Do two indicators move together? Up to four charts on one time line, back to 2005 |
+| [Time machine](https://neerajayoor16-code.github.io/india-economy-monitor/time-machine/) | What did the economy look like in the 2008 crisis, or the 2020 lockdown, next to today? |
+| [Health score](https://neerajayoor16-code.github.io/india-economy-monitor/score/) | One number from 0 to 100, with its weights and its test. Experimental: it failed the forecast test |
+| [How it affects me](https://neerajayoor16-code.github.io/india-economy-monitor/affects-me/) | Did my raise beat inflation? What if the repo rate moves? What is my own inflation rate? |
+| [World](https://neerajayoor16-code.github.io/india-economy-monitor/world/) and [States](https://neerajayoor16-code.github.io/india-economy-monitor/states/) | India next to other countries, and inflation in each state |
+| [Data](https://neerajayoor16-code.github.io/india-economy-monitor/data/) | CSV files, a news feed (RSS) and a release calendar for your phone |
+
+![The time machine in dark mode, April 2020](.github/images/time-machine-dark.png)
+
+## Where the numbers come from
+
+| Step | Indicator | Official source | New number |
+|---|---|---|---|
+| Past | CPI retail inflation | MoSPI | Monthly, 12th |
+| Past | WPI wholesale inflation | DPIIT, through MoSPI | Monthly, 14th |
+| Past | Unemployment rate (PLFS) | MoSPI | Monthly, 15th |
+| Past | Bank credit growth | RBI | Every two weeks |
+| Past | Repo rate | RBI | Read daily; decided about every two months |
+| Present | Core industries | DPIIT, through PIB | Monthly, about the 20th |
+| Present | Factory output (IIP) | MoSPI | Monthly, 28th |
+| Present | Railway freight | Ministry of Railways, through PIB | Monthly, first ten days |
+| Present | GST collections | GSTN | Monthly, 1st |
+| Present | Passenger vehicle sales | SIAM | Monthly, about the 14th |
+| Present | Real GDP growth | MoSPI | Quarterly |
+| Future | Nifty 50 | NSE index, as shown by RBI | Daily |
+| Future | 10-year bond yield minus repo rate | RBI | Daily |
+| Future | Consumer confidence (urban) | RBI | Every two months |
+| Future | Business expectations | RBI | Quarterly |
+| Future | Leading index (CLI) | OECD | Monthly |
+
+Background numbers without a signal: food inflation, rural inflation, rupee per US dollar, foreign exchange reserves, 10-year bond yield, goods exports.
+
+PMI and Conference Board indexes are left out on purpose. Their owners do not allow free reuse.
 
 ## How it works
 
-1. A GitHub workflow runs every 30 minutes on weekdays (09:30 to 18:30 IST) and once a day at 18:45 IST.
-2. `fetchers/` read each official source. A source that fails keeps its last number.
-3. `scripts/rules.py` checks each new number (sane range, not older, no sudden jump) and sets the Good / Watch closely / Warning sign signals and the economic phase.
-4. `scripts/write_text.py` writes the card text with Claude, if `ANTHROPIC_API_KEY` is set. Text goes live only after three automatic checks; otherwise plain fill-in text is used.
-5. `scripts/build.py` builds the site into `docs/`. The workflow commits it, and GitHub Pages publishes it.
-6. Each publish adds a report to the "Update log" issue. Problems go to the "Data alerts" issue. To undo an update: Actions → "Revert an update" → paste the commit ID.
+```mermaid
+flowchart LR
+  A["Official sources<br>MoSPI, RBI, PIB, GSTN, SIAM, OECD"] --> B["fetchers/<br>read one source each"]
+  B --> C{"Checks<br>sane range, not older,<br>no sudden jump"}
+  C -- fail --> D["Old number stays<br>alert on GitHub"]
+  C -- pass --> E["data/<br>history and revisions"]
+  E --> F["Fixed rules<br>signals, risks, phase, score"]
+  F --> G["build<br>one page per topic"]
+  G --> H["docs/<br>GitHub Pages"]
+```
 
-## One-time setup (owner)
+1. **Read.** A GitHub workflow asks every source for new numbers. It is scheduled every 30 minutes on weekdays, but GitHub skips most of these: expect one to six runs a day. New numbers appear within hours, at the latest a day or so later.
+2. **Check.** A number that is too old, out of range or a sudden jump is refused. The old one stays, with a warning when it gets too old.
+3. **Save.** Every number goes into `data/history/`. If the source later revises it, the first version stays next to the new one.
+4. **Judge.** Fixed rules in `scripts/rules.py` give each signal, each risk and the phase. The same numbers always give the same result. The [methodology page](https://neerajayoor16-code.github.io/india-economy-monitor/methodology/) lists every rule.
+5. **Write.** Cards use plain fill-in text. If `ANTHROPIC_API_KEY` is set, Claude writes the text, and three automatic checks must pass before it goes live.
+6. **Publish.** The site is built into `docs/`. Each publish is listed in the "Update log" issue. Problems go to the "Data alerts" issue, which closes itself when they are solved.
 
-1. **Merge this work into `main`.** Scheduled workflows only run on the default branch.
-2. **Turn on GitHub Pages:** Settings → Pages → Source: "Deploy from a branch" → Branch: `main`, folder: `/docs` → Save.
-3. **Add the AI key (optional, about $10 a month):** Settings → Secrets and variables → Actions → New repository secret → Name `ANTHROPIC_API_KEY`. Without it, cards use plain fill-in text.
-4. **Your own domain (optional):** Settings → Pages → Custom domain. Then change `base_url` in `data/site_config.json`.
-5. **About page:** fill in `owner_name`, `owner_bio` and `contact_email` in `data/site_config.json`. Google weighs who runs a finance site.
-6. **Analytics:** paste your analytics snippet into `analytics_html` in `data/site_config.json`.
+**To undo an update:** Actions → "Revert an update" → paste the commit ID.
 
 ## Run it yourself
 
 ```bash
 pip install -r requirements.txt
-python -m pytest -q
-python scripts/update.py --no-ai     # fetch, check, rebuild (exit 2 = alerts to read)
-python scripts/build.py              # rebuild from saved data only
+python scripts/update.py --no-ai      # read, check, rebuild (exit code 2 = alerts to read)
+python scripts/build.py               # rebuild from the saved numbers only
+python -m pytest -q                   # tests, no network
+node tests/tools/check_pages.js       # every page in a real browser (needs Playwright)
+node tests/tools/check_tools.js       # uses each tool like a reader
 ```
 
-## Known gaps
+## Settings for the owner
 
-- **Vehicle sales (SIAM):** SIAM's website certificate expired on 21 Nov 2026. The card shows a value entered by hand until the site is fixed and a parser is built (`fetchers/siam.py`).
-- **Nifty 50 signal:** needs about 3 months of daily history before it judges the trend. Until then it shows "Watch closely".
-- **GST report file name:** GSTN changes the PDF name from month to month. If none of the known patterns works, an alert asks for the new pattern (`fetchers/gst.py`).
-- **Release dates** in "What to watch next" come from `data/calendar.json`. Add new official dates when the alert says fewer than 4 remain.
+| What | Where |
+|---|---|
+| Who runs the site (About page) | `owner_name`, `owner_bio`, `contact_email` in `data/site_config.json` |
+| Visitor counter | `analytics_html` in `data/site_config.json` |
+| Own domain | GitHub Settings → Pages → Custom domain, then `base_url` in `data/site_config.json` |
+| AI text (optional, paid) | GitHub Settings → Secrets and variables → Actions → `ANTHROPIC_API_KEY` |
 
-Educational and informational use only. Not investment advice.
+## Known limits
+
+- **Old numbers are today's versions.** First versions are saved only since November 2026.
+- **Short histories.** Bank credit, core industries, railway freight and foreign exchange reserves have no free official file with old values that this site can read. They get longer with each release.
+- **Nifty 50** needs about three months of saved values. Until then it says "Insufficient data".
+- **The health score** covers 38% of its weight in the long test, and it did not predict GDP. Read it as a summary, not a forecast.
+- **The Hindi page** was not yet checked by a Hindi editor.
+- **RBI meeting dates** are typed in by hand, because RBI publishes them only as text.
+
+See [ROADMAP.md](ROADMAP.md) for what comes next and [CONTRIBUTING.md](CONTRIBUTING.md) to help.
+
+## Rights
+
+The numbers belong to the official sources. Name them when you reuse the data, and check their terms. The code has no open licence yet: you may read it, but ask before you reuse it.
+
+For education and information only. Not investment advice.
