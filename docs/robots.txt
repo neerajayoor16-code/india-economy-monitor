@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 Sitemap: https://neerajayoor16-code.github.io/india-economy-monitor/sitemap.xml
+Sitemap: https://neerajayoor16-code.github.io/india-economy-monitor/us/sitemap.xml
 Sitemap: https://neerajayoor16-code.github.io/india-economy-monitor/ca/sitemap.xml
