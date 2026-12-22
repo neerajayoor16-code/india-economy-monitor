@@ -54,6 +54,24 @@ const tests = {
     assert.strictEqual(await page.evaluate(() => document.documentElement.dataset.theme), "dark");
     await page.goto(base + "world/"); assert.strictEqual(await page.evaluate(() => document.documentElement.dataset.theme), "dark");
   },
+  async "phone menu: closed at first, opens to every page, closes with Escape"(page, base, browser) {
+    for (const p of ["", "world/", "hi/"]) {
+      await page.setViewportSize({ width: 360, height: 800 }); await page.goto(base + p);
+      const btn = page.locator("[data-menu-toggle]"), links = page.locator("#siteMenu nav a");
+      assert.strictEqual(await links.first().isVisible(), false); await btn.click();
+      assert.strictEqual(await btn.getAttribute("aria-expanded"), "true");
+      const boxes = await Promise.all((await links.all()).map((l) => l.boundingBox())); assert.strictEqual(boxes.length, 9);
+      boxes.forEach((b) => assert(b && b.height >= 44 && b.x >= 0 && b.x + b.width <= 360, `link outside the screen or too small on ${p}: ${JSON.stringify(b)}`));
+      await page.locator("[data-theme-toggle]").click();
+      await page.keyboard.press("Escape"); assert.strictEqual(await links.first().isVisible(), false);
+      assert.strictEqual(await btn.evaluate((e) => e === document.activeElement), true);
+      await btn.click(); await links.filter({ hasText: "Health score" }).click(); assert(page.url().endsWith("/score/"));
+    }
+    await page.setViewportSize({ width: 861, height: 800 }); assert.strictEqual(await page.locator("[data-menu-toggle]").isVisible(), false);
+    for (const p of ["", "score/"]) { await page.goto(base + p); assert(await page.locator("#siteMenu nav").evaluate((n) => n.scrollWidth <= n.clientWidth), "links must fit on one line when there is no button"); }
+    const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 800 } }), q = await ctx.newPage();
+    await q.goto(base); assert(await q.locator("#siteMenu nav a").last().isVisible(), "without JavaScript the links must show"); await ctx.close();
+  },
   async "home: the insufficient-data link filters the cards; every card opens"(page, base) {
     await page.goto(base);
     if (site.counts.nodata) { await page.locator(".hero-note [data-score-filter=nodata]").click(); assert.strictEqual(await page.locator(".ind-card:visible").count(), site.counts.nodata); }

@@ -13,8 +13,8 @@
   <meta property="og:description" content="Bank Credit Growth in India: 20.27% YoY for Nov 30, 2026. Warning sign. What it means, why it matters, and its history, from RBI Weekly Statistical Supplement." />
   <meta property="og:url" content="https://neerajayoor16-code.github.io/india-economy-monitor/indicators/bank_credit/" />
   <meta name="twitter:card" content="summary" />
-  <script src="../../assets/theme.js?v=034a480487"></script>
-  <link rel="stylesheet" href="../../assets/site.css?v=034a480487" />
+  <script src="../../assets/theme.js?v=90414556ef"></script>
+  <link rel="stylesheet" href="../../assets/site.css?v=90414556ef" />
   
 </head>
 <body>
@@ -22,8 +22,8 @@
     <div class="wrap wide">
       <div class="head-row">
         <a class="brand" href="../../">India Economic Health Monitor</a>
-        <button type="button" class="theme-btn" data-theme-toggle>Dark mode</button>
-      </div>
+        <button type="button" class="theme-btn menu-btn" data-menu-toggle aria-expanded="false" aria-controls="siteMenu">Menu</button>
+        <div class="menu-panel" id="siteMenu">
       <nav class="nav-links" aria-label="Main">
         <a href="../../">Dashboard</a>
         <a href="../../indicators/">Indicators</a>
@@ -35,6 +35,9 @@
         <a href="../../states/">States</a>
         <a href="../../data/">Data</a>
       </nav>
+          <button type="button" class="theme-btn" data-theme-toggle>Dark mode</button>
+        </div>
+      </div>
     </div>
   </header>
   <main class="wrap">
@@ -92,7 +95,7 @@
     </div>
   </footer>
 
-  <script src="../../assets/charts.js?v=034a480487"></script>
+  <script src="../../assets/charts.js?v=90414556ef"></script>
   <script>
     const S = {"name":"Bank credit growth","unit":"%","digits":2,"freq":"fortnightly","points":[["2026-10-31",19.54],["2026-11-15",19.31],["2026-11-30",20.27]],"refs":[]};
     IEM.lineChart(document.getElementById("historyChart"), { points: S.points, unit: S.unit, digits: S.digits, freq: S.freq, refs: S.refs, label: S.name, height: 260,
