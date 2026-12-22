@@ -124,9 +124,11 @@
       row.append(lab, r, out); box.appendChild(row); set();
     });
     document.getElementById("wiReset").addEventListener("click", () => {
-      inputs = { ...now };
-      MODEL.forEach((m) => { const r = document.getElementById("wi-" + m.key); if (r) { r.value = start(m); r.nextElementSibling.textContent = start(m).toFixed(1) + m.unit; IEM.fill(r); } });
-      show();
+      const from = { ...inputs };   // the sliders glide back
+      IEM.tween(360, (p) => {
+        MODEL.forEach((m) => { if (inputs[m.key] === null) return; inputs[m.key] = p < 1 ? IEM.lerp(from[m.key], now[m.key], p) : now[m.key]; const r = document.getElementById("wi-" + m.key); if (r) { r.value = inputs[m.key]; r.nextElementSibling.textContent = inputs[m.key].toFixed(1) + m.unit; IEM.fill(r); } });
+        show();
+      });
     });
     show();
   </script>

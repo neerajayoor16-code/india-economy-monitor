@@ -11,7 +11,7 @@ Where does India's economy stand today, and what does it mean for you? This site
 
 <p>
   <img src=".github/images/dashboard-phone.png" width="260" alt="The dashboard on a phone">
-  <img src=".github/images/calculator-phone.png" width="260" alt="The raise calculator on a phone, dark mode">
+  <img src=".github/images/calculator-phone.png" width="260" alt="The raise calculator on a phone">
 </p>
 
 ## What you can do with it
@@ -23,10 +23,12 @@ Where does India's economy stand today, and what does it mean for you? This site
 | [Time machine](https://neerajayoor16-code.github.io/india-economy-monitor/time-machine/) | What did the economy look like in the 2008 crisis, or the 2020 lockdown, next to today? |
 | [Health score](https://neerajayoor16-code.github.io/india-economy-monitor/score/) | One number from 0 to 100, with its weights and its test. Experimental: it failed the forecast test |
 | [How it affects me](https://neerajayoor16-code.github.io/india-economy-monitor/affects-me/) | Did my raise beat inflation? What if the repo rate moves? What is my own inflation rate? |
-| [World](https://neerajayoor16-code.github.io/india-economy-monitor/world/) and [States](https://neerajayoor16-code.github.io/india-economy-monitor/states/) | India next to other countries, and inflation in each state |
+| [Globe](https://neerajayoor16-code.github.io/india-economy-monitor/world/) and [States](https://neerajayoor16-code.github.io/india-economy-monitor/states/) | India next to five other countries, and a 3D map of inflation in each state |
 | [Data](https://neerajayoor16-code.github.io/india-economy-monitor/data/) | CSV files, a news feed (RSS) and a release calendar for your phone |
 
-![The time machine in dark mode, April 2020](.github/images/time-machine-dark.png)
+![The time machine, April 2020](.github/images/time-machine.png)
+
+![Inflation by state as a 3D map](.github/images/states-3d.png)
 
 ## Where the numbers come from
 
@@ -102,12 +104,13 @@ node tests/tools/check_tools.js       # uses each tool like a reader
 - **Nifty 50** needs about three months of saved values. Until then it says "Insufficient data".
 - **The health score** covers 38% of its weight in the long test, and it did not predict GDP. Read it as a summary, not a forecast.
 - **The Hindi page** was not yet checked by a Hindi editor.
+- **The state map** is older than 2019, so Ladakh is drawn as a round block. Its borders come from MapSVG, not from the Survey of India.
 - **RBI meeting dates** are typed in by hand, because RBI publishes them only as text.
 
 See [ROADMAP.md](ROADMAP.md) for what comes next and [CONTRIBUTING.md](CONTRIBUTING.md) to help.
 
 ## Rights
 
-The numbers belong to the official sources. Name them when you reuse the data, and check their terms. The code has no open licence yet: you may read it, but ask before you reuse it.
+The numbers belong to the official sources. Name them when you reuse the data, and check their terms. The code has no open licence yet: you may read it, but ask before you reuse it. Fonts, map shapes and libraries by others are listed in [licences.txt](templates/assets/licences.txt).
 
 For education and information only. Not investment advice.

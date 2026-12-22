@@ -65,16 +65,35 @@
       document.querySelectorAll("#ranges .chip").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.years) === state.years)));
       document.getElementById("pickCount").textContent = `(${state.keys.length} of ${MAX})`;
       history.replaceState(null, "", `#s=${state.keys.join(",")}&y=${state.years}`);
-      charts.textContent = ""; table.textContent = ""; IEM.resetGroup("cmp");
-      if (!state.keys.length) { charts.innerHTML = '<p class="note">Choose at least one indicator.</p>'; return; }
+      if (!state.keys.length) { change([], null); numbers(); return; }
       const last = SERIES.map((s) => s.points[s.points.length - 1][0]).sort().pop();
       const from = state.years ? `${Number(last.slice(0, 4)) - state.years}${last.slice(4)}` : state.keys.map((k) => byKey[k].points[0][0]).sort()[0];
       const to = state.keys.map((k) => byKey[k].points[byKey[k].points.length - 1][0]).sort().pop();
+      change(state.keys, { group: "cmp", from, to, height: 180 }); range = from; numbers();
+    }
+    // Charts that stay glide to their place, new ones fade in, and a chart is drawn again only when its period changed.
+    const open = new Map(), none = IEM.el("p", { class: "note" }, null, "Choose at least one indicator."); let range = "", span = "";
+    function change(keys, o) {
+      const stay = [...open.values(), ...IEM.below(charts)], fresh = [], now = o ? o.from + o.to : "";
+      IEM.smooth(() => {
+        for (const [k, card] of open) if (!keys.includes(k)) { card.forget(); card.remove(); open.delete(k); }
+        none.remove(); if (!keys.length) charts.append(none);
+        keys.forEach((k) => {
+          const s = byKey[k];
+          if (open.has(k)) { if (now !== span) open.get(k).update(o); }
+          else { const card = IEM.panel(charts, { ...s, points: s.points.map((p) => [p[0], p[1], s.revised[p[0]] !== undefined ? `first published ${IEM.fmt(s.revised[p[0]], s.digits, s.unit)}` : ""]) }, o); open.set(k, card); fresh.push(card); }
+        });
+        span = now;
+      }, { stay, come: () => fresh });
+    }
+    // The table is long, so it is written only when the reader opens it.
+    const fold = table.closest("details"); fold.addEventListener("toggle", numbers);
+    function numbers() {
+      table.textContent = ""; if (!fold.open || !state.keys.length) return;
       const rows = new Map();
       state.keys.forEach((k, i) => {
         const s = byKey[k];
-        IEM.panel(charts, { ...s, points: s.points.map((p) => [p[0], p[1], s.revised[p[0]] !== undefined ? `first published ${IEM.fmt(s.revised[p[0]], s.digits, s.unit)}` : ""]) }, { group: "cmp", from, to, height: 180 });
-        s.points.filter((p) => p[0] >= from).forEach((p) => {
+        s.points.filter((p) => p[0] >= range).forEach((p) => {
           if (!rows.has(p[0])) rows.set(p[0], []);
           rows.get(p[0])[i] = { v: IEM.fmt(p[1], s.digits, s.unit), src: sourceOf(s, p[0]) };
         });

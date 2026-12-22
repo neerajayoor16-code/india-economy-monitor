@@ -123,6 +123,10 @@
     }
   }
   function tab(id) {
+    var panels = [].slice.call(document.querySelectorAll("[role=tabpanel]")), to = $("p-" + id); if (!to.hidden && panels.filter(function (p) { return !p.hidden; }).length === 1) return;
+    window.IEM.smooth(function () { choose(id); }, { stay: window.IEM.below(panels[panels.length - 1]), come: function () { return [to]; } });
+  }
+  function choose(id) {
     document.querySelectorAll("[data-tab]").forEach(function (b) {
       var on = b.dataset.tab === id; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; $("p-" + b.dataset.tab).hidden = !on;
     });

@@ -2,7 +2,7 @@
    All numbers are already in the page. Without JavaScript a card leads to the page of its indicator. */
 (function () {
   "use strict";
-  const { $, $$, el } = window.IEM, H = window.HOME, all = H.indicators;
+  const { $, $$, el, smooth, below, still } = window.IEM, H = window.HOME, all = H.indicators;
 
   /* ---------- how many days until a release: worked out from today's date on every visit ---------- */
   const date = (t) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(t || ""); if (!m) return null; const d = new Date(+m[1], m[2] - 1, +m[3]); return d.getMonth() === m[2] - 1 ? d : null; };
@@ -28,13 +28,15 @@
   $$("#spans button").forEach((b) => b.addEventListener("click", () => { now.years = +b.dataset.years; chart(); })); chart();
 
   /* ---------- filters ---------- */
-  const want = { step: "all", signal: "all", text: "" }; let shown = all.map((i) => i.id);
+  const cards = $$("[data-open-card]"), groups = $$(".step-group"), want = { step: "all", signal: "all", text: "" }; let shown = all.map((i) => i.id);
   function filter() {
     const q = want.text.trim().toLowerCase();
     shown = all.filter((i) => (want.step === "all" || i.step === want.step) && (want.signal === "all" || i.signal === want.signal)
       && (!q || [i.name, i.value, i.period, i.summary, i.officialSource, i.signalLabel, i.plainEnglishDefinition].join(" ").toLowerCase().includes(q))).map((i) => i.id);
-    $$("[data-open-card]").forEach((c) => { c.hidden = !shown.includes(+c.dataset.openCard); }); $$(".step-group").forEach((g) => { g.hidden = !$$("[data-open-card]", g).some((c) => !c.hidden); });
-    $("#resultsCount").textContent = `Showing ${shown.length} of ${all.length} indicators`; $("#nothing").hidden = shown.length > 0;
+    const was = cards.filter((c) => !c.hidden), last = groups[groups.length - 1];
+    smooth(() => { cards.forEach((c) => { c.hidden = !shown.includes(+c.dataset.openCard); }); groups.forEach((g) => { g.hidden = !$$("[data-open-card]", g).some((c) => !c.hidden); }); $("#nothing").hidden = shown.length > 0; },
+      { stay: [...was, ...$$(".step-head"), ...below(last)], come: () => cards.filter((c) => !c.hidden && !was.includes(c)) });
+    $("#resultsCount").textContent = `Showing ${shown.length} of ${all.length} indicators`;
     $$("[data-step-filter]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.stepFilter === want.step))); $$("[data-signal-filter]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.signalFilter === want.signal)));
   }
   $$("[data-step-filter]").forEach((b) => b.addEventListener("click", () => { want.step = b.dataset.stepFilter; filter(); })); $$("[data-signal-filter]").forEach((b) => b.addEventListener("click", () => { want.signal = b.dataset.signalFilter; filter(); }));
@@ -52,7 +54,7 @@
     el("a", { href: `${H.root}indicators/${i.key}/` }, el("p", {}, body), "History chart and source"); body.scrollTop = 0;
   }
   function open(id, every) { list = every || !shown.includes(id) ? all.map((i) => i.id) : shown.slice(); at = Math.max(0, list.indexOf(id)); show(); box.showModal(); }
-  const step = (d) => { at = (at + d + list.length) % list.length; show(); };
+  const step = (d) => { at = (at + d + list.length) % list.length; smooth(show, { come: () => [body.parentNode.querySelector("#indTitle"), ...body.children], x: d * 18 }); };
   $$("[data-open-indicator]").forEach((b) => b.addEventListener("click", () => open(+b.dataset.openIndicator, true)));
   $$("[data-open-card]").forEach((a) => a.addEventListener("click", (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); open(+a.dataset.openCard, false); }));
   $("#btnPrev").addEventListener("click", () => step(-1)); $("#btnNext").addEventListener("click", () => step(1));
@@ -67,7 +69,7 @@
   $("#btnOpenGuide").addEventListener("click", () => $("#guideModal").showModal());
 
   /* ---------- the cycle ---------- */
-  $$("[data-phase]").forEach((b) => b.addEventListener("click", () => { $$("[data-phase]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); $$("[data-phase-panel]").forEach((p) => { p.hidden = p.dataset.phasePanel !== b.dataset.phase; }); }));
+  $$("[data-phase]").forEach((b) => b.addEventListener("click", () => { const panels = $$("[data-phase-panel]"), to = panels.find((p) => p.dataset.phasePanel === b.dataset.phase); if (!to.hidden) return; $$("[data-phase]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); smooth(() => panels.forEach((p) => { p.hidden = p !== to; }), { stay: below(panels[panels.length - 1]), come: () => [to] }); }));
 
   /* ---------- WhatsApp text ---------- */
   let timer; const say = (t) => { const x = $("#toast"); x.textContent = t; x.hidden = false; clearTimeout(timer); timer = setTimeout(() => { x.hidden = true; }, 3200); };

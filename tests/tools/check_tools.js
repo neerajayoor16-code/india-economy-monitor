@@ -25,7 +25,7 @@ const tests = {
     assert.strictEqual(await page.evaluate(() => window.iemScore), site.score.score);
     const cpi = page.locator("#wi-cpi"); await cpi.evaluate((e) => { e.value = 4; e.dispatchEvent(new Event("input", { bubbles: true })); });
     const now = Number(await page.locator("#wiScore").textContent()); assert(now > site.score.score, `inflation of 4% must raise the score, got ${now}`);
-    await page.getByRole("button", { name: "Back to today's numbers" }).click();
+    await page.getByRole("button", { name: "Back to today's numbers" }).click(); await page.waitForTimeout(700);
     assert.strictEqual(Number(await page.locator("#wiScore").textContent()), site.score.score);
   },
   async "time machine: plays by itself, stops, and April 2020 shows the lockdown"(page, base) {
@@ -127,6 +127,22 @@ const tests = {
   async "nothing moves for readers who turned motion off"(page, base, browser) {
     const c = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1280, height: 900 } }); for (const [u, s] of [["states/", "#states canvas"], ["time-machine/", "#plot"]]) { const p = await c.newPage(); await p.goto(base + u); await p.waitForTimeout(1500); const pic = () => p.locator(s).evaluate((e) => e.toDataURL()), a = await pic(); await p.waitForTimeout(500); assert.strictEqual(await pic(), a, u); await p.close(); } await c.close();
   },
+  async "fast clicks: nothing is left half-way, and every chart shows what its button says"(page, base) {
+    const calm = () => page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running" && a.effect && a.effect.getTiming().iterations !== Infinity).length), press = (sel) => page.locator(sel).first().evaluate((e) => e.click());
+    await page.goto(base); for (let n = 0; n < 4; n++) for (const k of ["good", "warn", "all", "watch"]) await press(`[data-signal-filter=${k}]`); await press("[data-signal-filter=warn]");
+    for (let n = 0; n < 3; n++) for (const i of [2, 3, 4, 1]) { await press(`#lines button:nth-child(${i})`); await press(`#spans button:nth-child(${(i % 3) + 1})`); } await press("#lines button:nth-child(2)"); await page.waitForTimeout(900);
+    assert.strictEqual(await page.locator(".ind-card:visible").count(), site.counts.warn); assert.strictEqual(await calm(), 0, "every movement must end"); assert.strictEqual(await page.locator("#homeChart .data-line").count(), 1, "no second line may stay"); assert(await page.locator("#homeChart .data-line").evaluate((e) => getComputedStyle(e).visibility === "visible"));
+    assert((await page.locator(".chart-read").first().innerText()).includes("GDP growth")); for (const c of await page.locator(".ind-card:visible, .step-head:visible").all()) assert.strictEqual(await c.evaluate((e) => getComputedStyle(e).transform), "none");
+    await page.setViewportSize({ width: 1100, height: 900 }); await page.waitForTimeout(300); assert((await page.locator(".chart-read").first().innerText()).includes("GDP growth"), "a new window size must not bring an old line back"); assert.strictEqual(await page.locator("#homeChart .data-line").count(), 1);
+    await page.goto(base + "compare/#s=cpi&y=5"); for (let n = 0; n < 3; n++) for (const i of [1, 3, 6]) await press(`#picks button:nth-child(${i})`); for (const y of [2, 0, 10]) await press(`#ranges [data-years="${y}"]`); await page.waitForTimeout(700);
+    assert.deepStrictEqual(await page.locator("#charts h3").allInnerTexts(), await page.evaluate(() => state.keys.map((k) => byKey[k].name))); assert.strictEqual(await page.locator("#charts .data-line").count(), await page.locator("#charts .card").count());
+    await page.locator("details summary").click(); await page.waitForSelector("#table thead"); const head = await page.locator("#table thead th").allInnerTexts(); assert.deepStrictEqual(head.slice(1), await page.locator("#charts h3").allInnerTexts(), "the table follows the choice"); await press("#picks [aria-pressed=true]"); assert.strictEqual(await page.locator("#table thead th").count(), head.length - 1);
+    while (await page.locator("#picks [aria-pressed=true]").count()) await press("#picks [aria-pressed=true]"); assert((await page.locator("#charts").innerText()).includes("Choose at least one")); await press("#picks button:nth-child(2)"); assert.strictEqual(await page.locator("#charts .card").count(), 1); assert.strictEqual(await page.locator("#charts .note").count(), 0);
+  },
+  async "windows: Next stays under the pointer, and the page is usable at once after closing"(page, base) {
+    await page.goto(base); await page.locator(".ind-card").first().click(); await page.waitForTimeout(400); const y = [], next = btn(page, "Next"); for (let n = 0; n < 16; n++) { y.push(Math.round((await page.locator("#indicatorModal .box-foot").boundingBox()).y)); await next.click(); } assert.strictEqual(new Set(y).size, 1, `the button moved: ${[...new Set(y)]}`);
+    await page.locator("#indicatorModal [data-close]").click(); await page.locator("[data-signal-filter=good]").click({ timeout: 1500 }); assert.strictEqual(await page.locator(".ind-card:visible").count(), site.counts.good); await page.waitForTimeout(400); assert.strictEqual(await page.locator("#indicatorModal").isVisible(), false);
+  },
   async "without JavaScript the numbers are still there"(page, base, browser) {
     const ctx = await browser.newContext({ javaScriptEnabled: false }), p = await ctx.newPage();
     await p.goto(base + "indicators/cpi/"); assert.strictEqual(await p.locator("#historyChart svg").count(), 1);
@@ -142,7 +158,7 @@ const tests = {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, colorScheme: "light" }), page = await ctx.newPage(); page.setDefaultTimeout(15000);
     const errors = []; page.on("pageerror", (e) => errors.push(e.message));
     try { await fn(page, base, browser); assert.deepStrictEqual(errors, []); console.log("ok    ", name); }
-    catch (e) { failed++; console.log("FAILED", name, "\n       ", e.message.split("\n").slice(0, 4).join("\n        ")); }
+    catch (e) { failed++; console.log("FAILED", name, "\n       ", e.message.split("\n").slice(0, 9).join("\n        ")); }
     await ctx.close();
   };
   await Promise.all([1, 2, 3, 4].map(async () => { while (queue.length) await one(queue.shift()); }));
