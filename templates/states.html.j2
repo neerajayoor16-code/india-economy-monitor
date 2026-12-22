@@ -1,39 +1,34 @@
 {% extends "base.html.j2" %}
 {% block content %}
-    <h1>Inflation by state</h1>
-    <p>Prices do not rise at the same speed everywhere. In {{ period }}, retail inflation ran from {{ "%.2f" | format(rows[-1].value) }}% in {{ rows[-1].name }} to {{ "%.2f" | format(rows[0].value) }}% in {{ rows[0].name }}. The national rate was {{ "%.2f" | format(india) }}%.</p>
-    <div class="card">
-      <h3 style="margin-top:0;">Where prices rise fastest, {{ period }}</h3>
-      <div class="legend">
-        {%- for b in bins %}
-        <span><i class="{{ b.cls }}"></i>{{ b.label }}</span>
-        {%- endfor %}
+    <div class="title"><h1>Inflation by state, to scale</h1>
+    <p class="lead">Each state stands as high as its inflation. Drag sideways to turn the map. <span class="by-mouse">Drag down until it faces you.</span><span class="by-touch">Slide Tilt until it faces you.</span></p></div>
+    <section class="states js-only" id="states" aria-label="Map and list">
+      <div class="fig model" data-map></div>
+      <div class="side">
+        <div class="picked" aria-live="polite"><p data-name></p><p data-value></p><p data-note></p></div>
+        <div><label for="floor"><span data-count></span></label><input id="floor" type="range" data-floor aria-label="Keep only states with at least this inflation" /></div>
+        <div class="key" data-key></div>
+        <ul class="list" data-list aria-label="All states, highest first"></ul>
       </div>
-      <div class="tile-map" role="group" aria-label="States and union territories, placed roughly as on a map">
-        {%- for t in tiles %}
-        <button type="button" class="{{ t.cls }}" style="grid-column:{{ t.col }};grid-row:{{ t.row }};" data-code="{{ t.code }}" aria-label="{{ t.name }}: {{ t.text }}" aria-pressed="false"><b>{{ t.code }}</b>{{ t.short }}</button>
+    </section>
+    <p class="muted">Each line on the side of a state is one point of inflation. {{ period }}, rural and urban together. Source: MoSPI, consumer price index, base 2024.{% if missing %} No number this month: {{ missing | join(", ") }}.{% endif %} Small territories are round blocks, and so is Ladakh, because the map is older than 2019. They also have small samples, so their rate can jump from month to month. Map: <a href="https://mapsvg.com/maps/india" rel="nofollow">MapSVG</a>, CC BY 4.0, simplified.</p>
+    <section class="stack">
+      <div class="title"><h2>All {{ rows | length }}, highest first</h2>
+      <p>In {{ period }}, retail inflation ran from {{ "%.2f" | format(rows[-1].value) }}% in {{ rows[-1].name }} to {{ "%.2f" | format(rows[0].value) }}% in {{ rows[0].name }}. The national rate was {{ "%.2f" | format(india) }}%.</p></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">State or union territory</th><th scope="col" class="num">Inflation</th><th scope="col" class="num">Against India, points</th></tr></thead>
+        <tbody>
+        {%- for r in rows %}
+          <tr><th scope="row">{{ r.name }}</th><td class="num">{{ "%.2f" | format(r.value) }}%</td><td class="num">{{ ("%+.2f" | format(r.value - india)) | replace("-", "−") }}</td></tr>
         {%- endfor %}
-      </div>
-      <p id="tileRead" aria-live="polite" style="margin-top:12px;">Select a tile to read its name and number.</p>
-      <p class="muted">Each tile is one state or union territory in its rough position. This is not a map and shows no borders.</p>
-    </div>
-    <h2>All {{ rows | length }}, highest first</h2>
-    <div class="table-wrap"><table>
-      <thead><tr><th scope="col">State or union territory</th><th scope="col" style="width:40%;"></th><th scope="col" class="num">Inflation</th><th scope="col" class="num">Against India</th></tr></thead>
-      <tbody>
-      {%- for r in rows %}
-        <tr><th scope="row" style="font-weight:500;">{{ r.name }}</th><td style="vertical-align:middle;"><div class="bar" style="background:none;"><span style="width:{{ r.width }}%;"></span></div></td><td class="num">{{ "%.2f" | format(r.value) }}%</td><td class="num">{{ "%+.2f" | format(r.value - india) }}</td></tr>
-      {%- endfor %}
-      </tbody>
-    </table></div>
-    <p class="muted" style="margin-top:12px;">Source: MoSPI, consumer price index, base 2024, rural and urban together. Small territories have small samples, so their rate can jump from month to month. Only inflation is shown by state: MoSPI publishes it every month for all of them. State GDP comes once a year and later.</p>
+        </tbody>
+      </table></div>
+      <p class="muted">Only inflation is shown by state: MoSPI publishes it every month for all of them. State GDP comes once a year and later.</p>
+    </section>
 {% endblock %}
 {% block scripts %}
-  <script>
-    const tiles = document.querySelectorAll(".tile-map button"), read = document.getElementById("tileRead");
-    tiles.forEach((b) => b.addEventListener("click", () => {
-      tiles.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-      read.textContent = b.getAttribute("aria-label") + ".";
-    }));
-  </script>
+  <script>window.STATES = {{ states_json }};</script>
+  <script src="{{ root }}assets/draft.js?v={{ assets_version }}"></script>
+  <script src="{{ root }}assets/earcut.min.js?v={{ assets_version }}"></script>
+  <script src="{{ root }}assets/map3d.js?v={{ assets_version }}"></script>
 {% endblock %}

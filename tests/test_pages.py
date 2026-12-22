@@ -162,9 +162,44 @@ def test_india_policy_rate_is_the_one_on_the_home_page(monkeypatch):
     assert (cell["text"], cell["period"]) == ("6.00%", "Dec 2026")
 
 
-def test_every_state_has_its_own_tile():
-    places = [(c, r) for _, _, c, r in tools.TILES.values()]
-    assert len(tools.TILES) == 36 and len(set(places)) == 36 and len({t[0] for t in tools.TILES.values()}) == 36
+def test_every_state_has_its_own_place_on_the_map():
+    codes = [c for c, _ in tools.STATES.values()]
+    assert len(codes) == len(set(codes)) == 36
+    shapes = {{"or": "OD", "ct": "CG", "ut": "UK", "dn": "DD"}.get(i, i.upper()) for i in re.findall(r'id="([a-z]{2})"', (ROOT / "templates/assets/india.svg").read_text("utf8"))}
+    assert set(codes) - shapes == {"LA"}      # the map is older than 2019: Ladakh is drawn as a round block (map3d.js, PIN)
+
+
+def test_a_state_without_a_number_is_named(monkeypatch):
+    values = {k: 5.0 for k in tools.STATES if k != "Goa"}
+    monkeypatch.setattr(extras, "load", lambda: {"states": {"values": values, "period": "Nov 2026", "period_end": "2026-11-30"}})
+    page = tools.states_page({})
+    assert page["missing"] == ["Goa"] and len(page["rows"]) == 35 and ["GA", "Goa", None] in page["map"]["states"]
+
+
+@pytest.mark.parametrize("gdp, cpi, words", [
+    (7.9, 6.17, "Growth is strong at 7.9%. Prices stand 0.17 points above RBI's band."),
+    (5.5, 4.0, "Growth is moderate at 5.5%. Prices rise 4.00% a year, inside RBI's band of 2% to 6%."),
+    (1.2, 1.5, "Growth is weak at 1.2%. Prices stand 0.50 points below RBI's band."),
+    (-23.1, 7.22, "The economy is 23.1% smaller than a year ago. Prices stand 1.22 points above RBI's band."),
+])
+def test_the_sentence_under_the_headline_follows_the_numbers(gdp, cpi, words):
+    assert tools.lead({"gdp": {"value": gdp}, "cpi": {"value": cpi}}) == words
+
+
+def test_the_globe_has_the_numbers_of_the_table(out):
+    globe = json.loads((out / "assets" / "world.json").read_text("utf8"))
+    text = (out / "world" / "index.html").read_text("utf8")
+    assert len(globe["countries"]) == 6 and len(globe["measures"]) >= 5
+    for m in globe["measures"]:
+        assert m["name"] in text and all(c["t"] in text for c in m["cells"].values())
+
+
+def test_the_site_asks_no_other_server_for_anything(out):
+    """Fonts, scripts and maps are on the site itself, so a visit is not reported to anyone."""
+    for f in [*out.rglob("*.html"), *(out / "assets").glob("*.css"), *(out / "assets").glob("*.js")]:
+        body = f.read_text("utf8")
+        loads = re.findall(r'(?:<script[^>]+src|<link[^>]+rel="(?:stylesheet|preload)"[^>]+href|<img[^>]+src)="(https?:[^"]+)"|url\(["\']?(https?:[^)"\']+)|fetch\(["\'](https?:[^"\']+)', body)
+        assert not loads, (f.name, loads)
 
 
 def test_unknown_state_name_stops_the_build(monkeypatch):
@@ -231,6 +266,25 @@ def test_history_chart_needs_two_points():
     row = lambda d, v: {"period_end": d, "value": v, "period_label": d}  # noqa: E731
     assert pages.svg_chart([row("2026-01-31", 1)]) == ""
     assert pages.svg_chart([row("2026-01-31", 1), row("2026-02-28", 1)]).count("<circle") == 2
+
+
+def test_an_old_review_gets_the_new_frame_and_keeps_every_word(tmp_path):
+    folder = tmp_path / "reviews" / "2026-01"
+    folder.mkdir(parents=True)
+    words = '<p class="muted">Monthly review</p>\n    <h1>India\'s economy in January 2026: Recovery</h1>\n    <h3><a href="../../indicators/cpi/">CPI</a></h3><p>Prices rose 2.75% &amp; more.</p>'
+    (folder / "index.html").write_text(f'''<!DOCTYPE html><html><head><title>India&#39;s economy in January 2026 | India Economic Health Monitor</title>
+      <meta name="description" content="January 2026: Recovery." /><script src="../../assets/theme.js"></script></head><body><main class="wrap">\n{words}\n</main></body></html>''', "utf8")
+    seen = []
+    for _ in range(3):       # a later build must find the text again and change nothing
+        build.build(tmp_path)
+        page = (folder / "index.html").read_text("utf8")
+        seen.append(page)
+        assert words in page and page.count("Prices rose 2.75%") == 1 and page.count("<!--review-->") == 1
+        assert "theme.js" not in page and "assets/site.css" in page and "<title>India&#39;s economy in January 2026 | " in page and 'content="January 2026: Recovery."' in page
+    assert seen[0] == seen[1] == seen[2]
+    (folder / "index.html").write_text("<p>damaged</p>", "utf8")
+    with pytest.raises(build.BuildError, match="monthly review"):
+        build.build(tmp_path)
 
 
 # --------------------------------------------------------------------- states the site has not shown yet

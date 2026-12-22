@@ -178,3 +178,17 @@ def test_gst_split_numbers_are_resolved_by_stated_growth():
 def test_gst_rejects_non_pdf():
     with pytest.raises(Exception):
         gst.parse_gst(b"<html>not a pdf</html>")
+
+
+def test_oecd_history_is_refreshed_as_a_whole(tmp_path):
+    """OECD works out all old months again each time. A month that is left behind makes a false jump in the chart."""
+    import history
+    history.backfill("oecd_cli", [("2025-10-31", 99.90, "Oct 2025", "oecd")], tmp_path)
+    history.upsert("oecd_cli", [("2025-11-30", 100.40, "Nov 2025")], "2026-11-22", tmp_path)
+    new = [("2025-10-31", 99.95, "Oct 2025"), ("2025-11-30", 100.09, "Nov 2025"), ("2025-12-31", 100.23, "Dec 2025")]
+    revisions = history.refresh("oecd_cli", new, "2026-12-22", tmp_path)
+    rows = {r["period_label"]: r for r in history.read("oecd_cli", tmp_path)}
+    assert [rows[m]["value"] for m in ("Oct 2025", "Nov 2025", "Dec 2025")] == [99.95, 100.09, 100.23]
+    assert rows["Oct 2025"]["first_value"] is None and rows["Oct 2025"]["source"] == "oecd"      # nobody saved the first version
+    assert rows["Nov 2025"]["first_value"] == 100.40 and [r["to"] for r in revisions] == [100.09]
+    assert history.refresh("oecd_cli", new, "2026-12-23", tmp_path) == []

@@ -133,7 +133,7 @@ EXTRA_LEVELS = {"vehicles": ("vehicles_units", "units"), "gst": ("gst_crore", "g
 
 def ensure_history(state: dict, today: str) -> list[dict]:
     """Save every shown reading, the source's current version of the previous period, and any series the source
-    returns in full (OECD CLI: 12 months; unemployment: 6 months). Returns the revisions found.
+    returns in full (OECD CLI: all months since 2005; unemployment: 6 months). Returns the revisions found.
     A revision keeps the first value we saw (see scripts/history.py)."""
     revisions = []
     for key, r in state.get("readings", {}).items():
@@ -149,7 +149,7 @@ def ensure_history(state: dict, today: str) -> list[dict]:
         if prev_end and r.get("previous") is not None:
             points.append((prev_end, r["previous"], r["previous_label"]))
         points.append((r["period_end"], r["value"], r["period_label"].replace(" (expected)", "")))
-        revisions += history.upsert(key, points, today)
+        revisions += (history.refresh if key == "oecd_cli" else history.upsert)(key, points, today)
         if key in EXTRA_LEVELS:
             name, field = EXTRA_LEVELS[key]
             level = (r.get("details") or {}).get(field)

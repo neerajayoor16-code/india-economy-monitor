@@ -90,6 +90,21 @@ def upsert(key: str, points: list[tuple[str, float, str]], today: str, folder: P
     return revisions
 
 
+def refresh(key: str, points: list[tuple[str, float, str]], today: str, folder: Path | None = None) -> list[dict]:
+    """Like upsert, for a source that works out its whole series again each time (OECD's leading index).
+    Backfilled rows take the new value quietly, because nobody saved what was published at the time.
+    Rows that this site saved live keep their first value and are reported as revisions."""
+    rows = {r["period_end"]: r for r in read(key, folder)}
+    quiet = {end for end, r in rows.items() if r["source"] != "live"}
+    changed = False
+    for end, value, _label in points:
+        if end in quiet and abs(rows[end]["value"] - value) > 1e-9:
+            rows[end]["value"], changed = value, True
+    if changed:
+        write(key, list(rows.values()), folder)
+    return upsert(key, [p for p in points if p[0] not in quiet], today, folder)
+
+
 def backfill(key: str, points: list[tuple[str, float, str, str]], folder: Path | None = None) -> int:
     """Add old points (period_end, value, label, source tag). Never touches a row that exists. Returns rows added."""
     rows = {r["period_end"]: r for r in read(key, folder)}

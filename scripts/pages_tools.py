@@ -18,19 +18,20 @@ from xml.sax.saxutils import escape
 
 import extras
 import history
+import rules
 import score
 import series
 
-EVENTS = [
-    {"name": "2008 crisis", "month": "2008-12", "title": "Global financial crisis, 2008",
+EVENTS = [  # head: the headline in the time machine; every number next to it comes from the saved data
+    {"name": "2008 crisis", "month": "2008-12", "head": "The world crisis reaches India", "title": "Global financial crisis, 2008",
      "text": "Lehman Brothers, a large US bank, failed on 15 September 2008. World trade and lending fell sharply in the months after."},
-    {"name": "2016 demonetisation", "month": "2016-11", "title": "Demonetisation, 2016",
+    {"name": "2016 demonetisation", "month": "2016-11", "head": "Old notes stop, and the numbers hardly move", "title": "Demonetisation, 2016",
      "text": "On 8 November 2016 the government announced that Rs. 500 and Rs. 1,000 notes would stop being legal tender at midnight. Cash was short for weeks. Official numbers show little of this, because they catch small cash businesses late or not at all."},
-    {"name": "2017 GST", "month": "2017-07", "title": "GST starts, 2017",
+    {"name": "2017 GST", "month": "2017-07", "head": "One tax replaces many", "title": "GST starts, 2017",
      "text": "On 1 July 2017 the Goods and Services Tax replaced many central and state taxes. Many firms sold off stock before the change, so the monthly numbers around it jump."},
-    {"name": "2020 lockdown", "month": "2020-04", "title": "COVID-19 lockdown, 2020",
+    {"name": "2020 lockdown", "month": "2020-04", "head": "The lockdown stops the machines", "title": "COVID-19 lockdown, 2020",
      "text": "A nationwide lockdown started on 25 March 2020. Most factories and shops were closed in April. MoSPI could not visit shops, so it estimated part of the April and May price numbers."},
-    {"name": "2022 inflation surge", "month": "2022-04", "title": "Inflation surge, 2022",
+    {"name": "2022 inflation surge", "month": "2022-04", "head": "Oil and food prices surge", "title": "Inflation surge, 2022",
      "text": "Oil and food prices rose after Russia invaded Ukraine in February 2022. Retail inflation reached 7.79% in April 2022, the highest in about eight years. RBI raised the repo rate in May 2022."},
 ]
 PERSONAS = [("salaried", "I earn a salary"), ("loan", "I have a home loan"), ("student", "I am a student or parent"),
@@ -48,6 +49,25 @@ def tools_data() -> dict:
     cat, short = series.catalog()
     used = {tag for s in cat for _, tag in s["sources"]}
     return {"catalog": cat, "short": short, "sources": {k: v for k, v in history.SOURCES.items() if k in used}}
+
+
+# --------------------------------------------------------------------------- home page
+HOME_CHART = ["cpi", "gdp", "iip", "oecd_cli"]
+
+
+def lead(readings: dict) -> str:
+    """The sentence under the headline: how fast the economy grows, and where prices stand against RBI's 2% to 6% band."""
+    g, c = readings["gdp"]["value"], readings["cpi"]["value"]
+    word = {rules.GOOD: "strong", rules.WATCH: "moderate", rules.WARN: "weak"}[rules.signal_for("gdp", readings["gdp"], readings)[0]]
+    growth = f"The economy is {abs(g):.1f}% smaller than a year ago." if g < 0 else f"Growth is {word} at {g:.1f}%."
+    gap = round(c - 6, 2) if c > 6 else round(2 - c, 2) if c < 2 else 0
+    prices = f"Prices stand {gap:.2f} points {'above' if c > 6 else 'below'} RBI's band." if gap else f"Prices rise {c:.2f}% a year, inside RBI's band of 2% to 6%."
+    return f"{growth} {prices}"
+
+
+def home_chart(catalog: list[dict]) -> list[dict]:
+    by = {s["key"]: s for s in catalog}
+    return [{k: by[key][k] for k in ("key", "name", "unit", "digits", "freq", "points", "refs")} for key in HOME_CHART if key in by]
 
 
 # --------------------------------------------------------------------------- calculators
@@ -143,43 +163,42 @@ def world_page(readings: dict) -> dict:
     return {"countries": [{"code": c, "name": n} for c, n in COUNTRIES], "measures": measures, "charts": charts, "sources": sources}
 
 
+def world_json(readings: dict) -> str:
+    """The same numbers as the table on the world page, for the globe."""
+    w = world_page(readings)
+    return json.dumps({"countries": w["countries"], "measures": [
+        {"key": m["key"], "name": m["name"], "cells": {c: {"v": x["value"], "t": x["text"], "p": x["period"]} for c, x in m["cells"].items()}}
+        for m in w["measures"]]}, ensure_ascii=False, separators=(",", ":"))
+
+
 # --------------------------------------------------------------------------- states
-TILES = {  # MoSPI name: (code, plain name, column, row)
-    "Jammu And Kashmir": ("JK", "Jammu and Kashmir", 3, 1), "Ladakh": ("LA", "Ladakh", 4, 1),
-    "Punjab": ("PB", "Punjab", 2, 2), "Chandigarh": ("CH", "Chandigarh", 3, 2), "Himachal Pradesh": ("HP", "Himachal Pradesh", 4, 2),
-    "Uttarakhand": ("UK", "Uttarakhand", 5, 2), "Rajasthan": ("RJ", "Rajasthan", 2, 3), "Haryana": ("HR", "Haryana", 3, 3),
-    "NCT of Delhi": ("DL", "Delhi", 4, 3), "Uttar Pradesh": ("UP", "Uttar Pradesh", 5, 3), "Bihar": ("BR", "Bihar", 6, 3),
-    "Sikkim": ("SK", "Sikkim", 7, 3), "Assam": ("AS", "Assam", 8, 3), "Arunachal Pradesh": ("AR", "Arunachal Pradesh", 9, 3),
-    "Gujarat": ("GJ", "Gujarat", 3, 4), "Madhya Pradesh": ("MP", "Madhya Pradesh", 4, 4), "Chhattisgarh": ("CG", "Chhattisgarh", 5, 4),
-    "Jharkhand": ("JH", "Jharkhand", 6, 4), "West Bengal": ("WB", "West Bengal", 7, 4), "Meghalaya": ("ML", "Meghalaya", 8, 4),
-    "Nagaland": ("NL", "Nagaland", 9, 4), "The Dadra And Nagar Haveli And Daman And Diu": ("DD", "Dadra and Nagar Haveli and Daman and Diu", 3, 5),
-    "Maharashtra": ("MH", "Maharashtra", 4, 5), "Telangana": ("TG", "Telangana", 5, 5), "Odisha": ("OD", "Odisha", 6, 5),
-    "Tripura": ("TR", "Tripura", 8, 5), "Manipur": ("MN", "Manipur", 9, 5), "Goa": ("GA", "Goa", 3, 6), "Karnataka": ("KA", "Karnataka", 4, 6),
-    "Andhra Pradesh": ("AP", "Andhra Pradesh", 5, 6), "Mizoram": ("MZ", "Mizoram", 9, 6), "Lakshadweep": ("LD", "Lakshadweep", 2, 7),
-    "Kerala": ("KL", "Kerala", 4, 7), "Tamil Nadu": ("TN", "Tamil Nadu", 5, 7), "Puducherry": ("PY", "Puducherry", 6, 7),
-    "Andaman And Nicobar Islands": ("AN", "Andaman and Nicobar Islands", 8, 7),
+STATES = {  # MoSPI name: (code on the map, plain name)
+    "Jammu And Kashmir": ("JK", "Jammu and Kashmir"), "Ladakh": ("LA", "Ladakh"), "Punjab": ("PB", "Punjab"), "Chandigarh": ("CH", "Chandigarh"),
+    "Himachal Pradesh": ("HP", "Himachal Pradesh"), "Uttarakhand": ("UK", "Uttarakhand"), "Rajasthan": ("RJ", "Rajasthan"),
+    "Haryana": ("HR", "Haryana"), "NCT of Delhi": ("DL", "Delhi"), "Uttar Pradesh": ("UP", "Uttar Pradesh"), "Bihar": ("BR", "Bihar"),
+    "Sikkim": ("SK", "Sikkim"), "Assam": ("AS", "Assam"), "Arunachal Pradesh": ("AR", "Arunachal Pradesh"), "Gujarat": ("GJ", "Gujarat"),
+    "Madhya Pradesh": ("MP", "Madhya Pradesh"), "Chhattisgarh": ("CG", "Chhattisgarh"), "Jharkhand": ("JH", "Jharkhand"),
+    "West Bengal": ("WB", "West Bengal"), "Meghalaya": ("ML", "Meghalaya"), "Nagaland": ("NL", "Nagaland"),
+    "The Dadra And Nagar Haveli And Daman And Diu": ("DD", "Dadra and Nagar Haveli and Daman and Diu"), "Maharashtra": ("MH", "Maharashtra"),
+    "Telangana": ("TG", "Telangana"), "Odisha": ("OD", "Odisha"), "Tripura": ("TR", "Tripura"), "Manipur": ("MN", "Manipur"), "Goa": ("GA", "Goa"),
+    "Karnataka": ("KA", "Karnataka"), "Andhra Pradesh": ("AP", "Andhra Pradesh"), "Mizoram": ("MZ", "Mizoram"),
+    "Lakshadweep": ("LD", "Lakshadweep"), "Kerala": ("KL", "Kerala"), "Tamil Nadu": ("TN", "Tamil Nadu"), "Puducherry": ("PY", "Puducherry"),
+    "Andaman And Nicobar Islands": ("AN", "Andaman and Nicobar Islands"),
 }
-BINS = [(4, "Below 4%"), (5, "4% to 5%"), (6, "5% to 6%"), (7, "6% to 7%"), (float("inf"), "7% or more")]
 
 
 def states_page(readings: dict) -> dict:
     st = extras.load().get("states")
     if not st:
         raise ValueError("data/extras.json has no state inflation; run scripts/update.py once")
-    unknown = set(st["values"]) - set(TILES)
+    unknown = set(st["values"]) - set(STATES)
     if unknown:
         raise ValueError(f"MoSPI uses a state name this site does not know: {sorted(unknown)}")
-    top = max(st["values"].values())
-    rows = sorted(({"name": TILES[k][1], "value": v, "width": round(max(v, 0) / top * 100)} for k, v in st["values"].items()), key=lambda r: -r["value"])
-    tiles = []
-    for name, (code, plain, col, row) in TILES.items():
-        v = st["values"].get(name)
-        level = None if v is None else next(i for i, (hi, _) in enumerate(BINS, 1) if v < hi)
-        tiles.append({"code": code, "name": plain, "col": col, "row": row, "cls": f"lv{level}" if level else "lv0",
-                      "text": f"{v:.2f}%" if v is not None else "no data", "short": f"{v:.1f}" if v is not None else "–"})
     india = next(r["value"] for r in history.read("cpi") if r["period_end"] == st["period_end"])
-    return {"rows": rows, "tiles": tiles, "india": india, "period": st["period"],
-            "bins": [{"cls": f"lv{i}", "label": b[1]} for i, b in enumerate(BINS, 1)]}
+    rows = sorted(({"name": STATES[k][1], "value": v} for k, v in st["values"].items()), key=lambda r: -r["value"])
+    values = [[code, plain, st["values"].get(name)] for name, (code, plain) in STATES.items()]
+    return {"rows": rows, "india": india, "period": st["period"], "missing": [plain for _, plain, v in values if v is None],
+            "map": {"period": st["period"], "india": india, "states": values}}
 
 
 # --------------------------------------------------------------------------- downloads, feed, calendar

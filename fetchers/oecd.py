@@ -1,6 +1,7 @@
 """OECD Composite Leading Indicator (CLI) for India, from the OECD SDMX API.
 
-Also gives the direction (rising or falling), which the phase rule needs.
+Also gives the direction (rising or falling), which the phase rule needs, and every month since 2005: OECD works out the
+whole series again each month, so the saved history must be refreshed as a whole (scripts/history.py, refresh).
 """
 from __future__ import annotations
 
@@ -35,11 +36,9 @@ def parse_cli(csv_text: str) -> Reading:
         source_name="OECD Data Explorer", source_url=SOURCE_PAGE,
         previous=round(pts[prev], 2), previous_label=dt.date(*map(int, prev.split("-")), 1).strftime("%b %Y"),
         details={"rising": rising, "raw": pts[last], "raw_previous": pts[prev],
-                 "history": [(k, pts[k]) for k in months[-12:]]},
+                 "history": [(k, round(pts[k], 2)) for k in months]},
     )
 
 
 def fetch_cli(today: dt.date | None = None) -> Reading:
-    today = today or dt.date.today()
-    start = f"{today.year - 1}-{today.month:02d}"
-    return parse_cli(http_get(URL.format(start=start)).text)
+    return parse_cli(http_get(URL.format(start="2005-01")).text)

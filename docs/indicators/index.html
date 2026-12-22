@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>All indicators | India Economic Health Monitor</title>
   <meta name="description" content="India&#39;s 16 key economic indicators with their latest official values and signals, plus background numbers." />
+  <meta name="theme-color" content="#0d3970" />
   <link rel="canonical" href="https://neerajayoor16-code.github.io/india-economy-monitor/indicators/" />
   <link rel="alternate" type="application/rss+xml" title="New official numbers" href="https://neerajayoor16-code.github.io/india-economy-monitor/feed.xml" />
   <meta property="og:type" content="website" />
@@ -13,182 +14,176 @@
   <meta property="og:description" content="India&#39;s 16 key economic indicators with their latest official values and signals, plus background numbers." />
   <meta property="og:url" content="https://neerajayoor16-code.github.io/india-economy-monitor/indicators/" />
   <meta name="twitter:card" content="summary" />
-  <script src="../assets/theme.js?v=90414556ef"></script>
-  <link rel="stylesheet" href="../assets/site.css?v=90414556ef" />
+  <link rel="preload" href="../assets/chakra-petch-600.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../assets/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../assets/site.css?v=398590170f" />
+  <script src="../assets/site.js?v=398590170f"></script>
   
 </head>
 <body>
-  <header class="site-head">
-    <div class="wrap wide">
-      <div class="head-row">
-        <a class="brand" href="../">India Economic Health Monitor</a>
-        <button type="button" class="theme-btn menu-btn" data-menu-toggle aria-expanded="false" aria-controls="siteMenu">Menu</button>
-        <div class="menu-panel" id="siteMenu">
-      <nav class="nav-links" aria-label="Main">
-        <a href="../">Dashboard</a>
-        <a href="../indicators/" aria-current="page">Indicators</a>
-        <a href="../compare/">Compare</a>
-        <a href="../time-machine/">Time machine</a>
-        <a href="../score/">Health score</a>
-        <a href="../affects-me/">How it affects me</a>
-        <a href="../world/">World</a>
-        <a href="../states/">States</a>
-        <a href="../data/">Data</a>
-      </nav>
-          <button type="button" class="theme-btn" data-theme-toggle>Dark mode</button>
-        </div>
-      </div>
-    </div>
-  </header>
-  <main class="wrap">
+  <header class="bar-top"><div class="bar-in">
+    <a class="brand" href="../">India Economic Health Monitor</a>
+    <span class="checked">Data checked December 22, 2026</span>
+    <button type="button" class="chip menu-btn" data-menu-toggle aria-expanded="false" aria-controls="siteMenu">Menu</button>
+    <div class="menu-panel" id="siteMenu"><nav class="nav-links" aria-label="Main">
+      <a href="../">Dashboard</a>
+      <a href="../indicators/" aria-current="page">Indicators</a>
+      <a href="../compare/">Compare</a>
+      <a href="../time-machine/">Time machine</a>
+      <a href="../score/">Health score</a>
+      <a href="../affects-me/">How it affects me</a>
+      <a href="../world/" data-globe>Globe</a>
+      <a href="../states/">States</a>
+      <a href="../data/">Data</a>
+    </nav></div>
+  </div></header>
+  <main class="sheet">
 
-    <h1>All indicators</h1>
-    <p>16 indicators decide the signals and the phase. Each page shows the latest official number, what it means, and its history.</p>
-    <h2>Step 1: Past / lagging</h2>
-    <div class="grid">
-      <a class="tile" href="../indicators/cpi/">
-        <div class="name">CPI Retail Inflation</div>
-        <div class="muted">6.17% YoY · Nov 2026</div>
-        <span class="badge badge-warn">Warning sign</span>
+    <div class="title"><h1>All indicators</h1>
+    <p class="lead">16 indicators decide the signals and the phase. Each page shows the latest official number, what it means, and its history.</p></div>
+    <section class="stack"><h2>Step 1: Past / lagging</h2>
+    <div class="cells">
+      <a class="ind-card pick" href="../indicators/cpi/">
+        <span class="ind-top"><span><span class="ind-name">CPI Retail Inflation</span><br><span class="muted">Nov 2026</span></span><span class="badge badge-warn">Warning sign</span></span>
+        <span class="ind-value">6.17% YoY</span>
+        <span class="ind-foot"><span>MoSPI (base 2024=100)</span><span class="link">Meaning and history</span></span>
       </a>
-      <a class="tile" href="../indicators/wpi/">
-        <div class="name">WPI Wholesale Inflation</div>
-        <div class="muted">11.92% YoY · Nov 2026</div>
-        <span class="badge badge-warn">Warning sign</span>
+      <a class="ind-card pick" href="../indicators/wpi/">
+        <span class="ind-top"><span><span class="ind-name">WPI Wholesale Inflation</span><br><span class="muted">Nov 2026</span></span><span class="badge badge-warn">Warning sign</span></span>
+        <span class="ind-value">11.92% YoY</span>
+        <span class="ind-foot"><span>DPIIT via MoSPI (base 2022-23)</span><span class="link">Meaning and history</span></span>
       </a>
-      <a class="tile" href="../indicators/unemployment/">
-        <div class="name">Unemployment Rate (PLFS)</div>
-        <div class="muted">4.7% · Nov 2026</div>
-        <span class="badge badge-good">Good</span>
+      <a class="ind-card pick" href="../indicators/unemployment/">
+        <span class="ind-top"><span><span class="ind-name">Unemployment Rate (PLFS)</span><br><span class="muted">Nov 2026</span></span><span class="badge badge-good">Good</span></span>
+        <span class="ind-value">4.7%</span>
+        <span class="ind-foot"><span>MoSPI PLFS (monthly, age 15+)</span><span class="link">Meaning and history</span></span>
       </a>
-      <a class="tile" href="../indicators/bank_credit/">
-        <div class="name">Bank Credit Growth</div>
-        <div class="muted">20.27% YoY · Nov 30, 2026</div>
-        <span class="badge badge-warn">Warning sign</span>
+      <a class="ind-card pick" href="../indicators/bank_credit/">
+        <span class="ind-top"><span><span class="ind-name">Bank Credit Growth</span><br><span class="muted">Nov 30, 2026</span></span><span class="badge badge-warn">Warning sign</span></span>
+        <span class="ind-value">20.27% YoY</span>
+        <span class="ind-foot"><span>RBI Weekly Statistical Supplement</span><span class="link">Meaning and history</span></span>
       </a>
-      <a class="tile" href="../indicators/repo_rate/">
-        <div class="name">RBI Repo Rate (Policy Rate)</div>
-        <div class="muted">6.00% · Dec 21, 2026</div>
-        <span class="badge badge-watch">Watch closely</span>
+      <a class="ind-card pick" href="../indicators/repo_rate/">
+        <span class="ind-top"><span><span class="ind-name">RBI Repo Rate (Policy Rate)</span><br><span class="muted">Dec 21, 2026</span></span><span class="badge badge-watch">Watch closely</span></span>
+        <span class="ind-value">6.00%</span>
+        <span class="ind-foot"><span>RBI website (Current Rates)</span><span class="link">Meaning and history</span></span>
       </a>
-    </div>
-    <h2>Step 2: Present / coincident</h2>
-    <div class="grid">
-      <a class="tile" href="../indicators/core_industries/">
-        <div class="name">Index of Core Industries (ICI)</div>
-        <div class="muted">+4.5% YoY · Nov 2026</div>
-        <span class="badge badge-good">Good</span>
+    </div></section>
+    <section class="stack"><h2>Step 2: Present / coincident</h2>
+    <div class="cells">
+      <a class="ind-card pick" href="../indicators/core_industries/">
+        <span class="ind-top"><span><span class="ind-name">Index of Core Industries (ICI)</span><br><span class="muted">Nov 2026</span></span><span class="badge badge-good">Good</span></span>
+        <span class="ind-value">+4.5% YoY</span>
+        <span class="ind-foot"><span>Office of the Economic Adviser, DPIIT (via PIB)</span><span class="link">Meaning and history</span></span>
       </a>
-      <a class="tile" href="../indicators/iip/">
-        <div class="name">Index of Industrial Production (IIP)</div>
-        <div class="muted">+13.2% YoY · Oct 2026</div>
-        <span class="badge badge-good">Good</span>
+      <a class="ind-card pick" href="../indicators/iip/">
+        <span class="ind-top"><span><span class="ind-name">Index of Industrial Production (IIP)</span><br><span class="muted">Oct 2026</span></span><span class="badge badge-good">Good</span></span>
+        <span class="ind-value">+13.2% YoY</span>
+        <span class="ind-foot"><span>MoSPI (base 2022-23)</span><span class="link">Meaning and history</span></span>
       </a>
-      <a class="tile" href="../indicators/rail_freight/">
-        <div class="name">Railway Freight Loading</div>
-        <div class="muted">+3.63% YoY · Nov 2026</div>
-        <span class="badge badge-good">Good</span>
+      <a class="ind-card pick" href="../indicators/rail_freight/">
+        <span class="ind-top"><span><span class="ind-name">Railway Freight Loading</span><br><span class="muted">Nov 2026</span></span><span class="badge badge-good">Good</span></span>
+        <span class="ind-value">+3.63% YoY</span>
+        <span class="ind-foot"><span>Ministry of Railways (via PIB)</span><span class="link">Meaning and history</span></span>
       </a>
-      <a class="tile" href="../indicators/gst/">
-        <div class="name">GST Collections</div>
-        <div class="muted">Rs. 2.17 Lakh Cr · Nov 2026</div>
-        <span class="badge badge-good">Good</span>
+      <a class="ind-card pick" href="../indicators/gst/">
+        <span class="ind-top"><span><span class="ind-name">GST Collections</span><br><span class="muted">Nov 2026</span></span><span class="badge badge-good">Good</span></span>
+        <span class="ind-value">Rs. 2.17 Lakh Cr</span>
+        <span class="ind-foot"><span>GSTN monthly revenue report</span><span class="link">Meaning and history</span></span>
       </a>
-      <a class="tile" href="../indicators/vehicles/">
-        <div class="name">Passenger Vehicle Sales</div>
-        <div class="muted">4.36 Lakh Units · Nov 2026</div>
-        <span class="badge badge-good">Good</span>
+      <a class="ind-card pick" href="../indicators/vehicles/">
+        <span class="ind-top"><span><span class="ind-name">Passenger Vehicle Sales</span><br><span class="muted">Nov 2026</span></span><span class="badge badge-good">Good</span></span>
+        <span class="ind-value">4.36 Lakh Units</span>
+        <span class="ind-foot"><span>SIAM monthly release</span><span class="link">Meaning and history</span></span>
       </a>
-      <a class="tile" href="../indicators/gdp/">
-        <div class="name">Real GDP Growth (Reference)</div>
-        <div class="muted">7.9% YoY · Q2 FY27</div>
-        <span class="badge badge-good">Good</span>
+      <a class="ind-card pick" href="../indicators/gdp/">
+        <span class="ind-top"><span><span class="ind-name">Real GDP Growth (Reference)</span><br><span class="muted">Q2 FY27</span></span><span class="badge badge-good">Good</span></span>
+        <span class="ind-value">7.9% YoY</span>
+        <span class="ind-foot"><span>MoSPI National Accounts (base 2022-23)</span><span class="link">Meaning and history</span></span>
       </a>
-    </div>
-    <h2>Step 3: Future / leading</h2>
-    <div class="grid">
-      <a class="tile" href="../indicators/nifty/">
-        <div class="name">Nifty 50 (Stock Market)</div>
-        <div class="muted">25,562.55 · Dec 21, 2026</div>
-        <span class="badge badge-nodata">Insufficient data</span>
+    </div></section>
+    <section class="stack"><h2>Step 3: Future / leading</h2>
+    <div class="cells">
+      <a class="ind-card pick" href="../indicators/nifty/">
+        <span class="ind-top"><span><span class="ind-name">Nifty 50 (Stock Market)</span><br><span class="muted">Dec 21, 2026</span></span><span class="badge badge-nodata">Insufficient data</span></span>
+        <span class="ind-value">25,562.55</span>
+        <span class="ind-foot"><span>RBI website (Capital Market; index by NSE)</span><span class="link">Meaning and history</span></span>
       </a>
-      <a class="tile" href="../indicators/yield_spread/">
-        <div class="name">Bond Yield Spread (10Y vs Repo)</div>
-        <div class="muted">+126 bps · Dec 21, 2026</div>
-        <span class="badge badge-good">Good</span>
+      <a class="ind-card pick" href="../indicators/yield_spread/">
+        <span class="ind-top"><span><span class="ind-name">Bond Yield Spread (10Y vs Repo)</span><br><span class="muted">Dec 21, 2026</span></span><span class="badge badge-good">Good</span></span>
+        <span class="ind-value">+126 bps</span>
+        <span class="ind-foot"><span>RBI website (Government Securities Market)</span><span class="link">Meaning and history</span></span>
       </a>
-      <a class="tile" href="../indicators/consumer_confidence/">
-        <div class="name">Consumer Confidence (RBI)</div>
-        <div class="muted">113.1 · Nov 2026</div>
-        <span class="badge badge-good">Good</span>
+      <a class="ind-card pick" href="../indicators/consumer_confidence/">
+        <span class="ind-top"><span><span class="ind-name">Consumer Confidence (RBI)</span><br><span class="muted">Nov 2026</span></span><span class="badge badge-good">Good</span></span>
+        <span class="ind-value">113.1</span>
+        <span class="ind-foot"><span>RBI Urban Consumer Confidence Survey</span><span class="link">Meaning and history</span></span>
       </a>
-      <a class="tile" href="../indicators/industrial_outlook/">
-        <div class="name">Business Expectations (RBI)</div>
-        <div class="muted">126.3 · Q3 FY27 (expected)</div>
-        <span class="badge badge-good">Good</span>
+      <a class="ind-card pick" href="../indicators/industrial_outlook/">
+        <span class="ind-top"><span><span class="ind-name">Business Expectations (RBI)</span><br><span class="muted">Q3 FY27 (expected)</span></span><span class="badge badge-good">Good</span></span>
+        <span class="ind-value">126.3</span>
+        <span class="ind-foot"><span>RBI Industrial Outlook Survey</span><span class="link">Meaning and history</span></span>
       </a>
-      <a class="tile" href="../indicators/oecd_cli/">
-        <div class="name">OECD Leading Index (CLI)</div>
-        <div class="muted">102.11 · Nov 2026</div>
-        <span class="badge badge-good">Good</span>
+      <a class="ind-card pick" href="../indicators/oecd_cli/">
+        <span class="ind-top"><span><span class="ind-name">OECD Leading Index (CLI)</span><br><span class="muted">Nov 2026</span></span><span class="badge badge-good">Good</span></span>
+        <span class="ind-value">102.11</span>
+        <span class="ind-foot"><span>OECD Data Explorer</span><span class="link">Meaning and history</span></span>
       </a>
-    </div>
-    <h2>Background numbers</h2>
+    </div></section>
+    <section class="stack"><h2>Background numbers</h2>
     <p>These give context. They have no signal and do not change the phase or the score.</p>
-    <div class="grid">
+    <div class="cells">
       <div class="tile">
-        <div class="name">Food inflation</div>
-        <div>8.64% YoY <span class="muted">Nov 2026</span></div>
+        <span class="name">Food inflation</span>
+        <b>8.64% YoY</b><span class="muted">Nov 2026</span>
         <div class="muted">Before: 8.51% YoY (Oct 2026). Source: MoSPI.</div>
-        <div class="muted" style="margin-top:4px;">How fast food prices are rising. Food is the largest part of most household budgets.</div>
+        <div class="muted">How fast food prices are rising. Food is the largest part of most household budgets.</div>
       </div>
       <div class="tile">
-        <div class="name">Rural inflation</div>
-        <div>6.74% YoY <span class="muted">Nov 2026</span></div>
+        <span class="name">Rural inflation</span>
+        <b>6.74% YoY</b><span class="muted">Nov 2026</span>
         <div class="muted">Before: 6.63% YoY (Oct 2026). Source: MoSPI.</div>
-        <div class="muted" style="margin-top:4px;">Retail inflation in villages. When it is above the national rate, rural budgets are squeezed more.</div>
+        <div class="muted">Retail inflation in villages. When it is above the national rate, rural budgets are squeezed more.</div>
       </div>
       <div class="tile">
-        <div class="name">Rupees per US dollar</div>
-        <div>Rs. 92.65 <span class="muted">Dec 22, 2026</span></div>
+        <span class="name">Rupees per US dollar</span>
+        <b>Rs. 92.65</b><span class="muted">Dec 22, 2026</span>
         <div class="muted">Before: Rs. 93.58 (Nov 2026). Source: RBI reference rate.</div>
-        <div class="muted" style="margin-top:4px;">A higher number means a weaker rupee: imports such as fuel cost more.</div>
+        <div class="muted">A higher number means a weaker rupee: imports such as fuel cost more.</div>
       </div>
       <div class="tile">
-        <div class="name">Foreign exchange reserves</div>
-        <div>US$ 702.0 bn <span class="muted">Dec 11, 2026</span></div>
+        <span class="name">Foreign exchange reserves</span>
+        <b>US$ 702.0 bn</b><span class="muted">Dec 11, 2026</span>
         <div class="muted">Source: RBI weekly supplement.</div>
-        <div class="muted" style="margin-top:4px;">Dollars, gold and other assets RBI holds. More reserves mean more protection in a crisis.</div>
+        <div class="muted">Dollars, gold and other assets RBI holds. More reserves mean more protection in a crisis.</div>
       </div>
       <div class="tile">
-        <div class="name">10-year government bond yield</div>
-        <div>7.28% <span class="muted">Nov 2026</span></div>
+        <span class="name">10-year government bond yield</span>
+        <b>7.28%</b><span class="muted">Nov 2026</span>
         <div class="muted">Before: 7.39% (Oct 2026). Source: OECD (monthly average).</div>
-        <div class="muted" style="margin-top:4px;">The rate the government pays to borrow for 10 years. It guides home loan and company loan rates.</div>
+        <div class="muted">The rate the government pays to borrow for 10 years. It guides home loan and company loan rates.</div>
       </div>
       <div class="tile">
-        <div class="name">Goods exports</div>
-        <div>+47.3% YoY <span class="muted">Oct 2026</span></div>
+        <span class="name">Goods exports</span>
+        <b>+47.3% YoY</b><span class="muted">Oct 2026</span>
         <div class="muted">Before: +23.1% YoY (Sep 2026). Source: OECD (in US dollars).</div>
-        <div class="muted" style="margin-top:4px;">Growth of goods sold to other countries. Strong exports support factory jobs.</div>
+        <div class="muted">Growth of goods sold to other countries. Strong exports support factory jobs.</div>
       </div>
-    </div>
+    </div></section>
 
   </main>
-  <footer class="site-foot">
-    <div class="wrap wide">
-      <div class="foot-links">
-        <a href="../reviews/">Monthly reviews</a>
-        <a href="../methodology/">Methodology</a>
-        <a href="../about/">About</a>
-        <a href="../data/">Downloads</a>
-        <a href="../feed.xml">News feed (RSS)</a>
-        <a href="../calendar.ics">Release calendar</a>
-        <a href="../hi/">हिन्दी</a>
-      </div>
-      <p>Data checked December 22, 2026. Numbers come from official sources, linked on each page. For education and information only; not investment advice.</p>
+  <footer class="site-foot"><div>
+    <div class="foot-links">
+      <a href="../reviews/">Monthly reviews</a>
+      <a href="../methodology/">Methodology</a>
+      <a href="../about/">About</a>
+      <a href="../data/">Downloads</a>
+      <a href="../feed.xml">News feed (RSS)</a>
+      <a href="../calendar.ics">Release calendar</a>
+      <a href="../hi/" lang="hi">हिन्दी</a>
     </div>
-  </footer>
+    <p>Data checked December 22, 2026. Numbers come from official sources, linked on each page. For education and information only; not investment advice.</p>
+  </div></footer>
 
 
 </body>

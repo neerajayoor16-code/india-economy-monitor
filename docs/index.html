@@ -2,2732 +2,406 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>India Economic Health Monitor: Business Cycle Dashboard</title>
   <meta name="description" content="A plain-English dashboard of India&#39;s business cycle: 16 official indicators, updated automatically from MoSPI, RBI, OECD, PIB and GSTN, with clear Good, Watch and Warning signals." />
+  <meta name="theme-color" content="#0d3970" />
   <link rel="canonical" href="https://neerajayoor16-code.github.io/india-economy-monitor/" />
+  <link rel="alternate" type="application/rss+xml" title="New official numbers" href="https://neerajayoor16-code.github.io/india-economy-monitor/feed.xml" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="India's economy today: Late-stage expansion" />
+  <meta property="og:site_name" content="India Economic Health Monitor" />
+  <meta property="og:title" content="India&#39;s economy today: Late-stage expansion" />
   <meta property="og:description" content="OECD leading index 102.11 is above 100 and rising; overheating signs: retail inflation is 6.17% and wholesale inflation is 11.92%, bank credit is growing 20.27%. 11 of 16 indicators are in good shape. Warning signs: CPI Retail Inflation, WPI Wholesale Inflation, Bank Credit Growth. Watch closely: RBI Repo Rate (Policy Rate). Not enough data to judge: Nifty 50 (Stock Market)." />
   <meta property="og:url" content="https://neerajayoor16-code.github.io/india-economy-monitor/" />
   <meta name="twitter:card" content="summary" />
-  <link rel="alternate" type="application/rss+xml" title="New official numbers" href="https://neerajayoor16-code.github.io/india-economy-monitor/feed.xml" />
-  <script>
-/* 1. Light or dark. First visit: follow the device. After a click: remember the reader's choice in this browser only.
-   2. The Menu button on phones. */
-(function () {
-  document.documentElement.classList.add("js");  /* lets the style hide the phone menu only when the button works */
-  var root = document.documentElement, KEY = "iem-theme", saved = null;
-  try { saved = localStorage.getItem(KEY); } catch (e) { /* private window: follow the device */ }
-  var media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
-  function current() { return saved === "light" || saved === "dark" ? saved : media && media.matches ? "dark" : "light"; }
-  function apply() {
-    root.setAttribute("data-theme", current());
-    var btn = document.querySelector("[data-theme-toggle]");
-    if (btn) btn.textContent = current() === "dark" ? "Light mode" : "Dark mode";
-    document.dispatchEvent(new Event("iem-theme"));
-  }
-  apply();
-  if (media && media.addEventListener) media.addEventListener("change", apply);
-  document.addEventListener("DOMContentLoaded", function () {
-    apply();
-    var btn = document.querySelector("[data-theme-toggle]");
-    if (btn) btn.addEventListener("click", function () {
-      saved = current() === "dark" ? "light" : "dark";
-      try { localStorage.setItem(KEY, saved); } catch (e) { /* works until the page closes */ }
-      apply();
-    });
-    /* Phone menu */
-    var menu = document.querySelector("[data-menu-toggle]"), panel = document.getElementById("siteMenu");
-    if (!menu || !panel) return;
-    function show(open) {
-      panel.classList.toggle("open", open);
-      menu.setAttribute("aria-expanded", String(open));
-      menu.textContent = open ? "Close" : "Menu";
-    }
-    menu.addEventListener("click", function () { show(!panel.classList.contains("open")); });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && panel.classList.contains("open")) { show(false); menu.focus(); }
-    });
-  });
-})();
-  </script>
+  <link rel="preload" href="./assets/chakra-petch-600.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./assets/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./assets/site.css?v=398590170f" />
+  <script src="./assets/site.js?v=398590170f"></script>
   
-  <style>
-    /* =========================================================================
-       DESIGN TOKENS: CLEAN LIGHT FINANCIAL EDITORIAL THEME
-       Zero external dependencies for 100% offline and mobile reliability.
-       ========================================================================= */
-    :root {
-      --bg-page: #f6f8fb;
-      --bg-card: #ffffff;
-      --bg-subtle: #f1f5f9;
-      --bg-soft: #f8fafc;
-
-      --navy-950: #081121;
-      --navy-900: #0f172a;
-      --navy-800: #1e293b;
-      --navy-700: #334155;
-
-      --text-primary: #0f172a;
-      --text-secondary: #334155;
-      --text-muted: #5b6b82;
-      --text-inverse: #f8fafc;
-      --ink-strong: #0f172a;
-
-      --border-light: #e2e8f0;
-      --border-strong: #cbd5e1;
-
-      /* Semantic Status Colors */
-      --good-bg: #ecfdf5;
-      --good-border: #a7f3d0;
-      --good-text: #047857;
-      --good-solid: #059669;
-
-      --watch-bg: #fffbeb;
-      --watch-border: #fde68a;
-      --watch-text: #b45309;
-      --watch-solid: #d97706;
-
-      --warn-bg: #fff1f2;
-      --warn-border: #fecdd3;
-      --warn-text: #be123c;
-      --warn-solid: #e11d48;
-
-      --accent-bg: #eef2ff;
-      --accent-border: #c7d2fe;
-      --accent-text: #3730a3;
-      --accent-solid: #4f46e5;
-
-      --radius-sm: 10px;
-      --radius-md: 14px;
-      --radius-lg: 18px;
-      --radius-pill: 9999px;
-
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
-      --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.16), 0 4px 12px rgba(15, 23, 42, 0.08);
-
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-    }
-
-    /* Dark mode: its own colours, chosen for the dark surface. The switch sets data-theme on <html>. */
-    :root { color-scheme: light; --here-bg: #0f172a; --here-ink: #ffffff; --nodata-bg: #f1f5f9; --nodata-border: #cbd5e1; --nodata-text: #475569; }
-    :root[data-theme="dark"] {
-      color-scheme: dark;
-      --bg-page: #0d1420; --bg-card: #141c2b; --bg-subtle: #1b2536; --bg-soft: #18202f;
-      --navy-950: #081121; --navy-900: #2b3a55; --navy-800: #35466a; --navy-700: #4a5d80;
-      --ink-strong: #e8edf4; --text-primary: #e8edf4; --text-secondary: #c3ccd9; --text-muted: #93a0b3;
-      --border-light: #273247; --border-strong: #3a4760;
-      --good-bg: #0d2a22; --good-border: #17513f; --good-text: #4ade9f; --good-solid: #1fa97a;
-      --watch-bg: #2c2110; --watch-border: #5a431a; --watch-text: #f5b95b; --watch-solid: #d9902f;
-      --warn-bg: #33141d; --warn-border: #6b2536; --warn-text: #fb8ba0; --warn-solid: #e8506d;
-      --accent-bg: #1d2140; --accent-border: #3a4080; --accent-text: #b4b8fa; --accent-solid: #7c83f0;
-      --nodata-bg: #1b2536; --nodata-border: #3a4760; --nodata-text: #a9b5c6;
-      --here-bg: #e8edf4; --here-ink: #0f172a;
-      --shadow-sm: none; --shadow-md: none; --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.5);
-    }
-
-    /* =========================================================================
-       BASE RESET & MOBILE-FIRST SAFEGUARDS
-       ========================================================================= */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      -webkit-text-size-adjust: 100%;
-      overflow-x: hidden;
-    }
-
-    body {
-      margin: 0;
-      padding: 0;
-      font-family: var(--font-sans);
-      background-color: var(--bg-page);
-      color: var(--text-primary);
-      line-height: 1.55;
-      touch-action: manipulation;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    body.modal-open {
-      overflow: hidden;
-      overscroll-behavior: none;
-    }
-
-    .tabular-nums {
-      font-variant-numeric: tabular-nums;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 16px;
-    }
-
-    /* Ensure sticky nav does not cover anchor targets */
-    section[id] {
-      scroll-margin-top: 20px;
-    }
-
-    /* =========================================================================
-       TOP HEADER & HERO VERDICT BANNER
-       ========================================================================= */
-    .hero-header {
-      background: var(--navy-950);
-      color: var(--text-inverse);
-      padding: 24px 0 28px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-header::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      display: none;
-      pointer-events: none;
-    }
-
-    .hero-inner {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .hero-top-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.8125rem;
-      font-weight: 500;
-      letter-spacing: 0;
-      color: #94a3b8;
-    }
-
-    .date-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 12px;
-      border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #cbd5e1;
-      font-size: 0.8125rem;
-      font-weight: 500;
-    }
-
-    .live-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #34d399;
-    }
-
-    .hero-title {
-      margin: 0;
-      font-size: clamp(1.5rem, 4.6vw, 2.2rem);
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      line-height: 1.18;
-      color: #ffffff;
-    }
-
-    .verdict-box {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      backdrop-filter: blur(8px);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .verdict-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .verdict-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 4px 12px;
-      border-radius: var(--radius-pill);
-      font-size: 0.8125rem;
-      font-weight: 500;
-      color: #cbd5e1;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-    }
-
-    .verdict-heading {
-      margin: 0;
-      font-size: clamp(1.12rem, 3.2vw, 1.42rem);
-      font-weight: 600;
-      color: #ffffff;
-      letter-spacing: 0;
-    }
-
-    .verdict-summary {
-      margin: 0;
-      font-size: 0.9375rem;
-      color: #e2e8f0;
-      line-height: 1.58;
-      max-width: 860px;
-    }
-
-    .hero-actions {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      margin-top: 2px;
-    }
-
-    /* Buttons with minimum 46px-48px tap height */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 46px;
-      padding: 12px 16px;
-      border-radius: var(--radius-md);
-      font-family: inherit;
-      font-size: 0.9375rem;
-      font-weight: 500;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: transform 0.12s ease, background-color 0.16s ease, border-color 0.16s ease;
-      touch-action: manipulation;
-      text-decoration: none;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn:focus-visible {
-      outline: 2px solid #818cf8;
-      outline-offset: 2px;
-    }
-
-    .btn-white {
-      background: #ffffff;
-      color: #0f172a;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
-    }
-
-    .btn-white:hover {
-      background: #f1f5f9;
-    }
-
-    .btn-glass {
-      background: rgba(255, 255, 255, 0.12);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.28);
-    }
-
-    .btn-glass:hover {
-      background: rgba(255, 255, 255, 0.2);
-    }
-
-    .btn-accent {
-      background: var(--navy-900);
-      color: #ffffff;
-    }
-
-    .btn-accent:hover {
-      background: var(--navy-800);
-    }
-
-    .btn-outline {
-      background: var(--bg-card);
-      color: var(--text-primary);
-      border-color: var(--border-strong);
-    }
-
-    .btn-outline:hover {
-      background: var(--bg-subtle);
-      border-color: var(--navy-700);
-    }
-
-    /* Clickable Scorecard Bar */
-    .scorecard-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .score-tile {
-      appearance: none;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: var(--radius-md);
-      padding: 12px 16px;
-      min-height: 68px;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      color: #ffffff;
-      font-family: inherit;
-      transition: transform 0.12s ease, background-color 0.16s ease, border-color 0.16s ease;
-    }
-
-    .score-tile:active {
-      transform: scale(0.97);
-    }
-
-    .score-tile:hover {
-      background: rgba(255, 255, 255, 0.14);
-    }
-
-    .score-tile.good { border-left: 4px solid #34d399; }
-    .score-tile.watch { border-left: 4px solid #fbbf24; }
-    .score-tile.warn { border-left: 4px solid #fb7185; }
-    .score-tile.all { border-left: 4px solid #94a3b8; }
-
-    .score-num {
-      font-size: 1.5rem;
-      font-weight: 600;
-      line-height: 1.05;
-    }
-
-    .score-label {
-      font-size: 0.8125rem;
-      font-weight: 500;
-      color: #cbd5e1;
-      margin-top: 2px;
-    }
-
-    .score-arrow {
-      font-size: 0.875rem;
-      color: #94a3b8;
-      font-weight: 500;
-    }
-
-    /* =========================================================================
-       MAIN CONTENT LAYOUT & SHARED CARD STYLES
-       ========================================================================= */
-    main.container {
-      padding-top: 24px;
-      padding-bottom: calc(96px + env(safe-area-inset-bottom));
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-md);
-      overflow: hidden;
-    }
-
-    .card-body {
-      padding: 20px 16px;
-    }
-
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .section-eyebrow {
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    .section-title {
-      margin: 0;
-      font-size: clamp(1.15rem, 3vw, 1.38rem);
-      font-weight: 600;
-      letter-spacing: 0;
-      color: var(--ink-strong);
-    }
-
-    .section-sub {
-      margin: 4px 0 0;
-      font-size: 0.875rem;
-      color: var(--text-muted);
-    }
-
-    /* Semantic Status Badges */
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 4px 12px;
-      border-radius: var(--radius-pill);
-      font-size: 0.75rem;
-      font-weight: 500;
-      line-height: 1.2;
-      white-space: nowrap;
-      border: 1px solid transparent;
-    }
-
-    .badge-good {
-      background: var(--good-bg);
-      color: var(--good-text);
-      border-color: var(--good-border);
-    }
-
-    .badge-watch {
-      background: var(--watch-bg);
-      color: var(--watch-text);
-      border-color: var(--watch-border);
-    }
-
-    .badge-warn {
-      background: var(--warn-bg);
-      color: var(--warn-text);
-      border-color: var(--warn-border);
-    }
-
-    .badge-nodata {
-      background: var(--nodata-bg);
-      color: var(--nodata-text);
-      border-color: var(--nodata-border);
-    }
-
-    .badge-accent {
-      background: var(--bg-subtle);
-      color: var(--text-secondary);
-      border-color: var(--border-light);
-    }
-
-    /* =========================================================================
-       SECTION 1: INTERACTIVE 4-PHASE ECONOMIC CYCLE WAVE
-       ========================================================================= */
-    .wave-layout {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-
-    .svg-box {
-      background: var(--bg-soft);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 12px 8px 8px;
-    }
-
-    .cycle-svg {
-      width: 100%;
-      height: auto;
-      display: block;
-      user-select: none;
-    }
-
-    .svg-zone {
-      cursor: pointer;
-      transition: opacity 0.16s ease;
-    }
-
-    .here-pulse {
-      display: none;
-    }
-
-    .phase-btn-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    .phase-tab {
-      min-height: 46px;
-      padding: 12px 12px;
-      border-radius: var(--radius-md);
-      border: 1.5px solid var(--border-light);
-      background: var(--bg-card);
-      color: var(--text-secondary);
-      font-family: inherit;
-      font-size: 0.875rem;
-      font-weight: 500;
-      cursor: pointer;
-      text-align: center;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .phase-tab:active {
-      transform: scale(0.98);
-    }
-
-    .phase-tab.active {
-      background: var(--navy-900);
-      color: #ffffff;
-      border-color: var(--navy-900);
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.2);
-    }
-
-    .phase-detail-card {
-      background: var(--bg-soft);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .phase-detail-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    .phase-detail-title {
-      margin: 0;
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--ink-strong);
-    }
-
-    .phase-facts {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-    }
-
-    .phase-fact {
-      background: var(--bg-card);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-sm);
-      padding: 12px 12px;
-    }
-
-    .phase-fact-label {
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0;
-      color: var(--text-muted);
-      margin-bottom: 2px;
-    }
-
-    .phase-fact-text {
-      font-size: 0.875rem;
-      color: var(--text-primary);
-      line-height: 1.45;
-    }
-
-    /* =========================================================================
-       SECTION 2: 4 KEY HEALTH GAUGES (TAPPABLE CARDS)
-       ========================================================================= */
-    .gauge-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    .gauge-card {
-      appearance: none;
-      width: 100%;
-      text-align: left;
-      font-family: inherit;
-      background: var(--bg-card);
-      border: 1.5px solid var(--border-light);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      box-shadow: var(--shadow-sm);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-      transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.16s ease;
-    }
-
-    .gauge-card:hover {
-      border-color: var(--border-strong);
-      box-shadow: var(--shadow-md);
-    }
-
-    .gauge-card:active {
-      transform: scale(0.985);
-      background: var(--bg-soft);
-    }
-
-    .gauge-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .gauge-name {
-      font-size: 0.9375rem;
-      font-weight: 500;
-      color: var(--ink-strong);
-      line-height: 1.25;
-    }
-
-    .gauge-period {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .gauge-num {
-      font-size: 1.75rem;
-      font-weight: 600;
-      letter-spacing: 0;
-      line-height: 1.08;
-      margin-top: 8px;
-    }
-
-    .gauge-bar-box {
-      padding: 8px 0 4px;
-    }
-
-    .gauge-track {
-      height: 10px;
-      background: var(--bg-subtle);
-      border-radius: var(--radius-pill);
-      position: relative;
-      overflow: visible;
-    }
-
-    .gauge-zone {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      border-radius: var(--radius-pill);
-    }
-
-    .gauge-ref {
-      position: absolute;
-      top: -4px;
-      bottom: -4px;
-      width: 2px;
-      background: var(--navy-900);
-      z-index: 2;
-    }
-
-    .gauge-dot {
-      position: absolute;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      border: 3px solid var(--bg-card);
-      box-shadow: 0 1px 5px rgba(15, 23, 42, 0.38);
-      z-index: 3;
-    }
-
-    .gauge-axis {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      margin-top: 8px;
-      font-weight: 600;
-    }
-
-    .gauge-cta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.8125rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      padding-top: 8px;
-      border-top: 1px dashed var(--border-light);
-    }
-
-    /* =========================================================================
-       SECTION 3: 3-STEP INDICATOR TRIANGULATION (16 INDICATORS)
-       ========================================================================= */
-    .controls-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    /* Horizontally scrollable pill bars on mobile */
-    .pill-scroll {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      padding: 2px 0 4px;
-    }
-
-    .pill-scroll::-webkit-scrollbar {
-      display: none;
-    }
-
-    .filter-pill {
-      flex: 0 0 auto;
-      min-height: 44px;
-      padding: 0 16px;
-      border-radius: var(--radius-pill);
-      border: 1.5px solid var(--border-light);
-      background: var(--bg-card);
-      color: var(--text-secondary);
-      font-family: inherit;
-      font-size: 0.875rem;
-      font-weight: 500;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      white-space: nowrap;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
-    }
-
-    .filter-pill:active {
-      transform: scale(0.97);
-    }
-
-    .filter-pill.active {
-      background: var(--navy-900);
-      color: #ffffff;
-      border-color: var(--navy-900);
-    }
-
-    .filter-pill.sig-good.active {
-      background: var(--good-solid);
-      border-color: var(--good-solid);
-    }
-
-    .filter-pill.sig-watch.active {
-      background: var(--watch-solid);
-      border-color: var(--watch-solid);
-    }
-
-    .filter-pill.sig-warn.active {
-      background: var(--warn-solid);
-      border-color: var(--warn-solid);
-    }
-
-    /* Search input: 16px font prevents iOS Safari zoom on focus */
-    .search-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 14px;
-      color: var(--text-muted);
-      pointer-events: none;
-      display: flex;
-    }
-
-    .search-input {
-      width: 100%;
-      min-height: 48px;
-      padding: 12px 48px 12px 44px;
-      border-radius: var(--radius-md);
-      border: 1.5px solid var(--border-strong);
-      background: var(--bg-card);
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 16px;
-      font-weight: 500;
-      outline: none;
-      transition: border-color 0.16s ease, box-shadow 0.16s ease;
-    }
-
-    .search-input:focus {
-      border-color: var(--accent-solid);
-      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
-    }
-
-    .search-clear {
-      position: absolute;
-      right: 4px;
-      width: 40px;
-      height: 40px;
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 1.125rem;
-      font-weight: 500;
-      cursor: pointer;
-      border-radius: 50%;
-      display: none;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .search-clear.visible {
-      display: inline-flex;
-    }
-
-    .search-clear:active {
-      background: var(--bg-subtle);
-    }
-
-    .results-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.8125rem;
-      color: var(--text-muted);
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
-
-    .reset-link {
-      background: none;
-      border: none;
-      color: var(--accent-solid);
-      font-family: inherit;
-      font-size: 0.8125rem;
-      font-weight: 500;
-      cursor: pointer;
-      padding: 8px 8px;
-      min-height: 36px;
-      border-radius: 8px;
-    }
-
-    .reset-link:active {
-      background: var(--accent-bg);
-    }
-
-    .step-group {
-      margin-bottom: 20px;
-    }
-
-    .step-group:last-child {
-      margin-bottom: 0;
-    }
-
-    .step-header {
-      background: var(--navy-900);
-      color: #ffffff;
-      padding: 12px 16px;
-      border-radius: var(--radius-md) var(--radius-md) 0 0;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-
-    .step-header-title {
-      margin: 0;
-      font-size: 0.9375rem;
-      font-weight: 500;
-    }
-
-    .step-header-sub {
-      font-size: 0.8125rem;
-      color: #cbd5e1;
-      margin-top: 2px;
-    }
-
-    .indicator-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      padding: 12px;
-      background: var(--bg-soft);
-      border: 1px solid var(--border-light);
-      border-top: none;
-      border-radius: 0 0 var(--radius-md) var(--radius-md);
-    }
-
-    .ind-card {
-      appearance: none;
-      width: 100%;
-      text-align: left;
-      font-family: inherit;
-      background: var(--bg-card);
-      border: 1.5px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      transition: transform 0.13s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .ind-card:hover {
-      border-color: var(--border-strong);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .ind-card:active {
-      transform: scale(0.985);
-      background: var(--bg-soft);
-    }
-
-    .ind-card-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .ind-name {
-      font-size: 0.9375rem;
-      font-weight: 600;
-      color: var(--ink-strong);
-      line-height: 1.25;
-    }
-
-    .ind-period {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .ind-value {
-      font-size: 1.25rem;
-      font-weight: 600;
-      color: var(--ink-strong);
-      letter-spacing: 0;
-    }
-
-    .ind-summary {
-      font-size: 0.875rem;
-      color: var(--text-secondary);
-      line-height: 1.48;
-    }
-
-    .ind-card-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-top: 8px;
-      border-top: 1px solid var(--bg-subtle);
-      font-size: 0.75rem;
-    }
-
-    .ind-source {
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .ind-learn {
-      color: var(--text-secondary);
-      font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      white-space: nowrap;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 36px 16px;
-      background: var(--bg-soft);
-      border: 1px dashed var(--border-strong);
-      border-radius: var(--radius-md);
-      color: var(--text-secondary);
-    }
-
-    /* =========================================================================
-       SECTION 4: 4 EARLY WARNING SIGNPOSTS & UPCOMING DATES
-       ========================================================================= */
-    .signpost-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    .signpost-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-light);
-      border-left: 4px solid var(--watch-solid);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .signpost-card.soon { border-left-color: var(--warn-solid); }
-    .signpost-card.later { border-left-color: var(--border-strong); }
-
-    .signpost-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .signpost-date {
-      font-size: 0.8125rem;
-      font-weight: 600;
-      color: var(--ink-strong);
-    }
-
-    .signpost-title {
-      margin: 0;
-      font-size: 0.9375rem;
-      font-weight: 600;
-      color: var(--ink-strong);
-    }
-
-    .signpost-desc {
-      margin: 0;
-      font-size: 0.875rem;
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
-
-    /* =========================================================================
-       SECTION 5: REFRESH CALENDAR, OFFICIAL PORTALS & AI PROMPT
-       ========================================================================= */
-    .cadence-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .cadence-card {
-      background: var(--bg-soft);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .cadence-card h4 {
-      margin: 2px 0 0;
-      font-size: 0.9375rem;
-      font-weight: 600;
-      color: var(--ink-strong);
-    }
-
-    .cadence-card p {
-      margin: 0;
-      font-size: 0.875rem;
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
-
-    .portal-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-
-    .portal-link {
-      min-height: 46px;
-      padding: 12px 16px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-light);
-      background: var(--bg-card);
-      color: var(--ink-strong);
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
-    }
-
-    .portal-link:hover {
-      border-color: var(--border-strong);
-      background: var(--bg-soft);
-    }
-
-    .portal-link:active {
-      transform: scale(0.985);
-    }
-
-    .portal-title {
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--ink-strong);
-    }
-
-    .portal-sub {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-    }
-
-    .portal-ext {
-      font-size: 0.8125rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      white-space: nowrap;
-    }
-
-    .prompt-card {
-      background: var(--bg-soft);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-    }
-
-    .prompt-head {
-      background: var(--bg-card);
-      padding: 16px 16px;
-      border-bottom: 1px solid var(--border-light);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .prompt-actions {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-    }
-
-    .prompt-pre {
-      margin: 0;
-      padding: 16px 16px;
-      font-family: var(--font-mono);
-      font-size: 0.8125rem;
-      line-height: 1.55;
-      color: var(--ink-strong);
-      white-space: pre-wrap;
-      word-break: break-word;
-      max-height: 280px;
-      overflow-y: auto;
-    }
-
-    .prompt-pre.collapsed {
-      display: none;
-    }
-
-    /* =========================================================================
-       FOOTER
-       ========================================================================= */
-    .site-footer {
-      border-top: 1px solid var(--border-light);
-      background: var(--bg-card);
-      padding: 20px 0 calc(84px + env(safe-area-inset-bottom));
-      font-size: 0.8125rem;
-      color: var(--text-muted);
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    /* =========================================================================
-       STICKY MOBILE QUICK-NAV BAR (< 768px)
-       ========================================================================= */
-    .mobile-nav {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 90;
-      background: var(--bg-card);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border-light);
-      box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.08);
-      padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-    }
-
-    .mobile-nav-btn {
-      appearance: none;
-      border: none;
-      background: transparent;
-      min-height: 50px;
-      padding: 8px 4px;
-      border-radius: 12px;
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 0.75rem;
-      font-weight: 500;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
-    }
-
-    .mobile-nav-btn:active {
-      transform: scale(0.95);
-      background: var(--bg-subtle);
-    }
-
-    .mobile-nav-btn.active {
-      color: var(--accent-solid);
-      background: var(--accent-bg);
-    }
-
-    /* =========================================================================
-       MODALS: BOTTOM SHEETS ON MOBILE (< 768px), CENTERED DIALOGS ON DESKTOP
-       ========================================================================= */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 200;
-      background: rgba(15, 23, 42, 0.54);
-      backdrop-filter: blur(3px);
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.24s ease;
-    }
-
-    .modal-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .modal-sheet {
-      width: 100%;
-      max-width: 100%;
-      max-height: 88dvh;
-      background: var(--bg-card);
-      border-radius: 24px 24px 0 0;
-      box-shadow: var(--shadow-lg);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      transform: translateY(100%);
-      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
-    }
-
-    .modal-backdrop.open .modal-sheet {
-      transform: translateY(0);
-    }
-
-    .sheet-drag-zone {
-      padding: 12px 20px 12px;
-      border-bottom: 1px solid var(--border-light);
-      background: var(--bg-card);
-      cursor: grab;
-      touch-action: none;
-      user-select: none;
-      flex-shrink: 0;
-    }
-
-    .sheet-handle {
-      width: 44px;
-      height: 5px;
-      border-radius: var(--radius-pill);
-      background: #cbd5e1;
-      margin: 0 auto 12px;
-    }
-
-    .sheet-header-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .sheet-title {
-      margin: 4px 0 0;
-      font-size: 1.125rem;
-      font-weight: 600;
-      color: var(--ink-strong);
-      line-height: 1.25;
-    }
-
-    .sheet-close {
-      flex-shrink: 0;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1px solid var(--border-light);
-      background: var(--bg-soft);
-      color: var(--ink-strong);
-      font-size: 1.25rem;
-      font-weight: 500;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .sheet-close:active {
-      transform: scale(0.94);
-      background: var(--bg-subtle);
-    }
-
-    .sheet-body {
-      padding: 16px 20px 20px;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      flex: 1 1 auto;
-      overscroll-behavior: contain;
-    }
-
-    .swipe-hint-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      padding: 8px 12px;
-      margin-bottom: 16px;
-      border-radius: var(--radius-pill);
-      background: var(--bg-subtle);
-      color: var(--text-secondary);
-      font-size: 0.75rem;
-      font-weight: 500;
-      text-align: center;
-    }
-
-    /* Horizontal slide animations when swiping / stepping between indicators */
-    @keyframes slideInFromRight {
-      from { opacity: 0; transform: translateX(36px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-
-    @keyframes slideInFromLeft {
-      from { opacity: 0; transform: translateX(-36px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-
-    .anim-next {
-      animation: slideInFromRight 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .anim-prev {
-      animation: slideInFromLeft 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .modal-reading-banner {
-      background: var(--bg-soft);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      margin-bottom: 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .modal-reading-val {
-      font-size: 1.5rem;
-      font-weight: 600;
-      color: var(--ink-strong);
-      line-height: 1.15;
-    }
-
-    .modal-reading-period {
-      font-size: 0.8125rem;
-      color: var(--text-muted);
-      font-weight: 600;
-      margin-top: 2px;
-    }
-
-    .explainer-block {
-      margin-bottom: 12px;
-      padding: 12px 16px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-light);
-      background: var(--bg-card);
-    }
-
-    .explainer-block.example-block {
-      background: var(--bg-soft);
-      border-color: var(--border-light);
-    }
-
-    .explainer-block.verdict-good {
-      background: var(--good-bg);
-      border-color: var(--good-border);
-    }
-
-    .explainer-block.verdict-watch {
-      background: var(--watch-bg);
-      border-color: var(--watch-border);
-    }
-
-    .explainer-block.verdict-warn {
-      background: var(--warn-bg);
-      border-color: var(--warn-border);
-    }
-
-    .explainer-label {
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    .example-block .explainer-label { color: var(--text-secondary); }
-    .verdict-good .explainer-label { color: var(--good-text); }
-    .verdict-watch .explainer-label { color: var(--watch-text); }
-    .verdict-warn .explainer-label { color: var(--warn-text); }
-
-    .explainer-text {
-      margin: 0;
-      font-size: 0.9375rem;
-      color: var(--text-primary);
-      line-height: 1.52;
-    }
-
-    /* Sticky bottom bar inside Explainer Modal */
-    .sheet-footer {
-      flex-shrink: 0;
-      padding: 12px 16px calc(16px + env(safe-area-inset-bottom));
-      background: var(--bg-card);
-      border-top: 1px solid var(--border-light);
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .sheet-nav-btn {
-      min-height: 48px;
-      padding: 12px 16px;
-      border-radius: var(--radius-md);
-      border: 1.5px solid var(--border-strong);
-      background: var(--bg-soft);
-      color: var(--ink-strong);
-      font-family: inherit;
-      font-size: 0.875rem;
-      font-weight: 500;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .sheet-nav-btn:active {
-      transform: scale(0.97);
-      background: var(--bg-subtle);
-    }
-
-    .sheet-nav-btn.primary-next {
-      background: var(--navy-900);
-      border-color: var(--navy-900);
-      color: #ffffff;
-    }
-
-    .sheet-counter {
-      font-size: 0.8125rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      text-align: center;
-      white-space: nowrap;
-      padding: 0 4px;
-    }
-
-    /* Guide Modal Items */
-    .guide-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .guide-step {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 12px;
-      border-radius: var(--radius-md);
-      background: var(--bg-soft);
-      border: 1px solid var(--border-light);
-    }
-
-    .guide-icon {
-      flex-shrink: 0;
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: var(--navy-900);
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 600;
-      font-size: 0.9375rem;
-    }
-
-    .legend-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    /* =========================================================================
-       TOAST NOTIFICATION
-       ========================================================================= */
-    .toast {
-      position: fixed;
-      left: 16px;
-      right: 16px;
-      bottom: calc(74px + env(safe-area-inset-bottom));
-      z-index: 300;
-      background: var(--navy-950);
-      color: #ffffff;
-      padding: 12px 16px;
-      border-radius: var(--radius-md);
-      box-shadow: var(--shadow-lg);
-      font-size: 0.875rem;
-      font-weight: 500;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      opacity: 0;
-      transform: translateY(18px);
-      pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s ease;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* =========================================================================
-       TABLET & DESKTOP ENHANCEMENTS (>= 768px)
-       ========================================================================= */
-    @media (min-width: 768px) {
-      .container {
-        padding: 0 24px;
-      }
-
-      .hero-actions {
-        grid-template-columns: auto auto;
-        justify-content: start;
-      }
-
-      .scorecard-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
-
-      main.container {
-        padding-top: 32px;
-        padding-bottom: 40px;
-        gap: 28px;
-      }
-
-      .card-body {
-        padding: 24px;
-      }
-
-      .wave-layout {
-        gap: 24px;
-      }
-
-      .phase-facts {
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      }
-
-      .phase-btn-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
-
-      .gauge-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .indicator-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        padding: 16px;
-        gap: 12px;
-      }
-
-      .signpost-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .cadence-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-
-      .portal-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-
-      .prompt-head {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-      }
-
-      .prompt-actions {
-        grid-template-columns: auto auto;
-      }
-
-      /* Hide sticky mobile nav on desktop */
-      .mobile-nav {
-        display: none;
-      }
-
-      .site-footer {
-        padding: 20px 0 28px;
-      }
-
-      /* Centered Dialog Cards on Desktop */
-      .modal-backdrop {
-        align-items: center;
-        padding: 24px;
-      }
-
-      .modal-sheet {
-        max-width: 620px;
-        max-height: 86vh;
-        border-radius: 20px;
-        transform: translateY(20px) scale(0.97);
-      }
-
-      .modal-backdrop.open .modal-sheet {
-        transform: translateY(0) scale(1);
-      }
-
-      .sheet-handle {
-        display: none;
-      }
-
-      .sheet-drag-zone {
-        cursor: default;
-        padding: 20px 24px 16px;
-      }
-
-      .sheet-body {
-        padding: 20px 24px 24px;
-      }
-
-      .sheet-footer {
-        padding: 16px 24px;
-      }
-
-      .swipe-hint-pill {
-        display: none;
-      }
-
-      .toast {
-        left: auto;
-        right: 24px;
-        bottom: 24px;
-        max-width: 420px;
-      }
-    }
-
-    @media (min-width: 1080px) {
-      .gauge-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
-
-      .signpost-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
-    }
-
-    /* Menu, monthly changes, evidence */
-    .top-nav { display: flex; gap: 4px 20px; overflow-x: auto; scrollbar-width: none; }
-    .top-nav::-webkit-scrollbar { display: none; }
-    .top-nav a { color: #cbd5e1; text-decoration: none; font-size: 0.875rem; white-space: nowrap; padding: 8px 0; border-bottom: 2px solid transparent; }
-    .top-nav a:hover { color: #ffffff; }
-    .top-nav a[aria-current="page"] { color: #ffffff; border-bottom-color: #cbd5e1; }
-    .theme-btn { font: inherit; font-size: 0.8125rem; color: #e2e8f0; background: transparent; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 8px; padding: 8px 12px; cursor: pointer; }
-    .theme-btn:hover { background: rgba(255, 255, 255, 0.1); }
-    .menu-btn { display: none; }
-    .hero-top-row { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 4px 8px; }
-    .menu-panel { display: contents; }
-    .top-nav { grid-column: 1 / -1; grid-row: 2; min-width: 0; }
-    [data-theme-toggle] { grid-row: 1; grid-column: -2; }
-    @media (max-width: 860px) {
-      .js .menu-btn { display: block; grid-row: 1; grid-column: -2; min-height: 44px; }
-      .menu-panel { display: block; grid-column: 1 / -1; padding-top: 8px; }
-      .js .menu-panel { display: none; }
-      .js .menu-panel.open { display: block; }
-      .top-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; margin: 0 0 12px; border-top: 1px solid rgba(255, 255, 255, 0.16); }
-      .top-nav a { min-height: 44px; display: flex; align-items: center; font-size: 1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
-      .top-nav a[aria-current="page"] { border-bottom-color: #ffffff; font-weight: 600; }
-      .menu-panel [data-theme-toggle] { width: 100%; min-height: 44px; }
-    }
-    @media (max-width: 860px) {
-      .js .date-pill { grid-row: 3; grid-column: 1 / -1; justify-self: start; margin-top: 8px; }
-    }
-    .hero-note { margin: 0; font-size: 0.875rem; color: #cbd5e1; }
-    .hero-note a, .hero-note button { color: #ffffff; font: inherit; background: none; border: 0; padding: 4px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-    a:focus-visible, button:focus-visible { outline: 2px solid #818cf8; outline-offset: 2px; }
-    .trio { display: grid; grid-template-columns: 1fr; gap: 12px; }
-    .trio > div { border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 16px; background: var(--bg-soft); }
-    .trio h3, .why h3 { margin: 0 0 8px; font-size: 0.9375rem; font-weight: 600; color: var(--ink-strong); }
-    .trio ul, .why ul { margin: 0; padding-left: 18px; font-size: 0.875rem; color: var(--text-secondary); }
-    .trio li, .why li { margin-bottom: 4px; }
-    .trio p, .why p { margin: 0 0 8px; font-size: 0.875rem; color: var(--text-secondary); }
-    .table-wrap { overflow-x: auto; margin-top: 16px; }
-    .data-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
-    .data-table th, .data-table td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border-light); vertical-align: top; }
-    .data-table thead th { color: var(--text-muted); font-weight: 500; }
-    .data-table tbody th { font-weight: 600; min-width: 128px; }
-    .data-table tbody th a { color: var(--ink-strong); text-decoration: none; }
-    .data-table tbody th a:hover { text-decoration: underline; }
-    .data-table .num { text-align: right; white-space: nowrap; }
-    .data-table small { display: block; color: var(--text-muted); font-weight: 400; }
-    @media (max-width: 560px) {
-      .data-table th, .data-table td { padding: 8px 4px; }
-      .data-table tbody th { min-width: 84px; }
-      .data-table .num { white-space: normal; }
-    }
-    .fold { margin-top: 12px; }
-    .fold summary { cursor: pointer; font-size: 0.875rem; color: var(--text-secondary); padding: 8px 0; }
-    .why { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border-light); }
-    .why-grid { display: grid; grid-template-columns: 1fr; gap: 16px 24px; }
-    .context-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: 12px; }
-    .context-cell { border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 12px 16px; background: var(--bg-card); }
-    .context-cell .n { font-size: 0.875rem; font-weight: 500; color: var(--text-secondary); }
-    .context-cell .v { font-size: 1.25rem; font-weight: 600; color: var(--ink-strong); font-variant-numeric: tabular-nums; }
-    .context-cell .d { font-size: 0.8125rem; color: var(--text-muted); }
-    .context-cell p { margin: 4px 0 0; font-size: 0.8125rem; color: var(--text-secondary); }
-    .link-row { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 16px; font-size: 0.875rem; }
-    .link-row a { color: var(--ink-strong); text-underline-offset: 3px; padding: 4px 0; }
-    .site-footer a { color: var(--text-secondary); }
-    @media (min-width: 768px) {
-      .trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .why-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
-    @media print {
-      :root { --bg-page: #fff; --bg-card: #fff; --bg-soft: #fff; --ink-strong: #000; --text-primary: #000; --text-secondary: #222; --text-muted: #444; }
-      .hero-header, .site-header { background: #fff; color: #000; }
-      .hero-title, .verdict-heading, .verdict-summary, .score-tile, .score-label, .brand-kicker, .date-pill, .hero-note { color: #000 !important; }
-      .menu-panel, .menu-btn, .hero-actions, .mobile-nav, .controls-stack, .modal-backdrop, .toast, .link-row, .hero-note { display: none !important; }
-      .card, .ind-card, .gauge-card, tr { break-inside: avoid; box-shadow: none; }
-    }
-
-  </style>
 </head>
 <body>
+  <header class="bar-top"><div class="bar-in">
+    <a class="brand" href="./">India Economic Health Monitor</a>
+    <span class="checked">Data checked December 22, 2026</span>
+    <button type="button" class="chip menu-btn" data-menu-toggle aria-expanded="false" aria-controls="siteMenu">Menu</button>
+    <div class="menu-panel" id="siteMenu"><nav class="nav-links" aria-label="Main">
+      <a href="./" aria-current="page">Dashboard</a>
+      <a href="./indicators/">Indicators</a>
+      <a href="./compare/">Compare</a>
+      <a href="./time-machine/">Time machine</a>
+      <a href="./score/">Health score</a>
+      <a href="./affects-me/">How it affects me</a>
+      <a href="./world/" data-globe>Globe</a>
+      <a href="./states/">States</a>
+      <a href="./data/">Data</a>
+    </nav></div>
+  </div></header>
+  <main class="sheet">
 
-  <!-- =======================================================================
-       TOP HEADER & VERDICT BANNER
-       ======================================================================= -->
-  <header class="hero-header" id="secOverview">
-    <div class="container hero-inner">
-      <div class="hero-top-row">
-        <span class="brand-kicker">India Economic Health Monitor</span>
-        <span class="date-pill">Data checked December 22, 2026</span>
-        <button type="button" class="theme-btn menu-btn" data-menu-toggle aria-expanded="false" aria-controls="siteMenu">Menu</button>
-        <div class="menu-panel" id="siteMenu">
-      <nav class="top-nav" aria-label="Main">
-        <a href="./" aria-current="page">Dashboard</a>
-        <a href="indicators/">Indicators</a>
-        <a href="compare/">Compare</a>
-        <a href="time-machine/">Time machine</a>
-        <a href="score/">Health score</a>
-        <a href="affects-me/">How it affects me</a>
-        <a href="world/">World</a>
-        <a href="states/">States</a>
-        <a href="data/">Data</a>
-      </nav>
-          <button type="button" class="theme-btn" data-theme-toggle>Dark mode</button>
-        </div>
-      </div>
+    <section class="row-between" id="secOverview">
+      <div class="title"><h1>Late-stage expansion</h1><p class="lead">Growth is strong at 7.9%. Prices stand 0.17 points above RBI&#39;s band.</p></div>
+      <div class="chips"><button type="button" class="btn" id="btnOpenGuide">How to read this</button><button type="button" class="btn" id="btnCopyWhatsapp">Copy WhatsApp summary</button></div>
+    </section>
 
-      <h1 class="hero-title">Business cycle dashboard</h1>
-
-      <div class="verdict-box">
-        <div class="verdict-row">
-          <span class="verdict-tag">Current phase</span>
-          <h2 class="verdict-heading">Late-stage expansion</h2>
-        </div>
-        <p class="verdict-summary">
-          OECD leading index 102.11 is above 100 and rising; overheating signs: retail inflation is 6.17% and wholesale inflation is 11.92%, bank credit is growing 20.27%. 11 of 16 indicators are in good shape. Warning signs: CPI Retail Inflation, WPI Wholesale Inflation, Bank Credit Growth. Watch closely: RBI Repo Rate (Policy Rate). Not enough data to judge: Nifty 50 (Stock Market).
-        </p>
-
-        <div class="hero-actions">
-          <button type="button" class="btn btn-white" id="btnOpenGuide">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            How to read this (30s guide)
-          </button>
-          <button type="button" class="btn btn-glass" id="btnCopyWhatsapp">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            Copy WhatsApp summary
-          </button>
-        </div>
-      </div>
-
-      <!-- Clickable Scorecard Bar -->
-      <div class="scorecard-grid" aria-label="Indicator Health Scorecard">
-        <button type="button" class="score-tile good" data-score-filter="good">
-          <div>
-            <div class="score-num tabular-nums">11</div>
-            <div class="score-label">Good</div>
-          </div>
-          <span class="score-arrow" aria-hidden="true">&rarr;</span>
+    <section class="stack" aria-label="Four key gauges">
+      <button type="button" class="gauge fig squared pick" data-open-indicator="1" aria-label="CPI Retail Inflation: 6.17%, Nov 2026 (MoSPI). Warning sign. RBI upper limit 6.0%. Open the explanation.">
+        <span class="big-gauge" style="display:block;">
+          <span class="axis"><i style="left:0%;"></i><span class="first" style="left:0%;">0%</span><i style="left:25%;"></i><span class="" style="left:25%;">2%</span><i style="left:50%;"></i><span class="" style="left:50%;">4%</span><i style="left:75%;"></i><span class="" style="left:75%;">6%</span><i style="left:100%;"></i><span class="last" style="left:100%;">8%</span></span>
+          <span class="zone-box" style="left:25.0%;width:50.0%;"></span>
+          <span class="dim" style="left:25.0%;width:50.0%;"><span>RBI’s band</span></span>
+          <span class="pole" style="left:77.1%;"></span>
+          <span class="read" style="left:77.1%;"><b>6.17%</b><span>Retail inflation, Nov 2026</span></span>
+          <span class="corner"><span class="badge badge-warn">Warning sign</span></span>
+        </span>
+      </button>
+      <div class="three">
+        <button type="button" class="gauge card pick small-gauge" data-open-indicator="11">
+          <span class="top"><span>Real GDP Growth (Reference)<br><span class="muted">Q2 FY27 (MoSPI)</span></span><span class="badge badge-good">Good</span></span>
+          <b class="num" style="text-align:left;">7.9%</b>
+          <span class="track" aria-hidden="true"><span class="zone-box" style="left:50.0%;width:7.1%;"></span><span class="pole" style="left:70.0%;"></span></span>
+          <span class="ends"><span>3%</span><span>Trend: 6.5% to 7.0%</span><span>10%</span></span>
         </button>
-        <button type="button" class="score-tile watch" data-score-filter="watch">
-          <div>
-            <div class="score-num tabular-nums">1</div>
-            <div class="score-label">Watch closely</div>
-          </div>
-          <span class="score-arrow" aria-hidden="true">&rarr;</span>
+        <button type="button" class="gauge card pick small-gauge" data-open-indicator="4">
+          <span class="top"><span>Bank Credit Growth<br><span class="muted">Nov 30, 2026 (RBI)</span></span><span class="badge badge-warn">Warning sign</span></span>
+          <b class="num" style="text-align:left;">20.27%</b>
+          <span class="track" aria-hidden="true"><span class="zone-box" style="left:35.0%;width:20.0%;"></span><span class="pole" style="left:76.3%;"></span></span>
+          <span class="ends"><span>5%</span><span>Healthy: 12% to 16%</span><span>25%</span></span>
         </button>
-        <button type="button" class="score-tile warn" data-score-filter="warn">
-          <div>
-            <div class="score-num tabular-nums">3</div>
-            <div class="score-label">Warning signs</div>
-          </div>
-          <span class="score-arrow" aria-hidden="true">&rarr;</span>
+        <button type="button" class="gauge card pick small-gauge" data-open-indicator="16">
+          <span class="top"><span>OECD Leading Index (CLI)<br><span class="muted">Nov 2026 (OECD)</span></span><span class="badge badge-good">Good</span></span>
+          <b class="num" style="text-align:left;">102.11</b>
+          <span class="track" aria-hidden="true"><span class="zone-box" style="left:40.0%;width:60.0%;"></span><span class="pole" style="left:82.2%;"></span></span>
+          <span class="ends"><span>98.0</span><span>Normal line: 100.0</span><span>103.0</span></span>
         </button>
-        <button type="button" class="score-tile all" data-score-filter="all">
-          <div>
-            <div class="score-num tabular-nums">16</div>
-            <div class="score-label">All indicators</div>
-          </div>
-          <span class="score-arrow" aria-hidden="true">&rarr;</span>
-        </button>
-      </div>
-      <p class="hero-note">Health score 72 of 100, experimental. <a href="score/">See how it is built and tested</a>. <button type="button" data-score-filter="nodata">1 indicator has insufficient data</button>.
-      </p>
-    </div>
-  </header>
-
-  <main class="container">
-
-    <!-- =====================================================================
-         WHAT CHANGED: latest numbers against the ones before
-         ===================================================================== -->
-    <section class="card" id="secChanges" aria-label="What changed in the last 31 days">
-      <div class="card-body">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title">What changed in the last 31 days</h2>
-            <p class="section-sub">New official numbers against the ones before them. "Better" and "worse" follow <a href="methodology/" style="color:inherit;">fixed rules</a>: for example, inflation is better when it moves closer to 4%.</p>
-          </div>
-        </div>
-        <div class="trio">
-          <div>
-            <h3>Better</h3>
-            <ul><li>WPI Wholesale Inflation: 12.29% to 11.92%</li><li>Unemployment Rate (PLFS): 4.9% to 4.7%</li><li>Index of Industrial Production (IIP): +6.3% to +13.2%</li><li>GST Collections: +22.9% to +27.2%</li><li>OECD Leading Index (CLI): 101.92 to 102.11</li></ul>
-          </div>
-          <div>
-            <h3>Worse</h3>
-            <ul><li>Bank Credit Growth: 19.31% to 20.27%</li><li>Index of Core Industries (ICI): +11.6% to +4.5%</li><li>Railway Freight Loading: +8.3% to +3.6%</li><li>Passenger Vehicle Sales: +12.4% to +5.7%</li></ul>
-          </div>
-          <div>
-            <h3>To watch</h3>
-            <ul><li>Inflationary pressure (high): retail inflation is 6.17% and wholesale inflation is 11.92%</li><li>Credit overheating (high): bank credit is growing 20.27%</li></ul>
-          </div>
-        </div>
-        <details class="fold">
-          <summary>All 16 indicators: before, now and change</summary>
-          <div class="table-wrap" style="margin-top:4px;"><table class="data-table">
-            <thead><tr><th scope="col">Indicator</th><th scope="col" class="num">Before</th><th scope="col" class="num">Latest</th><th scope="col" class="num">Change</th></tr></thead>
-            <tbody>
-              <tr><th scope="row"><a href="indicators/bank_credit/">Bank Credit Growth</a></th>
-                <td class="num">19.31%<small>Nov 15, 2026</small></td>
-                <td class="num">20.27%<small>Nov 30, 2026</small></td>
-                <td class="num">+0.96 points<small>Worse</small></td></tr>
-              <tr><th scope="row"><a href="indicators/core_industries/">Index of Core Industries (ICI)</a></th>
-                <td class="num">+11.6%<small>Oct 2026</small></td>
-                <td class="num">+4.5%<small>Nov 2026</small></td>
-                <td class="num">-7.1 points<small>Worse</small></td></tr>
-              <tr><th scope="row"><a href="indicators/rail_freight/">Railway Freight Loading</a></th>
-                <td class="num">+8.3%<small>Oct 2026</small></td>
-                <td class="num">+3.6%<small>Nov 2026</small></td>
-                <td class="num">-4.7 points<small>Worse</small></td></tr>
-              <tr><th scope="row"><a href="indicators/vehicles/">Passenger Vehicle Sales</a></th>
-                <td class="num">+12.4%<small>Oct 2026</small></td>
-                <td class="num">+5.7%<small>Nov 2026</small></td>
-                <td class="num">-6.7 points<small>Worse</small></td></tr>
-              <tr><th scope="row"><a href="indicators/wpi/">WPI Wholesale Inflation</a></th>
-                <td class="num">12.29%<small>Oct 2026</small></td>
-                <td class="num">11.92%<small>Nov 2026</small></td>
-                <td class="num">-0.37 points<small>Better</small></td></tr>
-              <tr><th scope="row"><a href="indicators/unemployment/">Unemployment Rate (PLFS)</a></th>
-                <td class="num">4.9%<small>Oct 2026</small></td>
-                <td class="num">4.7%<small>Nov 2026</small></td>
-                <td class="num">-0.2 points<small>Better</small></td></tr>
-              <tr><th scope="row"><a href="indicators/iip/">Index of Industrial Production (IIP)</a></th>
-                <td class="num">+6.3%<small>Sep 2026</small></td>
-                <td class="num">+13.2%<small>Oct 2026</small></td>
-                <td class="num">+6.9 points<small>Better</small></td></tr>
-              <tr><th scope="row"><a href="indicators/gst/">GST Collections</a></th>
-                <td class="num">+22.9%<small>Oct 2026</small></td>
-                <td class="num">+27.2%<small>Nov 2026</small></td>
-                <td class="num">+4.3 points<small>Better</small></td></tr>
-              <tr><th scope="row"><a href="indicators/oecd_cli/">OECD Leading Index (CLI)</a></th>
-                <td class="num">101.92<small>Oct 2026</small></td>
-                <td class="num">102.11<small>Nov 2026</small></td>
-                <td class="num">+0.19 points<small>Better</small></td></tr>
-              <tr><th scope="row"><a href="indicators/repo_rate/">RBI Repo Rate (Policy Rate)</a></th>
-                <td class="num">5.50%<small>Nov 23, 2026</small></td>
-                <td class="num">6.00%<small>Dec 21, 2026</small></td>
-                <td class="num">+0.50 points<small>Moved, no rating</small></td></tr>
-              <tr><th scope="row"><a href="indicators/yield_spread/">Bond Yield Spread (10Y vs Repo)</a></th>
-                <td class="num">+171 bps<small>Nov 23, 2026</small></td>
-                <td class="num">+126 bps<small>Dec 21, 2026</small></td>
-                <td class="num">-45 bps<small>Moved, no rating</small></td></tr>
-              <tr><th scope="row"><a href="indicators/cpi/">CPI Retail Inflation</a></th>
-                <td class="num">6.09%<small>Oct 2026</small></td>
-                <td class="num">6.17%<small>Nov 2026</small></td>
-                <td class="num">+0.08 points<small>Little changed</small></td></tr>
-              <tr><th scope="row"><a href="indicators/gdp/">Real GDP Growth (Reference)</a></th>
-                <td class="num">7.8%<small>Q1 FY27</small></td>
-                <td class="num">7.9%<small>Q2 FY27</small></td>
-                <td class="num">+0.1 points<small>Little changed</small></td></tr>
-              <tr><th scope="row"><a href="indicators/nifty/">Nifty 50 (Stock Market)</a></th>
-                <td class="num">25,350<small>Nov 23, 2026</small></td>
-                <td class="num">25,562<small>Dec 21, 2026</small></td>
-                <td class="num">+0.8%<small>Little changed</small></td></tr>
-              <tr><th scope="row"><a href="indicators/consumer_confidence/">Consumer Confidence (RBI)</a></th>
-                <td class="num">113.5<small>Sep 2026</small></td>
-                <td class="num">113.1<small>Nov 2026</small></td>
-                <td class="num">-0.4 points<small>Little changed</small></td></tr>
-              <tr><th scope="row"><a href="indicators/industrial_outlook/">Business Expectations (RBI)</a></th>
-                <td class="num">111.1<small>Q2 FY27</small></td>
-                <td class="num">126.3<small>Q3 FY27 (expected)</small></td>
-                <td class="num">+15.2 points<small>Better, no new number</small></td></tr>
-            </tbody>
-          </table></div>
-          <p style="font-size:0.8125rem;color:var(--text-muted);margin:8px 0 0;">Small moves inside normal monthly noise count as "little changed". Repo rate, bond gap and Nifty are compared with about a month earlier. Revised by the official source: Index of Core Industries (ICI) Oct 2026, +10.9% to +11.6%; Index of Industrial Production (IIP) Sep 2026, +6.7% to +6.3%.</p>
-        </details>
       </div>
     </section>
 
-    <!-- =====================================================================
-         SECTION 1: INTERACTIVE 4-PHASE ECONOMIC CYCLE WAVE
-         ===================================================================== -->
-    <section class="card" aria-label="Interactive 4-Phase Economic Cycle Wave">
-      <div class="card-body">
-        <div class="section-head">
-          <div>
-            <div class="section-eyebrow">Big picture</div>
-            <h2 class="section-title">Where India sits in the economic cycle</h2>
-            <p class="section-sub">Select a phase or a shaded zone on the wave to see how growth, jobs, prices, and everyday life behave.</p>
-          </div>
-        </div>
-
-        <div class="wave-layout">
-          <div style="display:flex;flex-direction:column;gap:12px;">
-            <div class="svg-box">
-              <svg class="cycle-svg" viewBox="0 0 820 290" role="img" aria-label="Economic cycle wave. You are here: Late-stage expansion.">
-                <defs>
-                  <linearGradient id="waveStroke" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stop-color="#4f46e5" />
-                    <stop offset="38%" stop-color="#059669" />
-                    <stop offset="56%" stop-color="#d97706" />
-                    <stop offset="82%" stop-color="#e11d48" />
-                    <stop offset="100%" stop-color="#4f46e5" />
-                  </linearGradient>
-                  <filter id="pillShadow" x="-15%" y="-15%" width="130%" height="145%">
-                    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.18" />
-                  </filter>
-                </defs>
-
-                <!-- 4 Clickable Phase Zones -->
-                <rect id="svgZone-recovery" class="svg-zone" data-phase="recovery" x="72" y="24" width="175" height="218" rx="6" fill="var(--accent-bg)" opacity="0.45" />
-                <rect id="svgZone-expansion" class="svg-zone" data-phase="expansion" x="247" y="24" width="175" height="218" rx="6" fill="var(--good-bg)" opacity="0.95" stroke="#059669" stroke-width="1.8" />
-                <rect id="svgZone-slowdown" class="svg-zone" data-phase="slowdown" x="422" y="24" width="175" height="218" rx="6" fill="var(--watch-bg)" opacity="0.45" />
-                <rect id="svgZone-contraction" class="svg-zone" data-phase="contraction" x="597" y="24" width="175" height="218" rx="6" fill="var(--warn-bg)" opacity="0.45" />
-
-                <!-- Vertical Phase Dividers -->
-                <line x1="247" y1="24" x2="247" y2="242" stroke="var(--border-strong)" stroke-width="1.2" stroke-dasharray="4 4" />
-                <line x1="422" y1="24" x2="422" y2="242" stroke="var(--border-strong)" stroke-width="1.2" stroke-dasharray="4 4" />
-                <line x1="597" y1="24" x2="597" y2="242" stroke="var(--border-strong)" stroke-width="1.2" stroke-dasharray="4 4" />
-
-                <!-- Y-Axis & Long-Term Normal Trend Dashed Line -->
-                <line x1="56" y1="20" x2="56" y2="246" stroke="var(--text-muted)" stroke-width="1.5" />
-                <line x1="56" y1="138" x2="796" y2="138" stroke="var(--ink-strong)" stroke-width="1.8" stroke-dasharray="6 5" />
-
-                <!-- Left Axis Hints -->
-                <text x="10" y="42" font-size="11" font-weight="500" fill="var(--good-text)">Above</text>
-                <text x="10" y="55" font-size="11" font-weight="500" fill="var(--good-text)">normal</text>
-                <text x="10" y="218" font-size="11" font-weight="500" fill="var(--warn-text)">Below</text>
-                <text x="10" y="231" font-size="11" font-weight="500" fill="var(--warn-text)">normal</text>
-
-                <!-- Trend Line Pill -->
-                <rect x="606" y="125" width="176" height="24" rx="12" fill="var(--bg-card)" stroke="var(--border-strong)" stroke-width="1" />
-                <text x="694" y="141" text-anchor="middle" font-size="10.5" font-weight="500" fill="var(--ink-strong)">Long-term normal trend</text>
-
-                <!-- Growth Cycle Sinusoidal Wave -->
-                <path
-                  d="M 56 212 C 62 216, 66 218, 72 218 C 138 218, 182 184, 247 138 C 312 92, 356 58, 422 58 C 488 58, 532 92, 597 138 C 662 184, 706 218, 772 218 C 782 218, 790 214, 798 208"
-                  fill="none"
-                  stroke="url(#waveStroke)"
-                  stroke-width="4.5"
-                  stroke-linecap="round"
-                />
-
-                <!-- Turning Points -->
-                <circle cx="72" cy="218" r="4.5" fill="#4f46e5" />
-                <text x="86" y="236" font-size="10.5" font-weight="500" fill="var(--text-secondary)">Bottom</text>
-
-                <circle cx="422" cy="58" r="4.5" fill="#d97706" />
-                <text x="422" y="45" text-anchor="middle" font-size="11" font-weight="600" fill="var(--watch-text)">Peak</text>
-
-                <circle cx="772" cy="218" r="4.5" fill="#e11d48" />
-                <text x="760" y="236" text-anchor="middle" font-size="10.5" font-weight="500" fill="var(--text-secondary)">Bottom</text>
-
-                <!-- YOU ARE HERE Marker (position comes from the phase rule) -->
-                <g class="svg-zone" data-phase="expansion" role="button" aria-label="You are here: Late-stage expansion">
-                  <circle cx="386" cy="61.63" r="8.5" fill="#d97706" stroke="var(--bg-card)" stroke-width="2.5" />
-                  <line x1="386" y1="61.63" x2="386" y2="52" stroke="var(--ink-strong)" stroke-width="1.4" />
-                  <g filter="url(#pillShadow)">
-                    <rect x="315" y="22" width="142" height="30" rx="15" fill="var(--here-bg)" />
-                    <circle cx="332" cy="37" r="4.5" fill="#34d399" />
-                    <text x="343" y="41" font-size="11.5" font-weight="600" fill="var(--here-ink)">You are here</text>
-                  </g>
-                </g>
-
-                <!-- Phase Labels Underneath -->
-                <g font-size="12" font-weight="600" text-anchor="middle">
-                  <text x="159" y="268" fill="var(--accent-text)" class="svg-zone" data-phase="recovery">1. Recovery</text>
-                  <text x="334" y="268" fill="var(--good-text)" class="svg-zone" data-phase="expansion">2. Expansion / Boom</text>
-                  <text x="509" y="268" fill="var(--watch-text)" class="svg-zone" data-phase="slowdown">3. Slowdown</text>
-                  <text x="684" y="268" fill="var(--warn-text)" class="svg-zone" data-phase="contraction">4. Contraction</text>
-                </g>
-              </svg>
-            </div>
-
-            <!-- 4 Large Tappable Phase Buttons -->
-            <div class="phase-btn-grid" role="tablist" aria-label="Choose an economic phase">
-              <button type="button" class="phase-tab" data-phase="recovery" role="tab" aria-selected="false">1. Recovery</button>
-              <button type="button" class="phase-tab active" data-phase="expansion" role="tab" aria-selected="true">2. Expansion / Boom</button>
-              <button type="button" class="phase-tab" data-phase="slowdown" role="tab" aria-selected="false">3. Slowdown</button>
-              <button type="button" class="phase-tab" data-phase="contraction" role="tab" aria-selected="false">4. Contraction</button>
-            </div>
-          </div>
-
-          <!-- Dynamic Plain-English Phase Explainer Panel -->
-          <div class="phase-detail-card" id="phaseDetailCard" aria-live="polite"></div>
-        </div>
-
-        <div class="why">
-          <div class="why-grid">
-            <div>
-              <h3>Why "Late-stage expansion"</h3>
-              <p>OECD leading index 102.11 is above 100 and rising; overheating signs: retail inflation is 6.17% and wholesale inflation is 11.92%, bank credit is growing 20.27%.</p>
-              <p>The OECD index sets the phase. The other indicators show how far to trust it. Prices, bank credit and the repo rate are not in these lists: they decide only whether an expansion is "late-stage".</p>
-            </div>
-            <div>
-              <h3>Evidence for it (10)</h3><ul><li>Real GDP Growth (Reference)</li><li>Index of Industrial Production (IIP)</li><li>Index of Core Industries (ICI)</li><li>Railway Freight Loading</li><li>GST Collections</li><li>Passenger Vehicle Sales</li><li>Unemployment Rate (PLFS)</li><li>Consumer Confidence (RBI)</li><li>Business Expectations (RBI)</li><li>Bond Yield Spread (10Y vs Repo)</li></ul>
-            </div>
-            <div>
-              <h3>Evidence against it (0)</h3><p>No indicator speaks against it now.</p><p style="margin-top:8px;">Cannot say yet: Nifty 50 (Stock Market).</p>
-            </div>
-          </div>
-        </div>
+    <section class="lead-two" aria-label="Chart, risks and next releases">
+      <div class="fig">
+        <div class="chart-head"><div class="chart-read" aria-live="off"><b id="readValue"></b><span id="readWhen"></span></div><div class="chips" id="spans" role="group" aria-label="Period"><button type="button" class="chip" data-years="5">5 years</button><button type="button" class="chip" data-years="10">10 years</button><button type="button" class="chip" data-years="0">Since 2005</button></div></div>
+        <div class="chart-box" id="homeChart"></div>
+        <div class="chips" id="lines" role="group" aria-label="What to draw" style="margin-top:16px;"></div>
+        <noscript><p>The chart needs JavaScript. The numbers are on the <a href="./data/">data page</a>.</p></noscript>
+      </div>
+      <div class="block">
+        <div><h3>Active risks</h3><ul><li>Inflationary pressure, high: retail inflation is 6.17% and wholesale inflation is 11.92%</li><li>Credit overheating, high: bank credit is growing 20.27%</li></ul></div>
+        <div><h3>Next releases</h3>
+          <ul><li><span class="signpost"><strong>Dec 28, 2026</strong> <span class="badge badge-plain" data-countdown data-start="2026-12-28" data-end="2026-12-28">Dec 28, 2026</span><br>Factory output (IIP) for November<small class="muted" style="display:block;">Shows whether factories, mines and power plants produced more than a year ago.</small></span></li><li><span class="signpost"><strong>Jan 7, 2027</strong> <span class="badge badge-plain" data-countdown data-start="2027-01-07" data-end="2027-01-07">Jan 7, 2027</span><br>First advance estimate of GDP for FY27<small class="muted" style="display:block;">The government&#39;s early estimate of growth for the full financial year.</small></span></li><li><span class="signpost"><strong>Jan 12, 2027</strong> <span class="badge badge-plain" data-countdown data-start="2027-01-12" data-end="2027-01-12">Jan 12, 2027</span><br>Retail inflation (CPI) for December<small class="muted" style="display:block;">Shows how fast household prices are rising. RBI&#39;s target is 4%, with a 2% to 6% band.</small></span></li><li><span class="signpost"><strong>Jan 15, 2027</strong> <span class="badge badge-plain" data-countdown data-start="2027-01-15" data-end="2027-01-15">Jan 15, 2027</span><br>Unemployment rate for December<small class="muted" style="display:block;">Shows the share of people who want work and cannot find it.</small></span></li></ul></div>
+        <div><h3>Health score</h3><p id="scoreLine">Health score 72 of 100, experimental. <a href="./score/">See how it is built and tested</a></p></div>
       </div>
     </section>
 
-    <!-- =====================================================================
-         SECTION 2: 4 KEY HEALTH GAUGES (TAPPABLE)
-         ===================================================================== -->
-    <section aria-label="4 Key Health Gauges">
-      <div class="section-head">
+    <section class="stack" id="secIndicators">
+      <div class="title"><h2>16 indicators in three steps</h2><p>Select an indicator to see what it means, with an everyday example. Then use the arrow keys, or swipe, to go to the next one.</p></div>
+      <div class="filters">
         <div>
-          <div class="section-eyebrow">Vital signs</div>
-          <h2 class="section-title">4 key health gauges</h2>
-          <p class="section-sub">Select a gauge to open its plain-English explainer with an everyday Indian example.</p>
+          <div class="chips scroll-x" role="group" aria-label="Filter by step"><button type="button" class="chip" data-step-filter="all" aria-pressed="true">All steps</button><button type="button" class="chip" data-step-filter="past" aria-pressed="false">Past</button><button type="button" class="chip" data-step-filter="present" aria-pressed="false">Present</button><button type="button" class="chip" data-step-filter="future" aria-pressed="false">Future</button></div>
+          <div class="chips scroll-x" role="group" aria-label="Filter by signal"><button type="button" class="chip" data-signal-filter="all" aria-pressed="true">All signals, 16</button><button type="button" class="chip" data-signal-filter="good" aria-pressed="false">Good, 11</button><button type="button" class="chip" data-signal-filter="watch" aria-pressed="false">Watch closely, 1</button><button type="button" class="chip" data-signal-filter="warn" aria-pressed="false">Warning signs, 3</button><button type="button" class="chip" data-signal-filter="nodata" aria-pressed="false">Insufficient data, 1</button></div>
+        </div>
+        <label>Search<input type="search" id="indicatorSearch" placeholder="For example GST or jobs" autocomplete="off" /></label>
+      </div>
+      <p id="resultsCount" class="muted" aria-live="polite">Showing 16 of 16 indicators</p>
+      <div class="step-group" data-step="past">
+        <div class="step-head"><h3>Step 1: Past / lagging indicators (5)</h3><p>The Rearview Mirror: confirms what the economy has been doing</p></div>
+        <div class="cells">
+          <a class="ind-card pick" href="./indicators/cpi/" data-open-card="1">
+            <span class="ind-top"><span><span class="ind-name">CPI Retail Inflation</span><br><span class="muted">Nov 2026</span></span><span class="badge badge-warn">Warning sign</span></span>
+            <span class="ind-value">6.17% YoY</span>
+            <p>CPI Retail Inflation: 6.17% YoY in Nov 2026, up from 6.09% in Oct 2026.</p>
+            <span class="ind-foot"><span>MoSPI (base 2024=100)</span><span class="link">What it means</span></span>
+          </a>
+          <a class="ind-card pick" href="./indicators/wpi/" data-open-card="2">
+            <span class="ind-top"><span><span class="ind-name">WPI Wholesale Inflation</span><br><span class="muted">Nov 2026</span></span><span class="badge badge-warn">Warning sign</span></span>
+            <span class="ind-value">11.92% YoY</span>
+            <p>WPI Wholesale Inflation: 11.92% YoY in Nov 2026, down from 12.29% in Oct 2026.</p>
+            <span class="ind-foot"><span>DPIIT via MoSPI (base 2022-23)</span><span class="link">What it means</span></span>
+          </a>
+          <a class="ind-card pick" href="./indicators/unemployment/" data-open-card="3">
+            <span class="ind-top"><span><span class="ind-name">Unemployment Rate (PLFS)</span><br><span class="muted">Nov 2026</span></span><span class="badge badge-good">Good</span></span>
+            <span class="ind-value">4.7%</span>
+            <p>Unemployment Rate (PLFS): 4.7% in Nov 2026, down from 4.9% in Oct 2026.</p>
+            <span class="ind-foot"><span>MoSPI PLFS (monthly, age 15+)</span><span class="link">What it means</span></span>
+          </a>
+          <a class="ind-card pick" href="./indicators/bank_credit/" data-open-card="4">
+            <span class="ind-top"><span><span class="ind-name">Bank Credit Growth</span><br><span class="muted">Nov 30, 2026</span></span><span class="badge badge-warn">Warning sign</span></span>
+            <span class="ind-value">20.27% YoY</span>
+            <p>Bank Credit Growth: 20.27% YoY on Nov 30, 2026.</p>
+            <span class="ind-foot"><span>RBI Weekly Statistical Supplement</span><span class="link">What it means</span></span>
+          </a>
+          <a class="ind-card pick" href="./indicators/repo_rate/" data-open-card="5">
+            <span class="ind-top"><span><span class="ind-name">RBI Repo Rate (Policy Rate)</span><br><span class="muted">Dec 21, 2026</span></span><span class="badge badge-watch">Watch closely</span></span>
+            <span class="ind-value">6.00%</span>
+            <p>RBI Repo Rate (Policy Rate): 6.00% on Dec 21, 2026.</p>
+            <span class="ind-foot"><span>RBI website (Current Rates)</span><span class="link">What it means</span></span>
+          </a>
         </div>
       </div>
+      <div class="step-group" data-step="present">
+        <div class="step-head"><h3>Step 2: Present / coincident indicators (6)</h3><p>The Speedometer: measures how fast the economy is moving right now</p></div>
+        <div class="cells">
+          <a class="ind-card pick" href="./indicators/core_industries/" data-open-card="6">
+            <span class="ind-top"><span><span class="ind-name">Index of Core Industries (ICI)</span><br><span class="muted">Nov 2026</span></span><span class="badge badge-good">Good</span></span>
+            <span class="ind-value">+4.5% YoY</span>
+            <p>Index of Core Industries (ICI): +4.5% YoY in Nov 2026, down from 11.6% in Oct 2026.</p>
+            <span class="ind-foot"><span>Office of the Economic Adviser, DPIIT (via PIB)</span><span class="link">What it means</span></span>
+          </a>
+          <a class="ind-card pick" href="./indicators/iip/" data-open-card="7">
+            <span class="ind-top"><span><span class="ind-name">Index of Industrial Production (IIP)</span><br><span class="muted">Oct 2026</span></span><span class="badge badge-good">Good</span></span>
+            <span class="ind-value">+13.2% YoY</span>
+            <p>Index of Industrial Production (IIP): +13.2% YoY in Oct 2026, up from 6.3% in Sep 2026.</p>
+            <span class="ind-foot"><span>MoSPI (base 2022-23)</span><span class="link">What it means</span></span>
+          </a>
+          <a class="ind-card pick" href="./indicators/rail_freight/" data-open-card="8">
+            <span class="ind-top"><span><span class="ind-name">Railway Freight Loading</span><br><span class="muted">Nov 2026</span></span><span class="badge badge-good">Good</span></span>
+            <span class="ind-value">+3.63% YoY</span>
+            <p>Railway Freight Loading: +3.63% YoY in Nov 2026.</p>
+            <span class="ind-foot"><span>Ministry of Railways (via PIB)</span><span class="link">What it means</span></span>
+          </a>
+          <a class="ind-card pick" href="./indicators/gst/" data-open-card="9">
+            <span class="ind-top"><span><span class="ind-name">GST Collections</span><br><span class="muted">Nov 2026</span></span><span class="badge badge-good">Good</span></span>
+            <span class="ind-value">Rs. 2.17 Lakh Cr</span>
+            <p>GST Collections: Rs. 2.17 Lakh Cr in Nov 2026, +27.2% from a year earlier.</p>
+            <span class="ind-foot"><span>GSTN monthly revenue report</span><span class="link">What it means</span></span>
+          </a>
+          <a class="ind-card pick" href="./indicators/vehicles/" data-open-card="10">
+            <span class="ind-top"><span><span class="ind-name">Passenger Vehicle Sales</span><br><span class="muted">Nov 2026</span></span><span class="badge badge-good">Good</span></span>
+            <span class="ind-value">4.36 Lakh Units</span>
+            <p>Passenger Vehicle Sales: 4.36 Lakh Units in Nov 2026, +5.7% from a year earlier.</p>
+            <span class="ind-foot"><span>SIAM monthly release</span><span class="link">What it means</span></span>
+          </a>
+          <a class="ind-card pick" href="./indicators/gdp/" data-open-card="11">
+            <span class="ind-top"><span><span class="ind-name">Real GDP Growth (Reference)</span><br><span class="muted">Q2 FY27</span></span><span class="badge badge-good">Good</span></span>
+            <span class="ind-value">7.9% YoY</span>
+            <p>Real GDP Growth (Reference): 7.9% YoY in Q2 FY27, up from 7.8% in Q1 FY27.</p>
+            <span class="ind-foot"><span>MoSPI National Accounts (base 2022-23)</span><span class="link">What it means</span></span>
+          </a>
+        </div>
+      </div>
+      <div class="step-group" data-step="future">
+        <div class="step-head"><h3>Step 3: Future / leading indicators (5)</h3><p>The Headlights: signals where the economy is likely heading next</p></div>
+        <div class="cells">
+          <a class="ind-card pick" href="./indicators/nifty/" data-open-card="12">
+            <span class="ind-top"><span><span class="ind-name">Nifty 50 (Stock Market)</span><br><span class="muted">Dec 21, 2026</span></span><span class="badge badge-nodata">Insufficient data</span></span>
+            <span class="ind-value">25,562.55</span>
+            <p>Nifty 50 (Stock Market): 25,562.55 on Dec 21, 2026.</p>
+            <span class="ind-foot"><span>RBI website (Capital Market; index by NSE)</span><span class="link">What it means</span></span>
+          </a>
+          <a class="ind-card pick" href="./indicators/yield_spread/" data-open-card="13">
+            <span class="ind-top"><span><span class="ind-name">Bond Yield Spread (10Y vs Repo)</span><br><span class="muted">Dec 21, 2026</span></span><span class="badge badge-good">Good</span></span>
+            <span class="ind-value">+126 bps</span>
+            <p>Bond Yield Spread (10Y vs Repo): +126 bps on Dec 21, 2026.</p>
+            <span class="ind-foot"><span>RBI website (Government Securities Market)</span><span class="link">What it means</span></span>
+          </a>
+          <a class="ind-card pick" href="./indicators/consumer_confidence/" data-open-card="14">
+            <span class="ind-top"><span><span class="ind-name">Consumer Confidence (RBI)</span><br><span class="muted">Nov 2026</span></span><span class="badge badge-good">Good</span></span>
+            <span class="ind-value">113.1</span>
+            <p>Consumer Confidence (RBI): 113.1 in Nov 2026, down from 113.5 in Sep 2026.</p>
+            <span class="ind-foot"><span>RBI Urban Consumer Confidence Survey</span><span class="link">What it means</span></span>
+          </a>
+          <a class="ind-card pick" href="./indicators/industrial_outlook/" data-open-card="15">
+            <span class="ind-top"><span><span class="ind-name">Business Expectations (RBI)</span><br><span class="muted">Q3 FY27 (expected)</span></span><span class="badge badge-good">Good</span></span>
+            <span class="ind-value">126.3</span>
+            <p>Business Expectations (RBI): 126.3 in Q3 FY27 (expected), up from 111.1 in Q2 FY27.</p>
+            <span class="ind-foot"><span>RBI Industrial Outlook Survey</span><span class="link">What it means</span></span>
+          </a>
+          <a class="ind-card pick" href="./indicators/oecd_cli/" data-open-card="16">
+            <span class="ind-top"><span><span class="ind-name">OECD Leading Index (CLI)</span><br><span class="muted">Nov 2026</span></span><span class="badge badge-good">Good</span></span>
+            <span class="ind-value">102.11</span>
+            <p>OECD Leading Index (CLI): 102.11 in Nov 2026, up from 101.92 in Oct 2026.</p>
+            <span class="ind-foot"><span>OECD Data Explorer</span><span class="link">What it means</span></span>
+          </a>
+        </div>
+      </div>
+      <div class="note" id="nothing" hidden><p>No indicator matches. <button type="button" class="chip" id="btnReset">Show all 16</button></p></div>
+    </section>
 
-      <div class="gauge-grid">
-        <button type="button" class="gauge-card" data-open-indicator="11">
-          <div>
-            <div class="gauge-top">
-              <div>
-                <div class="gauge-name">Real GDP Growth (Reference)</div>
-                <div class="gauge-period">Q2 FY27 (MoSPI)</div>
-              </div>
-              <span class="badge badge-good">Good</span>
-            </div>
-            <div class="gauge-num tabular-nums" style="color:var(--good-text);">7.9%</div>
-          </div>
-          <div class="gauge-bar-box">
-            <div class="gauge-track">
-              <div class="gauge-zone" style="left:50.0%;width:7.1%;background:rgba(5,150,105,0.22);"></div>
-              <div class="gauge-ref" style="left:53.6%;" title="Long-term trend 6.5% to 7.0%"></div>
-              <div class="gauge-dot" style="left:70.0%;background:var(--good-solid);"></div>
-            </div>
-            <div class="gauge-axis tabular-nums">
-              <span>3%</span>
-              <span>Trend: 6.5% to 7.0%</span>
-              <span>10%</span>
-            </div>
-          </div>
-          <div class="gauge-cta">
-            <span>What this means</span>
-            <span aria-hidden="true">&rarr;</span>
-          </div>
-        </button>
-        <button type="button" class="gauge-card" data-open-indicator="1">
-          <div>
-            <div class="gauge-top">
-              <div>
-                <div class="gauge-name">CPI Retail Inflation</div>
-                <div class="gauge-period">Nov 2026 (MoSPI)</div>
-              </div>
-              <span class="badge badge-warn">Warning sign</span>
-            </div>
-            <div class="gauge-num tabular-nums" style="color:var(--warn-text);">6.17%</div>
-          </div>
-          <div class="gauge-bar-box">
-            <div class="gauge-track">
-              <div class="gauge-zone" style="left:25.0%;width:50.0%;background:rgba(5,150,105,0.22);"></div>
-              <div class="gauge-ref" style="left:75.0%;" title="RBI upper limit 6.0%"></div>
-              <div class="gauge-dot" style="left:77.1%;background:var(--warn-solid);"></div>
-            </div>
-            <div class="gauge-axis tabular-nums">
-              <span>0%</span>
-              <span>RBI limit: 6.0%</span>
-              <span>8%</span>
-            </div>
-          </div>
-          <div class="gauge-cta">
-            <span>What this means</span>
-            <span aria-hidden="true">&rarr;</span>
-          </div>
-        </button>
-        <button type="button" class="gauge-card" data-open-indicator="4">
-          <div>
-            <div class="gauge-top">
-              <div>
-                <div class="gauge-name">Bank Credit Growth</div>
-                <div class="gauge-period">Nov 30, 2026 (RBI)</div>
-              </div>
-              <span class="badge badge-warn">Warning sign</span>
-            </div>
-            <div class="gauge-num tabular-nums" style="color:var(--warn-text);">20.27%</div>
-          </div>
-          <div class="gauge-bar-box">
-            <div class="gauge-track">
-              <div class="gauge-zone" style="left:35.0%;width:20.0%;background:rgba(5,150,105,0.22);"></div>
-              <div class="gauge-ref" style="left:55.0%;" title="Upper healthy limit 16%"></div>
-              <div class="gauge-dot" style="left:76.3%;background:var(--warn-solid);"></div>
-            </div>
-            <div class="gauge-axis tabular-nums">
-              <span>5%</span>
-              <span>Healthy: 12% to 16%</span>
-              <span>25%</span>
-            </div>
-          </div>
-          <div class="gauge-cta">
-            <span>What this means</span>
-            <span aria-hidden="true">&rarr;</span>
-          </div>
-        </button>
-        <button type="button" class="gauge-card" data-open-indicator="16">
-          <div>
-            <div class="gauge-top">
-              <div>
-                <div class="gauge-name">OECD Leading Index (CLI)</div>
-                <div class="gauge-period">Nov 2026 (OECD)</div>
-              </div>
-              <span class="badge badge-good">Good</span>
-            </div>
-            <div class="gauge-num tabular-nums" style="color:var(--good-text);">102.11</div>
-          </div>
-          <div class="gauge-bar-box">
-            <div class="gauge-track">
-              <div class="gauge-zone" style="left:40.0%;width:60.0%;background:rgba(5,150,105,0.22);"></div>
-              <div class="gauge-ref" style="left:40.0%;" title="Normal trend line 100.0"></div>
-              <div class="gauge-dot" style="left:82.2%;background:var(--good-solid);"></div>
-            </div>
-            <div class="gauge-axis tabular-nums">
-              <span>98.0</span>
-              <span>Normal line: 100.0</span>
-              <span>103.0</span>
-            </div>
-          </div>
-          <div class="gauge-cta">
-            <span>What this means</span>
-            <span aria-hidden="true">&rarr;</span>
-          </div>
-        </button>
+    <section class="stack" aria-label="The economic cycle">
+      <div class="title"><h2>Where India sits in the cycle</h2><p>Select a part of the curve to see how growth, jobs, prices and everyday life behave there.</p></div>
+      <div class="fig squared"><div class="wave" role="group" aria-label="Economic cycle. You are here: Late-stage expansion.">
+        <button type="button" class="zone-btn" data-phase="recovery" aria-pressed="false" style="left:8.78%;width:21.34%;"><i style="font-style:normal;">1. </i>Recovery</button>
+        <button type="button" class="zone-btn" data-phase="expansion" aria-pressed="true" style="left:30.12%;width:21.34%;"><i style="font-style:normal;">2. </i>Expansion</button>
+        <button type="button" class="zone-btn" data-phase="slowdown" aria-pressed="false" style="left:51.46%;width:21.34%;"><i style="font-style:normal;">3. </i>Slowdown</button>
+        <button type="button" class="zone-btn" data-phase="contraction" aria-pressed="false" style="left:72.80%;width:21.34%;"><i style="font-style:normal;">4. </i>Contraction</button>
+        <svg viewBox="0 0 820 290" preserveAspectRatio="none" aria-hidden="true" style="pointer-events:none;"><path class="trend" d="M 40 138 L 800 138" /><path d="M 56 212 C 62 216, 66 218, 72 218 C 138 218, 182 184, 247 138 C 312 92, 356 58, 422 58 C 488 58, 532 92, 597 138 C 662 184, 706 218, 772 218 C 782 218, 790 214, 798 208" /></svg>
+        <span class="trend-name" style="top:47.59%;">Long-term trend</span>
+        <span class="here" style="left:47.07%;top:21.25%;"><span>You are here</span></span>
+      </div></div>
+      <div data-phase-panel="recovery" hidden class="stack">
+        <div class="row-between"><h3>1. Recovery (bouncing back)</h3><span class="badge badge-plain">Below trend, heading up</span></div>
+        <div class="facts"><div><h3>Growth</h3><p>The economy has passed its lowest point and starts growing again, though activity is still below its normal long-term level.</p></div><div><h3>Jobs</h3><p>Layoffs slow down. Companies first ask existing staff to work overtime before opening large new hiring drives.</p></div><div><h3>Prices</h3><p>Inflation stays calm and comfortable because factories and workers still have plenty of spare capacity.</p></div><div><h3>Borrowing and rates</h3><p>Interest rates are usually low to encourage families and businesses to borrow and spend again.</p></div><div><h3>Everyday life in India</h3><p>Stores offer good deals, EMIs feel lighter, and stock markets often start rising months before daily news feels cheerful.</p></div></div>
+      </div>
+      <div data-phase-panel="expansion" class="stack">
+        <div class="row-between"><h3>2. Expansion / boom: India today</h3><span class="badge badge-plain">You are here (Dec 2026)</span></div>
+        <div class="facts"><div><h3>Growth</h3><p>Business activity climbs above its long-term normal trend. Factories run near full speed and companies build new plants.</p></div><div><h3>Jobs</h3><p>Hiring is strong across sectors and unemployment drops. Late in a boom, skilled workers become harder to find.</p></div><div><h3>Prices</h3><p>Prices start rising faster as strong demand meets limited supply, pushing inflation above central bank comfort zones.</p></div><div><h3>Borrowing and rates</h3><p>Loan demand surges for homes, cars, and business expansion. Central banks begin nudging interest rates up to prevent overheating.</p></div><div><h3>Everyday life in India</h3><p>Showrooms and malls are packed, salaries and stock portfolios look healthy, but grocery bills and new loan EMIs start creeping higher.</p></div></div>
+      </div>
+      <div data-phase-panel="slowdown" hidden class="stack">
+        <div class="row-between"><h3>3. Slowdown (easing off the gas)</h3><span class="badge badge-plain">Past peak, cooling down</span></div>
+        <div class="facts"><div><h3>Growth</h3><p>The economy is still growing above normal, but the speed starts slowing down after passing its peak.</p></div><div><h3>Jobs</h3><p>Companies keep hiring, but much more selectively and at a slower pace than during the boom.</p></div><div><h3>Prices</h3><p>Inflation stays stubborn near the peak before slowly cooling off after higher interest rates bite.</p></div><div><h3>Borrowing and rates</h3><p>Higher interest rates make home, car, and business loans costlier, so credit growth gradually moderates.</p></div><div><h3>Everyday life in India</h3><p>Sales slow slightly before factories cut output, so unsold stock builds up. Investors begin preferring steady, defensive businesses.</p></div></div>
+      </div>
+      <div data-phase-panel="contraction" hidden class="stack">
+        <div class="row-between"><h3>4. Contraction (downturn)</h3><span class="badge badge-plain">Below normal trend</span></div>
+        <div class="facts"><div><h3>Growth</h3><p>Economic activity drops below its normal trend. If the drop is broad and lasts long enough, it becomes a recession.</p></div><div><h3>Jobs</h3><p>Companies first cut overtime and freeze new hiring, and may later trim staff if sales stay weak. Unemployment rises.</p></div><div><h3>Prices</h3><p>Price rises slow down noticeably (disinflation) as families hold back on non-essential spending.</p></div><div><h3>Borrowing and rates</h3><p>Banks get cautious about lending, while the central bank cuts interest rates to support the economy.</p></div><div><h3>Everyday life in India</h3><p>Families delay big purchases like cars or holidays, focus on essentials, and favor safer savings like government bonds and fixed deposits.</p></div></div>
+      </div>
+      <div class="three">
+        <div class="stack tight"><h3>Why “Late-stage expansion”</h3><p>OECD leading index 102.11 is above 100 and rising; overheating signs: retail inflation is 6.17% and wholesale inflation is 11.92%, bank credit is growing 20.27%.</p><p class="muted">The OECD index sets the phase. The other indicators show how far to trust it. Prices, bank credit and the repo rate are not in these lists: they decide only whether an expansion is “late-stage”.</p></div>
+        <div class="stack tight"><h3>Evidence for it, 10</h3><ul><li>Real GDP Growth (Reference)</li><li>Index of Industrial Production (IIP)</li><li>Index of Core Industries (ICI)</li><li>Railway Freight Loading</li><li>GST Collections</li><li>Passenger Vehicle Sales</li><li>Unemployment Rate (PLFS)</li><li>Consumer Confidence (RBI)</li><li>Business Expectations (RBI)</li><li>Bond Yield Spread (10Y vs Repo)</li></ul></div>
+        <div class="stack tight"><h3>Evidence against it, 0</h3><p>No indicator speaks against it now.</p><p class="muted">Cannot say yet: Nifty 50 (Stock Market).</p></div>
       </div>
     </section>
 
-    <!-- =====================================================================
-         SECTION 3: 3-STEP INDICATOR TRIANGULATION (ALL 16 INDICATORS)
-         ===================================================================== -->
-    <section class="card" id="secIndicators" aria-label="3-Step Indicator Triangulation">
-      <div class="card-body">
-        <div class="section-head">
-          <div>
-            <div class="section-eyebrow">Complete scorecard</div>
-            <h2 class="section-title">3-step economic checkup (16 indicators)</h2>
-            <p class="section-sub">Select an indicator to see what it means and an everyday Indian example. Use the arrows or swipe to browse.</p>
-          </div>
+    <section class="stack" id="secChanges">
+      <div class="title"><h2>What changed in the last 31 days</h2><p>New official numbers against the ones before them. “Better” and “worse” follow <a href="./methodology/">fixed rules</a>: for example, inflation is better when it moves closer to 4%.</p></div>
+      <div class="two">
+        <div class="stack tight"><h3>Better, 5</h3>
+          <div class="table-wrap"><table><tbody><tr><th scope="row">WPI Wholesale Inflation</th><td class="num old">12.29%</td><td class="num"><strong>11.92%</strong></td></tr><tr><th scope="row">Unemployment Rate (PLFS)</th><td class="num old">4.9%</td><td class="num"><strong>4.7%</strong></td></tr><tr><th scope="row">Index of Industrial Production (IIP)</th><td class="num old">+6.3%</td><td class="num"><strong>+13.2%</strong></td></tr><tr><th scope="row">GST Collections</th><td class="num old">+22.9%</td><td class="num"><strong>+27.2%</strong></td></tr><tr><th scope="row">OECD Leading Index (CLI)</th><td class="num old">101.92</td><td class="num"><strong>102.11</strong></td></tr></tbody></table></div>
         </div>
-
-        <div class="controls-stack">
-          <!-- Step Filter Bar -->
-          <div class="pill-scroll" role="tablist" aria-label="Filter by economic step">
-            <button type="button" class="filter-pill active" data-step-filter="all" role="tab" aria-selected="true">All (16)</button>
-            <button type="button" class="filter-pill" data-step-filter="past" role="tab" aria-selected="false">Step 1: Past / lagging (5)</button>
-            <button type="button" class="filter-pill" data-step-filter="present" role="tab" aria-selected="false">Step 2: Present / coincident (6)</button>
-            <button type="button" class="filter-pill" data-step-filter="future" role="tab" aria-selected="false">Step 3: Future / leading (5)</button>
-          </div>
-
-          <!-- Signal Filter Bar -->
-          <div class="pill-scroll" role="tablist" aria-label="Filter by health signal">
-            <button type="button" class="filter-pill active" data-signal-filter="all" role="tab" aria-selected="true">All signals</button>
-            <button type="button" class="filter-pill sig-good" data-signal-filter="good" role="tab" aria-selected="false">Good (11)</button>
-            <button type="button" class="filter-pill sig-watch" data-signal-filter="watch" role="tab" aria-selected="false">Watch closely (1)</button>
-            <button type="button" class="filter-pill sig-warn" data-signal-filter="warn" role="tab" aria-selected="false">Warning signs (3)</button>
-            <button type="button" class="filter-pill" data-signal-filter="nodata" role="tab" aria-selected="false">Insufficient data (1)</button>
-          </div>
-
-          <!-- Search Input (16px font to prevent iOS zoom) -->
-          <div class="search-wrap">
-            <span class="search-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            </span>
-            <input type="search" id="indicatorSearch" class="search-input" placeholder="Search indicator (for example inflation, GST, jobs)" autocomplete="off" aria-label="Search indicators" />
-            <button type="button" id="btnClearSearch" class="search-clear" aria-label="Clear search">&times;</button>
-          </div>
+        <div class="stack tight"><h3>Worse, 4</h3>
+          <div class="table-wrap"><table><tbody><tr><th scope="row">Bank Credit Growth</th><td class="num old">19.31%</td><td class="num"><strong>20.27%</strong></td></tr><tr><th scope="row">Index of Core Industries (ICI)</th><td class="num old">+11.6%</td><td class="num"><strong>+4.5%</strong></td></tr><tr><th scope="row">Railway Freight Loading</th><td class="num old">+8.3%</td><td class="num"><strong>+3.6%</strong></td></tr><tr><th scope="row">Passenger Vehicle Sales</th><td class="num old">+12.4%</td><td class="num"><strong>+5.7%</strong></td></tr></tbody></table></div>
         </div>
-
-        <div class="results-meta">
-          <span id="resultsCount">Showing 16 of 16 indicators</span>
-          <button type="button" class="reset-link" id="btnResetFilters" style="display:none;">Reset filters</button>
-        </div>
-
-        <!-- Rendered Indicator Groups -->
-        <div id="indicatorGroupsContainer"></div>
+      </div>
+      <details>
+        <summary>All 16 indicators: before, now and change</summary>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">Indicator</th><th scope="col" class="num">Before</th><th scope="col" class="num">Latest</th><th scope="col" class="num">Change</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="./indicators/bank_credit/">Bank Credit Growth</a></th>
+              <td class="num">19.31%<small>Nov 15, 2026</small></td>
+              <td class="num">20.27%<small>Nov 30, 2026</small></td>
+              <td class="num">+0.96 points<small>Worse</small></td></tr>
+            <tr><th scope="row"><a href="./indicators/core_industries/">Index of Core Industries (ICI)</a></th>
+              <td class="num">+11.6%<small>Oct 2026</small></td>
+              <td class="num">+4.5%<small>Nov 2026</small></td>
+              <td class="num">-7.1 points<small>Worse</small></td></tr>
+            <tr><th scope="row"><a href="./indicators/rail_freight/">Railway Freight Loading</a></th>
+              <td class="num">+8.3%<small>Oct 2026</small></td>
+              <td class="num">+3.6%<small>Nov 2026</small></td>
+              <td class="num">-4.7 points<small>Worse</small></td></tr>
+            <tr><th scope="row"><a href="./indicators/vehicles/">Passenger Vehicle Sales</a></th>
+              <td class="num">+12.4%<small>Oct 2026</small></td>
+              <td class="num">+5.7%<small>Nov 2026</small></td>
+              <td class="num">-6.7 points<small>Worse</small></td></tr>
+            <tr><th scope="row"><a href="./indicators/wpi/">WPI Wholesale Inflation</a></th>
+              <td class="num">12.29%<small>Oct 2026</small></td>
+              <td class="num">11.92%<small>Nov 2026</small></td>
+              <td class="num">-0.37 points<small>Better</small></td></tr>
+            <tr><th scope="row"><a href="./indicators/unemployment/">Unemployment Rate (PLFS)</a></th>
+              <td class="num">4.9%<small>Oct 2026</small></td>
+              <td class="num">4.7%<small>Nov 2026</small></td>
+              <td class="num">-0.2 points<small>Better</small></td></tr>
+            <tr><th scope="row"><a href="./indicators/iip/">Index of Industrial Production (IIP)</a></th>
+              <td class="num">+6.3%<small>Sep 2026</small></td>
+              <td class="num">+13.2%<small>Oct 2026</small></td>
+              <td class="num">+6.9 points<small>Better</small></td></tr>
+            <tr><th scope="row"><a href="./indicators/gst/">GST Collections</a></th>
+              <td class="num">+22.9%<small>Oct 2026</small></td>
+              <td class="num">+27.2%<small>Nov 2026</small></td>
+              <td class="num">+4.3 points<small>Better</small></td></tr>
+            <tr><th scope="row"><a href="./indicators/oecd_cli/">OECD Leading Index (CLI)</a></th>
+              <td class="num">101.92<small>Oct 2026</small></td>
+              <td class="num">102.11<small>Nov 2026</small></td>
+              <td class="num">+0.19 points<small>Better</small></td></tr>
+            <tr><th scope="row"><a href="./indicators/repo_rate/">RBI Repo Rate (Policy Rate)</a></th>
+              <td class="num">5.50%<small>Nov 23, 2026</small></td>
+              <td class="num">6.00%<small>Dec 21, 2026</small></td>
+              <td class="num">+0.50 points<small>Moved, no rating</small></td></tr>
+            <tr><th scope="row"><a href="./indicators/yield_spread/">Bond Yield Spread (10Y vs Repo)</a></th>
+              <td class="num">+171 bps<small>Nov 23, 2026</small></td>
+              <td class="num">+126 bps<small>Dec 21, 2026</small></td>
+              <td class="num">-45 bps<small>Moved, no rating</small></td></tr>
+            <tr><th scope="row"><a href="./indicators/cpi/">CPI Retail Inflation</a></th>
+              <td class="num">6.09%<small>Oct 2026</small></td>
+              <td class="num">6.17%<small>Nov 2026</small></td>
+              <td class="num">+0.08 points<small>Little changed</small></td></tr>
+            <tr><th scope="row"><a href="./indicators/gdp/">Real GDP Growth (Reference)</a></th>
+              <td class="num">7.8%<small>Q1 FY27</small></td>
+              <td class="num">7.9%<small>Q2 FY27</small></td>
+              <td class="num">+0.1 points<small>Little changed</small></td></tr>
+            <tr><th scope="row"><a href="./indicators/nifty/">Nifty 50 (Stock Market)</a></th>
+              <td class="num">25,350<small>Nov 23, 2026</small></td>
+              <td class="num">25,562<small>Dec 21, 2026</small></td>
+              <td class="num">+0.8%<small>Little changed</small></td></tr>
+            <tr><th scope="row"><a href="./indicators/consumer_confidence/">Consumer Confidence (RBI)</a></th>
+              <td class="num">113.5<small>Sep 2026</small></td>
+              <td class="num">113.1<small>Nov 2026</small></td>
+              <td class="num">-0.4 points<small>Little changed</small></td></tr>
+            <tr><th scope="row"><a href="./indicators/industrial_outlook/">Business Expectations (RBI)</a></th>
+              <td class="num">111.1<small>Q2 FY27</small></td>
+              <td class="num">126.3<small>Q3 FY27 (expected)</small></td>
+              <td class="num">+15.2 points<small>Better, no new number</small></td></tr>
+          </tbody>
+        </table></div>
+        <p class="muted" style="margin-top:12px;">Small moves inside normal monthly noise count as “little changed”. Repo rate, bond gap and Nifty are compared with about a month earlier. Revised by the official source: Index of Core Industries (ICI) Oct 2026, +10.9% to +11.6%; Index of Industrial Production (IIP) Sep 2026, +6.7% to +6.3%.</p>
+      </details>
+    </section>
+    <section class="stack">
+      <div class="title"><h2>Background numbers</h2><p>Useful to know, but not rated. They do not change the phase or the score.</p></div>
+      <div class="cells">
+        <div class="tile"><span class="name">Food inflation</span><b>8.64% YoY</b><span class="muted">Nov 2026. Before: 8.51% YoY</span><p class="muted">How fast food prices are rising. Food is the largest part of most household budgets.</p></div>
+        <div class="tile"><span class="name">Rural inflation</span><b>6.74% YoY</b><span class="muted">Nov 2026. Before: 6.63% YoY</span><p class="muted">Retail inflation in villages. When it is above the national rate, rural budgets are squeezed more.</p></div>
+        <div class="tile"><span class="name">Rupees per US dollar</span><b>Rs. 92.65</b><span class="muted">Dec 22, 2026. Before: Rs. 93.58</span><p class="muted">A higher number means a weaker rupee: imports such as fuel cost more.</p></div>
+        <div class="tile"><span class="name">Foreign exchange reserves</span><b>US$ 702.0 bn</b><span class="muted">Dec 11, 2026</span><p class="muted">Dollars, gold and other assets RBI holds. More reserves mean more protection in a crisis.</p></div>
+        <div class="tile"><span class="name">10-year government bond yield</span><b>7.28%</b><span class="muted">Nov 2026. Before: 7.39%</span><p class="muted">The rate the government pays to borrow for 10 years. It guides home loan and company loan rates.</p></div>
+        <div class="tile"><span class="name">Goods exports</span><b>+47.3% YoY</b><span class="muted">Oct 2026. Before: +23.1% YoY</span><p class="muted">Growth of goods sold to other countries. Strong exports support factory jobs.</p></div>
       </div>
     </section>
 
-    <!-- =====================================================================
-         BACKGROUND NUMBERS: no signal, no effect on phase or score
-         ===================================================================== -->
-    <section aria-label="Background numbers">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">Background numbers</h2>
-          <p class="section-sub">Useful to know, but not rated. They do not change the phase or the score.</p>
-        </div>
+    <section class="stack" id="secCalendar">
+      <div class="title"><h2>When new numbers come out</h2><p>This page updates by itself. Dates come from MoSPI’s official calendar and RBI; a public holiday can move one by a day. <a href="./calendar.ics">Add all dates to my calendar</a></p></div>
+      <div class="facts">
+        <div><h3>1st to 10th</h3><p>GST collections (1st), railway freight and OECD’s leading index (first ten days). RBI’s rate decision comes every two months.</p></div>
+        <div><h3>12th to 15th</h3><p>Retail inflation (12th), wholesale inflation (14th), car sales (about the 14th) and unemployment (15th). A weekend date moves to Monday.</p></div>
+        <div><h3>20th to month end</h3><p>Core industries (about the 20th) and factory output (28th). Quarterly GDP comes at the end of February, May, August and November.</p></div>
       </div>
-      <div class="context-grid">
-        <div class="context-cell">
-          <div class="n">Food inflation</div>
-          <div class="v">8.64% YoY</div>
-          <div class="d">Nov 2026 · before: 8.51% YoY</div>
-          <p>How fast food prices are rising. Food is the largest part of most household budgets.</p>
-        </div>
-        <div class="context-cell">
-          <div class="n">Rural inflation</div>
-          <div class="v">6.74% YoY</div>
-          <div class="d">Nov 2026 · before: 6.63% YoY</div>
-          <p>Retail inflation in villages. When it is above the national rate, rural budgets are squeezed more.</p>
-        </div>
-        <div class="context-cell">
-          <div class="n">Rupees per US dollar</div>
-          <div class="v">Rs. 92.65</div>
-          <div class="d">Dec 22, 2026 · before: Rs. 93.58</div>
-          <p>A higher number means a weaker rupee: imports such as fuel cost more.</p>
-        </div>
-        <div class="context-cell">
-          <div class="n">Foreign exchange reserves</div>
-          <div class="v">US$ 702.0 bn</div>
-          <div class="d">Dec 11, 2026</div>
-          <p>Dollars, gold and other assets RBI holds. More reserves mean more protection in a crisis.</p>
-        </div>
-        <div class="context-cell">
-          <div class="n">10-year government bond yield</div>
-          <div class="v">7.28%</div>
-          <div class="d">Nov 2026 · before: 7.39%</div>
-          <p>The rate the government pays to borrow for 10 years. It guides home loan and company loan rates.</p>
-        </div>
-        <div class="context-cell">
-          <div class="n">Goods exports</div>
-          <div class="v">+47.3% YoY</div>
-          <div class="d">Oct 2026 · before: +23.1% YoY</div>
-          <p>Growth of goods sold to other countries. Strong exports support factory jobs.</p>
-        </div>
-      </div>
-      <div class="link-row"><a href="states/">Inflation by state</a><a href="world/">India and the world</a><a href="compare/">Compare over time</a><a href="affects-me/">How it affects me</a></div>
+      <details>
+        <summary>How the numbers get here, and the official sources</summary>
+        <p>A program reads each official source below, usually one to six times a day. New numbers normally appear within hours of their release, at the latest a day or so later. A new number goes live only after automatic checks: it must be a real number in a sane range, not older than the number shown, and not a sudden jump. If a source fails, the card keeps its last number and shows a warning when it gets too old. The signals use fixed rules, explained on the <a href="./methodology/">methodology page</a>.</p>
+        <ul style="margin-top:12px;">
+          <li><a href="https://www.rbi.org.in" rel="noopener noreferrer">Reserve Bank of India</a>: repo rate, bond yields, bank credit, surveys, reserves</li>
+          <li><a href="https://esankhyiki.mospi.gov.in" rel="noopener noreferrer">MoSPI e-Sankhyiki</a>: GDP, retail inflation, factory output, jobs</li>
+          <li><a href="https://eaindustry.nic.in" rel="noopener noreferrer">DPIIT, Office of the Economic Adviser</a>: wholesale inflation and core industries</li>
+          <li><a href="https://data-explorer.oecd.org" rel="noopener noreferrer">OECD Data Explorer</a>: India’s leading index</li>
+          <li><a href="https://www.gst.gov.in" rel="noopener noreferrer">GST portal</a>: monthly GST collections</li>
+          <li><a href="https://www.pib.gov.in" rel="noopener noreferrer">Press Information Bureau</a>: core industries, railway freight</li>
+          <li><a href="https://www.siam.in" rel="noopener noreferrer">SIAM</a>: monthly passenger vehicle sales</li>
+        </ul>
+      </details>
     </section>
 
-    <!-- =====================================================================
-         SECTION 4: 4 EARLY WARNING SIGNPOSTS & UPCOMING DATES
-         ===================================================================== -->
-    <section aria-label="Early Warning Signposts and Upcoming Dates">
-      <div class="section-head">
-        <div>
-          <div class="section-eyebrow">What to watch next</div>
-          <h2 class="section-title">The next four releases</h2>
-          <p class="section-sub">Dates come from MoSPI's official calendar and RBI. A public holiday can move one by a day. <a href="calendar.ics" style="color:inherit;">Add all dates to my calendar</a>.</p>
-        </div>
+    <dialog class="sheet-box" id="indicatorModal" aria-labelledby="indTitle">
+      <div class="box-head" data-drag><div><p id="indStep"></p><h2 id="indTitle"></h2></div><button type="button" class="chip" data-close>Close</button></div>
+      <div class="box-body" id="indBody"></div>
+      <div class="box-foot"><button type="button" class="btn" id="btnPrev">Previous</button><span id="indCount"></span><button type="button" class="btn primary" id="btnNext">Next</button></div>
+    </dialog>
+
+    <dialog class="sheet-box" id="guideModal" aria-labelledby="guideTitle">
+      <div class="box-head" data-drag><h2 id="guideTitle">How to read this dashboard</h2><button type="button" class="chip" data-close>Close</button></div>
+      <div class="box-body">
+        <p>Think of India’s economy as a car on a highway. Three kinds of clues together show where it is.</p>
+        <div class="box-part"><h3>1. Past: the rear-view mirror</h3><p>Inflation, unemployment and the central bank’s rate change after a trend is already under way. They confirm what the economy has been doing.</p></div>
+        <div class="box-part"><h3>2. Present: the speedometer</h3><p>Factory output, GST collections, car sales and GDP show how fast the economy moves right now.</p></div>
+        <div class="box-part"><h3>3. Future: the headlights</h3><p>Share prices, bond yields, surveys of households and companies, and the OECD leading index show where the road turns next.</p></div>
+        <div class="box-part"><h3>What the signals look like</h3><div class="chips"><span class="badge badge-good">Good</span><span class="badge badge-watch">Watch closely</span><span class="badge badge-warn">Warning sign</span><span class="badge badge-nodata">Insufficient data</span></div><p style="margin-top:8px;">A thin line means good, hatching means watch closely, a solid field means a warning sign, and a dashed line means that there is not enough data yet.</p></div>
       </div>
-
-      <div class="signpost-grid">
-        <article class="signpost-card">
-          <div class="signpost-top">
-            <span class="signpost-date">Dec 28, 2026</span>
-            <span class="badge badge-accent" data-countdown data-start="2026-12-28" data-end="2026-12-28">Dec 28, 2026</span>
-          </div>
-          <h3 class="signpost-title">Factory output (IIP) for November</h3>
-          <p class="signpost-desc">Shows whether factories, mines and power plants produced more than a year ago.</p>
-        </article>
-        <article class="signpost-card">
-          <div class="signpost-top">
-            <span class="signpost-date">Jan 7, 2027</span>
-            <span class="badge badge-accent" data-countdown data-start="2027-01-07" data-end="2027-01-07">Jan 7, 2027</span>
-          </div>
-          <h3 class="signpost-title">First advance estimate of GDP for FY27</h3>
-          <p class="signpost-desc">The government&#39;s early estimate of growth for the full financial year.</p>
-        </article>
-        <article class="signpost-card">
-          <div class="signpost-top">
-            <span class="signpost-date">Jan 12, 2027</span>
-            <span class="badge badge-accent" data-countdown data-start="2027-01-12" data-end="2027-01-12">Jan 12, 2027</span>
-          </div>
-          <h3 class="signpost-title">Retail inflation (CPI) for December</h3>
-          <p class="signpost-desc">Shows how fast household prices are rising. RBI&#39;s target is 4%, with a 2% to 6% band.</p>
-        </article>
-        <article class="signpost-card">
-          <div class="signpost-top">
-            <span class="signpost-date">Jan 15, 2027</span>
-            <span class="badge badge-accent" data-countdown data-start="2027-01-15" data-end="2027-01-15">Jan 15, 2027</span>
-          </div>
-          <h3 class="signpost-title">Unemployment rate for December</h3>
-          <p class="signpost-desc">Shows the share of people who want work and cannot find it.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         SECTION 5: WHEN TO REFRESH, OFFICIAL PORTALS & REUSABLE AI PROMPT
-         ===================================================================== -->
-    <section class="card" id="secCalendar" aria-label="Refresh Calendar and Official Data Portals">
-      <div class="card-body">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title">When new numbers come out</h2>
-            <p class="section-sub">Official reports arrive through the month, not all on the 1st. This page updates by itself.</p>
-          </div>
-        </div>
-
-        <div class="cadence-grid">
-          <div class="cadence-card">
-            <h4>1st to 10th</h4>
-            <p>GST collections (1st), railway freight and OECD's leading index (first ten days). RBI's rate decision comes every two months.</p>
-          </div>
-
-          <div class="cadence-card">
-            <h4>12th to 15th</h4>
-            <p>Retail inflation (12th), wholesale inflation (14th), car sales (about the 14th) and unemployment (15th). A weekend date moves to Monday.</p>
-          </div>
-
-          <div class="cadence-card">
-            <h4>20th to month end</h4>
-            <p>Core industries (about the 20th) and factory output (28th). Quarterly GDP comes at the end of February, May, August and November.</p>
-          </div>
-        </div>
-
-        <!-- Official Source Links -->
-        <h3 style="margin:0 0 12px;font-size:0.9375rem;font-weight:600;color: var(--ink-strong);">Official public data portals</h3>
-        <div class="portal-grid">
-          <a class="portal-link" href="https://www.rbi.org.in" target="_blank" rel="noopener noreferrer">
-            <div><div class="portal-title">Reserve Bank of India</div><div class="portal-sub">Repo rate, bond yields, bank credit, surveys, reserves</div></div>
-            <span class="portal-ext">Open &nearr;</span>
-          </a>
-          <a class="portal-link" href="https://esankhyiki.mospi.gov.in" target="_blank" rel="noopener noreferrer">
-            <div><div class="portal-title">MoSPI e-Sankhyiki</div><div class="portal-sub">GDP, CPI inflation, IIP, PLFS jobs</div></div>
-            <span class="portal-ext">Open &nearr;</span>
-          </a>
-          <a class="portal-link" href="https://eaindustry.nic.in" target="_blank" rel="noopener noreferrer">
-            <div><div class="portal-title">DPIIT (OEA)</div><div class="portal-sub">WPI inflation &amp; 8 Core Industries</div></div>
-            <span class="portal-ext">Open &nearr;</span>
-          </a>
-          <a class="portal-link" href="https://data-explorer.oecd.org" target="_blank" rel="noopener noreferrer">
-            <div><div class="portal-title">OECD Data Explorer</div><div class="portal-sub">India Composite Leading Indicator</div></div>
-            <span class="portal-ext">Open &nearr;</span>
-          </a>
-          <a class="portal-link" href="https://www.gst.gov.in" target="_blank" rel="noopener noreferrer">
-            <div><div class="portal-title">GST portal (GSTN)</div><div class="portal-sub">Monthly GST collections</div></div>
-            <span class="portal-ext">Open &nearr;</span>
-          </a>
-          <a class="portal-link" href="https://www.pib.gov.in" target="_blank" rel="noopener noreferrer">
-            <div><div class="portal-title">Press Information Bureau</div><div class="portal-sub">Core industries, railway freight</div></div>
-            <span class="portal-ext">Open &nearr;</span>
-          </a>
-          <a class="portal-link" href="https://www.siam.in" target="_blank" rel="noopener noreferrer">
-            <div><div class="portal-title">SIAM</div><div class="portal-sub">Monthly passenger vehicle sales</div></div>
-            <span class="portal-ext">Open &nearr;</span>
-          </a>
-        </div>
-
-        <!-- How this page updates -->
-        <div class="prompt-card">
-          <div class="prompt-head">
-            <div>
-              <div style="font-size:0.9375rem;font-weight:600;color: var(--ink-strong);">How this page updates</div>
-              <div style="font-size:0.8125rem;color:var(--text-muted);margin-top:4px;">A program reads each official source above, usually one to six times a day. New numbers normally appear within hours of their release, at the latest a day or so later. A new number goes live only after automatic checks: it must be a real number in a sane range, not older than the number shown, and not a sudden jump. Every card shows its source and release period. If a source fails, the card keeps its last number and shows a warning when it gets too old. The signals use fixed rules, explained on the <a href="methodology/" style="color:inherit;">methodology page</a>.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   </main>
-
-  <!-- =======================================================================
-       FOOTER
-       ======================================================================= -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>India Economic Health Monitor: Plain-English Business Cycle Dashboard. Data checked December 22, 2026.</div>
-      <div><a href="indicators/">Indicators</a> · <a href="compare/">Compare</a> · <a href="time-machine/">Time machine</a> · <a href="score/">Health score</a> · <a href="affects-me/">How it affects me</a> · <a href="world/">World</a> · <a href="states/">States</a> · <a href="data/">Data</a> · <a href="reviews/">Monthly reviews</a> · <a href="methodology/">Methodology</a> · <a href="about/">About</a> · <a href="data/">Downloads</a> · <a href="feed.xml">News feed (RSS)</a> · <a href="calendar.ics">Release calendar</a> · <a href="hi/">हिन्दी</a></div>
-      <div>For education only; not investment advice.</div>
+  <footer class="site-foot"><div>
+    <div class="foot-links">
+      <a href="./reviews/">Monthly reviews</a>
+      <a href="./methodology/">Methodology</a>
+      <a href="./about/">About</a>
+      <a href="./data/">Downloads</a>
+      <a href="./feed.xml">News feed (RSS)</a>
+      <a href="./calendar.ics">Release calendar</a>
+      <a href="./hi/" lang="hi">हिन्दी</a>
     </div>
-  </footer>
+    <p>Data checked December 22, 2026. Numbers come from official sources, linked on each page. For education and information only; not investment advice.</p>
+  </div></footer>
 
-  <!-- =======================================================================
-       STICKY MOBILE QUICK-NAV BAR (VISIBLE < 768px)
-       ======================================================================= -->
-  <nav class="mobile-nav" aria-label="Quick section navigation">
-    <button type="button" class="mobile-nav-btn active" data-nav="secOverview">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-      <span>Overview</span>
-    </button>
-    <button type="button" class="mobile-nav-btn" data-nav="secIndicators">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-      <span>Indicators</span>
-    </button>
-    <button type="button" class="mobile-nav-btn" data-nav="secCalendar">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-      <span>Calendar</span>
-    </button>
-    <button type="button" class="mobile-nav-btn" data-nav="share">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-      <span>Share</span>
-    </button>
-  </nav>
-
-  <!-- =======================================================================
-       MODAL 1: INDICATOR EXPLAINER (BOTTOM SHEET ON MOBILE / DIALOG ON DESKTOP)
-       ======================================================================= -->
-  <div class="modal-backdrop" id="indicatorModal" role="dialog" aria-modal="true" aria-labelledby="indModalTitle" aria-hidden="true">
-    <div class="modal-sheet" id="indicatorSheet">
-      <div class="sheet-drag-zone" id="indicatorDragZone">
-        <div class="sheet-handle" aria-hidden="true"></div>
-        <div class="sheet-header-row">
-          <div>
-            <span class="badge badge-accent" id="indModalStepBadge">Step 1: Past / lagging</span>
-            <h3 class="sheet-title" id="indModalTitle">Indicator Name</h3>
-          </div>
-          <button type="button" class="sheet-close" id="btnCloseIndModal" aria-label="Close indicator details">&times;</button>
-        </div>
-      </div>
-
-      <div class="sheet-body" id="indicatorSheetBody">
-        <div class="swipe-hint-pill" aria-hidden="true">
-          <span>&larr;</span>
-          <span>Swipe left or right to switch indicators</span>
-          <span>&rarr;</span>
-        </div>
-        <div id="indModalContent"></div>
-      </div>
-
-      <div class="sheet-footer">
-        <button type="button" class="sheet-nav-btn" id="btnPrevIndicator">
-          <span aria-hidden="true">&larr;</span> Prev
-        </button>
-        <div class="sheet-counter tabular-nums" id="indModalCounter">1 of 16</div>
-        <button type="button" class="sheet-nav-btn primary-next" id="btnNextIndicator">
-          Next <span aria-hidden="true">&rarr;</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- =======================================================================
-       MODAL 2: HOW TO READ THIS 30-SECOND GUIDE (BOTTOM SHEET / DIALOG)
-       ======================================================================= -->
-  <div class="modal-backdrop" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle" aria-hidden="true">
-    <div class="modal-sheet" id="guideSheet">
-      <div class="sheet-drag-zone" id="guideDragZone">
-        <div class="sheet-handle" aria-hidden="true"></div>
-        <div class="sheet-header-row">
-          <div>
-            <span class="badge badge-accent">30-Second Guide</span>
-            <h3 class="sheet-title" id="guideModalTitle">How to read this dashboard</h3>
-          </div>
-          <button type="button" class="sheet-close" id="btnCloseGuide" aria-label="Close guide">&times;</button>
-        </div>
-      </div>
-
-      <div class="sheet-body">
-        <p style="margin:0 0 16px;font-size:0.9375rem;color:var(--text-secondary);">
-          Think of India's economy like driving a car on a highway. Economists look at three types of clues together to know where we are:
-        </p>
-
-        <div class="guide-grid">
-          <div class="guide-step">
-            <div class="guide-icon">1</div>
-            <div>
-              <div style="font-weight:600;color: var(--ink-strong);font-size:0.9375rem;">Past / Lagging Indicators = The Rearview Mirror</div>
-              <div style="font-size:0.875rem;color:var(--text-secondary);margin-top:2px;">Inflation, unemployment, and central bank rates change after a trend is already underway. They confirm what the economy has been doing.</div>
-            </div>
-          </div>
-
-          <div class="guide-step">
-            <div class="guide-icon" style="background:#1d4ed8;">2</div>
-            <div>
-              <div style="font-weight:600;color: var(--ink-strong);font-size:0.9375rem;">Present / Coincident Indicators = The Speedometer</div>
-              <div style="font-size:0.875rem;color:var(--text-secondary);margin-top:2px;">Factory output, GST collections, car sales, and GDP show how fast the economy is moving right now.</div>
-            </div>
-          </div>
-
-          <div class="guide-step">
-            <div class="guide-icon" style="background:#4f46e5;">3</div>
-            <div>
-              <div style="font-weight:600;color: var(--ink-strong);font-size:0.9375rem;">Future / Leading Indicators = The Headlights</div>
-              <div style="font-size:0.875rem;color:var(--text-secondary);margin-top:2px;">Share prices, bond yields, surveys of households and companies, and the OECD leading index point to where the road is turning next.</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="explainer-block" style="background:var(--bg-soft);">
-          <div class="explainer-label">Color Legend</div>
-          <div class="legend-row">
-            <span class="badge badge-good">Green = Good (Healthy growth)</span>
-            <span class="badge badge-watch">Amber = Watch Closely (Heating up or cooling)</span>
-            <span class="badge badge-warn">Red = Warning Sign (Needs attention)</span>
-          </div>
-        </div>
-
-        <div class="explainer-block example-block" style="margin-bottom:0;">
-          <div class="explainer-label">Pro Tip</div>
-          <p class="explainer-text">Select any indicator card or gauge on this page to get a plain-English explanation with an everyday Indian example, then swipe left or right to flip through all 16 indicators like flashcards.</p>
-        </div>
-      </div>
-
-      <div class="sheet-footer" style="grid-template-columns:1fr;">
-        <button type="button" class="sheet-nav-btn primary-next" id="btnGotItGuide">Got It, Explore Dashboard</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- =======================================================================
-       TOAST NOTIFICATION
-       ======================================================================= -->
-  <div class="toast" id="toastEl" role="status" aria-live="polite">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-    <span id="toastText">Copied to clipboard</span>
-  </div>
-
-  <!-- =======================================================================
-       VANILLA JAVASCRIPT: DATA, FILTERING, BOTTOM SHEETS & SWIPE GESTURES
-       ======================================================================= -->
+  <script src="./assets/charts.js?v=398590170f"></script>
   <script>
-
-    /* =========================================================================
-       COUNTDOWN BADGES: calculated from today's date on every page load.
-       Each badge carries data-start / data-end (YYYY-MM-DD, local date).
-       A bad date fails loudly: console error plus "Date error" on the badge.
-       ========================================================================= */
-    function parseLocalDate(text) {
-      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text || "");
-      if (!m) return null;
-      const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
-      return d.getMonth() === Number(m[2]) - 1 ? d : null;
-    }
-
-    function countdownLabel(daysToStart, daysToEnd, approx) {
-      if (daysToEnd < 0) return { text: "Done", tone: "accent" };
-      if (daysToStart <= 0) return { text: approx ? "Due now" : "Today", tone: "warn" };
-      if (daysToStart === 1 && !approx) return { text: "Tomorrow", tone: "warn" };
-      if (approx && daysToStart >= 14) return { text: `In about ${Math.round(daysToStart / 7)} weeks`, tone: "accent" };
-      if (approx) return { text: `In about ${daysToStart} days`, tone: daysToStart <= 7 ? "watch" : "accent" };
-      return { text: `In ${daysToStart} days`, tone: daysToStart <= 7 ? "watch" : "accent" };
-    }
-
-    function updateCountdowns(today) {
-      const base = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-      const DAY = 86400000;
-      const results = [];
-      document.querySelectorAll("[data-countdown]").forEach((badge) => {
-        const start = parseLocalDate(badge.dataset.start);
-        const end = parseLocalDate(badge.dataset.end);
-        const card = badge.closest(".signpost-card");
-        if (!start || !end || end < start) {
-          console.error("Countdown badge has a bad date:", badge.dataset.start, badge.dataset.end, badge);
-          badge.textContent = "Date error";
-          badge.className = "badge badge-warn";
-          results.push("ERROR");
-          return;
-        }
-        const daysToStart = Math.round((start - base) / DAY);
-        const daysToEnd = Math.round((end - base) / DAY);
-        const label = countdownLabel(daysToStart, daysToEnd, badge.dataset.approx === "true");
-        badge.textContent = label.text;
-        badge.className = `badge badge-${label.tone}`;
-        if (card) {
-          card.classList.toggle("soon", label.tone === "warn");
-          card.classList.toggle("later", label.tone === "accent");
-        }
-        results.push(`${badge.dataset.start}: ${label.text}`);
-      });
-      return results;
-    }
-
-    window.updateCountdowns = updateCountdowns;
-    console.info("Countdowns:", updateCountdowns(new Date()).join(" | "));
-    (function () {
-      "use strict";
-
-      /* ---------------------------------------------------------------------
-         1. FOUR PHASES OF THE ECONOMIC CYCLE (PLAIN ENGLISH)
-         --------------------------------------------------------------------- */
       const PHASES = {
         "recovery": {
           "title": "1. Recovery (bouncing back)",
@@ -2740,7 +414,7 @@
           "everyday": "Stores offer good deals, EMIs feel lighter, and stock markets often start rising months before daily news feels cheerful."
         },
         "expansion": {
-          "title": "2. Expansion / boom · India today",
+          "title": "2. Expansion / boom: India today",
           "badge": "You are here (Dec 2026)",
           "badgeClass": "badge-good",
           "growth": "Business activity climbs above its long-term normal trend. Factories run near full speed and companies build new plants.",
@@ -2771,9 +445,6 @@
         }
       };
 
-      /* ---------------------------------------------------------------------
-         2. ALL 16 INDICATORS (written here by scripts/build.py)
-         --------------------------------------------------------------------- */
       const INDICATORS = [
         {
           "id": 1,
@@ -3113,174 +784,6 @@
         }
       ];
 
-      /* ---------------------------------------------------------------------
-         3. APPLICATION STATE
-         --------------------------------------------------------------------- */
-      const state = {
-        activePhase: "expansion",
-        stepFilter: "all",
-        signalFilter: "all",
-        searchQuery: "",
-        filteredIds: INDICATORS.map((i) => i.id),
-        modalListIds: INDICATORS.map((i) => i.id),
-        modalIndex: 0
-      };
-
-      /* ---------------------------------------------------------------------
-         4. HELPER FUNCTIONS: BADGES, TOAST & CLIPBOARD
-         --------------------------------------------------------------------- */
-      function getSignalClass(signal) {
-        if (signal === "good") return "badge-good";
-        if (signal === "watch") return "badge-watch";
-        if (signal === "nodata") return "badge-nodata";
-        return "badge-warn";
-      }
-
-      let toastTimer = null;
-      function showToast(msg) {
-        const el = document.getElementById("toastEl");
-        const txt = document.getElementById("toastText");
-        if (!el || !txt) return;
-        txt.textContent = msg;
-        el.classList.add("show");
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          el.classList.remove("show");
-        }, 2800);
-      }
-
-      function fallbackCopy(text, successMsg) {
-        try {
-          const ta = document.createElement("textarea");
-          ta.value = text;
-          ta.setAttribute("readonly", "");
-          ta.style.position = "fixed";
-          ta.style.top = "-9999px";
-          ta.style.left = "-9999px";
-          document.body.appendChild(ta);
-          ta.select();
-          ta.setSelectionRange(0, text.length);
-          const ok = document.execCommand("copy");
-          document.body.removeChild(ta);
-          if (ok) {
-            showToast(successMsg);
-          } else {
-            showToast("Could not auto-copy. Please select and copy the text.");
-          }
-        } catch (err) {
-          showToast("Copy unavailable in this browser.");
-        }
-      }
-
-      function copyToClipboard(text, successMsg) {
-        try {
-          // Try execCommand first for iframe compatibility, fallback to navigator.clipboard
-          const ta = document.createElement("textarea");
-          ta.value = text;
-          ta.setAttribute("readonly", "");
-          ta.style.position = "fixed";
-          ta.style.top = "-9999px";
-          ta.style.left = "-9999px";
-          document.body.appendChild(ta);
-          ta.select();
-          ta.setSelectionRange(0, text.length);
-          const ok = document.execCommand("copy");
-          document.body.removeChild(ta);
-          if (ok) {
-            showToast(successMsg);
-            return;
-          }
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text)
-              .then(() => showToast(successMsg))
-              .catch(() => fallbackCopy(text, successMsg));
-          } else {
-            showToast("Could not auto-copy. Please copy manually.");
-          }
-        } catch (err) {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text)
-              .then(() => showToast(successMsg))
-              .catch(() => showToast("Copy unavailable in this browser."));
-          } else {
-            showToast("Copy unavailable in this browser.");
-          }
-        }
-      }
-
-      function getWhatsappSummaryText() {
-        return "🇮🇳 *India Economic Health Monitor* (Dec 22, 2026)\n\n📍 *Verdict: Late-stage expansion*\nOECD leading index 102.11 is above 100 and rising; overheating signs: retail inflation is 6.17% and wholesale inflation is 11.92%, bank credit is growing 20.27%.\n\n📊 *Scorecard:* 11 Good | 1 Watch closely | 3 Warning signs | 1 Insufficient data\n\n🔎 *Past / lagging:*\n- CPI Retail Inflation: 6.17% YoY (Warning sign)\n- WPI Wholesale Inflation: 11.92% YoY (Warning sign)\n- Unemployment Rate (PLFS): 4.7% (Good)\n- Bank Credit Growth: 20.27% YoY (Warning sign)\n- RBI Repo Rate (Policy Rate): 6.00% (Watch closely)\n\n⚡ *Present / coincident:*\n- Index of Core Industries (ICI): +4.5% YoY (Good)\n- Index of Industrial Production (IIP): +13.2% YoY (Good)\n- Railway Freight Loading: +3.63% YoY (Good)\n- GST Collections: Rs. 2.17 Lakh Cr (Good)\n- Passenger Vehicle Sales: 4.36 Lakh Units (Good)\n- Real GDP Growth (Reference): 7.9% YoY (Good)\n\n🔦 *Future / leading:*\n- Nifty 50 (Stock Market): 25,562.55 (Insufficient data)\n- Bond Yield Spread (10Y vs Repo): +126 bps (Good)\n- Consumer Confidence (RBI): 113.1 (Good)\n- Business Expectations (RBI): 126.3 (Good)\n- OECD Leading Index (CLI): 102.11 (Good)\n\n🗓️ *Watch next:* Dec 28, 2026 Factory output (IIP) for November | Jan 7, 2027 First advance estimate of GDP for FY27 | Jan 12, 2027 Retail inflation (CPI) for December | Jan 15, 2027 Unemployment rate for December";
-      }
-
-      /* ---------------------------------------------------------------------
-         5. RENDER SECTION 1: INTERACTIVE PHASE PANEL & SVG HIGHLIGHTS
-         --------------------------------------------------------------------- */
-      function renderPhase(phaseKey) {
-        const data = PHASES[phaseKey];
-        if (!data) return;
-        state.activePhase = phaseKey;
-
-        const panel = document.getElementById("phaseDetailCard");
-        panel.innerHTML = `
-          <div class="phase-detail-head">
-            <h3 class="phase-detail-title">${data.title}</h3>
-            <span class="badge ${data.badgeClass}">${data.badge}</span>
-          </div>
-          <div class="phase-facts">
-            <div class="phase-fact">
-              <div class="phase-fact-label">Growth</div>
-              <div class="phase-fact-text">${data.growth}</div>
-            </div>
-            <div class="phase-fact">
-              <div class="phase-fact-label">Jobs</div>
-              <div class="phase-fact-text">${data.jobs}</div>
-            </div>
-            <div class="phase-fact">
-              <div class="phase-fact-label">Prices &amp; inflation</div>
-              <div class="phase-fact-text">${data.prices}</div>
-            </div>
-            <div class="phase-fact">
-              <div class="phase-fact-label">Borrowing &amp; rates</div>
-              <div class="phase-fact-text">${data.borrowing}</div>
-            </div>
-            <div class="phase-fact">
-              <div class="phase-fact-label">Everyday life in India</div>
-              <div class="phase-fact-text">${data.everyday}</div>
-            </div>
-          </div>
-        `;
-
-        document.querySelectorAll(".phase-tab").forEach((btn) => {
-          const match = btn.dataset.phase === phaseKey;
-          btn.classList.toggle("active", match);
-          btn.setAttribute("aria-selected", String(match));
-        });
-
-        const zoneStrokes = {
-          recovery: "#4f46e5",
-          expansion: "#059669",
-          slowdown: "#d97706",
-          contraction: "#e11d48"
-        };
-
-        ["recovery", "expansion", "slowdown", "contraction"].forEach((key) => {
-          const rect = document.getElementById("svgZone-" + key);
-          if (!rect) return;
-          if (key === phaseKey) {
-            rect.setAttribute("opacity", "0.96");
-            rect.setAttribute("stroke", zoneStrokes[key]);
-            rect.setAttribute("stroke-width", "1.8");
-          } else {
-            rect.setAttribute("opacity", "0.4");
-            rect.removeAttribute("stroke");
-            rect.removeAttribute("stroke-width");
-          }
-        });
-      }
-
-      /* ---------------------------------------------------------------------
-         6. RENDER SECTION 3: 3-STEP INDICATORS WITH LIVE FILTERS & SEARCH
-         --------------------------------------------------------------------- */
       const STEP_META = [
         {
           "key": "past",
@@ -3302,484 +805,9 @@
         }
       ];
 
-      function getFilteredIndicators() {
-        const q = state.searchQuery.trim().toLowerCase();
-        return INDICATORS.filter((item) => {
-          if (state.stepFilter !== "all" && item.step !== state.stepFilter) return false;
-          if (state.signalFilter !== "all" && item.signal !== state.signalFilter) return false;
-          if (q) {
-            const haystack = [
-              item.name,
-              item.value,
-              item.period,
-              item.summary,
-              item.officialSource,
-              item.signalLabel,
-              item.plainEnglishDefinition
-            ].join(" ").toLowerCase();
-            if (!haystack.includes(q)) return false;
-          }
-          return true;
-        });
-      }
-
-      function renderIndicatorList() {
-        const container = document.getElementById("indicatorGroupsContainer");
-        const countEl = document.getElementById("resultsCount");
-        const resetBtn = document.getElementById("btnResetFilters");
-
-        const filtered = getFilteredIndicators();
-        state.filteredIds = filtered.map((i) => i.id);
-
-        const hasActiveFilters = state.stepFilter !== "all" || state.signalFilter !== "all" || state.searchQuery.trim() !== "";
-        countEl.textContent = `Showing ${filtered.length} of ${INDICATORS.length} indicators`;
-        resetBtn.style.display = hasActiveFilters ? "inline-block" : "none";
-
-        if (filtered.length === 0) {
-          container.innerHTML = `
-            <div class="empty-state">
-              <div style="font-weight:600;font-size:1rem;color: var(--ink-strong);margin-bottom:8px;">No matching indicators found</div>
-              <div style="font-size:0.875rem;margin-bottom:16px;">Try clearing your search or switching back to All Indicators.</div>
-              <button type="button" class="btn btn-accent" id="btnEmptyReset">Show all 16 indicators</button>
-            </div>
-          `;
-          const emptyBtn = document.getElementById("btnEmptyReset");
-          if (emptyBtn) emptyBtn.addEventListener("click", resetAllFilters);
-          return;
-        }
-
-        const htmlParts = [];
-        STEP_META.forEach((meta) => {
-          const items = filtered.filter((i) => i.step === meta.key);
-          if (items.length === 0) return;
-
-          const cardsHtml = items.map((item) => `
-            <button type="button" class="ind-card" data-open-card="${item.id}">
-              <div class="ind-card-top">
-                <div>
-                  <div class="ind-name">${item.name}</div>
-                  <div class="ind-period">${item.period}</div>
-                </div>
-                <span class="badge ${getSignalClass(item.signal)}">${item.signalLabel}</span>
-              </div>
-              <div class="ind-value tabular-nums">${item.value}</div>
-              <div class="ind-summary">${item.summary}</div>
-              <div class="ind-card-foot">
-                <span class="ind-source">${item.officialSource}</span>
-                <span class="ind-learn">Details <span aria-hidden="true">&rarr;</span></span>
-              </div>
-            </button>
-          `).join("");
-
-          htmlParts.push(`
-            <div class="step-group">
-              <div class="step-header ${meta.headerClass}">
-                <div>
-                  <h3 class="step-header-title">${meta.title}</h3>
-                  <div class="step-header-sub">${meta.sub}</div>
-                </div>
-                <span class="badge" style="background:rgba(255,255,255,0.16);color:#ffffff;border-color:rgba(255,255,255,0.25);">${items.length} shown</span>
-              </div>
-              <div class="indicator-grid">${cardsHtml}</div>
-            </div>
-          `);
-        });
-
-        container.innerHTML = htmlParts.join("");
-      }
-
-      function syncFilterPills() {
-        document.querySelectorAll("[data-step-filter]").forEach((btn) => {
-          const active = btn.dataset.stepFilter === state.stepFilter;
-          btn.classList.toggle("active", active);
-          btn.setAttribute("aria-selected", String(active));
-        });
-        document.querySelectorAll("[data-signal-filter]").forEach((btn) => {
-          const active = btn.dataset.signalFilter === state.signalFilter;
-          btn.classList.toggle("active", active);
-          btn.setAttribute("aria-selected", String(active));
-        });
-      }
-
-      function resetAllFilters() {
-        state.stepFilter = "all";
-        state.signalFilter = "all";
-        state.searchQuery = "";
-        const searchInput = document.getElementById("indicatorSearch");
-        const clearBtn = document.getElementById("btnClearSearch");
-        if (searchInput) searchInput.value = "";
-        if (clearBtn) clearBtn.classList.remove("visible");
-        syncFilterPills();
-        renderIndicatorList();
-      }
-
-      /* ---------------------------------------------------------------------
-         7. BOTTOM-SHEET MODAL ENGINE (SWIPE DOWN TO DISMISS + SWIPE L/R)
-         --------------------------------------------------------------------- */
-      let openModalId = null;
-
-      function openBackdrop(backdropEl, sheetEl) {
-        if (!backdropEl || !sheetEl) return;
-        sheetEl.style.transition = "";
-        sheetEl.style.transform = "";
-        backdropEl.classList.add("open");
-        backdropEl.setAttribute("aria-hidden", "false");
-        document.body.classList.add("modal-open");
-        openModalId = backdropEl.id;
-      }
-
-      function closeBackdrop(backdropEl, sheetEl) {
-        if (!backdropEl || !sheetEl) return;
-        sheetEl.style.transition = "";
-        sheetEl.style.transform = "";
-        backdropEl.classList.remove("open");
-        backdropEl.setAttribute("aria-hidden", "true");
-        document.body.classList.remove("modal-open");
-        openModalId = null;
-      }
-
-      function renderIndicatorModal(direction) {
-        const id = state.modalListIds[state.modalIndex];
-        const item = INDICATORS.find((x) => x.id === id);
-        if (!item) return;
-
-        document.getElementById("indModalStepBadge").textContent = item.stepLabel;
-        document.getElementById("indModalTitle").textContent = item.name;
-        document.getElementById("indModalCounter").textContent = `${state.modalIndex + 1} of ${state.modalListIds.length}`;
-
-        const verdictBoxClass = item.signal === "good"
-          ? "verdict-good"
-          : item.signal === "watch"
-            ? "verdict-watch"
-            : item.signal === "nodata"
-              ? ""
-              : "verdict-warn";
-
-        const contentEl = document.getElementById("indModalContent");
-        contentEl.classList.remove("anim-next", "anim-prev");
-        void contentEl.offsetWidth; // trigger reflow for animation
-        if (direction === "next") contentEl.classList.add("anim-next");
-        if (direction === "prev") contentEl.classList.add("anim-prev");
-
-        contentEl.innerHTML = `
-          <div class="modal-reading-banner">
-            <div>
-              <div class="modal-reading-val tabular-nums">${item.value}</div>
-              <div class="modal-reading-period">${item.period} | Source: ${item.officialSource}</div>
-            </div>
-            <span class="badge ${getSignalClass(item.signal)}" style="font-size:0.8125rem;padding:8px 12px;">${item.signalLabel}</span>
-          </div>
-
-          <div class="explainer-block">
-            <div class="explainer-label">Latest Update</div>
-            <p class="explainer-text">${item.summary}</p>
-          </div>
-
-          <div class="explainer-block">
-            <div class="explainer-label">What Is It? (Plain English)</div>
-            <p class="explainer-text">${item.plainEnglishDefinition}</p>
-          </div>
-
-          <div class="explainer-block">
-            <div class="explainer-label">What It Tells Us About the Economy</div>
-            <p class="explainer-text">${item.whyItMatters}</p>
-          </div>
-
-          <div class="explainer-block example-block">
-            <div class="explainer-label">Everyday Indian Example</div>
-            <p class="explainer-text">${item.everydayIndianExample}</p>
-          </div>
-
-          <div class="explainer-block ${verdictBoxClass}" style="margin-bottom:0;">
-            <div class="explainer-label">Is Today's Situation Good or Bad?</div>
-            <p class="explainer-text">${item.goodOrBadVerdict}</p>
-          </div>
-          <p style="margin:16px 0 0;font-size:0.875rem;"><a href="indicators/${item.key}/" style="color:var(--ink-strong);">History chart and source</a></p>
-        `;
-
-        // Scroll sheet body back to top smoothly on switch
-        const bodyEl = document.getElementById("indicatorSheetBody");
-        if (bodyEl) bodyEl.scrollTop = 0;
-      }
-
-      function openIndicatorModal(indicatorId, useAllList) {
-        const list = useAllList || !state.filteredIds.includes(indicatorId)
-          ? INDICATORS.map((i) => i.id)
-          : state.filteredIds.slice();
-        state.modalListIds = list;
-        state.modalIndex = Math.max(0, list.indexOf(indicatorId));
-        renderIndicatorModal(null);
-        openBackdrop(
-          document.getElementById("indicatorModal"),
-          document.getElementById("indicatorSheet")
-        );
-      }
-
-      function stepIndicatorModal(delta) {
-        if (!state.modalListIds.length) return;
-        const len = state.modalListIds.length;
-        state.modalIndex = (state.modalIndex + delta + len) % len;
-        renderIndicatorModal(delta > 0 ? "next" : "prev");
-      }
-
-      /* Touch Swipe-Down-to-Dismiss on Sheet Drag Zone */
-      function attachSwipeDownDismiss(dragZoneEl, backdropEl, sheetEl) {
-        if (!dragZoneEl || !backdropEl || !sheetEl) return;
-        let startY = 0;
-        let currentY = 0;
-        let dragging = false;
-
-        dragZoneEl.addEventListener("touchstart", (e) => {
-          if (window.innerWidth >= 768) return;
-          if (e.target.closest(".sheet-close")) return;
-          startY = e.touches[0].clientY;
-          currentY = startY;
-          dragging = true;
-          sheetEl.style.transition = "none";
-        }, { passive: true });
-
-        dragZoneEl.addEventListener("touchmove", (e) => {
-          if (!dragging) return;
-          currentY = e.touches[0].clientY;
-          const dy = currentY - startY;
-          if (dy > 0) {
-            e.preventDefault();
-            sheetEl.style.transform = `translateY(${dy}px)`;
-          }
-        }, { passive: false });
-
-        dragZoneEl.addEventListener("touchend", () => {
-          if (!dragging) return;
-          dragging = false;
-          const dy = currentY - startY;
-          sheetEl.style.transition = "transform 0.28s cubic-bezier(0.22, 1, 0.36, 1)";
-          if (dy > 85) {
-            sheetEl.style.transform = "translateY(100%)";
-            setTimeout(() => {
-              closeBackdrop(backdropEl, sheetEl);
-            }, 220);
-          } else {
-            sheetEl.style.transform = "translateY(0)";
-          }
-        });
-      }
-
-      /* Touch Swipe Left / Right Between Indicators Inside Explainer Sheet Body */
-      function attachHorizontalIndicatorSwipe(sheetBodyEl) {
-        if (!sheetBodyEl) return;
-        let startX = 0;
-        let startY = 0;
-        let endX = 0;
-        let endY = 0;
-        let tracking = false;
-
-        sheetBodyEl.addEventListener("touchstart", (e) => {
-          if (e.touches.length !== 1) return;
-          startX = e.touches[0].clientX;
-          startY = e.touches[0].clientY;
-          endX = startX;
-          endY = startY;
-          tracking = true;
-        }, { passive: true });
-
-        sheetBodyEl.addEventListener("touchmove", (e) => {
-          if (!tracking) return;
-          endX = e.touches[0].clientX;
-          endY = e.touches[0].clientY;
-        }, { passive: true });
-
-        sheetBodyEl.addEventListener("touchend", () => {
-          if (!tracking) return;
-          tracking = false;
-          const dx = endX - startX;
-          const dy = endY - startY;
-          // Trigger only on deliberate horizontal swipe (not vertical reading scroll)
-          if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.25) {
-            if (dx < 0) {
-              stepIndicatorModal(1);  // Swipe left -> Next
-            } else {
-              stepIndicatorModal(-1); // Swipe right -> Previous
-            }
-          }
-        });
-      }
-
-      /* ---------------------------------------------------------------------
-         8. INITIALIZATION & EVENT WIRING
-         --------------------------------------------------------------------- */
-      function init() {
-        try {
-          renderPhase("expansion");
-          renderIndicatorList();
-
-          // Phase tabs & SVG zones
-          document.querySelectorAll("[data-phase]").forEach((el) => {
-            el.addEventListener("click", () => {
-              renderPhase(el.getAttribute("data-phase"));
-            });
-          });
-
-          // Scorecard tiles -> filter & scroll to indicators
-          document.querySelectorAll("[data-score-filter]").forEach((tile) => {
-            tile.addEventListener("click", () => {
-              const sig = tile.getAttribute("data-score-filter");
-              state.stepFilter = "all";
-              state.signalFilter = sig;
-              syncFilterPills();
-              renderIndicatorList();
-              const sec = document.getElementById("secIndicators");
-              if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
-            });
-          });
-
-          // 4 Key Health Gauges -> open Indicator Explainer Modal
-          document.querySelectorAll("[data-open-indicator]").forEach((gauge) => {
-            gauge.addEventListener("click", () => {
-              const id = Number(gauge.getAttribute("data-open-indicator"));
-              openIndicatorModal(id, true);
-            });
-          });
-
-          // Step filter pills
-          document.querySelectorAll("[data-step-filter]").forEach((btn) => {
-            btn.addEventListener("click", () => {
-              state.stepFilter = btn.dataset.stepFilter;
-              syncFilterPills();
-              renderIndicatorList();
-            });
-          });
-
-          // Signal filter pills
-          document.querySelectorAll("[data-signal-filter]").forEach((btn) => {
-            btn.addEventListener("click", () => {
-              state.signalFilter = btn.dataset.signalFilter;
-              syncFilterPills();
-              renderIndicatorList();
-            });
-          });
-
-          // Search input & clear button
-          const searchInput = document.getElementById("indicatorSearch");
-          const clearBtn = document.getElementById("btnClearSearch");
-          if (searchInput) {
-            searchInput.addEventListener("input", () => {
-              state.searchQuery = searchInput.value;
-              if (clearBtn) clearBtn.classList.toggle("visible", searchInput.value.length > 0);
-              renderIndicatorList();
-            });
-          }
-          if (clearBtn) {
-            clearBtn.addEventListener("click", () => {
-              searchInput.value = "";
-              state.searchQuery = "";
-              clearBtn.classList.remove("visible");
-              renderIndicatorList();
-              searchInput.focus();
-            });
-          }
-
-          const resetBtn = document.getElementById("btnResetFilters");
-          if (resetBtn) resetBtn.addEventListener("click", resetAllFilters);
-
-          // Indicator Card clicks (event delegation)
-          const groupsContainer = document.getElementById("indicatorGroupsContainer");
-          if (groupsContainer) {
-            groupsContainer.addEventListener("click", (e) => {
-              const card = e.target.closest("[data-open-card]");
-              if (!card) return;
-              const id = Number(card.getAttribute("data-open-card"));
-              openIndicatorModal(id, false);
-            });
-          }
-
-          // Indicator Explainer Modal Controls
-          const indModal = document.getElementById("indicatorModal");
-          const indSheet = document.getElementById("indicatorSheet");
-          document.getElementById("btnCloseIndModal").addEventListener("click", () => closeBackdrop(indModal, indSheet));
-          indModal.addEventListener("click", (e) => {
-            if (e.target === indModal) closeBackdrop(indModal, indSheet);
-          });
-          document.getElementById("btnPrevIndicator").addEventListener("click", () => stepIndicatorModal(-1));
-          document.getElementById("btnNextIndicator").addEventListener("click", () => stepIndicatorModal(1));
-
-          attachSwipeDownDismiss(document.getElementById("indicatorDragZone"), indModal, indSheet);
-          attachHorizontalIndicatorSwipe(document.getElementById("indicatorSheetBody"));
-
-          // 30-Second Guide Modal Controls
-          const guideModal = document.getElementById("guideModal");
-          const guideSheet = document.getElementById("guideSheet");
-          document.getElementById("btnOpenGuide").addEventListener("click", () => openBackdrop(guideModal, guideSheet));
-          document.getElementById("btnCloseGuide").addEventListener("click", () => closeBackdrop(guideModal, guideSheet));
-          document.getElementById("btnGotItGuide").addEventListener("click", () => closeBackdrop(guideModal, guideSheet));
-          guideModal.addEventListener("click", (e) => {
-            if (e.target === guideModal) closeBackdrop(guideModal, guideSheet);
-          });
-          attachSwipeDownDismiss(document.getElementById("guideDragZone"), guideModal, guideSheet);
-
-          // Desktop Keyboard Support (ArrowLeft, ArrowRight, Escape)
-          document.addEventListener("keydown", (e) => {
-            if (!openModalId) return;
-            if (e.key === "Escape") {
-              if (openModalId === "indicatorModal") closeBackdrop(indModal, indSheet);
-              if (openModalId === "guideModal") closeBackdrop(guideModal, guideSheet);
-            } else if (openModalId === "indicatorModal") {
-              if (e.key === "ArrowRight") stepIndicatorModal(1);
-              if (e.key === "ArrowLeft") stepIndicatorModal(-1);
-            }
-          });
-
-          // Copy WhatsApp Summary
-          document.getElementById("btnCopyWhatsapp").addEventListener("click", () => {
-            copyToClipboard(getWhatsappSummaryText(), "WhatsApp summary copied! Paste and share.");
-          });
-
-
-          // Sticky Mobile Quick-Nav Bar
-          const mobileNavBtns = document.querySelectorAll(".mobile-nav-btn");
-          mobileNavBtns.forEach((btn) => {
-            btn.addEventListener("click", () => {
-              const target = btn.dataset.nav;
-              if (target === "share") {
-                copyToClipboard(getWhatsappSummaryText(), "WhatsApp summary copied! Paste and share.");
-                return;
-              }
-              mobileNavBtns.forEach((b) => b.classList.toggle("active", b === btn));
-              const sec = document.getElementById(target);
-              if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
-            });
-          });
-
-          // Update active mobile nav tab while scrolling
-          const observedIds = ["secOverview", "secIndicators", "secCalendar"];
-          if ("IntersectionObserver" in window) {
-            const io = new IntersectionObserver((entries) => {
-              entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                  mobileNavBtns.forEach((b) => {
-                    if (b.dataset.nav !== "share") {
-                      b.classList.toggle("active", b.dataset.nav === entry.target.id);
-                    }
-                  });
-                }
-              });
-            }, { rootMargin: "-30% 0px -55% 0px", threshold: 0.01 });
-
-            observedIds.forEach((id) => {
-              const el = document.getElementById(id);
-              if (el) io.observe(el);
-            });
-          }
-        } catch (err) {
-          console.error("Dashboard initialization error:", err);
-        }
-      }
-
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", init);
-      } else {
-        init();
-      }
-    })();
+      window.HOME = { indicators: INDICATORS, chart: [{"key":"cpi","name":"Retail inflation (CPI)","unit":"%","digits":2,"freq":"monthly","points":[["2005-01-31",4.37],["2005-02-28",4.17],["2005-03-31",4.17],["2005-04-30",4.96],["2005-05-31",3.74],["2005-06-30",3.32],["2005-07-31",4.06],["2005-08-31",3.45],["2005-09-30",3.63],["2005-10-31",4.18],["2005-11-30",5.33],["2005-12-31",5.57],["2006-01-31",4.37],["2006-02-28",4.57],["2006-03-31",4.57],["2006-04-30",4.65],["2006-05-31",5.93],["2006-06-30",7.27],["2006-07-31",6.33],["2006-08-31",5.94],["2006-09-30",6.4],["2006-10-31",6.92],["2006-11-30",5.95],["2006-12-31",6.53],["2007-01-31",6.72],["2007-02-28",7.56],["2007-03-31",6.72],["2007-04-30",6.67],["2007-05-31",6.61],["2007-06-30",5.69],["2007-07-31",6.45],["2007-08-31",7.26],["2007-09-30",6.4],["2007-10-31",5.51],["2007-11-30",5.51],["2007-12-31",5.51],["2008-01-31",5.51],["2008-02-29",5.47],["2008-03-31",7.87],["2008-04-30",7.81],["2008-05-31",7.75],["2008-06-30",7.69],["2008-07-31",8.33],["2008-08-31",9.02],["2008-09-30",9.77],["2008-10-31",10.45],["2008-11-30",10.45],["2008-12-31",9.7],["2009-01-31",10.45],["2009-02-28",9.63],["2009-03-31",8.03],["2009-04-30",8.7],["2009-05-31",8.63],["2009-06-30",9.29],["2009-07-31",11.89],["2009-08-31",11.72],["2009-09-30",11.64],["2009-10-31",11.49],["2009-11-30",13.51],["2009-12-31",14.97],["2010-01-31",16.22],["2010-02-28",14.86],["2010-03-31",14.86],["2010-04-30",13.33],["2010-05-31",13.91],["2010-06-30",13.73],["2010-07-31",11.25],["2010-08-31",9.88],["2010-09-30",9.82],["2010-10-31",9.7],["2010-11-30",8.33],["2010-12-31",9.47],["2011-01-31",9.3],["2011-02-28",8.82],["2011-03-31",8.82],["2011-04-30",9.41],["2011-05-31",8.72],["2011-06-30",8.62],["2011-07-31",8.43],["2011-08-31",8.99],["2011-09-30",10.06],["2011-10-31",9.39],["2011-11-30",9.34],["2011-12-31",6.49],["2012-01-31",5.32],["2012-02-29",7.57],["2012-03-31",8.65],["2012-04-30",10.22],["2012-05-31",10.16],["2012-06-30",10.05],["2012-07-31",9.84],["2012-08-31",10.31],["2012-09-30",9.14],["2012-10-31",9.6],["2012-11-30",9.55],["2012-12-31",11.17],["2013-01-31",11.62],["2013-02-28",12.06],["2013-03-31",11.44],["2013-04-30",10.24],["2013-05-31",10.68],["2013-06-30",11.06],["2013-07-31",10.85],["2013-08-31",10.75],["2013-09-30",10.7],["2013-10-31",11.06],["2013-11-30",11.47],["2013-12-31",9.13],["2014-01-31",8.6],["2014-02-28",7.88],["2014-03-31",8.25],["2014-04-30",8.48],["2014-05-31",8.33],["2014-06-30",6.77],["2014-07-31",7.39],["2014-08-31",7.03],["2014-09-30",5.63],["2014-10-31",4.62],["2014-11-30",3.27],["2014-12-31",4.28],["2015-01-31",5.19],["2015-02-28",5.37],["2015-03-31",5.25],["2015-04-30",4.87],["2015-05-31",5.01],["2015-06-30",5.4],["2015-07-31",3.69],["2015-08-31",3.74],["2015-09-30",4.41],["2015-10-31",5.0],["2015-11-30",5.41],["2015-12-31",5.61],["2016-01-31",5.69],["2016-02-29",5.26],["2016-03-31",4.83],["2016-04-30",5.47],["2016-05-31",5.76],["2016-06-30",5.77],["2016-07-31",6.07],["2016-08-31",5.05],["2016-09-30",4.39],["2016-10-31",4.2],["2016-11-30",3.63],["2016-12-31",3.41],["2017-01-31",3.17],["2017-02-28",3.65],["2017-03-31",3.89],["2017-04-30",2.99],["2017-05-31",2.18],["2017-06-30",1.46],["2017-07-31",2.36],["2017-08-31",3.28],["2017-09-30",3.28],["2017-10-31",3.58],["2017-11-30",4.88],["2017-12-31",5.21],["2018-01-31",5.07],["2018-02-28",4.44],["2018-03-31",4.28],["2018-04-30",4.58],["2018-05-31",4.87],["2018-06-30",4.92],["2018-07-31",4.17],["2018-08-31",3.69],["2018-09-30",3.7],["2018-10-31",3.38],["2018-11-30",2.33],["2018-12-31",2.11],["2019-01-31",1.97],["2019-02-28",2.57],["2019-03-31",2.86],["2019-04-30",2.99],["2019-05-31",3.05],["2019-06-30",3.18],["2019-07-31",3.15],["2019-08-31",3.28],["2019-09-30",3.99],["2019-10-31",4.62],["2019-11-30",5.54],["2019-12-31",7.35],["2020-01-31",7.59],["2020-02-29",6.58],["2020-03-31",5.84],["2020-04-30",7.22],["2020-05-31",6.27],["2020-06-30",6.23],["2020-07-31",6.73],["2020-08-31",6.69],["2020-09-30",7.27],["2020-10-31",7.61],["2020-11-30",6.93],["2020-12-31",4.59],["2021-01-31",4.06],["2021-02-28",5.03],["2021-03-31",5.52],["2021-04-30",4.23],["2021-05-31",6.3],["2021-06-30",6.26],["2021-07-31",5.59],["2021-08-31",5.3],["2021-09-30",4.35],["2021-10-31",4.48],["2021-11-30",4.91],["2021-12-31",5.66],["2022-01-31",6.01],["2022-02-28",6.07],["2022-03-31",6.95],["2022-04-30",7.79],["2022-05-31",7.04],["2022-06-30",7.01],["2022-07-31",6.71],["2022-08-31",7.0],["2022-09-30",7.41],["2022-10-31",6.77],["2022-11-30",5.88],["2022-12-31",5.72],["2023-01-31",6.52],["2023-02-28",6.44],["2023-03-31",5.66],["2023-04-30",4.7],["2023-05-31",4.31],["2023-06-30",4.87],["2023-07-31",7.44],["2023-08-31",6.83],["2023-09-30",5.02],["2023-10-31",4.87],["2023-11-30",5.55],["2023-12-31",5.69],["2024-01-31",5.1],["2024-02-29",5.09],["2024-03-31",4.85],["2024-04-30",4.83],["2024-05-31",4.8],["2024-06-30",5.08],["2024-07-31",3.6],["2024-08-31",3.65],["2024-09-30",5.49],["2024-10-31",6.21],["2024-11-30",5.48],["2024-12-31",5.22],["2025-01-31",4.26],["2025-02-28",3.61],["2025-03-31",3.34],["2025-04-30",3.16],["2025-05-31",2.82],["2025-06-30",2.1],["2025-07-31",1.61],["2025-08-31",2.07],["2025-09-30",1.44],["2025-10-31",0.25],["2025-11-30",0.71],["2025-12-31",1.33],["2026-01-31",2.74],["2026-02-28",3.21],["2026-03-31",3.4],["2026-04-30",3.48],["2026-05-31",3.93],["2026-06-30",4.38],["2026-07-31",4.45],["2026-08-31",4.83],["2026-09-30",5.54],["2026-10-31",6.09],["2026-11-30",6.17]],"refs":[{"value":4,"label":"RBI target 4%"}]},{"key":"gdp","name":"GDP growth","unit":"%","digits":1,"freq":"quarterly","points":[["2005-03-31",9.0],["2005-06-30",9.2],["2005-09-30",9.0],["2005-12-31",9.3],["2006-03-31",9.6],["2006-06-30",7.7],["2006-09-30",9.9],["2006-12-31",9.8],["2007-03-31",9.6],["2007-06-30",10.9],["2007-09-30",8.4],["2007-12-31",11.2],["2008-03-31",8.8],["2008-06-30",7.4],["2008-09-30",6.0],["2008-12-31",2.1],["2009-03-31",0.4],["2009-06-30",5.1],["2009-09-30",7.2],["2009-12-31",8.4],["2010-03-31",13.2],["2010-06-30",10.4],["2010-09-30",10.4],["2010-12-31",10.5],["2011-03-31",9.8],["2011-06-30",9.1],["2011-09-30",5.3],["2011-12-31",4.6],["2012-03-31",4.0],["2012-06-30",4.9],["2012-09-30",7.5],["2012-12-31",5.4],["2013-03-31",4.3],["2013-06-30",6.4],["2013-09-30",7.3],["2013-12-31",6.5],["2014-03-31",5.3],["2014-06-30",8.0],["2014-09-30",8.7],["2014-12-31",5.9],["2015-03-31",7.1],["2015-06-30",7.6],["2015-09-30",8.0],["2015-12-31",7.2],["2016-03-31",9.1],["2016-06-30",8.7],["2016-09-30",9.7],["2016-12-31",8.6],["2017-03-31",6.3],["2017-06-30",6.1],["2017-09-30",5.3],["2017-12-31",6.7],["2018-03-31",8.9],["2018-06-30",7.5],["2018-09-30",6.5],["2018-12-31",6.2],["2019-03-31",5.7],["2019-06-30",5.1],["2019-09-30",4.3],["2019-12-31",3.3],["2020-03-31",2.9],["2020-06-30",-23.1],["2020-09-30",-5.8],["2020-12-31",1.8],["2021-03-31",3.3],["2021-06-30",22.6],["2021-09-30",9.9],["2021-12-31",5.5],["2022-03-31",4.5],["2022-06-30",13.5],["2022-09-30",6.0],["2022-12-31",4.8],["2023-03-31",6.9],["2023-06-30",6.6],["2023-09-30",7.5],["2023-12-31",7.7],["2024-03-31",7.4],["2024-06-30",7.5],["2024-09-30",7.3],["2024-12-31",7.4],["2025-03-31",6.6],["2025-06-30",6.9],["2025-09-30",8.1],["2025-12-31",7.7],["2026-03-31",8.6],["2026-06-30",7.8],["2026-09-30",7.9]],"refs":[]},{"key":"iip","name":"Factory output growth (IIP)","unit":"%","digits":1,"freq":"monthly","points":[["2005-04-30",-0.9],["2005-05-31",3.1],["2005-06-30",4.0],["2005-07-31",2.4],["2005-08-31",4.1],["2005-09-30",4.4],["2005-10-31",7.3],["2005-11-30",4.6],["2005-12-31",16.8],["2006-01-31",18.5],["2006-02-28",12.4],["2006-03-31",26.7],["2006-04-30",9.8],["2006-05-31",11.3],["2006-06-30",9.8],["2006-07-31",14.8],["2006-08-31",9.8],["2006-09-30",13.2],["2006-10-31",9.7],["2006-11-30",20.0],["2006-12-31",13.7],["2007-01-31",13.8],["2007-02-28",13.7],["2007-03-31",14.4],["2007-04-30",17.8],["2007-05-31",19.3],["2007-06-30",19.7],["2007-07-31",16.2],["2007-08-31",17.8],["2007-09-30",13.4],["2007-10-31",19.5],["2007-11-30",9.9],["2007-12-31",13.5],["2008-01-31",13.0],["2008-02-29",16.8],["2008-03-31",11.7],["2008-04-30",11.0],["2008-05-31",7.2],["2008-06-30",8.6],["2008-07-31",5.6],["2008-08-31",5.4],["2008-09-30",10.9],["2008-10-31",3.9],["2008-11-30",1.3],["2008-12-31",-1.6],["2009-01-31",-5.3],["2009-02-28",-7.2],["2009-03-31",-5.2],["2009-04-30",-1.9],["2009-05-31",-1.6],["2009-06-30",-1.8],["2009-07-31",1.7],["2009-08-31",5.3],["2009-09-30",1.6],["2009-10-31",2.3],["2009-11-30",6.3],["2009-12-31",9.5],["2010-01-31",13.3],["2010-02-28",13.7],["2010-03-31",15.0],["2010-04-30",13.0],["2010-05-31",8.5],["2010-06-30",7.5],["2010-07-31",10.0],["2010-08-31",4.5],["2010-09-30",6.2],["2010-10-31",11.4],["2010-11-30",6.4],["2010-12-31",8.1],["2011-01-31",7.5],["2011-02-28",6.7],["2011-03-31",9.4],["2011-04-30",5.3],["2011-05-31",6.2],["2011-06-30",9.5],["2011-07-31",3.7],["2011-08-31",3.4],["2011-09-30",2.5],["2011-10-31",-5.0],["2011-11-30",6.0],["2011-12-31",2.7],["2012-01-31",1.0],["2012-02-29",4.3],["2012-03-31",-2.8],["2012-04-30",-0.7],["2012-05-31",5.0],["2012-06-30",2.3],["2012-07-31",1.5],["2012-08-31",-0.1],["2012-09-30",-1.0],["2012-10-31",3.7],["2012-11-30",-1.7],["2012-12-31",7.1],["2013-01-31",7.2],["2013-02-28",1.4],["2013-03-31",15.2],["2013-04-30",3.3],["2013-05-31",1.0],["2013-06-30",-1.0],["2013-07-31",3.2],["2013-08-31",4.4],["2013-09-30",6.8],["2013-10-31",1.9],["2013-11-30",3.7],["2013-12-31",3.5],["2014-01-31",4.8],["2014-02-28",5.2],["2014-03-31",2.9],["2014-04-30",3.9],["2014-05-31",4.7],["2014-06-30",8.3],["2014-07-31",5.4],["2014-08-31",3.5],["2014-09-30",4.3],["2014-10-31",0.3],["2014-11-30",7.4],["2014-12-31",4.0],["2015-01-31",1.8],["2015-02-28",3.0],["2015-03-31",2.4],["2015-04-30",0.7],["2015-05-31",1.8],["2015-06-30",1.0],["2015-07-31",1.3],["2015-08-31",3.7],["2015-09-30",2.2],["2015-10-31",9.0],["2015-11-30",0.8],["2015-12-31",3.1],["2016-01-31",4.0],["2016-02-29",7.2],["2016-03-31",5.2],["2016-04-30",6.0],["2016-05-31",7.3],["2016-06-30",8.0],["2016-07-31",4.5],["2016-08-31",4.0],["2016-09-30",5.0],["2016-10-31",4.2],["2016-11-30",5.1],["2016-12-31",2.4],["2017-01-31",3.5],["2017-02-28",1.2],["2017-03-31",4.4],["2017-04-30",3.2],["2017-05-31",2.9],["2017-06-30",-0.3],["2017-07-31",1.0],["2017-08-31",4.8],["2017-09-30",4.1],["2017-10-31",1.8],["2017-11-30",8.5],["2017-12-31",7.3],["2018-01-31",7.5],["2018-02-28",6.9],["2018-03-31",5.3],["2018-04-30",4.5],["2018-05-31",3.8],["2018-06-30",7.0],["2018-07-31",6.5],["2018-08-31",4.8],["2018-09-30",4.6],["2018-10-31",8.4],["2018-11-30",0.2],["2018-12-31",2.5],["2019-01-31",1.6],["2019-02-28",0.2],["2019-03-31",2.7],["2019-04-30",3.2],["2019-05-31",4.5],["2019-06-30",1.3],["2019-07-31",4.9],["2019-08-31",-1.4],["2019-09-30",-4.6],["2019-10-31",-6.6],["2019-11-30",2.1],["2019-12-31",0.4],["2020-01-31",2.2],["2020-02-29",5.2],["2020-03-31",-18.7],["2020-04-30",-57.3],["2020-05-31",-33.4],["2020-06-30",-16.6],["2020-07-31",-10.5],["2020-08-31",-7.1],["2020-09-30",1.0],["2020-10-31",4.5],["2020-11-30",-1.6],["2020-12-31",2.2],["2021-01-31",-0.6],["2021-02-28",-3.2],["2021-03-31",24.2],["2021-05-31",27.6],["2021-06-30",13.8],["2021-07-31",11.5],["2021-08-31",13.0],["2021-09-30",4.4],["2021-10-31",4.2],["2021-11-30",1.0],["2021-12-31",1.0],["2022-01-31",2.0],["2022-02-28",1.2],["2022-03-31",2.2],["2022-04-30",6.7],["2022-05-31",19.7],["2022-06-30",12.6],["2022-07-31",2.2],["2022-08-31",-0.7],["2022-09-30",3.3],["2022-10-31",-4.1],["2022-11-30",7.6],["2022-12-31",5.1],["2023-01-31",5.8],["2023-02-28",6.0],["2023-03-31",1.9],["2023-04-30",0.4],["2023-05-31",5.2],["2023-06-30",4.6],["2023-07-31",3.0],["2023-08-31",6.9],["2023-09-30",4.9],["2023-10-31",6.6],["2023-11-30",1.1],["2023-12-31",9.0],["2024-01-31",11.1],["2024-02-29",9.7],["2024-03-31",19.0],["2024-04-30",7.1],["2024-05-31",7.3],["2024-06-30",7.3],["2024-07-31",7.8],["2024-08-31",2.1],["2024-09-30",4.7],["2024-10-31",5.6],["2024-11-30",5.9],["2024-12-31",6.1],["2025-01-31",6.3],["2025-02-28",2.9],["2025-03-31",5.8],["2025-04-30",4.8],["2025-05-31",3.4],["2025-06-30",2.2],["2025-07-31",5.4],["2025-08-31",4.7],["2025-09-30",6.1],["2025-10-31",-0.9],["2025-11-30",7.0],["2025-12-31",6.7],["2026-01-31",4.1],["2026-02-28",4.4],["2026-03-31",3.0],["2026-04-30",4.9],["2026-05-31",5.0],["2026-06-30",8.8],["2026-07-31",7.4],["2026-08-31",7.8],["2026-09-30",6.3],["2026-10-31",13.2]],"refs":[]},{"key":"oecd_cli","name":"OECD leading index","unit":"","digits":2,"freq":"monthly","points":[["2005-01-31",99.7],["2005-02-28",99.61],["2005-03-31",99.52],["2005-04-30",99.44],["2005-05-31",99.36],["2005-06-30",99.31],["2005-07-31",99.26],["2005-08-31",99.24],["2005-09-30",99.23],["2005-10-31",99.23],["2005-11-30",99.25],["2005-12-31",99.29],["2006-01-31",99.35],["2006-02-28",99.42],["2006-03-31",99.5],["2006-04-30",99.58],["2006-05-31",99.66],["2006-06-30",99.75],["2006-07-31",99.84],["2006-08-31",99.94],["2006-09-30",100.04],["2006-10-31",100.15],["2006-11-30",100.26],["2006-12-31",100.38],["2007-01-31",100.51],["2007-02-28",100.65],["2007-03-31",100.82],["2007-04-30",101.0],["2007-05-31",101.2],["2007-06-30",101.4],["2007-07-31",101.58],["2007-08-31",101.74],["2007-09-30",101.85],["2007-10-31",101.9],["2007-11-30",101.88],["2007-12-31",101.78],["2008-01-31",101.6],["2008-02-29",101.36],["2008-03-31",101.06],["2008-04-30",100.73],["2008-05-31",100.39],["2008-06-30",100.05],["2008-07-31",99.76],["2008-08-31",99.52],["2008-09-30",99.35],["2008-10-31",99.27],["2008-11-30",99.26],["2008-12-31",99.34],["2009-01-31",99.5],["2009-02-28",99.72],["2009-03-31",100.0],["2009-04-30",100.31],["2009-05-31",100.66],["2009-06-30",101.02],["2009-07-31",101.39],["2009-08-31",101.74],["2009-09-30",102.08],["2009-10-31",102.39],["2009-11-30",102.68],["2009-12-31",102.92],["2010-01-31",103.12],["2010-02-28",103.28],["2010-03-31",103.4],["2010-04-30",103.47],["2010-05-31",103.51],["2010-06-30",103.51],["2010-07-31",103.49],["2010-08-31",103.44],["2010-09-30",103.38],["2010-10-31",103.29],["2010-11-30",103.17],["2010-12-31",103.03],["2011-01-31",102.86],["2011-02-28",102.67],["2011-03-31",102.45],["2011-04-30",102.21],["2011-05-31",101.94],["2011-06-30",101.67],["2011-07-31",101.38],["2011-08-31",101.09],["2011-09-30",100.81],["2011-10-31",100.54],["2011-11-30",100.29],["2011-12-31",100.06],["2012-01-31",99.84],["2012-02-29",99.65],["2012-03-31",99.47],["2012-04-30",99.31],["2012-05-31",99.17],["2012-06-30",99.05],["2012-07-31",98.94],["2012-08-31",98.85],["2012-09-30",98.76],["2012-10-31",98.69],["2012-11-30",98.61],["2012-12-31",98.53],["2013-01-31",98.45],["2013-02-28",98.37],["2013-03-31",98.28],["2013-04-30",98.2],["2013-05-31",98.12],["2013-06-30",98.05],["2013-07-31",98.0],["2013-08-31",97.98],["2013-09-30",98.0],["2013-10-31",98.05],["2013-11-30",98.15],["2013-12-31",98.27],["2014-01-31",98.43],["2014-02-28",98.6],["2014-03-31",98.79],["2014-04-30",99.0],["2014-05-31",99.2],["2014-06-30",99.4],["2014-07-31",99.58],["2014-08-31",99.75],["2014-09-30",99.9],["2014-10-31",100.03],["2014-11-30",100.14],["2014-12-31",100.22],["2015-01-31",100.28],["2015-02-28",100.33],["2015-03-31",100.36],["2015-04-30",100.37],["2015-05-31",100.37],["2015-06-30",100.35],["2015-07-31",100.33],["2015-08-31",100.29],["2015-09-30",100.23],["2015-10-31",100.17],["2015-11-30",100.09],["2015-12-31",99.99],["2016-01-31",99.88],["2016-02-29",99.76],["2016-03-31",99.62],["2016-04-30",99.47],["2016-05-31",99.31],["2016-06-30",99.15],["2016-07-31",98.98],["2016-08-31",98.82],["2016-09-30",98.66],["2016-10-31",98.53],["2016-11-30",98.44],["2016-12-31",98.39],["2017-01-31",98.39],["2017-02-28",98.45],["2017-03-31",98.56],["2017-04-30",98.71],["2017-05-31",98.9],["2017-06-30",99.13],["2017-07-31",99.37],["2017-08-31",99.63],["2017-09-30",99.89],["2017-10-31",100.15],["2017-11-30",100.41],["2017-12-31",100.65],["2018-01-31",100.87],["2018-02-28",101.07],["2018-03-31",101.24],["2018-04-30",101.37],["2018-05-31",101.47],["2018-06-30",101.54],["2018-07-31",101.56],["2018-08-31",101.54],["2018-09-30",101.49],["2018-10-31",101.41],["2018-11-30",101.31],["2018-12-31",101.19],["2019-01-31",101.06],["2019-02-28",100.93],["2019-03-31",100.78],["2019-04-30",100.64],["2019-05-31",100.49],["2019-06-30",100.34],["2019-07-31",100.2],["2019-08-31",100.07],["2019-09-30",99.96],["2019-10-31",99.86],["2019-11-30",99.77],["2019-12-31",99.7],["2020-01-31",99.65],["2020-02-29",99.62],["2020-03-31",88.21],["2020-04-30",66.78],["2020-05-31",82.11],["2020-06-30",90.57],["2020-07-31",94.21],["2020-08-31",96.28],["2020-09-30",98.91],["2020-10-31",100.19],["2020-11-30",100.31],["2020-12-31",100.44],["2021-01-31",100.55],["2021-02-28",100.66],["2021-03-31",100.75],["2021-04-30",100.84],["2021-05-31",100.91],["2021-06-30",100.96],["2021-07-31",101.0],["2021-08-31",101.02],["2021-09-30",101.02],["2021-10-31",101.01],["2021-11-30",100.98],["2021-12-31",100.94],["2022-01-31",100.88],["2022-02-28",100.81],["2022-03-31",100.73],["2022-04-30",100.62],["2022-05-31",100.5],["2022-06-30",100.38],["2022-07-31",100.24],["2022-08-31",100.1],["2022-09-30",99.95],["2022-10-31",99.81],["2022-11-30",99.67],["2022-12-31",99.53],["2023-01-31",99.41],["2023-02-28",99.31],["2023-03-31",99.22],["2023-04-30",99.16],["2023-05-31",99.11],["2023-06-30",99.07],["2023-07-31",99.05],["2023-08-31",99.03],["2023-09-30",99.02],["2023-10-31",99.02],["2023-11-30",99.03],["2023-12-31",99.04],["2024-01-31",99.06],["2024-02-29",99.08],["2024-03-31",99.1],["2024-04-30",99.12],["2024-05-31",99.14],["2024-06-30",99.14],["2024-07-31",99.14],["2024-08-31",99.14],["2024-09-30",99.12],["2024-10-31",99.11],["2024-11-30",99.09],["2024-12-31",99.09],["2025-01-31",99.1],["2025-02-28",99.13],["2025-03-31",99.18],["2025-04-30",99.25],["2025-05-31",99.34],["2025-06-30",99.44],["2025-07-31",99.55],["2025-08-31",99.68],["2025-09-30",99.81],["2025-10-31",99.95],["2025-11-30",100.09],["2025-12-31",100.23],["2026-01-31",100.38],["2026-02-28",100.53],["2026-03-31",100.68],["2026-04-30",100.84],["2026-05-31",101.01],["2026-06-30",101.19],["2026-07-31",101.37],["2026-08-31",101.55],["2026-09-30",101.73],["2026-10-31",101.92],["2026-11-30",102.11]],"refs":[{"value":100,"label":"Long-term trend 100"}]}], whatsapp: "🇮🇳 *India Economic Health Monitor* (Dec 22, 2026)\n\n📍 *Verdict: Late-stage expansion*\nOECD leading index 102.11 is above 100 and rising; overheating signs: retail inflation is 6.17% and wholesale inflation is 11.92%, bank credit is growing 20.27%.\n\n📊 *Scorecard:* 11 Good | 1 Watch closely | 3 Warning signs | 1 Insufficient data\n\n🔎 *Past / lagging:*\n- CPI Retail Inflation: 6.17% YoY (Warning sign)\n- WPI Wholesale Inflation: 11.92% YoY (Warning sign)\n- Unemployment Rate (PLFS): 4.7% (Good)\n- Bank Credit Growth: 20.27% YoY (Warning sign)\n- RBI Repo Rate (Policy Rate): 6.00% (Watch closely)\n\n⚡ *Present / coincident:*\n- Index of Core Industries (ICI): +4.5% YoY (Good)\n- Index of Industrial Production (IIP): +13.2% YoY (Good)\n- Railway Freight Loading: +3.63% YoY (Good)\n- GST Collections: Rs. 2.17 Lakh Cr (Good)\n- Passenger Vehicle Sales: 4.36 Lakh Units (Good)\n- Real GDP Growth (Reference): 7.9% YoY (Good)\n\n🔦 *Future / leading:*\n- Nifty 50 (Stock Market): 25,562.55 (Insufficient data)\n- Bond Yield Spread (10Y vs Repo): +126 bps (Good)\n- Consumer Confidence (RBI): 113.1 (Good)\n- Business Expectations (RBI): 126.3 (Good)\n- OECD Leading Index (CLI): 102.11 (Good)\n\n🗓️ *Watch next:* Dec 28, 2026 Factory output (IIP) for November | Jan 7, 2027 First advance estimate of GDP for FY27 | Jan 12, 2027 Retail inflation (CPI) for December | Jan 15, 2027 Unemployment rate for December", root: "./" };
   </script>
+  <script src="./assets/home.js?v=398590170f"></script>
+
 </body>
 </html>

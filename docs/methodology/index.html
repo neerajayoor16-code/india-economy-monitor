@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Methodology | India Economic Health Monitor</title>
   <meta name="description" content="Where every number comes from, how it is checked, and how the signals are decided." />
+  <meta name="theme-color" content="#0d3970" />
   <link rel="canonical" href="https://neerajayoor16-code.github.io/india-economy-monitor/methodology/" />
   <link rel="alternate" type="application/rss+xml" title="New official numbers" href="https://neerajayoor16-code.github.io/india-economy-monitor/feed.xml" />
   <meta property="og:type" content="website" />
@@ -13,37 +14,34 @@
   <meta property="og:description" content="Where every number comes from, how it is checked, and how the signals are decided." />
   <meta property="og:url" content="https://neerajayoor16-code.github.io/india-economy-monitor/methodology/" />
   <meta name="twitter:card" content="summary" />
-  <script src="../assets/theme.js?v=90414556ef"></script>
-  <link rel="stylesheet" href="../assets/site.css?v=90414556ef" />
+  <link rel="preload" href="../assets/chakra-petch-600.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../assets/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../assets/site.css?v=398590170f" />
+  <script src="../assets/site.js?v=398590170f"></script>
   
 </head>
 <body>
-  <header class="site-head">
-    <div class="wrap wide">
-      <div class="head-row">
-        <a class="brand" href="../">India Economic Health Monitor</a>
-        <button type="button" class="theme-btn menu-btn" data-menu-toggle aria-expanded="false" aria-controls="siteMenu">Menu</button>
-        <div class="menu-panel" id="siteMenu">
-      <nav class="nav-links" aria-label="Main">
-        <a href="../">Dashboard</a>
-        <a href="../indicators/">Indicators</a>
-        <a href="../compare/">Compare</a>
-        <a href="../time-machine/">Time machine</a>
-        <a href="../score/">Health score</a>
-        <a href="../affects-me/">How it affects me</a>
-        <a href="../world/">World</a>
-        <a href="../states/">States</a>
-        <a href="../data/">Data</a>
-      </nav>
-          <button type="button" class="theme-btn" data-theme-toggle>Dark mode</button>
-        </div>
-      </div>
-    </div>
-  </header>
-  <main class="wrap">
+  <header class="bar-top"><div class="bar-in">
+    <a class="brand" href="../">India Economic Health Monitor</a>
+    <span class="checked">Data checked December 22, 2026</span>
+    <button type="button" class="chip menu-btn" data-menu-toggle aria-expanded="false" aria-controls="siteMenu">Menu</button>
+    <div class="menu-panel" id="siteMenu"><nav class="nav-links" aria-label="Main">
+      <a href="../">Dashboard</a>
+      <a href="../indicators/">Indicators</a>
+      <a href="../compare/">Compare</a>
+      <a href="../time-machine/">Time machine</a>
+      <a href="../score/">Health score</a>
+      <a href="../affects-me/">How it affects me</a>
+      <a href="../world/" data-globe>Globe</a>
+      <a href="../states/">States</a>
+      <a href="../data/">Data</a>
+    </nav></div>
+  </div></header>
+  <main class="sheet text">
 
+    <div class="prose">
     <h1>Methodology</h1>
-    <p>This page explains where every number comes from, how it is checked, and how the signals are decided. The rules below are the same rules the code uses.</p>
+    <p class="lead">This page explains where every number comes from, how it is checked, and how the signals are decided. The rules below are the same rules the code uses.</p>
     <h2>How numbers are collected</h2>
     <p>A program on GitHub's servers asks every official source for new numbers, usually one to six times a day. GitHub decides the exact times. A new number normally appears here within hours of its release, and at the latest a day or so later. Sources: MoSPI (CPI, WPI, factory output, unemployment, GDP), the Reserve Bank of India (repo rate, bond yields, Nifty 50 as republished by RBI, bank credit, consumer and business surveys), OECD (leading indicator), PIB (core industries, railway freight), GSTN (GST revenue) and SIAM (vehicle sales).</p>
     <h2>How numbers are checked</h2>
@@ -104,22 +102,21 @@
     <p>The short texts on each card are written from the numbers. When AI writing is on, an AI model drafts the text, and it goes live only if every number in it is in the official data, it gives no investment advice and no certain predictions, it describes the direction of change correctly, and a second independent check confirms it matches the data. Otherwise the card uses plain fill-in sentences.</p>
     <h2>Limits</h2>
     <p>Signals are simple rules, not forecasts. Nothing on this site is investment advice.</p>
+    </div>
 
   </main>
-  <footer class="site-foot">
-    <div class="wrap wide">
-      <div class="foot-links">
-        <a href="../reviews/">Monthly reviews</a>
-        <a href="../methodology/">Methodology</a>
-        <a href="../about/">About</a>
-        <a href="../data/">Downloads</a>
-        <a href="../feed.xml">News feed (RSS)</a>
-        <a href="../calendar.ics">Release calendar</a>
-        <a href="../hi/">हिन्दी</a>
-      </div>
-      <p>Data checked December 22, 2026. Numbers come from official sources, linked on each page. For education and information only; not investment advice.</p>
+  <footer class="site-foot"><div>
+    <div class="foot-links">
+      <a href="../reviews/">Monthly reviews</a>
+      <a href="../methodology/">Methodology</a>
+      <a href="../about/">About</a>
+      <a href="../data/">Downloads</a>
+      <a href="../feed.xml">News feed (RSS)</a>
+      <a href="../calendar.ics">Release calendar</a>
+      <a href="../hi/" lang="hi">हिन्दी</a>
     </div>
-  </footer>
+    <p>Data checked December 22, 2026. Numbers come from official sources, linked on each page. For education and information only; not investment advice.</p>
+  </div></footer>
 
 
 </body>

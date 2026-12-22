@@ -110,7 +110,7 @@ def refresh(cpi: dict | None, today: dt.date, light: bool, log: list, bank_credi
 
         def states():
             values = fx.state_cpi(year, month)
-            check_names("states", values, pages_tools.TILES)
+            check_names("states", values, pages_tools.STATES)
             state["states"] = {"values": values, "period_end": end, "period": label}
         if (state.get("breakdown") or {}).get("period_end") != end:
             step("cpi_categories", breakdown)

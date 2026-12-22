@@ -3,7 +3,7 @@
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
   var rs = function (v) { return "Rs. " + Math.round(v).toLocaleString("en-IN"); };
-  var pc = function (v, d) { return (v > 0 ? "+" : "") + v.toFixed(d === undefined ? 2 : d) + "%"; };
+  var pc = function (v, d) { return (v > 0 ? "+" : v < 0 ? "\u2212" : "") + Math.abs(v).toFixed(d === undefined ? 2 : d) + "%"; };
 
   /* ---- the sums (also used by the tests in tests/tools) ---- */
   var calc = {
@@ -123,6 +123,10 @@
     }
   }
   function tab(id) {
+    var panels = [].slice.call(document.querySelectorAll("[role=tabpanel]")), to = $("p-" + id); if (!to.hidden && panels.filter(function (p) { return !p.hidden; }).length === 1) return;
+    window.IEM.smooth(function () { choose(id); }, { stay: window.IEM.below(panels[panels.length - 1]), come: function () { return [to]; } });
+  }
+  function choose(id) {
     document.querySelectorAll("[data-tab]").forEach(function (b) {
       var on = b.dataset.tab === id; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; $("p-" + b.dataset.tab).hidden = !on;
     });

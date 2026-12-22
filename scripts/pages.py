@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import datetime as dt
 import hashlib
+import re
 import shutil
 from pathlib import Path
 
@@ -25,7 +26,7 @@ import series
 
 STEPS = [("past", "Step 1: Past / lagging"), ("present", "Step 2: Present / coincident"), ("future", "Step 3: Future / leading")]
 NAV = [("", "Dashboard"), ("indicators/", "Indicators"), ("compare/", "Compare"), ("time-machine/", "Time machine"), ("score/", "Health score"),
-       ("affects-me/", "How it affects me"), ("world/", "World"), ("states/", "States"), ("data/", "Data")]
+       ("affects-me/", "How it affects me"), ("world/", "Globe"), ("states/", "States"), ("data/", "Data")]
 FOOT = [("reviews/", "Monthly reviews"), ("methodology/", "Methodology"), ("about/", "About"), ("data/", "Downloads"),
         ("feed.xml", "News feed (RSS)"), ("calendar.ics", "Release calendar"), ("hi/", "हिन्दी")]
 DAILY = {"nifty": ("Nifty 50", "", 0, "daily", None), "yield_spread": ("10-year bond yield minus repo rate", "bps", 0, "daily", (0, "Zero: a warning below"))}
@@ -73,17 +74,38 @@ def compact_json(obj) -> Markup:
     return Markup(text.replace("</", "<\\/").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029"))
 
 
-def build_pages(env: Environment, out: Path, assets: Path, indicators: list[dict], site: dict, cfg: dict, readings: dict) -> list[Path]:
+def write_assets(out: Path, assets: Path, readings: dict) -> str:
+    """Copy the style, scripts, fonts and map shapes, and write the numbers for the globe. Returns the version of the whole set."""
+    folder = out / "assets"
+    folder.mkdir(parents=True, exist_ok=True)
+    keep, digest = {"world.json"}, hashlib.sha256()
+    for f in sorted(assets.iterdir()):
+        shutil.copyfile(f, folder / f.name)
+        digest.update(f.read_bytes())
+        keep.add(f.name)
+    numbers = tools.world_json(readings)
+    (folder / "world.json").write_text(numbers, "utf8")
+    digest.update(numbers.encode("utf8"))
+    for old in folder.iterdir():  # files of an earlier design
+        if old.name not in keep:
+            old.unlink()
+    return digest.hexdigest()[:10]  # a new address when a file changes, so browsers never use an old copy
+
+
+def old_review(html: str) -> dict:
+    """The words of a finished monthly review, taken out of its page, so that the page can get today's frame.
+    The review itself is a record: not one word of it changes."""
+    text = re.search(r"<!--review-->(.*)<!--/review-->", html, re.S) or re.search(r"<main[^>]*>(.*)</main>", html, re.S)
+    title, desc = re.search(r"<title>(.*?) \| ", html, re.S), re.search(r'<meta name="description" content="([^"]*)"', html)
+    if not (text and title and desc):
+        raise ValueError("a saved monthly review has lost its title, description or text")
+    return {"content": Markup(text.group(1).strip("\n").rstrip()), "title": Markup(title.group(1)), "description": Markup(desc.group(1))}
+
+
+def build_pages(env: Environment, out: Path, version: str, indicators: list[dict], site: dict, cfg: dict, readings: dict) -> list[Path]:
     written: list[Path] = []
     today = dt.date.today()
     names = {i["key"]: i["name"] for i in indicators}
-
-    (out / "assets").mkdir(parents=True, exist_ok=True)
-    digest = hashlib.sha256()
-    for f in sorted(assets.iterdir()):
-        shutil.copyfile(f, out / "assets" / f.name)
-        digest.update(f.read_bytes())
-    version = digest.hexdigest()[:10]  # a new address when a file changes, so browsers never use an old copy
 
     def write(path: str, template: str = "pages.html.j2", **ctx):
         html = env.get_template(template).render(cfg=cfg, site=site, root="../" * path.count("/") or "./", path=path, steps=STEPS,
@@ -107,13 +129,16 @@ def build_pages(env: Environment, out: Path, assets: Path, indicators: list[dict
               chart=svg_chart(hist, "%" if unit == "%" else ""), chart_json=compact_json(chart), chart_name=name, history=rows,
               unit=unit, rule=rules.RULES_DOC[key], download=key not in series.NOT_OFFERED and key in series.SERIES,
               source_notes=[history.SOURCES[t] for t in dict.fromkeys(r["source"] for r in hist)])
-    write("indicators/", kind="indicators", indicators=indicators, context=site["context"], title="All indicators",
+    write("indicators/", kind="indicators", wide=True, indicators=indicators, context=site["context"], title="All indicators",
           description="India's 16 key economic indicators with their latest official values and signals, plus background numbers.")
 
     month_slug, month_label = today.strftime("%Y-%m"), today.strftime("%B %Y")
     write(f"reviews/{month_slug}/", kind="review", indicators=indicators, month_label=month_label,
           title=f"India's economy in {month_label}", description=f"{month_label}: {site['phaseHeadline']}. {site['verdictSummary'][:140]}")
     reviews = sorted((p.name for p in (out / "reviews").iterdir() if p.is_dir()), reverse=True)
+    for slug in reviews:
+        if slug != month_slug:
+            write(f"reviews/{slug}/", kind="old_review", **old_review((out / "reviews" / slug / "index.html").read_text("utf8")))
     write("reviews/", kind="reviews", title="Monthly reviews", description="Monthly reviews of India's business cycle.",
           reviews=[{"slug": s, "label": dt.datetime.strptime(s, "%Y-%m").strftime("%B %Y")} for s in reviews])
 
@@ -127,18 +152,19 @@ def build_pages(env: Environment, out: Path, assets: Path, indicators: list[dict
           description="Pick any month since 2005 and compare India's economy with today: the 2008 crisis, demonetisation, GST, the lockdown and the 2022 inflation surge.",
           series_json=compact_json([s for s in data["catalog"]]), sources_json=sources_json, events_json=compact_json(tools.EVENTS),
           score_json=compact_json(sc["b"]["series"]))
-    write("score/", "score.html.j2", title="Economic health score (experimental)",
+    write("score/", "score.html.j2", wide=True, title="Economic health score (experimental)",
           description="One number from 0 to 100 for India's economy, with its weights, its data coverage and an open test against past crises.",
           model_json=compact_json(sc["model"]), bt_series_json=compact_json(sc["bt_series"]), bands_json=compact_json(sc["bands"]), **{
               k: sc[k] for k in ("s", "b", "detail", "bt_first", "bt_last", "min_coverage")})
-    write("affects-me/", "affects_me.html.j2", title="How does this affect me?",
+    write("affects-me/", "affects_me.html.j2", wide=True, title="How does this affect me?",
           description="Work out your real raise, your home loan payment after a repo rate change, your own inflation rate and more. Runs on your device.",
           facts=tools.facts(readings, site), personas=tools.PERSONAS)
     write("world/", "world.html.j2", wide=True, title="India and the world",
           description="India next to China, Indonesia, Vietnam, Brazil and the United States: growth, inflation and more, with the period of every number.",
           **tools.world_page(readings))
-    write("states/", "states.html.j2", title="Inflation by state", description="Retail inflation in every Indian state and union territory, from MoSPI, highest first.",
-          **tools.states_page(readings))
+    states = tools.states_page(readings)
+    write("states/", "states.html.j2", wide=True, title="Inflation by state", description="A 3D map of retail inflation in every Indian state and union territory, from MoSPI, with the full list.",
+          states_json=compact_json(states.pop("map")), **states)
     write("data/", "data.html.j2", title="Download the data", description="Free CSV files of India's main economic indicators, back to 2005, with their sources.",
           files=tools.write_downloads(out, indicators))
     write("hi/", "hindi.html.j2", lang="hi", title="भारत की अर्थव्यवस्था: आज की स्थिति",
