@@ -34,6 +34,11 @@ POLICY_RANGE = [3, 10]                                      # slider on the scor
 SCORE_NAMES = {"gst": "GST collections growth"}
 
 
+def waiting() -> list[str]:
+    """What must still arrive before this country can be shown. India has everything."""
+    return []
+
+
 def refresh(state: dict, today: dt.date, light: bool, log: list) -> None:
     """Background numbers (scripts/extras.py). They never stop the update."""
     import extras

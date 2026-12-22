@@ -14,7 +14,7 @@
   const MAPS = {
     IND: { file: "india.svg", view: "-6 -6 624 708", codes: { or: "OD", ct: "CG", ut: "UK", dn: "DD" }, small: { ch: 6, dd: 6, py: 7, ld: 7, dl: 6 }, at: { py: [250, 584], ld: [98, 618] }, extra: [["LA", 212, 62, 15]],
       pins: { CH: [181, 160], DD: [55, 391], PY: [250, 584], LD: [98, 618], LA: [212, 62], DL: [187, 211] }, cx: 306, cy: 352, x: 340, y: 374, reach: 372, up: 15, high: 9.2, tolerance: 0.45 },
-    USA: { file: "usa.svg", view: "0 -2 702 446", codes: {}, small: { dc: 6, ri: 5, de: 5 }, at: {}, extra: [], pins: { DC: [596, 193], RI: [655, 134], DE: [618, 186] }, cx: 351, cy: 222, x: 374, y: 238, reach: 392, up: 20, high: 7, tolerance: 0 },
+    USA: { file: "usa.svg", view: "0 -2 702 446", codes: {}, small: { dc: 6, ri: 5, de: 5 }, at: {}, extra: [], pins: { DC: [596, 193], RI: [655, 134], DE: [618, 186] }, cx: 351, cy: 222, x: 374, y: 264, reach: 392, up: 20, high: 7, tolerance: 0 },
     CAN: { file: "canada.svg", view: "-6 -6 652 560", codes: {}, small: { pe: 7 }, at: {}, extra: [], pins: { PE: [560, 433] }, cx: 320, cy: 274, x: 340, y: 306, reach: 378, up: 30, high: 5, tolerance: 0 },
   };
   const MAP = MAPS[window.COUNTRY.code], CODE = MAP.codes, SMALL = MAP.small, T = D.text, put = (n) => n.toFixed(D.digits);

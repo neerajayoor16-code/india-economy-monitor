@@ -6,6 +6,7 @@
 - **Easier to use:** what changed this month, evidence for and against the phase, interactive charts, CSV files, clean printing to PDF.
 - **Different from other sites:** health score with an open test, time machine, personal calculators.
 - **Wider:** other countries, all states, news feed, calendar file.
+- **International:** full dashboards for Canada and the United States, with prices, bond yields, maps, calculators and a tested score.
 
 ## Next
 

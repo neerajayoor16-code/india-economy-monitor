@@ -5,7 +5,9 @@
 
 **[Open the live dashboard](https://neerajayoor16-code.github.io/india-economy-monitor/)**
 
-Where does India's economy stand today, and what does it mean for you? This site answers in plain English. It reads 16 official indicators, checks them, and updates itself. No person types in a number.
+Where does the economy stand today, and what does it mean for you? This site answers in plain English, for **[India](https://neerajayoor16-code.github.io/india-economy-monitor/)** and **[Canada](https://neerajayoor16-code.github.io/india-economy-monitor/ca/)**, and soon for the **United States**. For each country it reads 16 official indicators, checks them, and updates itself. No person types in a number.
+
+The United States goes live by itself, at `/us/`, as soon as the Bureau of Labor Statistics has delivered its full history (see `BLS_API_KEY` below).
 
 ![The dashboard on a computer](.github/images/dashboard-desktop.png)
 
@@ -31,6 +33,28 @@ Where does India's economy stand today, and what does it mean for you? This site
 ![Inflation by state as a 3D map](.github/images/states-3d.png)
 
 ## Where the numbers come from
+
+### United States and Canada
+
+Both countries use the same 16 ideas, with history back to 1985.
+
+| Step | Indicator | United States | Canada |
+|---|---|---|---|
+| Past | Consumer inflation, core inflation, producer prices | BLS | Statistics Canada; core: Bank of Canada |
+| Past | Unemployment | BLS | Statistics Canada |
+| Past | Bank credit growth | BIS | BIS |
+| Past | Policy rate | New York Fed | Bank of Canada |
+| Present | Factory output, retail sales, goods exports, GDP | OECD | OECD |
+| Present | Job growth | BLS (payrolls) | Statistics Canada |
+| Future | Home building, share prices, leading index | OECD | OECD |
+| Future | Yield curve, 10-year minus 3-month | US Treasury, daily | OECD, monthly |
+| Future | Household outlook | New York Fed | Bank of Canada |
+
+The page "Prices" adds the detailed price table, US Treasury yields with real yields, breakevens and slopes, and the Bank of Canada's commodity prices.
+
+Left out on purpose, because their owners do not allow free reuse: forecasts ("consensus"), ICE credit spreads, fund and futures prices, Canada's daily bond yields (CanDeal), and everything that must be copied from FRED, whose terms forbid storing it.
+
+### India
 
 | Step | Indicator | Official source | New number |
 |---|---|---|---|
@@ -59,7 +83,7 @@ PMI and Conference Board indexes are left out on purpose. Their owners do not al
 
 ```mermaid
 flowchart LR
-  A["Official sources<br>MoSPI, RBI, PIB, GSTN, SIAM, OECD"] --> B["fetchers/<br>read one source each"]
+  A["Official sources<br>of each country, OECD, BIS"] --> B["fetchers/<br>read one source each"]
   B --> C{"Checks<br>sane range, not older,<br>no sudden jump"}
   C -- fail --> D["Old number stays<br>alert on GitHub"]
   C -- pass --> E["data/<br>history and revisions"]
@@ -71,9 +95,9 @@ flowchart LR
 1. **Read.** A GitHub workflow asks every source for new numbers. It is scheduled every 30 minutes on weekdays, but GitHub skips most of these: expect one to six runs a day. New numbers appear within hours, at the latest a day or so later.
 2. **Check.** A number that is too old, out of range or a sudden jump is refused. The old one stays, with a warning when it gets too old.
 3. **Save.** Every number goes into `data/history/`. If the source later revises it, the first version stays next to the new one.
-4. **Judge.** Fixed rules in `scripts/rules.py` give each signal, each risk and the phase. The same numbers always give the same result. The [methodology page](https://neerajayoor16-code.github.io/india-economy-monitor/methodology/) lists every rule.
+4. **Judge.** Fixed rules (limits in `countries/`, program in `scripts/rules.py`) give each signal, each risk and the phase. The same numbers always give the same result. The [methodology page](https://neerajayoor16-code.github.io/india-economy-monitor/methodology/) lists every rule.
 5. **Write.** Cards use plain fill-in text. If `ANTHROPIC_API_KEY` is set, Claude writes the text, and three automatic checks must pass before it goes live.
-6. **Publish.** The site is built into `docs/`. Each publish is listed in the "Update log" issue. Problems go to the "Data alerts" issue, which closes itself when they are solved.
+6. **Publish.** The site is built into `docs/` (India), `docs/us/` and `docs/ca/`. Each country runs on its own (`scripts/run_all.py`): if one crashes, its pages keep the last good version and the others go on. Each publish is listed in the "Update log" issue. Problems go to the "Data alerts" issue, which closes itself when they are solved.
 
 **To undo an update:** Actions → "Revert an update" → paste the commit ID.
 
@@ -81,7 +105,8 @@ flowchart LR
 
 ```bash
 pip install -r requirements.txt
-python scripts/update.py --no-ai      # read, check, rebuild (exit code 2 = alerts to read)
+python scripts/run_all.py             # all countries: read, check, rebuild (exit code 2 = alerts to read)
+python scripts/update.py --country can --no-ai   # one country: ind, usa or can
 python scripts/build.py               # rebuild from the saved numbers only
 python -m pytest -q                   # tests, no network
 node tests/tools/check_pages.js       # every page in a real browser (needs Playwright)
@@ -95,6 +120,8 @@ node tests/tools/check_tools.js       # uses each tool like a reader
 | Who runs the site (About page) | `owner_name`, `owner_bio`, `contact_email` in `data/site_config.json` |
 | Visitor counter | `analytics_html` in `data/site_config.json` |
 | Own domain | GitHub Settings → Pages → Custom domain, then `base_url` in `data/site_config.json` |
+| US numbers (free, needed) | Get a key at [data.bls.gov/registrationEngine](https://data.bls.gov/registrationEngine/), then GitHub Settings → Secrets and variables → Actions → `BLS_API_KEY`. Renew it once a year; an alert tells you when it stops working |
+| Release dates, once a year | `data/calendar.json` (RBI), `data/us/calendar.json`, `data/ca/calendar.json`. An alert tells you when fewer than 4 dates are left |
 | AI text (optional, paid) | GitHub Settings → Secrets and variables → Actions → `ANTHROPIC_API_KEY` |
 
 ## Known limits
@@ -104,6 +131,9 @@ node tests/tools/check_tools.js       # uses each tool like a reader
 - **Nifty 50** needs about three months of saved values. Until then it says "Insufficient data".
 - **The health score** covers 38% of its weight in the long test, and it did not predict GDP. Read it as a summary, not a forecast.
 - **The state map** is older than 2019, so Ladakh is drawn as a round block. Its borders come from MapSVG, not from the Survey of India.
+- **The health score of Canada failed its test:** it found all three recessions since 1990, but not the inflation surge of 2022. The page says so.
+- **The US map shows unemployment**, because no agency measures consumer prices for each state.
+- **October 2025** is empty in some US series: the government was closed and nobody collected the numbers.
 - **RBI meeting dates** are typed in by hand, because RBI publishes them only as text.
 
 See [ROADMAP.md](ROADMAP.md) for what comes next and [CONTRIBUTING.md](CONTRIBUTING.md) to help.

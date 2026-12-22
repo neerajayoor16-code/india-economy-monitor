@@ -1,2 +1,2 @@
-- United States is not shown yet: no number so far for core_cpi, ppi
+- United States is not shown yet. Still missing: the history of jobs; the history of core_cpi; the history of ppi; the numbers by state
 - bls: BLS: the daily limit of requests is used up. It is asked again in the next run

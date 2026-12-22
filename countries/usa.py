@@ -36,6 +36,12 @@ DAILY_KEYS = {"policy_rate", "yield_spread"}
 SMALL_MOVE = {"cpi": 0.1, "core_cpi": 0.1, "ppi": 0.3, "unemployment": 0.1, "gdp": 0.2, "jobs": 0.1, "oecd_cli": 0.05, "household_outlook": 1.5, "share_prices": 3.0, "home_building": 2.0}
 
 
+def waiting() -> list[str]:
+    """What must still arrive before this country can be shown."""
+    import extras_northam
+    return extras_northam.waiting()
+
+
 def refresh(state: dict, today: dt.date, light: bool, log: list) -> None:
     """Background numbers. They never stop the update."""
     import extras_northam
@@ -166,7 +172,7 @@ T = {
     "guide_future": "Home building, share prices, bond yields, a survey of households and the OECD leading index show where the road turns next.",
     "share_head": "🇺🇸 *United States Economic Health Monitor*", "calendar_id": "United States Economic Health Monitor", "feed_language": "en-us",
     "home_title": "The US economy today: {phase}", "phase_today": ": the US today",
-    "method_sources": "BLS (consumer and producer prices, unemployment, jobs), the Federal Reserve Bank of New York (target range, household survey), the US Treasury (bond yields), OECD (leading index, GDP, factory output, retail sales, exports, housing starts and share prices, which it takes from the US agencies) and the Bank for International Settlements (bank credit). If BLS does not answer, inflation, unemployment and jobs come from OECD for that day.",
+    "method_sources": "BLS (consumer and producer prices, unemployment, jobs), the Federal Reserve Bank of New York (target range, household survey), the US Treasury (bond yields), OECD (leading index, GDP, factory output, retail sales, exports, housing starts and share prices, which it takes from the US agencies) and the Bank for International Settlements (bank credit). If BLS does not answer, inflation and unemployment come from OECD for that day.",
     "economy": "the US economy", "economy_in": "The US economy in", "nodata_example": "For example, the unemployment rule needs about a year of monthly values.", "left_out": "Inflation, bank credit and the policy rate",
     "strip_sources": "BLS, OECD", "old_prices": " For October 2025 some numbers do not exist, because the government was closed.",
     "compare_notes": ["October 2025 is missing in some lines: the government was closed and nobody collected the numbers.", "Many lines jump in 2020 and 2021 because of the lockdowns.", "Factory output, retail sales, exports and housing starts are revised often, sometimes years back."],

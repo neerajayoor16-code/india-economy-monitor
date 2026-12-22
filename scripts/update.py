@@ -362,12 +362,14 @@ def main() -> int:
         cfg.refresh(state, today, args.light, log)
     for rv in ensure_history(state, now_iso):
         changes.append({"indicator": rv["series"], "kind": f"revised for {rv['period_label']}", "from": rv["from"], "to": rv["to"]})
-    missing = [k for k in cfg.INDICATOR_IDS if k not in state["readings"]]
-    if missing:  # a new country goes live only when all its numbers are there; a page with holes helps nobody
-        alerts.append(f"{cfg.NAME} is not shown yet: no number so far for {', '.join(missing)}")
+    missing = [f"the number for {k}" for k in cfg.INDICATOR_IDS if k not in state["readings"]] + cfg.waiting()
+    if missing:  # a new country goes live only when everything is there; a page with holes helps nobody
+        alerts.append(f"{cfg.NAME} is not shown yet. Still missing: {'; '.join(missing)}")
         alerts += [f"{x['group']}: {x['message'][:200]}" for x in log if x["outcome"] in ("error", "refused", "bug") and not x["group"].startswith("extra_")]
         state["last_run"] = now_iso
         save("latest.json", state)
+        for name in ("indicators.json", "site.json"):  # without them countries.ready() says no, and no page links to this country
+            (countries.data_dir() / name).unlink(missing_ok=True)
         write_alerts(alerts)
         print("\n".join(alerts), file=sys.stderr)
         return 2

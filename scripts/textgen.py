@@ -105,8 +105,9 @@ def template_texts(key: str, name: str, reading: dict, signal: str, reason: str,
     v, p = reading["value"], reading.get("previous")
     unit = reading.get("unit", "")
     period = reading["period_label"]
-    on_day = bool(re.match(r"[A-Z][a-z]{2} \d{1,2}, \d{4}$", period))  # "Nov 19, 2026" is a day, not a month
-    head = f"{name}: {reading['display']} {'on' if on_day else 'in'} {period}"
+    def when(label):  # "Nov 19, 2026" is a day, not a month
+        return ("on " if re.match(r"[A-Z][a-z]{2} \d{1,2}, \d{4}$", label) else "in ") + label
+    head = f"{name}: {reading['display']} {when(period)}"
     if unit == "%" and "%" not in reading["display"]:
         head += f", {v:+g}% from a year earlier"
     if isinstance(p, (int, float)) and reading.get("previous_label"):
@@ -114,11 +115,11 @@ def template_texts(key: str, name: str, reading: dict, signal: str, reason: str,
         ptxt = (f"{p:.{decimals}f}%" if unit == "%" else f"{p:+g} bps" if unit == "bps"
                 else f"{p:,.2f}" if unit == "points" else f"{p:g}")
         if v > p:
-            head += f", up from {ptxt} in {reading['previous_label']}"
+            head += f", up from {ptxt} {when(reading['previous_label'])}"
         elif v < p:
-            head += f", down from {ptxt} in {reading['previous_label']}"
+            head += f", down from {ptxt} {when(reading['previous_label'])}"
         else:
-            head += f", the same as in {reading['previous_label']}"
+            head += f", the same as {when(reading['previous_label'])}"
     summary = head + "."
     verdict = f"{SIGNAL_LABEL[signal]} right now: {reason}."
     return {

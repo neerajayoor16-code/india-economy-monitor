@@ -34,6 +34,12 @@ DAILY_KEYS = {"policy_rate"}
 SMALL_MOVE = {"cpi": 0.1, "core_cpi": 0.1, "ppi": 0.3, "unemployment": 0.1, "gdp": 0.2, "jobs": 0.1, "oecd_cli": 0.05, "household_outlook": 0.1, "share_prices": 3.0, "home_building": 2.0}
 
 
+def waiting() -> list[str]:
+    """What must still arrive before this country can be shown."""
+    import extras_northam
+    return extras_northam.waiting()
+
+
 def refresh(state: dict, today: dt.date, light: bool, log: list) -> None:
     """Background numbers. They never stop the update."""
     import extras_northam

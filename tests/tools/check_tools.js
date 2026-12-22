@@ -13,6 +13,8 @@ const KINDS = {
   CAN: { dir: "ca/", data: "data/ca/", factory: "factory_output", cpi: "Consumer inflation (CPI)", event: "2020 lockdown", head: /the economy stops in one month/i, story: "COVID-19, 2020", goal: 2, pick: "cpi,exports", fifth: "Housing starts growth", since: "Since 1985", example: "price",
     pay: ["$52,500", "$53,000"], place: "Ontario", floor: 2.5, digits: 1, worst: "2020-04", others: [[1, "Canada"], [2, "India"], [7, "United States"]] },
 };
+/* a signal that some card has today, the rarest kind first: a healthy economy can have no warning at all */
+const rare = (site) => ["warn", "watch", "good"].find((k) => site.counts[k]);
 const load = (K, f) => JSON.parse(fs.readFileSync(path.join(ROOT, K.data, f), "utf8"));
 const saved = (K, key, month) => { const r = fs.readFileSync(path.join(ROOT, K.data, "history", key + ".csv"), "utf8").split("\n").find((x) => x.startsWith(month)), v = +r.split(",")[1]; return (v > 0 ? "+" : v < 0 ? "\u2212" : "") + Math.abs(v).toFixed(1) + "%"; };
 const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".json": "application/json", ".woff2": "font/woff2" };
@@ -108,7 +110,7 @@ const tests = {
     for (const i of list) { const t = await box.innerText(); for (const k of ["value", "summary", "plainEnglishDefinition", "whyItMatters", "everydayIndianExample", "goodOrBadVerdict", "signalLabel"]) assert(t.includes(i[k]), `${i.name}: ${k} is missing`); assert(await box.getByRole("link", { name: "History chart and source" }).getAttribute("href") === `./indicators/${i.key}/`); await btn(page, "Next").click(); }
     assert.strictEqual(await title.textContent(), list[0].name, "after the last one comes the first"); await page.keyboard.press("ArrowLeft"); assert.strictEqual(await title.textContent(), list[15].name); assert.strictEqual(await page.locator("#indCount").innerText(), "16 of 16");
     await page.keyboard.press("Escape"); assert.strictEqual(await box.evaluate((e) => e.open), false);
-    await page.locator("[data-signal-filter=warn]").click(); await page.locator(".ind-card:visible").first().click(); assert.strictEqual(await page.locator("#indCount").innerText(), `1 of ${site.counts.warn}`, "with a filter, next stays inside the filter"); await page.keyboard.press("Escape");
+    await page.locator(`[data-signal-filter=${rare(site)}]`).click(); await page.locator(".ind-card:visible").first().click(); assert.strictEqual(await page.locator("#indCount").innerText(), `1 of ${site.counts[rare(site)]}`, "with a filter, next stays inside the filter"); await page.keyboard.press("Escape");
     await page.locator(".big-gauge").click(); assert.strictEqual(await title.textContent(), K.cpi);
   },
   async "home: the chart switches, the cycle explains each phase, the text is copied"(page, base, browser, site, K) {
@@ -141,9 +143,9 @@ const tests = {
   },
   async "fast clicks: nothing is left half-way, and every chart shows what its button says"(page, base, browser, site, K) {
     const calm = () => page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running" && a.effect && a.effect.getTiming().iterations !== Infinity).length), press = (sel) => page.locator(sel).first().evaluate((e) => e.click());
-    await page.goto(base); for (let n = 0; n < 4; n++) for (const k of ["good", "warn", "all", "watch"]) await press(`[data-signal-filter=${k}]`); await press("[data-signal-filter=warn]");
+    await page.goto(base); for (let n = 0; n < 4; n++) for (const k of ["good", rare(site), "all", "watch"]) await press(`[data-signal-filter=${k}]`); await press(`[data-signal-filter=${rare(site)}]`);
     for (let n = 0; n < 3; n++) for (const i of [2, 3, 4, 1]) { await press(`#lines button:nth-child(${i})`); await press(`#spans button:nth-child(${(i % 3) + 1})`); } await press("#lines button:nth-child(2)"); await page.waitForTimeout(900);
-    assert.strictEqual(await page.locator(".ind-card:visible").count(), site.counts.warn); assert.strictEqual(await calm(), 0, "every movement must end"); assert.strictEqual(await page.locator("#homeChart .data-line").count(), 1, "no second line may stay"); assert(await page.locator("#homeChart .data-line").evaluate((e) => getComputedStyle(e).visibility === "visible"));
+    assert.strictEqual(await page.locator(".ind-card:visible").count(), site.counts[rare(site)]); assert.strictEqual(await calm(), 0, "every movement must end"); assert.strictEqual(await page.locator("#homeChart .data-line").count(), 1, "no second line may stay"); assert(await page.locator("#homeChart .data-line").evaluate((e) => getComputedStyle(e).visibility === "visible"));
     assert((await page.locator(".chart-read").first().innerText()).includes("GDP growth")); for (const c of await page.locator(".ind-card:visible, .step-head:visible").all()) assert.strictEqual(await c.evaluate((e) => getComputedStyle(e).transform), "none");
     await page.setViewportSize({ width: 1100, height: 900 }); await page.waitForTimeout(300); assert((await page.locator(".chart-read").first().innerText()).includes("GDP growth"), "a new window size must not bring an old line back"); assert.strictEqual(await page.locator("#homeChart .data-line").count(), 1);
     await page.goto(base + "compare/#s=cpi&y=5"); for (let n = 0; n < 3; n++) for (const i of [1, 3, 6]) await press(`#picks button:nth-child(${i})`); for (const y of [2, 0, 10]) await press(`#ranges [data-years="${y}"]`); await page.waitForTimeout(700);

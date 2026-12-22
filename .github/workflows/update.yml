@@ -55,14 +55,6 @@ jobs:
       - name: Tests (stop here if the code is broken)
         run: python -m pytest -q
 
-      # Core inflation and producer prices of the US exist only at BLS. Their history is loaded once, as soon as BLS answers.
-      - name: First load of US prices (only until it has worked once)
-        if: hashFiles('data/us/history/ppi.csv') == ''
-        continue-on-error: true
-        env:
-          BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
-        run: python scripts/backfill.py --country usa bls
-
       - name: Run the update
         id: run
         env:

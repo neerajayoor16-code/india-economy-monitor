@@ -1,5 +1,6 @@
 {% extends "base.html.j2" %}
 {% block content %}
+{%- set levels = prices | selectattr("level") | list | length > 0 %}
 {%- macro day(d) %}{{ dates[d] }}{% endmacro %}
 {%- macro num(v, sign=false, digits=2) %}{% if v is none %}<small>No number</small>{% else %}{{ ((("%+." if sign else "%.") ~ digits ~ "f") | format(v)) | replace("-", "−") }}{% endif %}{% endmacro %}
 {%- macro yields(title, rows, note) %}
@@ -19,12 +20,12 @@
     <section class="stack"><div class="title"><h2>Prices in detail</h2>
       <p>{{ T.prices_note }}</p></div>
       <div class="table-wrap"><table class="rates">
-        <thead><tr><th scope="col">{{ period }}</th><th scope="col" class="num">On the month</th><th scope="col" class="num">Month before</th><th scope="col" class="num">On the year</th><th scope="col" class="num">Month before</th><th scope="col" class="num wide-only">12-month average</th></tr></thead>
+        <thead><tr><th scope="col">{{ period }}</th><th scope="col" class="num">On the month</th><th scope="col" class="num">Month before</th><th scope="col" class="num">On the year</th><th scope="col" class="num">Month before</th><th scope="col" class="num wide-only">12-month average</th>{% if levels %}<th scope="col" class="num wide-only">Index</th>{% endif %}</tr></thead>
         <tbody>
         {%- for r in prices %}
           <tr><th scope="row">{{ r.name }}{% if r.year.period != period %}<small>{{ r.year.period }}</small>{% endif %}</th>
             <td class="num">{% if r.month %}{{ num(r.month.now, true, 1) }}%{% else %}<small>Not published</small>{% endif %}</td><td class="num">{% if r.month %}{{ num(r.month.before, true, 1) }}%{% endif %}</td>
-            <td class="num"><strong>{{ num(r.year.now, false, 1) }}%</strong></td><td class="num">{{ num(r.year.before, false, 1) }}%</td><td class="num wide-only">{{ num(r.year.average, false, 1) }}%</td></tr>
+            <td class="num"><strong>{{ num(r.year.now, false, 1) }}%</strong></td><td class="num">{{ num(r.year.before, false, 1) }}%</td><td class="num wide-only">{{ num(r.year.average, false, 1) }}%</td>{% if levels %}<td class="num wide-only">{% if r.level %}{{ num(r.level[0], false, 1) }}{% endif %}</td>{% endif %}</tr>
         {%- endfor %}
         </tbody>
       </table></div></section>

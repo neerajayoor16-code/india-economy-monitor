@@ -14,6 +14,7 @@ Both: the detailed price table that scripts/extras_northam.py saved. Nothing on 
 from __future__ import annotations
 
 import datetime as dt
+import math
 
 import extras
 import extras_northam
@@ -81,7 +82,7 @@ def curve_svg(rows: list[dict], now: str, start: str) -> str:
     w, h, left, right, top, bottom = 960, 330, 52, 118, 20, 46
     pts = [r for r in rows if r["start"] is not None]
     every = [v for r in pts for v in (r["now"], r["start"])]
-    lo, hi = int(min(every) * 2) / 2, -int(-max(every) * 2) / 2
+    lo, hi = math.floor(min(every) * 2) / 2, math.ceil(max(every) * 2) / 2
     x = lambda i: left + (w - left - right) * i / (len(pts) - 1)  # noqa: E731
     y = lambda v: top + (h - top - bottom) * (1 - (v - lo) / ((hi - lo) or 1))  # noqa: E731
     short = {"month": "m", "months": "m", "year": "y", "years": "y"}

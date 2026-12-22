@@ -111,11 +111,12 @@ def us_prices_jobs(first: int) -> Series:
 
 
 def second_source(area: str, first: int) -> Series:
-    """Inflation, unemployment and jobs from OECD, which takes them from BLS and Statistics Canada. Used to check the agencies'
-    own numbers, and for the days on which BLS does not answer."""
-    rows = _oecd(KEI, f"{area}.M.CP+UNEMP+EMP.....", f"{first - 1}-01")
-    level = _monthly([r for r in rows if r["TRANSFORMATION"] == "_Z"], "MEASURE", {"cpi": "CP", "unemployment": "UNEMP", "jobs": "EMP"}, 4)
-    return {"cpi": growth(level["cpi"]), "jobs": growth(level["jobs"]), "unemployment": [(e, round(v, 1), lab) for e, v, lab in level["unemployment"] if int(e[:4]) >= first]}
+    """Inflation and unemployment from OECD, which takes them from BLS and Statistics Canada. Used to check the agencies' own
+    numbers, and for the days on which BLS does not answer. Not for jobs: OECD counts people who say they work (household
+    survey), BLS's number counts payrolls. The two can differ by a million jobs."""
+    rows = _oecd(KEI, f"{area}.M.CP+UNEMP.....", f"{first - 1}-01")
+    level = _monthly([r for r in rows if r["TRANSFORMATION"] == "_Z"], "MEASURE", {"cpi": "CP", "unemployment": "UNEMP"}, 4)
+    return {"cpi": growth(level["cpi"]), "unemployment": [(e, round(v, 1), lab) for e, v, lab in level["unemployment"] if int(e[:4]) >= first]}
 
 
 def us_curve(first: int) -> Series:
@@ -189,7 +190,7 @@ def groups(area: str, look: dict[str, tuple[str, str, str, str]], slow: dict[str
     if area == "USA":
         def backup(state):
             got, fresh = second_source("USA", dt.date.today().year - 2), {}
-            for k in ("cpi", "unemployment", "jobs"):
+            for k in ("cpi", "unemployment"):
                 r = reading(k, got[k], look[k][0], look[k][1], "OECD, from BLS", "https://data-explorer.oecd.org/")
                 if r.period_end > (state.get(k) or {}).get("period_end", ""):
                     fresh[k] = r
@@ -210,4 +211,4 @@ def groups(area: str, look: dict[str, tuple[str, str, str, str]], slow: dict[str
 
 def group_indicators(area: str) -> dict[str, list[str]]:
     out = {n: keys for n, (keys, _) in loaders(area).items()} | {"oecd_cli": ["oecd_cli"]}
-    return {"oecd_backup": ["cpi", "unemployment", "jobs"]} | out | {"nyfed_rate": ["policy_rate"]} if area == "USA" else out | {"boc_rate": ["policy_rate"]}
+    return {"oecd_backup": ["cpi", "unemployment"]} | out | {"nyfed_rate": ["policy_rate"]} if area == "USA" else out | {"boc_rate": ["policy_rate"]}

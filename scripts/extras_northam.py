@@ -76,10 +76,29 @@ def newest(points: list) -> tuple:
 
 
 # --------------------------------------------------------------------------- tables that follow the CPI
+LONG = {"jobs": 400, "core_cpi": 350, "ppi": 150, "cpi": 400, "unemployment": 400}  # rows that the score test and the time machine need
+
+
+def short_history() -> list[str]:
+    return [k for k, n in LONG.items() if len(history.read(k)) < n]
+
+
+def first_load() -> None:
+    """The long history of the BLS series, once. It is asked again in every run until BLS has answered."""
+    for key, pts in northam.us_prices_jobs(cfg.FIRST_YEAR).items():
+        history.backfill(key, [(*p, "bls") for p in pts if int(p[0][:4]) >= cfg.FIRST_YEAR])
+
+
+def waiting() -> list[str]:
+    """What the pages cannot do without."""
+    ex = extras.load()
+    return [f"the history of {k}" for k in short_history()] + [text for key, text in (("breakdown", "inflation by spending group"), ("prices", "the detailed price table"), ("states", "the numbers by state")) if not ex.get(key)]
+
+
 def us_tables(today: dt.date) -> dict:
     ids = list(dict.fromkeys([*US_GROUPS.values(), *(s for _, a, b in US_PRICES for s in (a, b))]))
     got = bls.series(ids, today.year - 2, today)
-    return {"groups": {n: growth(got[i]) for n, i in US_GROUPS.items()}, "prices": [(n, growth(got[a], 1), growth(got[b]), got[b]) for n, a, b in US_PRICES]}
+    return {"groups": {n: growth(got[i]) for n, i in US_GROUPS.items()}, "prices": [(n, growth(got[a], 1), growth(got[b]), got[a]) for n, a, b in US_PRICES]}
 
 
 def ca_tables(today: dt.date) -> dict:
@@ -208,11 +227,14 @@ def refresh(area: str, today: dt.date, light: bool, log: list) -> None:
         state["commodities"] = [{"name": names[k], "now": p[-1][1], "period": p[-1][2], "month": growth(p, 1)[-1][1], "year": growth(p)[-1][1]} for k, p in got.items()]
     if area == "USA":
         step("yields", lambda: update_yields(today))
+        if short_history():
+            step("first_load", first_load)
     newest_cpi = (history.read("cpi") or [{"period_end": ""}])[-1]["period_end"]
     if not light or (state.get("breakdown") or {}).get("period_end", "") < newest_cpi:
         step("price_tables", tables)
-    if not light:
+    if not light or not state.get("states"):
         step("states", states)
+    if not light or not history.read(next(iter(cfg.CONTEXT))):
         step("context", context)
         if area == "CAN":
             step("commodities", commodities)

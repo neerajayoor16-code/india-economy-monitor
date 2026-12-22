@@ -268,12 +268,12 @@ def northam_jobs(area: str) -> dict:
         r = oecd.fetch_cli(area, f"{first}-01")
         return {"oecd_cli": [(month_end(*map(int, m.split("-"))).isoformat(), v, lab(*map(int, m.split("-"))), "oecd") for m, v in r.details["history"]]}
     jobs = {g: job(g, load) for g, (_, load) in northam.loaders(area).items()}
-    if area == "USA":  # OECD has the same three series; they are used only when BLS does not answer
+    if area == "USA":  # OECD has the same two series; they are used only when BLS does not answer
         def bls_or_oecd():
             try:
                 return job("bls", northam.us_prices_jobs)()
             except SourceRefused as e:
-                print(f"  note: {e}. Inflation, unemployment and jobs come from OECD; core inflation and producer prices are still missing")
+                print(f"  note: {e}. Inflation and unemployment come from OECD; core inflation, producer prices and jobs are still missing")
                 return job("backup", lambda y: northam.second_source("USA", y))()
         jobs["bls"] = bls_or_oecd
     return jobs | {"rate": job("rate", lambda y: northam.rate_history(area, y)), "cli": cli}
