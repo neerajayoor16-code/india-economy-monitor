@@ -9,9 +9,11 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
+import countries  # noqa: E402
 import history  # noqa: E402
 import insights  # noqa: E402
 import score  # noqa: E402
+from countries import cfg  # noqa: E402
 from fetchers import FetchError, common, extras, gst, rbi, release_calendar, siam  # noqa: E402
 
 F = ROOT / "tests" / "fixtures"
@@ -152,16 +154,16 @@ def test_score_lines_meet_the_signal_borders():
 
 
 def test_score_is_hidden_when_too_much_data_is_missing():
-    full = {k: a[len(a) // 2][0] for k, a in score.ANCHORS.items()}
+    full = {k: a[len(a) // 2][0] for k, a in cfg.ANCHORS.items()}
     assert score.combine(full)["coverage"] == 100 and score.combine(full)["score"] is not None
-    thin = {k: None for k in score.WEIGHTS} | {"gdp": 7, "cpi": 4, "unemployment": 5}   # 8 + 14 + 15 = 37%
+    thin = {k: None for k in score.weights()} | {"gdp": 7, "cpi": 4, "unemployment": 5}   # 8 + 14 + 15 = 37%
     got = score.combine(thin)
     assert got["coverage"] == 37 and got["score"] is None
 
 
 def test_score_leaves_out_stale_and_unjudged_numbers():
-    readings = {k: {"value": 5.0, "period_end": "2026-11-30"} for k in score.WEIGHTS}
-    signals = {k: "good" for k in score.WEIGHTS} | {"nifty": "nodata"}
+    readings = {k: {"value": 5.0, "period_end": "2026-11-30"} for k in score.weights()}
+    signals = {k: "good" for k in score.weights()} | {"nifty": "nodata"}
     got = score.current(readings, signals, {"gst": "older than allowed"}, [])
     why = {d["key"]: d["why"] for d in got["detail"] if d["points"] is None}
     assert why == {"gst": "too old", "nifty": "not enough history"} and got["coverage"] == 100 - 8 - 3
@@ -184,7 +186,7 @@ def test_daily_series_compare_with_a_month_earlier():
 
 
 def test_change_log_skips_noise(tmp_path, monkeypatch):
-    monkeypatch.setattr(insights, "DATA", tmp_path)
+    monkeypatch.setattr(countries, "data_dir", lambda: tmp_path)
     now = dt.datetime(2026, 12, 22, 14, 0)
     insights.log_changes([
         {"indicator": "repo_rate", "kind": "updated", "from": "6.00%", "to": "6.00%", "period": "Dec 21, 2026"},

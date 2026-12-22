@@ -15,7 +15,7 @@
   }
   function day(iso) { return Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) / 86400000; }
   function fmt(v, digits, unit) {
-    var s = Number(v).toLocaleString("en-IN", { minimumFractionDigits: digits, maximumFractionDigits: digits }).replace("-", "\u2212");
+    var s = Number(v).toLocaleString(window.COUNTRY.money.locale, { minimumFractionDigits: digits, maximumFractionDigits: digits }).replace("-", "\u2212");
     return unit === "Rs" ? "Rs. " + s : unit === "US$ bn" ? "US$ " + s + " bn" : s + (unit === "%" ? "%" : unit ? " " + unit : "");
   }
   var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];

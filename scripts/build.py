@@ -5,7 +5,10 @@ Plain-English summary:
   2. Check they have the expected shape. Any problem stops the build with an error.
   3. Put the data into the page template and write docs/index.html.
 
-Run:  python scripts/build.py            (writes docs/)
+Every country is built the same way: India in docs/, the others in docs/us/ and docs/ca/. A country without a full set
+of numbers is left out. A problem in one country never stops the others; the exit code is then 1.
+
+Run:  python scripts/build.py            (writes docs/ for all countries)
       python scripts/build.py --check    (builds to a temp folder, writes nothing)
 """
 from __future__ import annotations
@@ -20,7 +23,10 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from markupsafe import Markup
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "data"
+sys.path[:0] = [p for p in (str(ROOT), str(ROOT / "scripts")) if p not in sys.path]
+import countries  # noqa: E402
+from countries import cfg as country  # noqa: E402
+
 TEMPLATES = ROOT / "templates"
 OUT = ROOT / "docs"
 
@@ -39,7 +45,7 @@ class BuildError(Exception):
 
 
 def load_json(name: str):
-    path = DATA / name
+    path = countries.data_dir() / name
     try:
         return json.loads(path.read_text("utf8"))
     except FileNotFoundError as e:
@@ -97,19 +103,31 @@ def check_site(site: dict, phases: dict) -> None:
         raise BuildError("site.json must have 4 gauges")
 
 
-def build(out_dir: Path) -> list[Path]:
+def site_config() -> dict:
+    """data/site_config.json, with the name, description and address of the active country."""
+    try:
+        conf = json.loads((ROOT / "data" / "site_config.json").read_text("utf8"))
+    except (FileNotFoundError, json.JSONDecodeError) as e:
+        raise BuildError(f"data/site_config.json: {e}") from e
+    if not str(conf.get("base_url", "")).startswith("https://") or conf["base_url"].endswith("/"):
+        raise BuildError("site_config.json base_url must start with https:// and must not end with /")
+    return conf | country.SITE | ({"base_url": f"{conf['base_url']}/{country.SLUG}"} if country.SLUG else {})
+
+
+def build(site_dir: Path) -> list[Path]:
+    """Build the active country. site_dir is docs/; the shared assets are always written there."""
+    out_dir = countries.docs_dir(site_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
     phases = load_json("phases.json")
     indicators = load_json("indicators.json")
     steps = load_json("steps.json")
     site = load_json("site.json")
-    cfg = load_json("site_config.json")
+    cfg = site_config()
     check_data(phases, indicators, steps)
-    if not str(cfg.get("base_url", "")).startswith("https://") or cfg["base_url"].endswith("/"):
-        raise BuildError("site_config.json base_url must start with https:// and must not end with /")
     check_site(site, phases)
     phases = {k: dict(v) for k, v in phases.items()}
     phases[site["phaseKey"]]["badge"] = site["youAreHereBadge"]
-    phases[site["phaseKey"]]["title"] += ": India today"
+    phases[site["phaseKey"]]["title"] += country.T["phase_today"]
     if [e for e in phases.values() if "today)" in e["title"]]:
         raise BuildError("phases.json titles must not say 'today': the build adds it to the current phase")
 
@@ -123,8 +141,8 @@ def build(out_dir: Path) -> list[Path]:
     latest = load_json("latest.json")
     readings = latest.get("readings", {})
     try:
-        version = pages.write_assets(out_dir, TEMPLATES / "assets", readings)
-        lead, chart = pages.tools.lead(readings), pages.tools.home_chart(pages.series.catalog()[0])
+        version = pages.write_assets(site_dir, TEMPLATES / "assets")
+        lead, chart = country.lead(readings), pages.tools.home_chart(pages.series.catalog()[0])
     except (ValueError, KeyError, StopIteration) as e:
         raise BuildError(f"{type(e).__name__}: {e}") from e
     html = env.get_template("index.html.j2").render(
@@ -134,8 +152,8 @@ def build(out_dir: Path) -> list[Path]:
         whatsapp_json=js_json(site["whatsapp"]),
         phase_key_json=js_json(site["phaseKey"]),
         phases=phases, indicators=indicators, step_meta=steps, lead=lead, chart_json=pages.compact_json(chart),
-        site=site, cfg=cfg, nav=pages.NAV, foot=pages.FOOT, root="./", path="", wide=True, assets_version=version,
-        title=f"India's economy today: {site['phaseHeadline']}", description=cfg["description"],
+        site=site, cfg=cfg, T=pages.texts(), nav=country.NAV, foot=pages.FOOT, root="./", assets=pages.assets_path(""), places=pages.switch(""), country_json=pages.script_facts(""), path="", wide=True, assets_version=version,
+        title=country.T["home_title"].format(phase=site["phaseHeadline"]), description=cfg["description"],
     )
     target = out_dir / "index.html"
     target.write_text(html, "utf8")
@@ -150,23 +168,39 @@ def build(out_dir: Path) -> list[Path]:
     return [target, *written]
 
 
+def build_all(site_dir: Path) -> tuple[list[Path], list[str]]:
+    """Build every country that has its numbers. Returns (files, problems)."""
+    written, problems, before = [], [], countries.active()
+    try:
+        for code in countries.CODES:
+            if code != "ind" and not countries.ready(code):
+                print(f"left out: {code} has no full set of numbers yet")
+                continue
+            countries.use(code)
+            try:
+                written += build(site_dir)
+            except BuildError as e:
+                problems.append(f"{code}: {e}")
+    finally:
+        countries.use(before)
+    return written, problems
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--check", action="store_true", help="build into a temp folder only")
     args = ap.parse_args()
-    try:
-        if args.check:
-            with tempfile.TemporaryDirectory() as tmp:
-                written = build(Path(tmp))
-                print(f"OK: build check passed ({len(written)} file(s))")
-        else:
-            written = build(OUT)
-            for p in written:
-                print(f"wrote {p.relative_to(ROOT)} ({p.stat().st_size:,} bytes)")
-    except BuildError as e:
-        print(f"BUILD FAILED: {e}", file=sys.stderr)
-        return 1
-    return 0
+    if args.check:
+        with tempfile.TemporaryDirectory() as tmp:
+            written, problems = build_all(Path(tmp))
+        print(f"{'FAILED' if problems else 'OK'}: build check, {len(written)} file(s)")
+    else:
+        written, problems = build_all(OUT)
+        for p in written:
+            print(f"wrote {p.relative_to(ROOT)} ({p.stat().st_size:,} bytes)")
+    for p in problems:
+        print(f"BUILD FAILED: {p}", file=sys.stderr)
+    return 1 if problems else 0
 
 
 if __name__ == "__main__":

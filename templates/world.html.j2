@@ -1,7 +1,7 @@
 {% extends "base.html.j2" %}
 {% block content %}
-    <div class="row-between"><div class="title"><h1>India and the world</h1>
-    <p class="lead">India next to five large or similar economies. Each cell shows the number and the period it belongs to, because countries publish at different speeds.</p></div>
+    <div class="row-between"><div class="title"><h1>{{ T.world_title }}</h1>
+    <p class="lead">{{ T.world_lead }} Each cell shows the number and the period it belongs to, because countries publish at different speeds.</p></div>
     <button type="button" class="btn primary js-only" data-globe>Open the globe</button></div>
     <div class="table-wrap">
       <table>
@@ -26,7 +26,7 @@
         <h3>{{ ch.name }}</h3>
         <table style="margin-block:12px;"><tbody>
         {%- for r in ch.rows %}
-          <tr><th scope="row">{% if r.code == "IND" %}<strong>{{ r.name }}</strong>{% else %}{{ r.name }}{% endif %}</th><td style="width:50%;"><div class="bar open"><span style="width:{{ r.width }}%;"></span></div></td><td class="num">{{ r.text }}</td></tr>
+          <tr><th scope="row">{% if r.code == home %}<strong>{{ r.name }}</strong>{% else %}{{ r.name }}{% endif %}</th><td style="width:50%;"><div class="bar open"><span style="width:{{ r.width }}%;"></span></div></td><td class="num">{{ r.text }}</td></tr>
         {%- endfor %}
         </tbody></table>
         <p class="muted">{{ ch.note }}</p>
@@ -36,10 +36,10 @@
     {%- endif %}
     <section class="stack"><h2>What you can and cannot compare</h2>
     <ul>
-      <li>India's numbers here can differ from the rest of this site. To compare countries fairly, this page uses one international source per row (only the RBI rate comes from RBI, because it is newer). OECD removes seasonal effects from quarterly GDP; MoSPI's headline figure does not.</li>
+      <li>{{ T.world_notes[0] }}</li>
       {%- set have = measures | map(attribute='key') | list %}
       {%- if 'unemployment' in have %}
-      <li>Unemployment uses the International Labour Organization's model, so it differs from India's own survey.</li>
+      <li>{{ T.world_notes[1] }}</li>
       {%- endif %}
       <li>A richer country usually grows more slowly. Fast growth does not mean that people are richer.</li>
       <li>Every price basket is different. Food has a bigger share in India than in the United States.</li>

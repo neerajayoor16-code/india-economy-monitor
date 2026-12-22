@@ -20,7 +20,7 @@
   const series = Object.fromEntries(H.chart.map((s) => [s.key, s])), now = { key: H.chart[0].key, years: 5 };
   function chart() {
     const s = series[now.key], last = s.points[s.points.length - 1][0], from = now.years ? `${+last.slice(0, 4) - now.years}${last.slice(4)}` : s.points[0][0];
-    window.IEM.lineChart($("#homeChart"), { points: s.points, unit: s.unit, digits: s.digits, freq: s.freq, label: s.name, height: innerWidth > 992 ? 580 : 280, from, refs: s.key === "cpi" ? [] : s.refs, zone: s.key === "cpi" ? { lo: 2, hi: 6, label: "RBI's band, 2% to 6%" } : null,
+    window.IEM.lineChart($("#homeChart"), { points: s.points, unit: s.unit, digits: s.digits, freq: s.freq, label: s.name, height: innerWidth > 992 ? 580 : 280, from, refs: s.key === "cpi" ? [] : s.refs, zone: s.key === "cpi" ? window.COUNTRY.band : null,
       onRead: (r) => { $("#readValue").textContent = r.text; $("#readWhen").textContent = `${s.name}, ${r.when}`; } });
     $$("#lines button").forEach((b) => b.setAttribute("aria-pressed", String(b.value === now.key))); $$("#spans button").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.years === now.years)));
   }
@@ -50,7 +50,7 @@
     const i = all.find((x) => x.id === list[at]); $("#indStep").textContent = i.stepLabel; $("#indTitle").textContent = i.name; $("#indCount").textContent = `${at + 1} of ${list.length}`; body.textContent = "";
     const r = el("div", { "class": "box-read" }, body), v = el("div", {}, r); el("div", { "class": "value" }, v, i.value); el("p", { "class": "muted", style: "margin-top:8px;" }, v, `${i.period}. Source: ${i.officialSource}`); el("span", { "class": "badge badge-" + i.signal }, r, i.signalLabel);
     if (i.stale) el("p", { "class": "note" }, body, `This number is ${i.stale}. The site keeps the last official value until a new one passes its checks.`);
-    part("Latest update", i.summary); part("What is it?", i.plainEnglishDefinition); part("What it tells us about the economy", i.whyItMatters); part("Everyday Indian example", i.everydayIndianExample); part("Is it good or bad today?", i.goodOrBadVerdict, "verdict");
+    part("Latest update", i.summary); part("What is it?", i.plainEnglishDefinition); part("What it tells us about the economy", i.whyItMatters); part(window.COUNTRY.example, i.everydayIndianExample); part("Is it good or bad today?", i.goodOrBadVerdict, "verdict");
     el("a", { href: `${H.root}indicators/${i.key}/` }, el("p", {}, body), "History chart and source"); body.scrollTop = 0;
   }
   function open(id, every) { list = every || !shown.includes(id) ? all.map((i) => i.id) : shown.slice(); at = Math.max(0, list.indexOf(id)); show(); box.showModal(); box.focus({ preventScroll: true }); }

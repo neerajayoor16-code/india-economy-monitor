@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Canada Economic Health Monitor: Business Cycle Dashboard</title>
+  <meta name="description" content="A plain-English dashboard of Canada&#39;s business cycle: 16 official indicators, updated automatically from Statistics Canada, the Bank of Canada, OECD and BIS, with clear Good, Watch and Warning signals." />
+  <meta name="theme-color" content="#0d3970" />
+  <link rel="canonical" href="https://neerajayoor16-code.github.io/india-economy-monitor/ca/" />
+  <link rel="alternate" type="application/rss+xml" title="New official numbers" href="https://neerajayoor16-code.github.io/india-economy-monitor/ca/feed.xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Canada Economic Health Monitor" />
+  <meta property="og:title" content="Canada&#39;s economy today: Slowdown" />
+  <meta property="og:description" content="OECD leading index 101.51 is above 100 and falling. 10 of 16 indicators are in good shape. Warning signs: Producer prices (IPPI), Job growth. Watch closely: Factory output, Home building, Household outlook (Bank of Canada), OECD leading index (CLI)." />
+  <meta property="og:url" content="https://neerajayoor16-code.github.io/india-economy-monitor/ca/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="preload" href="../assets/chakra-petch-600.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../assets/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../assets/site.css?v=cccc05fac0" />
+  <script>window.COUNTRY = {"code":"CAN","name":"Canada","folder":"ca","world":"Canada and the world","sites":{"IND":"../","CAN":"../ca/"},"money":{"sign":"$","locale":"en-CA","name":"dollars","pay":"year","emi":"Your monthly payment","twice":true},"strip":[[-14,15,0],[-2,10,2],[-32,38,0],[-48,75,0]],"heat":[1,3,4,6],"first":1985,"cpi":"Consumer inflation","cpiDigits":1,"output":"factory_output","example":"Everyday example","band":{"lo":1,"hi":3,"label":"Bank of Canada range, 1% to 3%"}};</script>
+  <script src="../assets/site.js?v=cccc05fac0"></script>
+  
+</head>
+<body>
+  <header class="bar-top"><div class="bar-in">
+    <a class="brand" href="./">Canada Economic Health Monitor</a>
+    <nav class="places" aria-label="Country"><a href="../">India</a><a href="../ca/" aria-current="true">Canada</a></nav>
+    <span class="checked">Data checked December 22, 2026</span>
+    <button type="button" class="chip menu-btn" data-menu-toggle aria-expanded="false" aria-controls="siteMenu">Menu</button>
+    <div class="menu-panel" id="siteMenu"><nav class="nav-links" aria-label="Main">
+      <a href="./" aria-current="page">Dashboard</a>
+      <a href="./indicators/">Indicators</a>
+      <a href="./compare/">Compare</a>
+      <a href="./time-machine/">Time machine</a>
+      <a href="./score/">Health score</a>
+      <a href="./affects-me/">How it affects me</a>
+      <a href="./world/" data-globe>Globe</a>
+      <a href="./prices/">Prices</a>
+      <a href="./states/">Provinces</a>
+      <a href="./data/">Data</a>
+    </nav></div>
+  </div></header>
+  <main class="sheet">
+
+    <section class="row-between" id="secOverview">
+      <div class="title"><h1>Slowdown</h1><p class="lead">Growth is solid at 1.6%. Prices rise 2.4% a year, inside the Bank of Canada&#39;s range of 1% to 3%.</p></div>
+      <div class="chips"><button type="button" class="btn" id="btnOpenGuide">How to read this</button><button type="button" class="btn" id="btnCopyWhatsapp">Copy WhatsApp summary</button></div>
+    </section>
+
+    <section class="stack" aria-label="Four key gauges">
+      <button type="button" class="gauge fig squared pick" data-open-indicator="1" aria-label="Consumer inflation (CPI): 2.4%, Nov 2026 (Statistics Canada). Good. Bank of Canada range 1% to 3%. Open the explanation.">
+        <span class="big-gauge" style="display:block;">
+          <span class="axis"><i style="left:0%;"></i><span class="first" style="left:0%;">0%</span><i style="left:25%;"></i><span class="" style="left:25%;">2%</span><i style="left:50%;"></i><span class="" style="left:50%;">4%</span><i style="left:75%;"></i><span class="" style="left:75%;">6%</span><i style="left:100%;"></i><span class="last" style="left:100%;">8%</span></span>
+          <span class="zone-box" style="left:12.5%;width:25.0%;"></span>
+          <span class="dim" style="left:12.5%;width:25.0%;"><span style="left:35.0%;">Target</span></span>
+          <span class="pole" style="left:30.0%;"></span>
+          <span class="read right" style="left:30.0%;"><b>2.4%</b><span>Consumer inflation, Nov 2026</span></span>
+          <span class="corner"><span class="badge badge-good">Good</span></span>
+        </span>
+      </button>
+      <div class="three">
+        <button type="button" class="gauge card pick small-gauge" data-open-indicator="11">
+          <span class="top"><span>GDP growth<br><span class="muted">Q3 2026 (OECD)</span></span><span class="badge badge-good">Good</span></span>
+          <b class="num" style="text-align:left;">1.6%</b>
+          <span class="track" aria-hidden="true"><span class="zone-box" style="left:43.8%;width:12.4%;"></span><span class="pole" style="left:45.0%;"></span></span>
+          <span class="ends"><span>-2%</span><span>Normal: 1.5% to 2.5%</span><span>6%</span></span>
+        </button>
+        <button type="button" class="gauge card pick small-gauge" data-open-indicator="5">
+          <span class="top"><span>Bank credit growth<br><span class="muted">Q2 2026 (BIS)</span></span><span class="badge badge-good">Good</span></span>
+          <b class="num" style="text-align:left;">4.1%</b>
+          <span class="track" aria-hidden="true"><span class="zone-box" style="left:35.0%;width:25.0%;"></span><span class="pole" style="left:40.5%;"></span></span>
+          <span class="ends"><span>-4%</span><span>Healthy: 3% to 8%</span><span>16%</span></span>
+        </button>
+        <button type="button" class="gauge card pick small-gauge" data-open-indicator="16">
+          <span class="top"><span>OECD leading index (CLI)<br><span class="muted">Nov 2026 (OECD)</span></span><span class="badge badge-watch">Watch closely</span></span>
+          <b class="num" style="text-align:left;">101.51</b>
+          <span class="track" aria-hidden="true"><span class="zone-box" style="left:40.0%;width:60.0%;"></span><span class="pole" style="left:70.2%;"></span></span>
+          <span class="ends"><span>98.0</span><span>Normal line: 100.0</span><span>103.0</span></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="lead-two" aria-label="Chart, risks and next releases">
+      <div class="fig">
+        <div class="chart-head"><div class="chart-read" aria-live="off"><b id="readValue"></b><span id="readWhen"></span></div><div class="chips" id="spans" role="group" aria-label="Period"><button type="button" class="chip" data-years="5">5 years</button><button type="button" class="chip" data-years="10">10 years</button><button type="button" class="chip" data-years="0">Since 1985</button></div></div>
+        <div class="chart-box" id="homeChart"></div>
+        <div class="chips" id="lines" role="group" aria-label="What to draw" style="margin-top:16px;"></div>
+        <noscript><p>The chart needs JavaScript. The numbers are on the <a href="./data/">data page</a>.</p></noscript>
+      </div>
+      <div class="block">
+        <div><h3>Active risks</h3><ul><li>Inflationary pressure, moderate: producer price inflation is 8.6%</li><li>Weak demand, moderate: 2 of 5 activity indicators are not in good shape</li></ul></div>
+        <div><h3>Next releases</h3>
+          <ul><li><span class="signpost"><strong>Jan 8, 2027</strong> <span class="badge badge-plain" data-countdown data-start="2027-01-08" data-end="2027-01-08">Jan 8, 2027</span><br>Labour Force Survey<small class="muted" style="display:block;">Unemployment and jobs for December 2026, from Statistics Canada.</small></span></li><li><span class="signpost"><strong>Jan 18, 2027</strong> <span class="badge badge-plain" data-countdown data-start="2027-01-18" data-end="2027-01-18">Jan 18, 2027</span><br>Consumer prices (CPI)<small class="muted" style="display:block;">Inflation for December 2026, from Statistics Canada.</small></span></li><li><span class="signpost"><strong>Jan 27, 2027</strong> <span class="badge badge-plain" data-countdown data-start="2027-01-27" data-end="2027-01-27">Jan 27, 2027</span><br>Bank of Canada rate decision<small class="muted" style="display:block;">The Bank says whether it changes its policy rate. The statement comes at 9:45 am Eastern time.</small></span></li><li><span class="signpost"><strong>Feb 5, 2027</strong> <span class="badge badge-plain" data-countdown data-start="2027-02-05" data-end="2027-02-05">Feb 5, 2027</span><br>Labour Force Survey<small class="muted" style="display:block;">Unemployment and jobs for January 2027, from Statistics Canada.</small></span></li></ul></div>
+        <div><h3>Health score</h3><p id="scoreLine">Health score 77 of 100, experimental. <a href="./score/">See how it is built and tested</a></p></div>
+      </div>
+    </section>
+
+    <section class="stack" id="secIndicators">
+      <div class="title"><h2>16 indicators in three steps</h2><p>Select an indicator to see what it means, with an everyday example. Then use the arrow keys, or swipe, to go to the next one.</p></div>
+      <div class="filters">
+        <div>
+          <div class="chips scroll-x" role="group" aria-label="Filter by step"><button type="button" class="chip" data-step-filter="all" aria-pressed="true">All steps</button><button type="button" class="chip" data-step-filter="past" aria-pressed="false">Past</button><button type="button" class="chip" data-step-filter="present" aria-pressed="false">Present</button><button type="button" class="chip" data-step-filter="future" aria-pressed="false">Future</button></div>
+          <div class="chips scroll-x" role="group" aria-label="Filter by signal"><button type="button" class="chip" data-signal-filter="all" aria-pressed="true">All signals, 16</button><button type="button" class="chip" data-signal-filter="good" aria-pressed="false">Good, 10</button><button type="button" class="chip" data-signal-filter="watch" aria-pressed="false">Watch closely, 4</button><button type="button" class="chip" data-signal-filter="warn" aria-pressed="false">Warning signs, 2</button></div>
+        </div>
+        <label>Search<input type="search" id="indicatorSearch" placeholder="For example jobs or prices" autocomplete="off" /></label>
+      </div>
+      <p id="resultsCount" class="muted" aria-live="polite">Showing 16 of 16 indicators</p>
+      <div class="step-group" data-step="past">
+        <div class="step-head"><h3>Step 1: Past / lagging indicators (6)</h3><p>The Rearview Mirror: confirms what the economy has been doing</p></div>
+        <div class="cells">
+          <a class="ind-card pick" href="./indicators/cpi/" data-open-card="1">
+            <span class="ind-top"><span><span class="ind-name">Consumer inflation (CPI)</span><br><span class="muted">Nov 2026</span></span><span class="badge badge-good">Good</span></span>
+            <span class="ind-value">2.4% YoY</span>
+            <p>Consumer inflation (CPI): 2.4% YoY in Nov 2026, down from 3.1% in Oct 2026.</p>
+            <span class="ind-foot"><span>Statistics Canada, table 18-10-0004</span><span class="link">What it means</span></span>
+          </a>
+          <a class="ind-card pick" href="./indicators/core_cpi/" data-open-card="2">
+            <span class="ind-top"><span><span class="ind-name">Core inflation (Bank of Canada)</span><br><span class="muted">Nov 2026</span></span><span class="badge badge-good">Good</span></span>
+            <span class="ind-value">1.85% YoY</span>
+            <p>Core inflation (Bank of Canada): 1.85% YoY in Nov 2026, down from 1.90% in Oct 2026.</p>
+            <span class="ind-foot"><span>Bank of Canada, average of CPI-median and CPI-trim</span><span class="link">What it means</span></span>
+          </a>
+          <a class="ind-card pick" href="./indicators/ppi/" data-open-card="3">
+            <span class="ind-top"><span><span class="ind-name">Producer prices (IPPI)</span><br><span class="muted">Nov 2026</span></span><span class="badge badge-warn">Warning sign</span></span>
+            <span class="ind-value">8.6% YoY</span>
+            <p>Producer prices (IPPI): 8.6% YoY in Nov 2026, down from 12.7% in Oct 2026.</p>
+            <span class="ind-foot"><span>Statistics Canada, table 18-10-0265</span><span class="link">What it means</span></span>
+          </a>
+          <a class="ind-card pick" href="./indicators/unemployment/" data-open-card="4">
+            <span class="ind-top"><span><span class="ind-name">Unemployment rate</span><br><span class="muted">Nov 2026</span></span><span class="badge badge-good">Good</span></span>
+            <span class="ind-value">6.4%</span>
+            <p>Unemployment rate: 6.4% in Nov 2026, down from 6.7% in Oct 2026.</p>
+            <span class="ind-foot"><span>Statistics Canada, table 14-10-0287</span><span class="link">What it means</span></span>
+          </a>
+          <a class="ind-card pick" href="./indicators/bank_credit/" data-open-card="5">
+            <span class="ind-top"><span><span class="ind-name">Bank credit growth</span><br><span class="muted">Q2 2026</span></span><span class="badge badge-good">Good</span></span>
+            <span class="ind-value">4.1% YoY</span>
+            <p>Bank credit growth: 4.1% YoY in Q2 2026, up from 3.9% in Q1 2026.</p>
+            <span class="ind-foot"><span>Bank for International Settlements</span><span class="link">What it means</span></span>
+          </a>
+          <a class="ind-card pick" href="./indicators/policy_rate/" data-open-card="6">
+            <span class="ind-top"><span><span class="ind-name">Bank of Canada policy rate</span><br><span class="muted">Dec 21, 2026</span></span><span class="badge badge-good">Good</span></span>
+            <span class="ind-value">2.75%</span>
+            <p>Bank of Canada policy rate: 2.75% on Dec 21, 2026.</p>
+            <span class="ind-foot"><span>Bank of Canada, target for the overnight rate</span><span class="link">What it means</span></span>
+          </a>
+        </div>
+      </div>
+      <div class="step-group" data-step="present">
+        <div class="step-head"><h3>Step 2: Present / coincident indicators (5)</h3><p>The Speedometer: measures how fast the economy is moving right now</p></div>
+        <div class="cells">
+          <a class="ind-card pick" href="./indicators/factory_output/" data-open-card="7">
+            <span class="ind-top"><span><span class="ind-name">Factory output</span><br><span class="muted">Sep 2026</span></span><span class="badge badge-watch">Watch closely</span></span>
+            <span class="ind-value">-0.2% YoY</span>
+            <p>Factory output: -0.2% YoY in Sep 2026, down from 2.4% in Aug 2026.</p>
+            <span class="ind-foot"><span>OECD, from Statistics Canada</span><span class="link">What it means</span></span>
+          </a>
+          <a class="ind-card pick" href="./indicators/retail_sales/" data-open-card="8">
+            <span class="ind-top"><span><span class="ind-name">Retail sales (after inflation)</span><br><span class="muted">Oct 2026</span></span><span class="badge badge-good">Good</span></span>
+            <span class="ind-value">+2.5% YoY</span>
+            <p>Retail sales (after inflation): +2.5% YoY in Oct 2026, down from 3.3% in Sep 2026.</p>
+            <span class="ind-foot"><span>OECD, from Statistics Canada</span><span class="link">What it means</span></span>
+          </a>
+          <a class="ind-card pick" href="./indicators/exports/" data-open-card="9">
+            <span class="ind-top"><span><span class="ind-name">Goods exports</span><br><span class="muted">Oct 2026</span></span><span class="badge badge-good">Good</span></span>
+            <span class="ind-value">+14.3% YoY</span>
+            <p>Goods exports: +14.3% YoY in Oct 2026, up from 13.7% in Sep 2026.</p>
+            <span class="ind-foot"><span>OECD, from Statistics Canada</span><span class="link">What it means</span></span>
+          </a>
+          <a class="ind-card pick" href="./indicators/jobs/" data-open-card="10">
+            <span class="ind-top"><span><span class="ind-name">Job growth</span><br><span class="muted">Nov 2026</span></span><span class="badge badge-warn">Warning sign</span></span>
+            <span class="ind-value">-0.1% YoY</span>
+            <p>Job growth: -0.1% YoY in Nov 2026, down from 0.1% in Oct 2026.</p>
+            <span class="ind-foot"><span>Statistics Canada, table 14-10-0287</span><span class="link">What it means</span></span>
+          </a>
+          <a class="ind-card pick" href="./indicators/gdp/" data-open-card="11">
+            <span class="ind-top"><span><span class="ind-name">GDP growth</span><br><span class="muted">Q3 2026</span></span><span class="badge badge-good">Good</span></span>
+            <span class="ind-value">1.6% YoY</span>
+            <p>GDP growth: 1.6% YoY in Q3 2026, up from 1.4% in Q2 2026.</p>
+            <span class="ind-foot"><span>OECD, from Statistics Canada</span><span class="link">What it means</span></span>
+          </a>
+        </div>
+      </div>
+      <div class="step-group" data-step="future">
+        <div class="step-head"><h3>Step 3: Future / leading indicators (5)</h3><p>The Headlights: signals where the economy is likely heading next</p></div>
+        <div class="cells">
+          <a class="ind-card pick" href="./indicators/home_building/" data-open-card="12">
+            <span class="ind-top"><span><span class="ind-name">Home building</span><br><span class="muted">Nov 2026</span></span><span class="badge badge-watch">Watch closely</span></span>
+            <span class="ind-value">-1.8% YoY</span>
+            <p>Home building: -1.8% YoY in Nov 2026, up from -2.9% in Oct 2026.</p>
+            <span class="ind-foot"><span>OECD, from Canada Mortgage and Housing Corporation</span><span class="link">What it means</span></span>
+          </a>
+          <a class="ind-card pick" href="./indicators/share_prices/" data-open-card="13">
+            <span class="ind-top"><span><span class="ind-name">Share prices</span><br><span class="muted">Nov 2026</span></span><span class="badge badge-good">Good</span></span>
+            <span class="ind-value">245.6</span>
+            <p>Share prices: 245.6 in Nov 2026, down from 249.7 in Oct 2026.</p>
+            <span class="ind-foot"><span>OECD, monthly average (2015 = 100)</span><span class="link">What it means</span></span>
+          </a>
+          <a class="ind-card pick" href="./indicators/yield_spread/" data-open-card="14">
+            <span class="ind-top"><span><span class="ind-name">Yield curve (10-year minus 3-month)</span><br><span class="muted">Nov 2026</span></span><span class="badge badge-good">Good</span></span>
+            <span class="ind-value">+109 bps</span>
+            <p>Yield curve (10-year minus 3-month): +109 bps in Nov 2026, down from +143 bps in Oct 2026.</p>
+            <span class="ind-foot"><span>OECD, monthly averages</span><span class="link">What it means</span></span>
+          </a>
+          <a class="ind-card pick" href="./indicators/household_outlook/" data-open-card="15">
+            <span class="ind-top"><span><span class="ind-name">Household outlook (Bank of Canada)</span><br><span class="muted">Q3 2026</span></span><span class="badge badge-watch">Watch closely</span></span>
+            <span class="ind-value">-0.70</span>
+            <p>Household outlook (Bank of Canada): -0.70 in Q3 2026, up from -0.76 in Q2 2026.</p>
+            <span class="ind-foot"><span>Bank of Canada, Canadian Survey of Consumer Expectations</span><span class="link">What it means</span></span>
+          </a>
+          <a class="ind-card pick" href="./indicators/oecd_cli/" data-open-card="16">
+            <span class="ind-top"><span><span class="ind-name">OECD leading index (CLI)</span><br><span class="muted">Nov 2026</span></span><span class="badge badge-watch">Watch closely</span></span>
+            <span class="ind-value">101.51</span>
+            <p>OECD leading index (CLI): 101.51 in Nov 2026, down from 101.55 in Oct 2026.</p>
+            <span class="ind-foot"><span>OECD Data Explorer</span><span class="link">What it means</span></span>
+          </a>
+        </div>
+      </div>
+      <div class="note" id="nothing" hidden><p>No indicator matches. <button type="button" class="chip" id="btnReset">Show all 16</button></p></div>
+    </section>
+
+    <section class="stack" aria-label="The economic cycle">
+      <div class="title"><h2>Where Canada sits in the cycle</h2><p>Select a part of the curve to see how growth, jobs, prices and everyday life behave there.</p></div>
+      <div class="fig squared"><div class="wave" role="group" aria-label="Economic cycle. You are here: Slowdown.">
+        <button type="button" class="zone-btn" data-phase="recovery" aria-pressed="false" style="left:8.78%;width:21.34%;"><i style="font-style:normal;">1. </i>Recovery</button>
+        <button type="button" class="zone-btn" data-phase="expansion" aria-pressed="false" style="left:30.12%;width:21.34%;"><i style="font-style:normal;">2. </i>Expansion</button>
+        <button type="button" class="zone-btn" data-phase="slowdown" aria-pressed="true" style="left:51.46%;width:21.34%;"><i style="font-style:normal;">3. </i>Slowdown</button>
+        <button type="button" class="zone-btn" data-phase="contraction" aria-pressed="false" style="left:72.80%;width:21.34%;"><i style="font-style:normal;">4. </i>Contraction</button>
+        <svg viewBox="0 0 820 290" preserveAspectRatio="none" aria-hidden="true" style="pointer-events:none;"><path class="trend" d="M 40 138 L 800 138" /><path d="M 56 212 C 62 216, 66 218, 72 218 C 138 218, 182 184, 247 138 C 312 92, 356 58, 422 58 C 488 58, 532 92, 597 138 C 662 184, 706 218, 772 218 C 782 218, 790 214, 798 208" /></svg>
+        <span class="trend-name" style="top:47.59%;">Long-term trend</span>
+        <span class="here" style="left:62.20%;top:27.87%;"><span>You are here</span></span>
+      </div></div>
+      <div data-phase-panel="recovery" hidden class="stack">
+        <div class="row-between"><h3>1. Recovery (bouncing back)</h3><span class="badge badge-plain">Below trend, heading up</span></div>
+        <div class="facts"><div><h3>Growth</h3><p>The economy has passed its lowest point and starts growing again, though activity is still below its normal long-term level.</p></div><div><h3>Jobs</h3><p>Layoffs slow down. Companies first ask existing staff to work overtime before opening large new hiring drives.</p></div><div><h3>Prices</h3><p>Inflation stays calm and comfortable because factories and workers still have plenty of spare capacity.</p></div><div><h3>Borrowing and rates</h3><p>Interest rates are usually low to encourage families and businesses to borrow and spend again.</p></div><div><h3>Everyday life in Canada</h3><p>Stores offer good deals, borrowing gets cheaper, and share prices often start rising months before the news feels cheerful.</p></div></div>
+      </div>
+      <div data-phase-panel="expansion" hidden class="stack">
+        <div class="row-between"><h3>2. Expansion / boom</h3><span class="badge badge-plain">Above trend, still rising</span></div>
+        <div class="facts"><div><h3>Growth</h3><p>Business activity climbs above its long-term normal trend. Factories run near full speed and companies build new plants.</p></div><div><h3>Jobs</h3><p>Hiring is strong across sectors and unemployment drops. Late in a boom, skilled workers become harder to find.</p></div><div><h3>Prices</h3><p>Prices start rising faster as strong demand meets limited supply, pushing inflation above central bank comfort zones.</p></div><div><h3>Borrowing and rates</h3><p>Loan demand surges for homes, cars, and business expansion. Central banks begin nudging interest rates up to prevent overheating.</p></div><div><h3>Everyday life in Canada</h3><p>Restaurants and stores are packed, and paychecks and retirement accounts look healthy, but grocery bills and new loan payments start creeping higher.</p></div></div>
+      </div>
+      <div data-phase-panel="slowdown" class="stack">
+        <div class="row-between"><h3>3. Slowdown (easing off the gas): Canada today</h3><span class="badge badge-plain">You are here (Dec 2026)</span></div>
+        <div class="facts"><div><h3>Growth</h3><p>The economy is still growing above normal, but the speed starts slowing down after passing its peak.</p></div><div><h3>Jobs</h3><p>Companies keep hiring, but much more selectively and at a slower pace than during the boom.</p></div><div><h3>Prices</h3><p>Inflation stays stubborn near the peak before slowly cooling off after higher interest rates bite.</p></div><div><h3>Borrowing and rates</h3><p>Higher interest rates make home, car, and business loans costlier, so credit growth gradually moderates.</p></div><div><h3>Everyday life in Canada</h3><p>Sales slow slightly before factories cut output, so unsold stock builds up. Investors begin preferring steady, defensive businesses.</p></div></div>
+      </div>
+      <div data-phase-panel="contraction" hidden class="stack">
+        <div class="row-between"><h3>4. Contraction (downturn)</h3><span class="badge badge-plain">Below normal trend</span></div>
+        <div class="facts"><div><h3>Growth</h3><p>Economic activity drops below its normal trend. If the drop is broad and lasts long enough, it becomes a recession.</p></div><div><h3>Jobs</h3><p>Companies first cut overtime and freeze new hiring, and may later trim staff if sales stay weak. Unemployment rises.</p></div><div><h3>Prices</h3><p>Price rises slow down noticeably (disinflation) as families hold back on non-essential spending.</p></div><div><h3>Borrowing and rates</h3><p>Banks get cautious about lending, while the central bank cuts interest rates to support the economy.</p></div><div><h3>Everyday life in Canada</h3><p>Families delay big purchases like cars or vacations, focus on essentials, and prefer safe savings.</p></div></div>
+      </div>
+      <div class="three">
+        <div class="stack tight"><h3>Why “Slowdown”</h3><p>OECD leading index 101.51 is above 100 and falling.</p><p class="muted">The OECD index sets the phase. The other indicators show how far to trust it. Prices, bank credit and the policy rate are not in these lists: they decide only whether an expansion is “late-stage”.</p></div>
+        <div class="stack tight"><h3>Evidence for it, 4</h3><ul><li>Factory output</li><li>Home building</li><li>Job growth</li><li>Household outlook (Bank of Canada)</li></ul></div>
+        <div class="stack tight"><h3>Evidence against it, 6</h3><ul><li>GDP growth</li><li>Retail sales (after inflation)</li><li>Goods exports</li><li>Unemployment rate</li><li>Yield curve (10-year minus 3-month)</li><li>Share prices</li></ul></div>
+      </div>
+    </section>
+
+    <section class="stack" id="secChanges">
+      <div class="title"><h2>What changed in the last 31 days</h2><p>New official numbers against the ones before them. “Better” and “worse” follow <a href="./methodology/">fixed rules</a>: for example, inflation is better when it moves closer to 2%.</p></div>
+      <div class="two">
+        <div class="stack tight"><h3>Better, 5</h3>
+          <div class="table-wrap"><table><tbody><tr><th scope="row">Consumer inflation (CPI)</th><td class="num old">3.1%</td><td class="num"><strong>2.4%</strong></td></tr><tr><th scope="row">Producer prices (IPPI)</th><td class="num old">12.7%</td><td class="num"><strong>8.6%</strong></td></tr><tr><th scope="row">Unemployment rate</th><td class="num old">6.7%</td><td class="num"><strong>6.4%</strong></td></tr><tr><th scope="row">Goods exports</th><td class="num old">+13.7%</td><td class="num"><strong>+14.3%</strong></td></tr><tr><th scope="row">GDP growth</th><td class="num old">1.4%</td><td class="num"><strong>1.6%</strong></td></tr></tbody></table></div>
+        </div>
+        <div class="stack tight"><h3>Worse, 4</h3>
+          <div class="table-wrap"><table><tbody><tr><th scope="row">Factory output</th><td class="num old">+2.4%</td><td class="num"><strong>-0.2%</strong></td></tr><tr><th scope="row">Retail sales (after inflation)</th><td class="num old">+3.3%</td><td class="num"><strong>+2.5%</strong></td></tr><tr><th scope="row">Job growth</th><td class="num old">+0.1%</td><td class="num"><strong>-0.1%</strong></td></tr><tr><th scope="row">Share prices</th><td class="num old">249.7</td><td class="num"><strong>245.6</strong></td></tr></tbody></table></div>
+        </div>
+      </div>
+      <details>
+        <summary>All 16 indicators: before, now and change</summary>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">Indicator</th><th scope="col" class="num">Before</th><th scope="col" class="num">Latest</th><th scope="col" class="num">Change</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="./indicators/factory_output/">Factory output</a></th>
+              <td class="num">+2.4%<small>Aug 2026</small></td>
+              <td class="num">-0.2%<small>Sep 2026</small></td>
+              <td class="num">-2.6 points<small>Worse</small></td></tr>
+            <tr><th scope="row"><a href="./indicators/retail_sales/">Retail sales (after inflation)</a></th>
+              <td class="num">+3.3%<small>Sep 2026</small></td>
+              <td class="num">+2.5%<small>Oct 2026</small></td>
+              <td class="num">-0.8 points<small>Worse</small></td></tr>
+            <tr><th scope="row"><a href="./indicators/jobs/">Job growth</a></th>
+              <td class="num">+0.1%<small>Oct 2026</small></td>
+              <td class="num">-0.1%<small>Nov 2026</small></td>
+              <td class="num">-0.2 points<small>Worse</small></td></tr>
+            <tr><th scope="row"><a href="./indicators/share_prices/">Share prices</a></th>
+              <td class="num">249.7<small>Oct 2026</small></td>
+              <td class="num">245.6<small>Nov 2026</small></td>
+              <td class="num">-1.6%<small>Worse</small></td></tr>
+            <tr><th scope="row"><a href="./indicators/cpi/">Consumer inflation (CPI)</a></th>
+              <td class="num">3.1%<small>Oct 2026</small></td>
+              <td class="num">2.4%<small>Nov 2026</small></td>
+              <td class="num">-0.7 points<small>Better</small></td></tr>
+            <tr><th scope="row"><a href="./indicators/ppi/">Producer prices (IPPI)</a></th>
+              <td class="num">12.7%<small>Oct 2026</small></td>
+              <td class="num">8.6%<small>Nov 2026</small></td>
+              <td class="num">-4.1 points<small>Better</small></td></tr>
+            <tr><th scope="row"><a href="./indicators/unemployment/">Unemployment rate</a></th>
+              <td class="num">6.7%<small>Oct 2026</small></td>
+              <td class="num">6.4%<small>Nov 2026</small></td>
+              <td class="num">-0.3 points<small>Better</small></td></tr>
+            <tr><th scope="row"><a href="./indicators/exports/">Goods exports</a></th>
+              <td class="num">+13.7%<small>Sep 2026</small></td>
+              <td class="num">+14.3%<small>Oct 2026</small></td>
+              <td class="num">+0.6 points<small>Better</small></td></tr>
+            <tr><th scope="row"><a href="./indicators/gdp/">GDP growth</a></th>
+              <td class="num">1.4%<small>Q2 2026</small></td>
+              <td class="num">1.6%<small>Q3 2026</small></td>
+              <td class="num">+0.2 points<small>Better</small></td></tr>
+            <tr><th scope="row"><a href="./indicators/policy_rate/">Bank of Canada policy rate</a></th>
+              <td class="num">2.50%<small>Oct 2026</small></td>
+              <td class="num">2.75%<small>Dec 21, 2026</small></td>
+              <td class="num">+0.25 points<small>Moved, no rating</small></td></tr>
+            <tr><th scope="row"><a href="./indicators/yield_spread/">Yield curve (10-year minus 3-month)</a></th>
+              <td class="num">+143 bps<small>Oct 2026</small></td>
+              <td class="num">+109 bps<small>Nov 2026</small></td>
+              <td class="num">-34 bps<small>Moved, no rating</small></td></tr>
+            <tr><th scope="row"><a href="./indicators/core_cpi/">Core inflation (Bank of Canada)</a></th>
+              <td class="num">1.90%<small>Oct 2026</small></td>
+              <td class="num">1.85%<small>Nov 2026</small></td>
+              <td class="num">-0.05 points<small>Little changed</small></td></tr>
+            <tr><th scope="row"><a href="./indicators/bank_credit/">Bank credit growth</a></th>
+              <td class="num">3.9%<small>Q1 2026</small></td>
+              <td class="num">4.1%<small>Q2 2026</small></td>
+              <td class="num">+0.2 points<small>Little changed</small></td></tr>
+            <tr><th scope="row"><a href="./indicators/home_building/">Home building</a></th>
+              <td class="num">-2.9%<small>Oct 2026</small></td>
+              <td class="num">-1.8%<small>Nov 2026</small></td>
+              <td class="num">+1.1 points<small>Little changed</small></td></tr>
+            <tr><th scope="row"><a href="./indicators/household_outlook/">Household outlook (Bank of Canada)</a></th>
+              <td class="num">-0.76<small>Q2 2026</small></td>
+              <td class="num">-0.70<small>Q3 2026</small></td>
+              <td class="num">+0.06 points<small>Little changed</small></td></tr>
+            <tr><th scope="row"><a href="./indicators/oecd_cli/">OECD leading index (CLI)</a></th>
+              <td class="num">101.55<small>Oct 2026</small></td>
+              <td class="num">101.51<small>Nov 2026</small></td>
+              <td class="num">-0.04 points<small>Little changed</small></td></tr>
+          </tbody>
+        </table></div>
+        <p class="muted" style="margin-top:12px;">Small moves inside normal monthly noise count as “little changed”. The policy rate is compared with about a month earlier.</p>
+      </details>
+    </section>
+    <section class="stack">
+      <div class="title"><h2>Background numbers</h2><p>Useful to know, but not rated. They do not change the phase or the score.</p></div>
+      <div class="cells">
+        <div class="tile"><span class="name">Canadian dollars per US dollar</span><b>1.4394</b><span class="muted">Dec 21, 2026. Before: 1.4275</span><p class="muted">A higher number means a weaker Canadian dollar: imports and trips to the US cost more, and exporters earn more.</p></div>
+        <div class="tile"><span class="name">Prices of Canada&#39;s raw materials</span><b>+13.4% YoY</b><span class="muted">Nov 2026. Before: +21.3% YoY</span><p class="muted">Oil, metals, wood and farm goods that Canada sells, in US dollars. Higher prices bring in more money from abroad.</p></div>
+        <div class="tile"><span class="name">10-year government bond yield</span><b>3.72%</b><span class="muted">Nov 2026. Before: 3.87%</span><p class="muted">The rate the government pays to borrow for 10 years. It guides fixed mortgage rates.</p></div>
+        <div class="tile"><span class="name">Homes with a building permit</span><b>+7.2% YoY</b><span class="muted">Oct 2026. Before: +5.0% YoY</span><p class="muted">Permits come before the first spade. They show what builders plan for the next months.</p></div>
+      </div>
+    </section>
+
+    <section class="stack" id="secCalendar">
+      <div class="title"><h2>When new numbers come out</h2><p>This page updates by itself. Dates come from the official calendars of Statistics Canada and the Bank of Canada; they can move. <a href="./calendar.ics">Add all dates to my calendar</a></p></div>
+      <div class="facts">
+        <div><h3>1st to 10th</h3><p>Statistics Canada’s Labour Force Survey comes on a Friday, about a week after the month ends.</p></div>
+        <div><h3>14th to 20th</h3><p>Consumer prices, with the Bank of Canada’s core measures on the same day. Producer prices and housing starts follow within days.</p></div>
+        <div><h3>Later</h3><p>GDP at the end of February, May, August and November. The Bank of Canada decides on its rate eight times a year. OECD numbers follow the Canadian agencies by days or weeks.</p></div>
+      </div>
+      <details>
+        <summary>How the numbers get here, and the official sources</summary>
+        <p>A program reads each official source below, usually one to six times a day. New numbers normally appear within hours of their release, at the latest a day or so later. A new number goes live only after automatic checks: it must be a real number in a sane range, not older than the number shown, and not a sudden jump. If a source fails, the card keeps its last number and shows a warning when it gets too old. The signals use fixed rules, explained on the <a href="./methodology/">methodology page</a>.</p>
+        <ul style="margin-top:12px;">
+          <li><a href="https://www.statcan.gc.ca" rel="noopener noreferrer">Statistics Canada</a>: consumer and producer prices, unemployment, jobs</li>
+          <li><a href="https://www.bankofcanada.ca" rel="noopener noreferrer">Bank of Canada</a>: policy rate, core inflation, household survey, commodity prices, exchange rate</li>
+          <li><a href="https://data-explorer.oecd.org" rel="noopener noreferrer">OECD Data Explorer</a>: leading index, GDP, factory output, retail sales, exports, housing starts, share prices, bond yields</li>
+          <li><a href="https://data.bis.org" rel="noopener noreferrer">Bank for International Settlements</a>: bank credit</li>
+        </ul>
+      </details>
+    </section>
+
+    <dialog class="sheet-box" id="indicatorModal" tabindex="-1" aria-labelledby="indTitle">
+      <div class="box-head" data-drag><div><p id="indStep"></p><h2 id="indTitle"></h2></div><button type="button" class="chip" data-close>Close</button></div>
+      <div class="box-body" id="indBody"></div>
+      <div class="box-foot"><button type="button" class="btn" id="btnPrev">Previous</button><span id="indCount"></span><button type="button" class="btn primary" id="btnNext">Next</button></div>
+    </dialog>
+
+    <dialog class="sheet-box" id="guideModal" tabindex="-1" aria-labelledby="guideTitle">
+      <div class="box-head" data-drag><h2 id="guideTitle">How to read this dashboard</h2><button type="button" class="chip" data-close>Close</button></div>
+      <div class="box-body">
+        <p>Think of Canada’s economy as a car on a highway. Three kinds of clues together show where it is.</p>
+        <div class="box-part"><h3>1. Past: the rear-view mirror</h3><p>Inflation, unemployment and the central bank’s rate change after a trend is already under way. They confirm what the economy has been doing.</p></div>
+        <div class="box-part"><h3>2. Present: the speedometer</h3><p>Factory output, retail sales, exports, jobs and GDP show how fast the economy moves right now.</p></div>
+        <div class="box-part"><h3>3. Future: the headlights</h3><p>Home building, share prices, bond yields, a survey of households and the OECD leading index show where the road turns next.</p></div>
+        <div class="box-part"><h3>What the signals look like</h3><div class="chips"><span class="badge badge-good">Good</span><span class="badge badge-watch">Watch closely</span><span class="badge badge-warn">Warning sign</span><span class="badge badge-nodata">Insufficient data</span></div><p style="margin-top:8px;">A thin line means good, hatching means watch closely, a solid field means a warning sign, and a dashed line means that there is not enough data yet.</p></div>
+      </div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  </main>
+  <footer class="site-foot"><div>
+    <div class="foot-links">
+      <a href="./reviews/">Monthly reviews</a>
+      <a href="./methodology/">Methodology</a>
+      <a href="./about/">About</a>
+      <a href="./data/">Downloads</a>
+      <a href="./feed.xml">News feed (RSS)</a>
+      <a href="./calendar.ics">Release calendar</a>
+    </div>
+    <p>Data checked December 22, 2026. Numbers come from official sources, linked on each page. For education and information only; not investment advice.</p>
+    <p>Contains information licensed under the Statistics Canada Open Licence. This does not constitute an endorsement by Statistics Canada of this product.</p>
+    <p>Bank of Canada numbers are used with credit to the Bank of Canada; growth rates and averages are this site's own sums.</p>
+  </div></footer>
+
+  <script src="../assets/charts.js?v=cccc05fac0"></script>
+  <script>
+      const PHASES = {
+        "recovery": {
+          "title": "1. Recovery (bouncing back)",
+          "badge": "Below trend, heading up",
+          "badgeClass": "badge-accent",
+          "growth": "The economy has passed its lowest point and starts growing again, though activity is still below its normal long-term level.",
+          "jobs": "Layoffs slow down. Companies first ask existing staff to work overtime before opening large new hiring drives.",
+          "prices": "Inflation stays calm and comfortable because factories and workers still have plenty of spare capacity.",
+          "borrowing": "Interest rates are usually low to encourage families and businesses to borrow and spend again.",
+          "everyday": "Stores offer good deals, borrowing gets cheaper, and share prices often start rising months before the news feels cheerful."
+        },
+        "expansion": {
+          "title": "2. Expansion / boom",
+          "badge": "Above trend, still rising",
+          "badgeClass": "badge-good",
+          "growth": "Business activity climbs above its long-term normal trend. Factories run near full speed and companies build new plants.",
+          "jobs": "Hiring is strong across sectors and unemployment drops. Late in a boom, skilled workers become harder to find.",
+          "prices": "Prices start rising faster as strong demand meets limited supply, pushing inflation above central bank comfort zones.",
+          "borrowing": "Loan demand surges for homes, cars, and business expansion. Central banks begin nudging interest rates up to prevent overheating.",
+          "everyday": "Restaurants and stores are packed, and paychecks and retirement accounts look healthy, but grocery bills and new loan payments start creeping higher."
+        },
+        "slowdown": {
+          "title": "3. Slowdown (easing off the gas): Canada today",
+          "badge": "You are here (Dec 2026)",
+          "badgeClass": "badge-watch",
+          "growth": "The economy is still growing above normal, but the speed starts slowing down after passing its peak.",
+          "jobs": "Companies keep hiring, but much more selectively and at a slower pace than during the boom.",
+          "prices": "Inflation stays stubborn near the peak before slowly cooling off after higher interest rates bite.",
+          "borrowing": "Higher interest rates make home, car, and business loans costlier, so credit growth gradually moderates.",
+          "everyday": "Sales slow slightly before factories cut output, so unsold stock builds up. Investors begin preferring steady, defensive businesses."
+        },
+        "contraction": {
+          "title": "4. Contraction (downturn)",
+          "badge": "Below normal trend",
+          "badgeClass": "badge-warn",
+          "growth": "Economic activity drops below its normal trend. If the drop is broad and lasts long enough, it becomes a recession.",
+          "jobs": "Companies first cut overtime and freeze new hiring, and may later trim staff if sales stay weak. Unemployment rises.",
+          "prices": "Price rises slow down noticeably (disinflation) as families hold back on non-essential spending.",
+          "borrowing": "Banks get cautious about lending, while the central bank cuts interest rates to support the economy.",
+          "everyday": "Families delay big purchases like cars or vacations, focus on essentials, and prefer safe savings."
+        }
+      };
+
+      const INDICATORS = [
+        {
+          "id": 1,
+          "key": "cpi",
+          "step": "past",
+          "stepLabel": "Step 1: Past / lagging",
+          "name": "Consumer inflation (CPI)",
+          "value": "2.4% YoY",
+          "period": "Nov 2026",
+          "signal": "good",
+          "signalLabel": "Good",
+          "summary": "Consumer inflation (CPI): 2.4% YoY in Nov 2026, down from 3.1% in Oct 2026.",
+          "officialSource": "Statistics Canada, table 18-10-0004",
+          "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401",
+          "plainEnglishDefinition": "Measures how fast everyday prices (food, rent, gasoline, clothing) are rising compared to one year ago.",
+          "whyItMatters": "The Bank of Canada aims for prices that rise 2% a year, inside a range of 1% to 3%. Prices usually jump only after strong demand has been running for a while, so inflation works like a rear-view mirror. When it stays outside the range, the Bank changes its interest rate.",
+          "everydayIndianExample": "At 3% inflation, a family that spends $5,000 a month needs $150 more each month for the same things a year later. If the paycheck does not rise as fast, the family can buy less.",
+          "goodOrBadVerdict": "Good right now: Bank of Canada target 2%, control range 1% to 3%.",
+          "periodEnd": "2026-11-30",
+          "lastChecked": "2026-12-22",
+          "stale": ""
+        },
+        {
+          "id": 2,
+          "key": "core_cpi",
+          "step": "past",
+          "stepLabel": "Step 1: Past / lagging",
+          "name": "Core inflation (Bank of Canada)",
+          "value": "1.85% YoY",
+          "period": "Nov 2026",
+          "signal": "good",
+          "signalLabel": "Good",
+          "summary": "Core inflation (Bank of Canada): 1.85% YoY in Nov 2026, down from 1.90% in Oct 2026.",
+          "officialSource": "Bank of Canada, average of CPI-median and CPI-trim",
+          "sourceUrl": "https://www.bankofcanada.ca/rates/indicators/capacity-and-inflation-pressures/",
+          "plainEnglishDefinition": "The average of the Bank of Canada's two core measures. CPI-median takes the price change in the middle. CPI-trim leaves out the most extreme changes.",
+          "whyItMatters": "It shows the lasting part of inflation. The Bank of Canada uses both measures to see through one-time jumps, such as a change in a tax or in the price of gasoline.",
+          "everydayIndianExample": "If gasoline drops 20% in a month, total inflation falls, but rent and restaurant meals still cost more. Core inflation keeps its eye on such lasting changes.",
+          "goodOrBadVerdict": "Good right now: Bank of Canada target 2%, control range 1% to 3%.",
+          "periodEnd": "2026-11-30",
+          "lastChecked": "2026-12-22",
+          "stale": ""
+        },
+        {
+          "id": 3,
+          "key": "ppi",
+          "step": "past",
+          "stepLabel": "Step 1: Past / lagging",
+          "name": "Producer prices (IPPI)",
+          "value": "8.6% YoY",
+          "period": "Nov 2026",
+          "signal": "warn",
+          "signalLabel": "Warning sign",
+          "summary": "Producer prices (IPPI): 8.6% YoY in Nov 2026, down from 12.7% in Oct 2026.",
+          "officialSource": "Statistics Canada, table 18-10-0265",
+          "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810026501",
+          "plainEnglishDefinition": "Measures the prices that Canadian manufacturers get at the factory gate.",
+          "whyItMatters": "Higher prices at the factory gate often reach consumers some months later. In Canada this index also swings with metals, oil and the exchange rate.",
+          "everydayIndianExample": "When lumber, steel and diesel get dearer, a furniture maker in Quebec first accepts a smaller profit. After some months the price in the store goes up too.",
+          "goodOrBadVerdict": "Warning sign right now: producer price rises above 4% reach the shops later; a rise above 8% is a warning.",
+          "periodEnd": "2026-11-30",
+          "lastChecked": "2026-12-22",
+          "stale": ""
+        },
+        {
+          "id": 4,
+          "key": "unemployment",
+          "step": "past",
+          "stepLabel": "Step 1: Past / lagging",
+          "name": "Unemployment rate",
+          "value": "6.4%",
+          "period": "Nov 2026",
+          "signal": "good",
+          "signalLabel": "Good",
+          "summary": "Unemployment rate: 6.4% in Nov 2026, down from 6.7% in Oct 2026.",
+          "officialSource": "Statistics Canada, table 14-10-0287",
+          "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410028701",
+          "plainEnglishDefinition": "The share of people who want to work and look for a job, but do not have one.",
+          "whyItMatters": "Companies cut jobs only after business has been weak for a while, so this number confirms a trend. A small but steady rise matters more than the level: a rise of half a point has come with every recent recession.",
+          "everydayIndianExample": "When unemployment is low, a welder in Alberta or a nurse in Halifax can change jobs quickly and ask for better pay. When it rises, people stay in a job they do not like, and wages grow more slowly.",
+          "goodOrBadVerdict": "Good right now: the 3-month average is 0.1 points above its lowest value of the past year; a rise of 0.5 points has come with past recessions.",
+          "periodEnd": "2026-11-30",
+          "lastChecked": "2026-12-22",
+          "stale": ""
+        },
+        {
+          "id": 5,
+          "key": "bank_credit",
+          "step": "past",
+          "stepLabel": "Step 1: Past / lagging",
+          "name": "Bank credit growth",
+          "value": "4.1% YoY",
+          "period": "Q2 2026",
+          "signal": "good",
+          "signalLabel": "Good",
+          "summary": "Bank credit growth: 4.1% YoY in Q2 2026, up from 3.9% in Q1 2026.",
+          "officialSource": "Bank for International Settlements",
+          "sourceUrl": "https://data.bis.org/topics/TOTAL_CREDIT",
+          "plainEnglishDefinition": "How fast bank lending to companies and households grows compared to one year ago.",
+          "whyItMatters": "Steady lending pays for homes, cars and machines. Canadian households owe a lot compared to their income, so very fast lending is a risk, and shrinking lending chokes the economy.",
+          "everydayIndianExample": "When banks lend freely, a couple gets its mortgage in days and a bakery gets a loan for a new oven. When banks hold back, both hear no, even with good income.",
+          "goodOrBadVerdict": "Good right now: lending growth of 3% to 8% is healthy; much faster is risky, and a fall is a credit squeeze.",
+          "periodEnd": "2026-06-30",
+          "lastChecked": "2026-12-22",
+          "stale": ""
+        },
+        {
+          "id": 6,
+          "key": "policy_rate",
+          "step": "past",
+          "stepLabel": "Step 1: Past / lagging",
+          "name": "Bank of Canada policy rate",
+          "value": "2.75%",
+          "period": "Dec 21, 2026",
+          "signal": "good",
+          "signalLabel": "Good",
+          "summary": "Bank of Canada policy rate: 2.75% on Dec 21, 2026.",
+          "officialSource": "Bank of Canada, target for the overnight rate",
+          "sourceUrl": "https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/",
+          "plainEnglishDefinition": "The rate at which the Bank of Canada wants banks to lend to each other overnight.",
+          "whyItMatters": "It is the main brake and gas pedal of the economy. The Bank raises it to cool prices and cuts it to help jobs. What counts is the rate after inflation, so this site judges it that way.",
+          "everydayIndianExample": "Variable mortgages and lines of credit follow this rate within days. Fixed mortgages follow bond yields, so many families feel a change only when they renew, often after five years.",
+          "goodOrBadVerdict": "Good right now: after inflation the rate is +0.35 points, inside the 0 to 2 range that neither pushes nor brakes hard.",
+          "periodEnd": "2026-12-21",
+          "lastChecked": "2026-12-22",
+          "stale": ""
+        },
+        {
+          "id": 7,
+          "key": "factory_output",
+          "step": "present",
+          "stepLabel": "Step 2: Present / coincident",
+          "name": "Factory output",
+          "value": "-0.2% YoY",
+          "period": "Sep 2026",
+          "signal": "watch",
+          "signalLabel": "Watch closely",
+          "summary": "Factory output: -0.2% YoY in Sep 2026, down from 2.4% in Aug 2026.",
+          "officialSource": "OECD, from Statistics Canada",
+          "sourceUrl": "https://data-explorer.oecd.org/",
+          "plainEnglishDefinition": "How much more factories produce than one year ago, measured in volume and not in dollars.",
+          "whyItMatters": "Factories feel a change in demand quickly, because shops order less as soon as shelves stay full. It is one of the first numbers to turn.",
+          "everydayIndianExample": "When a car plant in Ontario adds a shift, its suppliers of seats, glass and bolts hire too. When it stops a line, the whole chain feels it within weeks.",
+          "goodOrBadVerdict": "Watch closely right now: growth of 1% or more is healthy; below -1% is a clear fall.",
+          "periodEnd": "2026-09-30",
+          "lastChecked": "2026-12-22",
+          "stale": ""
+        },
+        {
+          "id": 8,
+          "key": "retail_sales",
+          "step": "present",
+          "stepLabel": "Step 2: Present / coincident",
+          "name": "Retail sales (after inflation)",
+          "value": "+2.5% YoY",
+          "period": "Oct 2026",
+          "signal": "good",
+          "signalLabel": "Good",
+          "summary": "Retail sales (after inflation): +2.5% YoY in Oct 2026, down from 3.3% in Sep 2026.",
+          "officialSource": "OECD, from Statistics Canada",
+          "sourceUrl": "https://data-explorer.oecd.org/",
+          "plainEnglishDefinition": "How much more people buy in shops and online than one year ago, with price rises taken out. Cars are not included.",
+          "whyItMatters": "Spending by households is more than half of the economy. If people buy more things, and not only pay higher prices, the economy really grows.",
+          "everydayIndianExample": "If a family pays $210 for groceries that cost $200 last year, sales in dollars go up, but the family did not buy more. This number leaves such price rises out.",
+          "goodOrBadVerdict": "Good right now: growth of 1% or more is healthy; below -1% is a clear fall.",
+          "periodEnd": "2026-10-31",
+          "lastChecked": "2026-12-22",
+          "stale": ""
+        },
+        {
+          "id": 9,
+          "key": "exports",
+          "step": "present",
+          "stepLabel": "Step 2: Present / coincident",
+          "name": "Goods exports",
+          "value": "+14.3% YoY",
+          "period": "Oct 2026",
+          "signal": "good",
+          "signalLabel": "Good",
+          "summary": "Goods exports: +14.3% YoY in Oct 2026, up from 13.7% in Sep 2026.",
+          "officialSource": "OECD, from Statistics Canada",
+          "sourceUrl": "https://data-explorer.oecd.org/",
+          "plainEnglishDefinition": "How much more the country sells abroad than one year ago, in US dollars.",
+          "whyItMatters": "Canada lives on trade, and most of its goods exports go to the United States. Oil, cars, lumber and metals bring in the money that pays for imports.",
+          "everydayIndianExample": "A sawmill in British Columbia and a parts maker in Windsor both depend on American buyers. A tariff or a weak US economy shows up in their orders first.",
+          "goodOrBadVerdict": "Good right now: growth of 2% or more is healthy; below -3% is a clear fall.",
+          "periodEnd": "2026-10-31",
+          "lastChecked": "2026-12-22",
+          "stale": ""
+        },
+        {
+          "id": 10,
+          "key": "jobs",
+          "step": "present",
+          "stepLabel": "Step 2: Present / coincident",
+          "name": "Job growth",
+          "value": "-0.1% YoY",
+          "period": "Nov 2026",
+          "signal": "warn",
+          "signalLabel": "Warning sign",
+          "summary": "Job growth: -0.1% YoY in Nov 2026, down from 0.1% in Oct 2026.",
+          "officialSource": "Statistics Canada, table 14-10-0287",
+          "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410028701",
+          "plainEnglishDefinition": "How many more people are on payrolls than one year ago, in percent.",
+          "whyItMatters": "More paychecks mean more spending. When job growth falls to zero, the economy usually has a problem, even if unemployment still looks low.",
+          "everydayIndianExample": "In a town where the hospital and the mine both hire, the diner and the hardware store get busier as well. When hiring stops, they notice within weeks.",
+          "goodOrBadVerdict": "Warning sign right now: job growth of 1% or more keeps pace with the workforce; below zero means fewer people at work than a year ago.",
+          "periodEnd": "2026-11-30",
+          "lastChecked": "2026-12-22",
+          "stale": ""
+        },
+        {
+          "id": 11,
+          "key": "gdp",
+          "step": "present",
+          "stepLabel": "Step 2: Present / coincident",
+          "name": "GDP growth",
+          "value": "1.6% YoY",
+          "period": "Q3 2026",
+          "signal": "good",
+          "signalLabel": "Good",
+          "summary": "GDP growth: 1.6% YoY in Q3 2026, up from 1.4% in Q2 2026.",
+          "officialSource": "OECD, from Statistics Canada",
+          "sourceUrl": "https://data-explorer.oecd.org/",
+          "plainEnglishDefinition": "The value of everything the country produces, compared to the same quarter one year ago, after inflation.",
+          "whyItMatters": "It is the widest measure of the economy, but it comes late and is revised. News reports often quote a yearly pace instead, which is a different and more jumpy number.",
+          "everydayIndianExample": "GDP counts the coffee you bought, the bridge that was built and the oil that was sold. If it grows by 1.5% while the population grows by 1%, each person has only a little more than last year.",
+          "goodOrBadVerdict": "Good right now: real growth of 1.5% or more is a normal pace for this economy.",
+          "periodEnd": "2026-09-30",
+          "lastChecked": "2026-12-22",
+          "stale": ""
+        },
+        {
+          "id": 12,
+          "key": "home_building",
+          "step": "future",
+          "stepLabel": "Step 3: Future / leading",
+          "name": "Home building",
+          "value": "-1.8% YoY",
+          "period": "Nov 2026",
+          "signal": "watch",
+          "signalLabel": "Watch closely",
+          "summary": "Home building: -1.8% YoY in Nov 2026, up from -2.9% in Oct 2026.",
+          "officialSource": "OECD, from Canada Mortgage and Housing Corporation",
+          "sourceUrl": "https://data-explorer.oecd.org/",
+          "plainEnglishDefinition": "How many more homes builders started than one year ago. The site uses a 3-month average, because single months jump.",
+          "whyItMatters": "Home building reacts to interest rates before most other things. It often falls well before a recession and rises before the recovery.",
+          "everydayIndianExample": "Every new house keeps carpenters, electricians and truck drivers busy, and later sells a kitchen and a sofa. When mortgage rates rise, builders wait, and all of them feel it.",
+          "goodOrBadVerdict": "Watch closely right now: home building turns early: a fall of more than 10% often comes before a slowdown.",
+          "periodEnd": "2026-11-30",
+          "lastChecked": "2026-12-22",
+          "stale": ""
+        },
+        {
+          "id": 13,
+          "key": "share_prices",
+          "step": "future",
+          "stepLabel": "Step 3: Future / leading",
+          "name": "Share prices",
+          "value": "245.6",
+          "period": "Nov 2026",
+          "signal": "good",
+          "signalLabel": "Good",
+          "summary": "Share prices: 245.6 in Nov 2026, down from 249.7 in Oct 2026.",
+          "officialSource": "OECD, monthly average (2015 = 100)",
+          "sourceUrl": "https://data-explorer.oecd.org/",
+          "plainEnglishDefinition": "A monthly average of Canadian share prices, with 2015 set to 100.",
+          "whyItMatters": "Share prices show what investors expect for the next months. They often turn before the economy does, but they also give false alarms.",
+          "everydayIndianExample": "If you save in an RRSP or a TFSA, part of your savings may move with this number. A fall hurts on paper; it becomes a loss only if you sell.",
+          "goodOrBadVerdict": "Good right now: -3.4% over about 3 months.",
+          "periodEnd": "2026-11-30",
+          "lastChecked": "2026-12-22",
+          "stale": ""
+        },
+        {
+          "id": 14,
+          "key": "yield_spread",
+          "step": "future",
+          "stepLabel": "Step 3: Future / leading",
+          "name": "Yield curve (10-year minus 3-month)",
+          "value": "+109 bps",
+          "period": "Nov 2026",
+          "signal": "good",
+          "signalLabel": "Good",
+          "summary": "Yield curve (10-year minus 3-month): +109 bps in Nov 2026, down from +143 bps in Oct 2026.",
+          "officialSource": "OECD, monthly averages",
+          "sourceUrl": "https://data-explorer.oecd.org/",
+          "plainEnglishDefinition": "The yield of a 10-year government bond minus the 3-month rate, both as monthly averages. 100 basis points are one percentage point.",
+          "whyItMatters": "Normally long loans pay more than short ones. When the difference turns negative, investors expect the Bank of Canada to cut rates in a weaker economy. It is a warning, not a certainty.",
+          "everydayIndianExample": "Your bank pays you a short-term rate on savings and earns a long-term rate on mortgages. When the long rate is lower than the short one, lending pays less, and the bank gets picky.",
+          "goodOrBadVerdict": "Good right now: a 10-year yield well above the 3-month rate signals normal growth; below zero (inversion) came before past recessions.",
+          "periodEnd": "2026-11-30",
+          "lastChecked": "2026-12-22",
+          "stale": ""
+        },
+        {
+          "id": 15,
+          "key": "household_outlook",
+          "step": "future",
+          "stepLabel": "Step 3: Future / leading",
+          "name": "Household outlook (Bank of Canada)",
+          "value": "-0.70",
+          "period": "Q3 2026",
+          "signal": "watch",
+          "signalLabel": "Watch closely",
+          "summary": "Household outlook (Bank of Canada): -0.70 in Q3 2026, up from -0.76 in Q2 2026.",
+          "officialSource": "Bank of Canada, Canadian Survey of Consumer Expectations",
+          "sourceUrl": "https://www.bankofcanada.ca/publications/canadian-survey-of-consumer-expectations/",
+          "plainEnglishDefinition": "The Bank of Canada's summary of its survey of consumers: how they see their jobs, their finances and their spending. The average since 2015 is about -0.1.",
+          "whyItMatters": "People who worry about next year put off big purchases now. Since they pay for most of the economy, their mood is an early signal.",
+          "everydayIndianExample": "A family that expects a raise books a trip and replaces the old car. A family that fears a layoff keeps the car for another year. Millions of such choices add up.",
+          "goodOrBadVerdict": "Watch closely right now: the average since 2015 is about -0.1; -0.4 or more is close to normal, below -1 is unusually weak.",
+          "periodEnd": "2026-09-30",
+          "lastChecked": "2026-12-22",
+          "stale": ""
+        },
+        {
+          "id": 16,
+          "key": "oecd_cli",
+          "step": "future",
+          "stepLabel": "Step 3: Future / leading",
+          "name": "OECD leading index (CLI)",
+          "value": "101.51",
+          "period": "Nov 2026",
+          "signal": "watch",
+          "signalLabel": "Watch closely",
+          "summary": "OECD leading index (CLI): 101.51 in Nov 2026, down from 101.55 in Oct 2026.",
+          "officialSource": "OECD Data Explorer",
+          "sourceUrl": "https://www.oecd.org/en/data/indicators/composite-leading-indicator-cli.html",
+          "plainEnglishDefinition": "One index that combines several early signals. 100 is the long-term trend of the economy.",
+          "whyItMatters": "It is built to turn six to nine months before the economy does. The site uses it to decide the phase: above or below 100, rising or falling.",
+          "everydayIndianExample": "Think of it as the weather forecast for the economy. It does not say how hard it will rain, but it tells you when to take an umbrella.",
+          "goodOrBadVerdict": "Watch closely right now: above 100 but falling.",
+          "periodEnd": "2026-11-30",
+          "lastChecked": "2026-12-22",
+          "stale": ""
+        }
+      ];
+
+      const STEP_META = [
+        {
+          "key": "past",
+          "headerClass": "",
+          "title": "Step 1: Past / lagging indicators (6)",
+          "sub": "The Rearview Mirror: confirms what the economy has been doing"
+        },
+        {
+          "key": "present",
+          "headerClass": "step-present",
+          "title": "Step 2: Present / coincident indicators (5)",
+          "sub": "The Speedometer: measures how fast the economy is moving right now"
+        },
+        {
+          "key": "future",
+          "headerClass": "step-future",
+          "title": "Step 3: Future / leading indicators (5)",
+          "sub": "The Headlights: signals where the economy is likely heading next"
+        }
+      ];
+
+      window.HOME = { indicators: INDICATORS, chart: [{"key":"cpi","name":"Consumer inflation","unit":"%","digits":1,"freq":"monthly","points":[["1985-01-31",3.5],["1985-02-28",3.7],["1985-03-31",3.7],["1985-04-30",3.8],["1985-05-31",4.2],["1985-06-30",4.0],["1985-07-31",4.1],["1985-08-31",4.1],["1985-09-30",4.1],["1985-10-31",4.1],["1985-11-30",3.9],["1985-12-31",4.4],["1986-01-31",4.4],["1986-02-28",4.2],["1986-03-31",4.3],["1986-04-30",3.8],["1986-05-31",4.1],["1986-06-30",3.8],["1986-07-31",4.1],["1986-08-31",4.3],["1986-09-30",4.1],["1986-10-31",4.4],["1986-11-30",4.5],["1986-12-31",4.2],["1987-01-31",4.0],["1987-02-28",4.0],["1987-03-31",4.0],["1987-04-30",4.6],["1987-05-31",4.6],["1987-06-30",4.7],["1987-07-31",4.6],["1987-08-31",4.5],["1987-09-30",4.5],["1987-10-31",4.2],["1987-11-30",4.2],["1987-12-31",4.2],["1988-01-31",4.0],["1988-02-29",4.0],["1988-03-31",4.3],["1988-04-30",4.0],["1988-05-31",4.0],["1988-06-30",3.9],["1988-07-31",3.9],["1988-08-31",3.9],["1988-09-30",4.1],["1988-10-31",4.3],["1988-11-30",4.0],["1988-12-31",3.9],["1989-01-31",4.3],["1989-02-28",4.6],["1989-03-31",4.5],["1989-04-30",4.5],["1989-05-31",5.1],["1989-06-30",5.2],["1989-07-31",5.3],["1989-08-31",5.3],["1989-09-30",5.3],["1989-10-31",5.1],["1989-11-30",5.3],["1989-12-31",5.3],["1990-01-31",5.5],["1990-02-28",5.5],["1990-03-31",5.3],["1990-04-30",5.0],["1990-05-31",4.4],["1990-06-30",4.4],["1990-07-31",4.1],["1990-08-31",4.1],["1990-09-30",4.2],["1990-10-31",4.7],["1990-11-30",5.1],["1990-12-31",5.0],["1991-01-31",6.9],["1991-02-28",6.2],["1991-03-31",6.2],["1991-04-30",6.2],["1991-05-31",6.2],["1991-06-30",6.3],["1991-07-31",6.0],["1991-08-31",6.0],["1991-09-30",5.5],["1991-10-31",4.4],["1991-11-30",4.1],["1991-12-31",3.8],["1992-01-31",1.6],["1992-02-29",1.6],["1992-03-31",1.6],["1992-04-30",1.7],["1992-05-31",1.3],["1992-06-30",1.1],["1992-07-31",1.2],["1992-08-31",1.1],["1992-09-30",1.3],["1992-10-31",1.6],["1992-11-30",1.7],["1992-12-31",2.2],["1993-01-31",2.0],["1993-02-28",2.4],["1993-03-31",1.9],["1993-04-30",1.8],["1993-05-31",1.9],["1993-06-30",1.7],["1993-07-31",1.7],["1993-08-31",1.8],["1993-09-30",1.8],["1993-10-31",1.9],["1993-11-30",1.9],["1993-12-31",1.7],["1994-01-31",1.3],["1994-02-28",0.1],["1994-03-31",0.2],["1994-04-30",0.2],["1994-05-31",-0.2],["1994-06-30",0.0],["1994-07-31",0.1],["1994-08-31",0.1],["1994-09-30",0.2],["1994-10-31",-0.2],["1994-11-30",-0.1],["1994-12-31",0.2],["1995-01-31",0.6],["1995-02-28",1.9],["1995-03-31",2.1],["1995-04-30",2.5],["1995-05-31",2.9],["1995-06-30",2.7],["1995-07-31",2.6],["1995-08-31",2.2],["1995-09-30",2.2],["1995-10-31",2.3],["1995-11-30",2.1],["1995-12-31",1.7],["1996-01-31",1.6],["1996-02-29",1.3],["1996-03-31",1.5],["1996-04-30",1.4],["1996-05-31",1.5],["1996-06-30",1.5],["1996-07-31",1.3],["1996-08-31",1.5],["1996-09-30",1.5],["1996-10-31",1.8],["1996-11-30",1.9],["1996-12-31",2.2],["1997-01-31",2.2],["1997-02-28",2.3],["1997-03-31",1.9],["1997-04-30",1.7],["1997-05-31",1.5],["1997-06-30",1.7],["1997-07-31",1.7],["1997-08-31",1.8],["1997-09-30",1.7],["1997-10-31",1.5],["1997-11-30",0.9],["1997-12-31",0.8],["1998-01-31",1.1],["1998-02-28",1.0],["1998-03-31",1.0],["1998-04-30",0.9],["1998-05-31",1.1],["1998-06-30",1.0],["1998-07-31",1.0],["1998-08-31",0.9],["1998-09-30",0.7],["1998-10-31",1.1],["1998-11-30",1.2],["1998-12-31",1.0],["1999-01-31",0.7],["1999-02-28",0.7],["1999-03-31",1.0],["1999-04-30",1.6],["1999-05-31",1.5],["1999-06-30",1.6],["1999-07-31",1.9],["1999-08-31",2.1],["1999-09-30",2.6],["1999-10-31",2.3],["1999-11-30",2.2],["1999-12-31",2.6],["2000-01-31",2.2],["2000-02-29",2.7],["2000-03-31",3.0],["2000-04-30",2.2],["2000-05-31",2.4],["2000-06-30",2.8],["2000-07-31",2.9],["2000-08-31",2.6],["2000-09-30",2.7],["2000-10-31",2.8],["2000-11-30",3.2],["2000-12-31",3.2],["2001-01-31",3.0],["2001-02-28",2.9],["2001-03-31",2.4],["2001-04-30",3.5],["2001-05-31",3.9],["2001-06-30",3.4],["2001-07-31",2.7],["2001-08-31",2.8],["2001-09-30",2.6],["2001-10-31",1.9],["2001-11-30",0.6],["2001-12-31",0.7],["2002-01-31",1.3],["2002-02-28",1.4],["2002-03-31",1.9],["2002-04-30",1.7],["2002-05-31",1.1],["2002-06-30",1.2],["2002-07-31",2.1],["2002-08-31",2.5],["2002-09-30",2.3],["2002-10-31",3.2],["2002-11-30",4.4],["2002-12-31",3.8],["2003-01-31",4.5],["2003-02-28",4.7],["2003-03-31",4.2],["2003-04-30",2.9],["2003-05-31",2.8],["2003-06-30",2.6],["2003-07-31",2.1],["2003-08-31",2.0],["2003-09-30",2.2],["2003-10-31",1.6],["2003-11-30",1.6],["2003-12-31",2.1],["2004-01-31",1.3],["2004-02-29",0.7],["2004-03-31",0.8],["2004-04-30",1.7],["2004-05-31",2.4],["2004-06-30",2.5],["2004-07-31",2.3],["2004-08-31",1.8],["2004-09-30",1.8],["2004-10-31",2.3],["2004-11-30",2.4],["2004-12-31",2.1],["2005-01-31",1.9],["2005-02-28",2.1],["2005-03-31",2.3],["2005-04-30",2.4],["2005-05-31",1.6],["2005-06-30",1.7],["2005-07-31",2.0],["2005-08-31",2.6],["2005-09-30",3.2],["2005-10-31",2.6],["2005-11-30",2.0],["2005-12-31",2.1],["2006-01-31",2.8],["2006-02-28",2.2],["2006-03-31",2.2],["2006-04-30",2.4],["2006-05-31",2.8],["2006-06-30",2.4],["2006-07-31",2.3],["2006-08-31",2.1],["2006-09-30",0.7],["2006-10-31",1.0],["2006-11-30",1.4],["2006-12-31",1.7],["2007-01-31",1.1],["2007-02-28",2.0],["2007-03-31",2.3],["2007-04-30",2.2],["2007-05-31",2.2],["2007-06-30",2.2],["2007-07-31",2.2],["2007-08-31",1.7],["2007-09-30",2.5],["2007-10-31",2.4],["2007-11-30",2.5],["2007-12-31",2.4],["2008-01-31",2.2],["2008-02-29",1.8],["2008-03-31",1.4],["2008-04-30",1.7],["2008-05-31",2.2],["2008-06-30",3.1],["2008-07-31",3.4],["2008-08-31",3.5],["2008-09-30",3.4],["2008-10-31",2.6],["2008-11-30",2.0],["2008-12-31",1.2],["2009-01-31",1.1],["2009-02-28",1.4],["2009-03-31",1.2],["2009-04-30",0.4],["2009-05-31",0.1],["2009-06-30",-0.3],["2009-07-31",-0.9],["2009-08-31",-0.8],["2009-09-30",-0.9],["2009-10-31",0.1],["2009-11-30",1.0],["2009-12-31",1.3],["2010-01-31",1.9],["2010-02-28",1.6],["2010-03-31",1.4],["2010-04-30",1.8],["2010-05-31",1.4],["2010-06-30",1.0],["2010-07-31",1.8],["2010-08-31",1.7],["2010-09-30",1.9],["2010-10-31",2.4],["2010-11-30",2.0],["2010-12-31",2.4],["2011-01-31",2.3],["2011-02-28",2.2],["2011-03-31",3.3],["2011-04-30",3.3],["2011-05-31",3.7],["2011-06-30",3.1],["2011-07-31",2.7],["2011-08-31",3.1],["2011-09-30",3.2],["2011-10-31",2.9],["2011-11-30",2.9],["2011-12-31",2.3],["2012-01-31",2.5],["2012-02-29",2.6],["2012-03-31",1.9],["2012-04-30",2.0],["2012-05-31",1.2],["2012-06-30",1.5],["2012-07-31",1.2],["2012-08-31",1.2],["2012-09-30",1.2],["2012-10-31",1.2],["2012-11-30",0.8],["2012-12-31",0.8],["2013-01-31",0.5],["2013-02-28",1.2],["2013-03-31",1.0],["2013-04-30",0.4],["2013-05-31",0.7],["2013-06-30",1.2],["2013-07-31",1.3],["2013-08-31",1.1],["2013-09-30",1.1],["2013-10-31",0.7],["2013-11-30",0.9],["2013-12-31",1.2],["2014-01-31",1.5],["2014-02-28",1.1],["2014-03-31",1.5],["2014-04-30",2.0],["2014-05-31",2.3],["2014-06-30",2.4],["2014-07-31",2.1],["2014-08-31",2.1],["2014-09-30",2.0],["2014-10-31",2.4],["2014-11-30",2.0],["2014-12-31",1.5],["2015-01-31",1.0],["2015-02-28",1.0],["2015-03-31",1.2],["2015-04-30",0.8],["2015-05-31",0.9],["2015-06-30",1.0],["2015-07-31",1.3],["2015-08-31",1.3],["2015-09-30",1.0],["2015-10-31",1.0],["2015-11-30",1.4],["2015-12-31",1.6],["2016-01-31",2.0],["2016-02-29",1.4],["2016-03-31",1.3],["2016-04-30",1.7],["2016-05-31",1.5],["2016-06-30",1.5],["2016-07-31",1.3],["2016-08-31",1.1],["2016-09-30",1.3],["2016-10-31",1.5],["2016-11-30",1.2],["2016-12-31",1.5],["2017-01-31",2.1],["2017-02-28",2.0],["2017-03-31",1.6],["2017-04-30",1.6],["2017-05-31",1.3],["2017-06-30",1.0],["2017-07-31",1.2],["2017-08-31",1.4],["2017-09-30",1.6],["2017-10-31",1.4],["2017-11-30",2.1],["2017-12-31",1.9],["2018-01-31",1.7],["2018-02-28",2.2],["2018-03-31",2.3],["2018-04-30",2.2],["2018-05-31",2.2],["2018-06-30",2.5],["2018-07-31",3.0],["2018-08-31",2.8],["2018-09-30",2.2],["2018-10-31",2.4],["2018-11-30",1.7],["2018-12-31",2.0],["2019-01-31",1.4],["2019-02-28",1.5],["2019-03-31",1.9],["2019-04-30",2.0],["2019-05-31",2.4],["2019-06-30",2.0],["2019-07-31",2.0],["2019-08-31",1.9],["2019-09-30",1.9],["2019-10-31",1.9],["2019-11-30",2.2],["2019-12-31",2.2],["2020-01-31",2.4],["2020-02-29",2.2],["2020-03-31",0.9],["2020-04-30",-0.2],["2020-05-31",-0.4],["2020-06-30",0.7],["2020-07-31",0.1],["2020-08-31",0.1],["2020-09-30",0.5],["2020-10-31",0.7],["2020-11-30",1.0],["2020-12-31",0.7],["2021-01-31",1.0],["2021-02-28",1.1],["2021-03-31",2.2],["2021-04-30",3.4],["2021-05-31",3.6],["2021-06-30",3.1],["2021-07-31",3.7],["2021-08-31",4.1],["2021-09-30",4.4],["2021-10-31",4.7],["2021-11-30",4.7],["2021-12-31",4.8],["2022-01-31",5.1],["2022-02-28",5.7],["2022-03-31",6.7],["2022-04-30",6.8],["2022-05-31",7.7],["2022-06-30",8.1],["2022-07-31",7.6],["2022-08-31",7.0],["2022-09-30",6.9],["2022-10-31",6.9],["2022-11-30",6.8],["2022-12-31",6.3],["2023-01-31",5.9],["2023-02-28",5.2],["2023-03-31",4.3],["2023-04-30",4.4],["2023-05-31",3.4],["2023-06-30",2.8],["2023-07-31",3.3],["2023-08-31",4.0],["2023-09-30",3.8],["2023-10-31",3.1],["2023-11-30",3.1],["2023-12-31",3.4],["2024-01-31",2.9],["2024-02-29",2.8],["2024-03-31",2.9],["2024-04-30",2.7],["2024-05-31",2.9],["2024-06-30",2.7],["2024-07-31",2.5],["2024-08-31",2.0],["2024-09-30",1.6],["2024-10-31",2.0],["2024-11-30",1.9],["2024-12-31",1.8],["2025-01-31",1.9],["2025-02-28",2.6],["2025-03-31",2.3],["2025-04-30",1.7],["2025-05-31",1.7],["2025-06-30",1.9],["2025-07-31",1.7],["2025-08-31",1.9],["2025-09-30",2.4],["2025-10-31",2.2],["2025-11-30",2.2],["2025-12-31",2.4],["2026-01-31",2.3],["2026-02-28",1.8],["2026-03-31",2.4],["2026-04-30",2.8],["2026-05-31",3.2],["2026-06-30",2.8],["2026-07-31",3.0],["2026-08-31",3.0],["2026-09-30",3.1],["2026-10-31",3.1],["2026-11-30",2.4]],"refs":[{"value":2,"label":"Bank of Canada target 2%"}]},{"key":"gdp","name":"GDP growth","unit":"%","digits":1,"freq":"quarterly","points":[["1985-03-31",5.6],["1985-06-30",3.9],["1985-09-30",4.8],["1985-12-31",4.7],["1986-03-31",3.1],["1986-06-30",3.4],["1986-09-30",2.2],["1986-12-31",-0.1],["1987-03-31",2.3],["1987-06-30",3.0],["1987-09-30",4.4],["1987-12-31",6.6],["1988-03-31",5.7],["1988-06-30",5.3],["1988-09-30",3.7],["1988-12-31",3.1],["1989-03-31",2.8],["1989-06-30",2.3],["1989-09-30",2.6],["1989-12-31",1.7],["1990-03-31",1.5],["1990-06-30",0.7],["1990-09-30",-0.4],["1990-12-31",-1.1],["1991-03-31",-3.4],["1991-06-30",-2.6],["1991-09-30",-1.7],["1991-12-31",-0.7],["1992-03-31",0.9],["1992-06-30",0.5],["1992-09-30",0.9],["1992-12-31",1.3],["1993-03-31",1.9],["1993-06-30",2.7],["1993-09-30",3.1],["1993-12-31",3.0],["1994-03-31",3.8],["1994-06-30",4.4],["1994-09-30",4.7],["1994-12-31",5.0],["1995-03-31",4.5],["1995-06-30",3.0],["1995-09-30",1.8],["1995-12-31",1.5],["1996-03-31",0.7],["1996-06-30",1.4],["1996-09-30",2.1],["1996-12-31",2.5],["1997-03-31",3.7],["1997-06-30",4.2],["1997-09-30",4.5],["1997-12-31",4.7],["1998-03-31",4.8],["1998-06-30",3.7],["1998-09-30",3.4],["1998-12-31",3.8],["1999-03-31",4.2],["1999-06-30",5.0],["1999-09-30",5.7],["1999-12-31",5.7],["2000-03-31",5.5],["2000-06-30",5.8],["2000-09-30",5.3],["2000-12-31",4.0],["2001-03-31",3.0],["2001-06-30",2.1],["2001-09-30",1.0],["2001-12-31",1.4],["2002-03-31",2.3],["2002-06-30",2.6],["2002-09-30",3.6],["2002-12-31",3.5],["2003-03-31",2.6],["2003-06-30",1.8],["2003-09-30",1.3],["2003-12-31",1.5],["2004-03-31",1.7],["2004-06-30",3.0],["2004-09-30",3.8],["2004-12-31",3.9],["2005-03-31",3.5],["2005-06-30",3.0],["2005-09-30",3.0],["2005-12-31",3.3],["2006-03-31",3.8],["2006-06-30",3.1],["2006-09-30",2.2],["2006-12-31",1.5],["2007-03-31",1.4],["2007-06-30",2.3],["2007-09-30",2.4],["2007-12-31",2.1],["2008-03-31",1.6],["2008-06-30",0.9],["2008-09-30",1.4],["2008-12-31",0.1],["2009-03-31",-2.2],["2009-06-30",-3.6],["2009-09-30",-4.0],["2009-12-31",-1.8],["2010-03-31",1.7],["2010-06-30",3.4],["2010-09-30",3.6],["2010-12-31",3.6],["2011-03-31",3.1],["2011-06-30",2.8],["2011-09-30",3.5],["2011-12-31",3.1],["2012-03-31",2.4],["2012-06-30",2.6],["2012-09-30",1.3],["2012-12-31",0.7],["2013-03-31",1.6],["2013-06-30",1.8],["2013-09-30",2.5],["2013-12-31",3.4],["2014-03-31",2.6],["2014-06-30",3.0],["2014-09-30",3.1],["2014-12-31",2.8],["2015-03-31",2.0],["2015-06-30",0.8],["2015-09-30",0.2],["2015-12-31",-0.4],["2016-03-31",0.7],["2016-06-30",0.5],["2016-09-30",1.2],["2016-12-31",1.7],["2017-03-31",2.4],["2017-06-30",4.0],["2017-09-30",2.9],["2017-12-31",2.9],["2018-03-31",2.8],["2018-06-30",2.5],["2018-09-30",3.0],["2018-12-31",2.7],["2019-03-31",1.8],["2019-06-30",2.1],["2019-09-30",1.9],["2019-12-31",1.9],["2020-03-31",-0.3],["2020-06-30",-12.2],["2020-09-30",-4.5],["2020-12-31",-3.0],["2021-03-31",0.6],["2021-06-30",12.9],["2021-09-30",5.6],["2021-12-31",5.5],["2022-03-31",4.8],["2022-06-30",6.1],["2022-09-30",4.9],["2022-12-31",3.1],["2023-03-31",3.1],["2023-06-30",2.1],["2023-09-30",1.4],["2023-12-31",1.4],["2024-03-31",1.1],["2024-06-30",1.5],["2024-09-30",2.4],["2024-12-31",3.1],["2025-03-31",3.2],["2025-06-30",2.2],["2025-09-30",1.6],["2025-12-31",0.7],["2026-03-31",0.0],["2026-06-30",1.4],["2026-09-30",1.6]],"refs":[]},{"key":"factory_output","name":"Factory output growth","unit":"%","digits":1,"freq":"monthly","points":[["1985-01-31",6.1],["1985-02-28",7.9],["1985-03-31",8.4],["1985-04-30",5.0],["1985-05-31",4.4],["1985-06-30",3.9],["1985-07-31",3.8],["1985-08-31",4.4],["1985-09-30",5.0],["1985-10-31",5.1],["1985-11-30",4.8],["1985-12-31",4.1],["1986-01-31",4.8],["1986-02-28",3.7],["1986-03-31",2.5],["1986-04-30",4.4],["1986-05-31",1.6],["1986-06-30",1.1],["1986-07-31",1.1],["1986-08-31",-1.8],["1986-09-30",-1.0],["1986-10-31",-1.5],["1986-11-30",-1.8],["1986-12-31",0.5],["1987-01-31",0.3],["1987-02-28",1.9],["1987-03-31",3.2],["1987-04-30",1.2],["1987-05-31",2.6],["1987-06-30",3.8],["1987-07-31",3.7],["1987-08-31",6.6],["1987-09-30",7.0],["1987-10-31",7.4],["1987-11-30",9.2],["1987-12-31",8.6],["1988-01-31",8.4],["1988-02-29",7.3],["1988-03-31",7.7],["1988-04-30",8.1],["1988-05-31",8.5],["1988-06-30",7.8],["1988-07-31",5.4],["1988-08-31",5.1],["1988-09-30",5.0],["1988-10-31",3.8],["1988-11-30",2.4],["1988-12-31",2.6],["1989-01-31",2.8],["1989-02-28",3.0],["1989-03-31",2.0],["1989-04-30",2.1],["1989-05-31",1.5],["1989-06-30",0.4],["1989-07-31",1.4],["1989-08-31",1.4],["1989-09-30",0.5],["1989-10-31",0.3],["1989-11-30",1.3],["1989-12-31",0.2],["1990-01-31",-2.6],["1990-02-28",-1.7],["1990-03-31",-1.1],["1990-04-30",-2.6],["1990-05-31",-1.8],["1990-06-30",-0.9],["1990-07-31",-1.2],["1990-08-31",-3.5],["1990-09-30",-5.7],["1990-10-31",-5.6],["1990-11-30",-8.3],["1990-12-31",-10.6],["1991-01-31",-9.3],["1991-02-28",-11.1],["1991-03-31",-11.7],["1991-04-30",-9.7],["1991-05-31",-9.3],["1991-06-30",-9.0],["1991-07-31",-7.9],["1991-08-31",-6.2],["1991-09-30",-3.6],["1991-10-31",-3.9],["1991-11-30",-3.0],["1991-12-31",-2.6],["1992-01-31",0.0],["1992-02-29",1.5],["1992-03-31",1.4],["1992-04-30",1.5],["1992-05-31",0.5],["1992-06-30",1.3],["1992-07-31",-0.5],["1992-08-31",-0.1],["1992-09-30",-0.2],["1992-10-31",1.2],["1992-11-30",2.8],["1992-12-31",5.6],["1993-01-31",3.7],["1993-02-28",4.1],["1993-03-31",5.9],["1993-04-30",4.8],["1993-05-31",4.9],["1993-06-30",4.0],["1993-07-31",4.9],["1993-08-31",5.6],["1993-09-30",7.2],["1993-10-31",5.7],["1993-11-30",6.1],["1993-12-31",4.5],["1994-01-31",4.8],["1994-02-28",4.0],["1994-03-31",5.0],["1994-04-30",5.8],["1994-05-31",7.2],["1994-06-30",8.5],["1994-07-31",8.6],["1994-08-31",8.9],["1994-09-30",8.1],["1994-10-31",8.9],["1994-11-30",9.7],["1994-12-31",12.3],["1995-01-31",13.2],["1995-02-28",12.4],["1995-03-31",9.3],["1995-04-30",7.4],["1995-05-31",6.2],["1995-06-30",4.1],["1995-07-31",3.9],["1995-08-31",3.1],["1995-09-30",2.0],["1995-10-31",1.8],["1995-11-30",0.3],["1995-12-31",-2.6],["1996-01-31",-2.6],["1996-02-29",-2.3],["1996-03-31",-2.6],["1996-04-30",0.2],["1996-05-31",0.7],["1996-06-30",1.5],["1996-07-31",3.1],["1996-08-31",2.8],["1996-09-30",2.8],["1996-10-31",1.9],["1996-11-30",4.2],["1996-12-31",3.7],["1997-01-31",4.9],["1997-02-28",6.1],["1997-03-31",6.1],["1997-04-30",5.9],["1997-05-31",6.2],["1997-06-30",5.3],["1997-07-31",6.5],["1997-08-31",5.9],["1997-09-30",6.2],["1997-10-31",8.3],["1997-11-30",5.6],["1997-12-31",8.2],["1998-01-31",5.5],["1998-02-28",6.0],["1998-03-31",7.9],["1998-04-30",6.4],["1998-05-31",4.9],["1998-06-30",4.9],["1998-07-31",0.5],["1998-08-31",3.4],["1998-09-30",4.8],["1998-10-31",4.5],["1998-11-30",5.1],["1998-12-31",5.9],["1999-01-31",7.6],["1999-02-28",6.0],["1999-03-31",4.9],["1999-04-30",5.7],["1999-05-31",5.8],["1999-06-30",8.4],["1999-07-31",10.6],["1999-08-31",9.5],["1999-09-30",8.9],["1999-10-31",7.3],["1999-11-30",9.6],["1999-12-31",9.9],["2000-01-31",8.6],["2000-02-29",8.0],["2000-03-31",11.1],["2000-04-30",9.1],["2000-05-31",11.5],["2000-06-30",10.2],["2000-07-31",10.6],["2000-08-31",10.4],["2000-09-30",9.4],["2000-10-31",10.6],["2000-11-30",8.0],["2000-12-31",5.3],["2001-01-31",3.1],["2001-02-28",2.7],["2001-03-31",-0.7],["2001-04-30",-0.1],["2001-05-31",-1.3],["2001-06-30",-2.6],["2001-07-31",-4.2],["2001-08-31",-5.4],["2001-09-30",-7.1],["2001-10-31",-7.1],["2001-11-30",-6.9],["2001-12-31",-8.5],["2002-01-31",-2.1],["2002-02-28",0.1],["2002-03-31",-0.1],["2002-04-30",1.4],["2002-05-31",1.9],["2002-06-30",1.5],["2002-07-31",3.5],["2002-08-31",3.8],["2002-09-30",3.4],["2002-10-31",3.6],["2002-11-30",2.9],["2002-12-31",3.7],["2003-01-31",-0.5],["2003-02-28",-1.8],["2003-03-31",-0.6],["2003-04-30",-2.2],["2003-05-31",-2.8],["2003-06-30",-2.7],["2003-07-31",-2.2],["2003-08-31",-4.3],["2003-09-30",0.3],["2003-10-31",1.1],["2003-11-30",1.8],["2003-12-31",3.3],["2004-01-31",1.1],["2004-02-29",1.3],["2004-03-31",3.3],["2004-04-30",2.8],["2004-05-31",1.6],["2004-06-30",4.6],["2004-07-31",2.8],["2004-08-31",5.2],["2004-09-30",3.6],["2004-10-31",1.4],["2004-11-30",1.0],["2004-12-31",1.7],["2005-01-31",5.0],["2005-02-28",4.1],["2005-03-31",0.8],["2005-04-30",2.3],["2005-05-31",3.3],["2005-06-30",0.9],["2005-07-31",1.3],["2005-08-31",2.0],["2005-09-30",0.5],["2005-10-31",1.4],["2005-11-30",1.9],["2005-12-31",1.8],["2006-01-31",1.0],["2006-02-28",0.9],["2006-03-31",1.6],["2006-04-30",0.1],["2006-05-31",-1.5],["2006-06-30",-1.2],["2006-07-31",-1.5],["2006-08-31",-3.2],["2006-09-30",-4.7],["2006-10-31",-5.6],["2006-11-30",-5.4],["2006-12-31",-4.2],["2007-01-31",-6.2],["2007-02-28",-4.9],["2007-03-31",-4.5],["2007-04-30",-3.3],["2007-05-31",-2.7],["2007-06-30",-2.3],["2007-07-31",-2.8],["2007-08-31",-2.5],["2007-09-30",-1.0],["2007-10-31",-0.2],["2007-11-30",-1.1],["2007-12-31",-5.4],["2008-01-31",-5.1],["2008-02-29",-5.0],["2008-03-31",-7.2],["2008-04-30",-6.2],["2008-05-31",-4.9],["2008-06-30",-5.2],["2008-07-31",-4.1],["2008-08-31",-5.2],["2008-09-30",-5.2],["2008-10-31",-6.4],["2008-11-30",-7.3],["2008-12-31",-9.3],["2009-01-31",-11.7],["2009-02-28",-13.4],["2009-03-31",-12.4],["2009-04-30",-14.7],["2009-05-31",-16.5],["2009-06-30",-17.4],["2009-07-31",-16.6],["2009-08-31",-14.5],["2009-09-30",-13.4],["2009-10-31",-12.6],["2009-11-30",-10.2],["2009-12-31",-6.2],["2010-01-31",-2.0],["2010-02-28",0.4],["2010-03-31",2.8],["2010-04-30",3.7],["2010-05-31",6.1],["2010-06-30",8.4],["2010-07-31",6.7],["2010-08-31",5.6],["2010-09-30",3.9],["2010-10-31",4.2],["2010-11-30",1.9],["2010-12-31",4.1],["2011-01-31",4.7],["2011-02-28",2.6],["2011-03-31",2.1],["2011-04-30",2.8],["2011-05-31",1.8],["2011-06-30",0.7],["2011-07-31",2.6],["2011-08-31",2.8],["2011-09-30",4.3],["2011-10-31",4.6],["2011-11-30",6.1],["2011-12-31",6.2],["2012-01-31",4.4],["2012-02-29",3.3],["2012-03-31",2.9],["2012-04-30",3.6],["2012-05-31",3.5],["2012-06-30",3.4],["2012-07-31",1.9],["2012-08-31",1.3],["2012-09-30",-0.6],["2012-10-31",-1.8],["2012-11-30",-1.4],["2012-12-31",-4.2],["2013-01-31",-2.9],["2013-02-28",-0.7],["2013-03-31",-0.7],["2013-04-30",-2.1],["2013-05-31",-1.9],["2013-06-30",-2.0],["2013-07-31",-2.2],["2013-08-31",-1.0],["2013-09-30",1.4],["2013-10-31",3.7],["2013-11-30",2.4],["2013-12-31",1.2],["2014-01-31",0.9],["2014-02-28",2.4],["2014-03-31",1.0],["2014-04-30",2.3],["2014-05-31",3.6],["2014-06-30",4.3],["2014-07-31",5.3],["2014-08-31",3.4],["2014-09-30",3.2],["2014-10-31",2.1],["2014-11-30",1.5],["2014-12-31",6.0],["2015-01-31",4.1],["2015-02-28",1.1],["2015-03-31",2.9],["2015-04-30",2.1],["2015-05-31",0.5],["2015-06-30",-0.8],["2015-07-31",-1.2],["2015-08-31",1.6],["2015-09-30",-0.5],["2015-10-31",-1.1],["2015-11-30",0.1],["2015-12-31",-1.7],["2016-01-31",-0.0],["2016-02-29",0.4],["2016-03-31",-0.9],["2016-04-30",-0.1],["2016-05-31",-1.1],["2016-06-30",0.5],["2016-07-31",0.2],["2016-08-31",-1.5],["2016-09-30",-0.2],["2016-10-31",-0.9],["2016-11-30",-0.0],["2016-12-31",0.3],["2017-01-31",0.2],["2017-02-28",0.7],["2017-03-31",2.0],["2017-04-30",1.9],["2017-05-31",3.8],["2017-06-30",3.0],["2017-07-31",2.2],["2017-08-31",1.0],["2017-09-30",0.9],["2017-10-31",2.9],["2017-11-30",3.1],["2017-12-31",2.2],["2018-01-31",2.6],["2018-02-28",3.0],["2018-03-31",2.9],["2018-04-30",3.2],["2018-05-31",1.3],["2018-06-30",2.9],["2018-07-31",3.2],["2018-08-31",4.2],["2018-09-30",4.5],["2018-10-31",3.8],["2018-11-30",1.9],["2018-12-31",1.5],["2019-01-31",1.2],["2019-02-28",0.5],["2019-03-31",0.4],["2019-04-30",-1.2],["2019-05-31",2.2],["2019-06-30",-0.4],["2019-07-31",-0.6],["2019-08-31",-0.5],["2019-09-30",-1.0],["2019-10-31",-1.7],["2019-11-30",-0.8],["2019-12-31",-1.3],["2020-01-31",-2.9],["2020-02-29",-0.9],["2020-03-31",-11.1],["2020-04-30",-28.8],["2020-05-31",-22.7],["2020-06-30",-12.3],["2020-07-31",-7.7],["2020-08-31",-5.5],["2020-09-30",-4.9],["2020-10-31",-3.8],["2020-11-30",-3.0],["2020-12-31",-1.8],["2021-01-31",0.5],["2021-02-28",-2.4],["2021-03-31",9.2],["2021-04-30",34.6],["2021-05-31",20.7],["2021-06-30",9.6],["2021-07-31",4.5],["2021-08-31",2.4],["2021-09-30",-0.2],["2021-10-31",1.7],["2021-11-30",1.5],["2021-12-31",2.7],["2022-01-31",1.7],["2022-02-28",3.1],["2022-03-31",2.7],["2022-04-30",4.5],["2022-05-31",3.6],["2022-06-30",2.8],["2022-07-31",2.6],["2022-08-31",1.9],["2022-09-30",3.8],["2022-10-31",-0.0],["2022-11-30",-0.8],["2022-12-31",-2.1],["2023-01-31",-0.5],["2023-02-28",-0.2],["2023-03-31",0.4],["2023-04-30",0.0],["2023-05-31",2.2],["2023-06-30",-0.0],["2023-07-31",-0.4],["2023-08-31",0.2],["2023-09-30",-0.1],["2023-10-31",0.6],["2023-11-30",0.3],["2023-12-31",-0.6],["2024-01-31",-2.3],["2024-02-29",-1.9],["2024-03-31",-4.9],["2024-04-30",-3.8],["2024-05-31",-3.8],["2024-06-30",-3.3],["2024-07-31",-2.0],["2024-08-31",-2.2],["2024-09-30",-1.9],["2024-10-31",-1.0],["2024-11-30",-0.8],["2024-12-31",-1.7],["2025-01-31",-0.7],["2025-02-28",-0.3],["2025-03-31",0.1],["2025-04-30",-1.2],["2025-05-31",-3.0],["2025-06-30",-4.0],["2025-07-31",-2.0],["2025-08-31",-3.2],["2025-09-30",-1.7],["2025-10-31",-3.5],["2025-11-30",-5.0],["2025-12-31",-2.6],["2026-01-31",-4.5],["2026-02-28",-4.5],["2026-03-31",-2.6],["2026-04-30",-0.7],["2026-05-31",1.2],["2026-06-30",3.6],["2026-07-31",0.5],["2026-08-31",2.4],["2026-09-30",-0.2]],"refs":[]},{"key":"oecd_cli","name":"OECD leading index","unit":"","digits":2,"freq":"monthly","points":[["1985-01-31",99.21],["1985-02-28",99.35],["1985-03-31",99.52],["1985-04-30",99.71],["1985-05-31",99.91],["1985-06-30",100.11],["1985-07-31",100.29],["1985-08-31",100.45],["1985-09-30",100.6],["1985-10-31",100.7],["1985-11-30",100.75],["1985-12-31",100.74],["1986-01-31",100.69],["1986-02-28",100.62],["1986-03-31",100.58],["1986-04-30",100.55],["1986-05-31",100.53],["1986-06-30",100.5],["1986-07-31",100.49],["1986-08-31",100.52],["1986-09-30",100.61],["1986-10-31",100.78],["1986-11-30",101.03],["1986-12-31",101.35],["1987-01-31",101.73],["1987-02-28",102.11],["1987-03-31",102.45],["1987-04-30",102.7],["1987-05-31",102.85],["1987-06-30",102.9],["1987-07-31",102.84],["1987-08-31",102.69],["1987-09-30",102.47],["1987-10-31",102.24],["1987-11-30",102.03],["1987-12-31",101.87],["1988-01-31",101.74],["1988-02-29",101.61],["1988-03-31",101.5],["1988-04-30",101.39],["1988-05-31",101.3],["1988-06-30",101.22],["1988-07-31",101.15],["1988-08-31",101.08],["1988-09-30",101.01],["1988-10-31",100.93],["1988-11-30",100.84],["1988-12-31",100.73],["1989-01-31",100.56],["1989-02-28",100.32],["1989-03-31",100.02],["1989-04-30",99.71],["1989-05-31",99.43],["1989-06-30",99.22],["1989-07-31",99.07],["1989-08-31",98.99],["1989-09-30",98.94],["1989-10-31",98.9],["1989-11-30",98.85],["1989-12-31",98.78],["1990-01-31",98.67],["1990-02-28",98.55],["1990-03-31",98.41],["1990-04-30",98.23],["1990-05-31",98.01],["1990-06-30",97.77],["1990-07-31",97.49],["1990-08-31",97.22],["1990-09-30",96.99],["1990-10-31",96.84],["1990-11-30",96.8],["1990-12-31",96.88],["1991-01-31",97.07],["1991-02-28",97.36],["1991-03-31",97.74],["1991-04-30",98.16],["1991-05-31",98.57],["1991-06-30",98.92],["1991-07-31",99.17],["1991-08-31",99.3],["1991-09-30",99.32],["1991-10-31",99.26],["1991-11-30",99.17],["1991-12-31",99.11],["1992-01-31",99.11],["1992-02-29",99.17],["1992-03-31",99.29],["1992-04-30",99.42],["1992-05-31",99.54],["1992-06-30",99.61],["1992-07-31",99.63],["1992-08-31",99.6],["1992-09-30",99.54],["1992-10-31",99.48],["1992-11-30",99.45],["1992-12-31",99.45],["1993-01-31",99.48],["1993-02-28",99.51],["1993-03-31",99.55],["1993-04-30",99.57],["1993-05-31",99.62],["1993-06-30",99.69],["1993-07-31",99.81],["1993-08-31",99.98],["1993-09-30",100.2],["1993-10-31",100.44],["1993-11-30",100.69],["1993-12-31",100.95],["1994-01-31",101.2],["1994-02-28",101.43],["1994-03-31",101.62],["1994-04-30",101.77],["1994-05-31",101.87],["1994-06-30",101.92],["1994-07-31",101.92],["1994-08-31",101.87],["1994-09-30",101.74],["1994-10-31",101.53],["1994-11-30",101.25],["1994-12-31",100.9],["1995-01-31",100.49],["1995-02-28",100.04],["1995-03-31",99.57],["1995-04-30",99.14],["1995-05-31",98.79],["1995-06-30",98.51],["1995-07-31",98.31],["1995-08-31",98.16],["1995-09-30",98.04],["1995-10-31",97.96],["1995-11-30",97.96],["1995-12-31",98.04],["1996-01-31",98.19],["1996-02-29",98.4],["1996-03-31",98.64],["1996-04-30",98.91],["1996-05-31",99.17],["1996-06-30",99.42],["1996-07-31",99.62],["1996-08-31",99.79],["1996-09-30",99.95],["1996-10-31",100.11],["1996-11-30",100.28],["1996-12-31",100.46],["1997-01-31",100.64],["1997-02-28",100.8],["1997-03-31",100.97],["1997-04-30",101.16],["1997-05-31",101.34],["1997-06-30",101.49],["1997-07-31",101.58],["1997-08-31",101.56],["1997-09-30",101.47],["1997-10-31",101.32],["1997-11-30",101.15],["1997-12-31",100.97],["1998-01-31",100.77],["1998-02-28",100.56],["1998-03-31",100.29],["1998-04-30",99.94],["1998-05-31",99.51],["1998-06-30",99.05],["1998-07-31",98.65],["1998-08-31",98.39],["1998-09-30",98.27],["1998-10-31",98.32],["1998-11-30",98.49],["1998-12-31",98.74],["1999-01-31",99.03],["1999-02-28",99.31],["1999-03-31",99.54],["1999-04-30",99.72],["1999-05-31",99.84],["1999-06-30",99.94],["1999-07-31",100.01],["1999-08-31",100.1],["1999-09-30",100.22],["1999-10-31",100.37],["1999-11-30",100.55],["1999-12-31",100.74],["2000-01-31",100.91],["2000-02-29",101.05],["2000-03-31",101.15],["2000-04-30",101.21],["2000-05-31",101.22],["2000-06-30",101.19],["2000-07-31",101.09],["2000-08-31",100.91],["2000-09-30",100.63],["2000-10-31",100.26],["2000-11-30",99.85],["2000-12-31",99.45],["2001-01-31",99.1],["2001-02-28",98.81],["2001-03-31",98.61],["2001-04-30",98.49],["2001-05-31",98.4],["2001-06-30",98.34],["2001-07-31",98.31],["2001-08-31",98.35],["2001-09-30",98.46],["2001-10-31",98.69],["2001-11-30",99.05],["2001-12-31",99.49],["2002-01-31",99.95],["2002-02-28",100.36],["2002-03-31",100.64],["2002-04-30",100.77],["2002-05-31",100.74],["2002-06-30",100.58],["2002-07-31",100.32],["2002-08-31",100.03],["2002-09-30",99.74],["2002-10-31",99.47],["2002-11-30",99.24],["2002-12-31",99.05],["2003-01-31",98.88],["2003-02-28",98.73],["2003-03-31",98.62],["2003-04-30",98.61],["2003-05-31",98.68],["2003-06-30",98.85],["2003-07-31",99.09],["2003-08-31",99.39],["2003-09-30",99.72],["2003-10-31",100.04],["2003-11-30",100.34],["2003-12-31",100.59],["2004-01-31",100.78],["2004-02-29",100.91],["2004-03-31",100.95],["2004-04-30",100.93],["2004-05-31",100.84],["2004-06-30",100.71],["2004-07-31",100.57],["2004-08-31",100.43],["2004-09-30",100.3],["2004-10-31",100.21],["2004-11-30",100.15],["2004-12-31",100.11],["2005-01-31",100.09],["2005-02-28",100.04],["2005-03-31",99.96],["2005-04-30",99.88],["2005-05-31",99.81],["2005-06-30",99.77],["2005-07-31",99.75],["2005-08-31",99.76],["2005-09-30",99.81],["2005-10-31",99.91],["2005-11-30",100.04],["2005-12-31",100.17],["2006-01-31",100.28],["2006-02-28",100.34],["2006-03-31",100.35],["2006-04-30",100.31],["2006-05-31",100.24],["2006-06-30",100.16],["2006-07-31",100.09],["2006-08-31",100.04],["2006-09-30",100.04],["2006-10-31",100.08],["2006-11-30",100.18],["2006-12-31",100.31],["2007-01-31",100.43],["2007-02-28",100.53],["2007-03-31",100.61],["2007-04-30",100.68],["2007-05-31",100.72],["2007-06-30",100.74],["2007-07-31",100.73],["2007-08-31",100.69],["2007-09-30",100.64],["2007-10-31",100.56],["2007-11-30",100.47],["2007-12-31",100.39],["2008-01-31",100.33],["2008-02-29",100.3],["2008-03-31",100.26],["2008-04-30",100.19],["2008-05-31",100.05],["2008-06-30",99.78],["2008-07-31",99.37],["2008-08-31",98.8],["2008-09-30",98.1],["2008-10-31",97.34],["2008-11-30",96.64],["2008-12-31",96.1],["2009-01-31",95.79],["2009-02-28",95.75],["2009-03-31",95.97],["2009-04-30",96.42],["2009-05-31",97.02],["2009-06-30",97.72],["2009-07-31",98.45],["2009-08-31",99.16],["2009-09-30",99.77],["2009-10-31",100.28],["2009-11-30",100.7],["2009-12-31",101.05],["2010-01-31",101.32],["2010-02-28",101.49],["2010-03-31",101.57],["2010-04-30",101.55],["2010-05-31",101.45],["2010-06-30",101.3],["2010-07-31",101.14],["2010-08-31",101.04],["2010-09-30",101.02],["2010-10-31",101.07],["2010-11-30",101.16],["2010-12-31",101.25],["2011-01-31",101.3],["2011-02-28",101.26],["2011-03-31",101.11],["2011-04-30",100.87],["2011-05-31",100.57],["2011-06-30",100.28],["2011-07-31",100.03],["2011-08-31",99.82],["2011-09-30",99.67],["2011-10-31",99.58],["2011-11-30",99.54],["2011-12-31",99.54],["2012-01-31",99.55],["2012-02-29",99.55],["2012-03-31",99.52],["2012-04-30",99.47],["2012-05-31",99.39],["2012-06-30",99.29],["2012-07-31",99.21],["2012-08-31",99.16],["2012-09-30",99.14],["2012-10-31",99.14],["2012-11-30",99.17],["2012-12-31",99.22],["2013-01-31",99.29],["2013-02-28",99.35],["2013-03-31",99.39],["2013-04-30",99.43],["2013-05-31",99.49],["2013-06-30",99.59],["2013-07-31",99.73],["2013-08-31",99.88],["2013-09-30",100.02],["2013-10-31",100.11],["2013-11-30",100.17],["2013-12-31",100.18],["2014-01-31",100.2],["2014-02-28",100.24],["2014-03-31",100.31],["2014-04-30",100.38],["2014-05-31",100.46],["2014-06-30",100.53],["2014-07-31",100.58],["2014-08-31",100.58],["2014-09-30",100.54],["2014-10-31",100.45],["2014-11-30",100.32],["2014-12-31",100.16],["2015-01-31",99.99],["2015-02-28",99.82],["2015-03-31",99.68],["2015-04-30",99.57],["2015-05-31",99.48],["2015-06-30",99.38],["2015-07-31",99.26],["2015-08-31",99.1],["2015-09-30",98.95],["2015-10-31",98.8],["2015-11-30",98.68],["2015-12-31",98.58],["2016-01-31",98.54],["2016-02-29",98.57],["2016-03-31",98.66],["2016-04-30",98.81],["2016-05-31",98.98],["2016-06-30",99.15],["2016-07-31",99.33],["2016-08-31",99.51],["2016-09-30",99.68],["2016-10-31",99.87],["2016-11-30",100.07],["2016-12-31",100.26],["2017-01-31",100.41],["2017-02-28",100.52],["2017-03-31",100.58],["2017-04-30",100.62],["2017-05-31",100.65],["2017-06-30",100.68],["2017-07-31",100.72],["2017-08-31",100.77],["2017-09-30",100.83],["2017-10-31",100.88],["2017-11-30",100.9],["2017-12-31",100.87],["2018-01-31",100.78],["2018-02-28",100.65],["2018-03-31",100.51],["2018-04-30",100.38],["2018-05-31",100.28],["2018-06-30",100.17],["2018-07-31",100.03],["2018-08-31",99.86],["2018-09-30",99.63],["2018-10-31",99.38],["2018-11-30",99.12],["2018-12-31",98.88],["2019-01-31",98.7],["2019-02-28",98.56],["2019-03-31",98.47],["2019-04-30",98.4],["2019-05-31",98.34],["2019-06-30",98.26],["2019-07-31",98.18],["2019-08-31",98.11],["2019-09-30",98.05],["2019-10-31",98.04],["2019-11-30",98.08],["2019-12-31",98.17],["2020-01-31",98.33],["2020-02-29",98.53],["2020-03-31",96.74],["2020-04-30",95.64],["2020-05-31",96.66],["2020-06-30",97.75],["2020-07-31",98.33],["2020-08-31",98.78],["2020-09-30",99.36],["2020-10-31",99.49],["2020-11-30",99.92],["2020-12-31",100.83],["2021-01-31",101.22],["2021-02-28",101.57],["2021-03-31",102.32],["2021-04-30",102.34],["2021-05-31",102.73],["2021-06-30",103.38],["2021-07-31",103.47],["2021-08-31",103.44],["2021-09-30",103.38],["2021-10-31",103.31],["2021-11-30",103.21],["2021-12-31",103.07],["2022-01-31",102.9],["2022-02-28",102.69],["2022-03-31",102.4],["2022-04-30",102.0],["2022-05-31",101.5],["2022-06-30",100.93],["2022-07-31",100.36],["2022-08-31",99.83],["2022-09-30",99.38],["2022-10-31",99.01],["2022-11-30",98.71],["2022-12-31",98.47],["2023-01-31",98.29],["2023-02-28",98.13],["2023-03-31",97.99],["2023-04-30",97.87],["2023-05-31",97.77],["2023-06-30",97.67],["2023-07-31",97.57],["2023-08-31",97.46],["2023-09-30",97.35],["2023-10-31",97.26],["2023-11-30",97.23],["2023-12-31",97.27],["2024-01-31",97.36],["2024-02-29",97.49],["2024-03-31",97.64],["2024-04-30",97.79],["2024-05-31",97.94],["2024-06-30",98.11],["2024-07-31",98.28],["2024-08-31",98.47],["2024-09-30",98.67],["2024-10-31",98.86],["2024-11-30",99.01],["2024-12-31",99.09],["2025-01-31",99.1],["2025-02-28",99.05],["2025-03-31",98.99],["2025-04-30",98.97],["2025-05-31",99.02],["2025-06-30",99.14],["2025-07-31",99.31],["2025-08-31",99.5],["2025-09-30",99.7],["2025-10-31",99.89],["2025-11-30",100.08],["2025-12-31",100.27],["2026-01-31",100.47],["2026-02-28",100.66],["2026-03-31",100.85],["2026-04-30",101.05],["2026-05-31",101.22],["2026-06-30",101.38],["2026-07-31",101.5],["2026-08-31",101.57],["2026-09-30",101.58],["2026-10-31",101.55],["2026-11-30",101.51]],"refs":[{"value":100,"label":"Long-term trend 100"}]}], whatsapp: "🇨🇦 *Canada Economic Health Monitor* (Dec 22, 2026)\n\n📍 *Verdict: Slowdown*\nOECD leading index 101.51 is above 100 and falling.\n\n📊 *Scorecard:* 10 Good | 4 Watch closely | 2 Warning signs\n\n🔎 *Past / lagging:*\n- Consumer inflation (CPI): 2.4% YoY (Good)\n- Core inflation (Bank of Canada): 1.85% YoY (Good)\n- Producer prices (IPPI): 8.6% YoY (Warning sign)\n- Unemployment rate: 6.4% (Good)\n- Bank credit growth: 4.1% YoY (Good)\n- Bank of Canada policy rate: 2.75% (Good)\n\n⚡ *Present / coincident:*\n- Factory output: -0.2% YoY (Watch closely)\n- Retail sales (after inflation): +2.5% YoY (Good)\n- Goods exports: +14.3% YoY (Good)\n- Job growth: -0.1% YoY (Warning sign)\n- GDP growth: 1.6% YoY (Good)\n\n🔦 *Future / leading:*\n- Home building: -1.8% YoY (Watch closely)\n- Share prices: 245.6 (Good)\n- Yield curve (10-year minus 3-month): +109 bps (Good)\n- Household outlook (Bank of Canada): -0.70 (Watch closely)\n- OECD leading index (CLI): 101.51 (Watch closely)\n\n🗓️ *Watch next:* Jan 8, 2027 Labour Force Survey | Jan 18, 2027 Consumer prices (CPI) | Jan 27, 2027 Bank of Canada rate decision | Feb 5, 2027 Labour Force Survey", root: "./" };
+  </script>
+  <script src="../assets/home.js?v=cccc05fac0"></script>
+
+</body>
+</html>

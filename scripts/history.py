@@ -18,7 +18,8 @@ import csv
 import datetime as dt
 from pathlib import Path
 
-HISTORY = Path(__file__).resolve().parent.parent / "data" / "history"
+import countries
+
 FIELDS = ["period_end", "value", "period_label", "source", "first_value", "revised_on"]
 SOURCES = {
     "live": "Saved by this site when the source published it",
@@ -35,11 +36,17 @@ SOURCES = {
     "siam": "SIAM monthly releases",
     "rbi_survey": "RBI survey, earlier rounds shown in the same report",
     "bis": "Bank for International Settlements, central bank policy rates",
+    "bis_credit": "Bank for International Settlements, bank credit to companies and households; growth computed by this site",
+    "bls": "US Bureau of Labor Statistics; growth computed by this site",
+    "statcan": "Statistics Canada; growth computed by this site",
+    "boc": "Bank of Canada",
+    "treasury": "US Treasury, par yields on the last day of each month",
+    "nyfed": "Survey of Consumer Expectations, New York Fed",
 }
 
 
 def path(key: str, folder: Path | None = None) -> Path:
-    return (folder or HISTORY) / f"{key}.csv"
+    return (folder or countries.data_dir() / "history") / f"{key}.csv"
 
 
 def read(key: str, folder: Path | None = None) -> list[dict]:
@@ -123,12 +130,19 @@ def backfill(key: str, points: list[tuple[str, float, str, str]], folder: Path |
 
 
 def label_to_end(label: str) -> str | None:
-    """'Oct 2026' -> '2026-10-31', 'Q2 FY27' -> '2026-09-30'. None for anything else."""
+    """'Oct 2026' -> '2026-10-31', 'Q2 FY27' -> '2026-09-30' (Indian fiscal year), 'Q2 2026' -> '2026-06-30',
+    'Dec 21, 2026' -> '2026-12-21'. None for anything else."""
     import re
     m = re.fullmatch(r"(Q[1-4]) FY(\d{2})", label or "")
     if m:
         fy = 2000 + int(m.group(2))
         return {"Q1": f"{fy - 1}-06-30", "Q2": f"{fy - 1}-09-30", "Q3": f"{fy - 1}-12-31", "Q4": f"{fy}-03-31"}[m.group(1)]
+    m = re.fullmatch(r"Q([1-4]) (\d{4})", label or "")
+    if m:
+        return f"{m[2]}-{('03-31', '06-30', '09-30', '12-31')[int(m[1]) - 1]}"
+    m = re.fullmatch(r"[A-Z][a-z]{2} \d{2}, \d{4}", label or "")
+    if m:
+        return dt.datetime.strptime(label, "%b %d, %Y").date().isoformat()
     try:
         d = dt.datetime.strptime(label or "", "%b %Y")
     except ValueError:

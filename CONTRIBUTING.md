@@ -23,9 +23,10 @@ Open an issue with three things: the indicator, the number on the site, and a li
 
 | Folder | What is in it |
 |---|---|
+| `countries/` | One file per country: sources, limits, gauges, score weights, map and texts. A new country starts here |
 | `fetchers/` | One file per source. Returns a number or an error |
-| `scripts/rules.py` | Checks, signals, risks, phase |
+| `scripts/rules.py` | Checks, risks, phase (the limits are in `countries/`) |
 | `scripts/score.py` | Health score and its test |
 | `scripts/pages.py`, `scripts/pages_tools.py` | Collect the numbers for each page |
 | `templates/` | The pages, and the style and scripts in `templates/assets/` |
-| `data/` | The latest numbers, and the history as CSV files |
+| `data/` | The latest numbers, and the history as CSV files (`data/us/` and `data/ca/` for the other countries) |

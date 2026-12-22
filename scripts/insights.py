@@ -12,30 +12,22 @@ from __future__ import annotations
 import datetime as dt
 import json
 import re
-from pathlib import Path
 
+import countries
 import history
 import rules
+from countries import cfg
 
-DATA = Path(__file__).resolve().parent.parent / "data"
-DAILY = {"repo_rate", "yield_spread", "nifty"}
 NEW_WITHIN_DAYS = 31
-SHOW = {
-    "gst": lambda v: f"{v:+.1f}%", "vehicles": lambda v: f"{v:+.1f}%", "nifty": lambda v: f"{v:,.0f}",
-    "yield_spread": lambda v: f"{v:+.0f} bps", "repo_rate": lambda v: f"{v:.2f}%", "oecd_cli": lambda v: f"{v:.2f}",
-    "consumer_confidence": lambda v: f"{v:.1f}", "industrial_outlook": lambda v: f"{v:.1f}", "unemployment": lambda v: f"{v:.1f}%",
-    "cpi": lambda v: f"{v:.2f}%", "wpi": lambda v: f"{v:.2f}%", "bank_credit": lambda v: f"{v:.2f}%", "gdp": lambda v: f"{v:.1f}%",
-}
-UNIT = {"nifty": "points", "yield_spread": "bps", "oecd_cli": "points", "consumer_confidence": "points", "industrial_outlook": "points"}
 
 
 def _show(key, v):
-    return SHOW.get(key, lambda x: f"{x:+.1f}%")(v)
+    return cfg.SHOW.get(key, lambda x: f"{x:+.1f}%")(v)
 
 
 def _change(key, old, new):
     d = new - old
-    if key == "nifty":
+    if key == cfg.SHARES:
         return f"{(new / old - 1) * 100:+.1f}%"
     if key == "yield_spread":
         return f"{d:+.0f} bps"
@@ -43,13 +35,13 @@ def _change(key, old, new):
     printed = re.search(r"\.(\d+)", _show(key, new))
     digits = len(printed.group(1)) if printed else 0
     d = round(round(new, digits) - round(old, digits), digits)
-    return f"{d:+.{digits}f} {UNIT.get(key, 'points')}" if d else "0"
+    return f"{d:+.{digits}f} {cfg.CHANGE_UNIT.get(key, 'points')}" if d else "0"
 
 
 def previous_point(key: str, rows: list[dict]) -> dict | None:
     if len(rows) < 2:
         return None
-    if key in DAILY:
+    if key in cfg.DAILY_KEYS:
         cutoff = (dt.date.fromisoformat(rows[-1]["period_end"]) - dt.timedelta(days=28)).isoformat()
         past = [r for r in rows if r["period_end"] <= cutoff]
         return past[-1] if past else None
@@ -93,18 +85,18 @@ def monthly_changes(state: dict, names: dict, signals: dict, today: dt.date) -> 
     for key, name in names.items():
         for r in history.read(key):
             if r["revised_on"] and r["first_value"] is not None and (today - dt.date.fromisoformat(r["revised_on"])).days <= NEW_WITHIN_DAYS \
-                    and key != "oecd_cli" and key not in DAILY:
+                    and key not in cfg.QUIET_REVISIONS and key not in cfg.DAILY_KEYS:
                 revised.append({"name": name, "period": r["period_label"], "from": _show(key, r["first_value"]), "to": _show(key, r["value"])})
     return {"rows": rows, "better": len(better), "worse": len(worse), "text": text, "revised": revised}
 
 
 def log_changes(changes: list, now: dt.datetime) -> None:
     """Rolling list of the last 60 number changes, used by the RSS feed. Card-text changes are left out."""
-    p = DATA / "changes.json"
+    p = countries.data_dir() / "changes.json"
     items = json.loads(p.read_text("utf8")) if p.exists() else []
     # Daily market moves are not news for a feed; a repo rate change is.
     new = [{**c, "time": now.isoformat(timespec="minutes")} for c in changes
            if (c["kind"] in ("new", "updated") or c["kind"].startswith("revised"))
-           and c["from"] != c["to"] and c["indicator"] not in ("nifty", "yield_spread", "oecd_cli")]
+           and c["from"] != c["to"] and c["indicator"] not in cfg.NOT_NEWS]
     if new:
         p.write_text(json.dumps((new + items)[:60], ensure_ascii=False, indent=1) + "\n", "utf8")

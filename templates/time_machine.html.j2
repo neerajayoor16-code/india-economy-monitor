@@ -1,12 +1,12 @@
 {% extends "base.html.j2" %}
 {% block content %}
     <div class="title"><h1>Economic time machine</h1>
-    <p class="lead">Play India's economy since 2005, or stop at any month. The pens draw official numbers.</p></div>
+    <p class="lead">Play {{ T.economy }} since {{ T.first_year }}, or stop at any month. The pens draw official numbers.</p></div>
     <div class="run js-only" id="run"><button type="button" class="btn primary" data-play></button><div data-month></div><input type="range" data-range aria-label="Month" />
       <div class="low"><div class="chips" data-events role="group" aria-label="Jump to an event"></div><div class="chips" id="speed" role="group" aria-label="Speed"></div></div></div>
     <section class="stack tight story js-only" aria-label="The month in words"><h2 id="head"></h2><p id="facts" class="lead"></p><p id="storyText"></p></section>
     <div class="tm js-only"><div class="fig"><h3>Plotter: where the economy stands</h3><p class="muted">Up means above the long-term trend, right means rising. The bright line is the last 24 months. Source: OECD leading index.</p><canvas id="plot" role="img" aria-label="Plotter. The pen draws the leading index: height above trend against monthly change."></canvas></div>
-      <div class="fig"><h3>Recorder: four official numbers</h3><p class="muted">The last seven years run under the pens. Sources: MoSPI, OECD.</p><canvas id="strip" role="img" aria-label="Strip recorder with GDP growth, retail inflation, factory output and goods exports. The table below has the numbers."></canvas></div></div>
+      <div class="fig"><h3>Recorder: four official numbers</h3><p class="muted">The last seven years run under the pens. Sources: {{ T.strip_sources }}.</p><canvas id="strip" role="img" aria-label="Strip recorder with GDP growth, {{ T.cpi_name | lower }}, factory output and goods exports. The table below has the numbers."></canvas></div></div>
     <section class="stack js-only">
       <div class="row-between"><h2>Side by side</h2><label class="field" style="max-width:260px;">Compare with <select id="mB"></select></label></div>
       <div class="two">
@@ -16,13 +16,13 @@
       <div class="table-wrap"><table id="table"></table></div>
     </section>
     <section class="stack"><h2>Original or revised?</h2>
-    <p>Official numbers change after they are first published. This site saves both versions since November 2026: when a number was revised, the table shows the first one too. Older numbers are today's revised versions, because no free official source gives the first versions in one place.</p>
-    <p>The phase is worked out with today's rule and today's OECD numbers. It is a look back, not what people knew at the time. Retail inflation before 2014 comes from OECD and uses a different price basket.</p></section>
+    <p>Official numbers change after they are first published. This site saves both versions since {{ T.started }}: when a number was revised, the table shows the first one too. Older numbers are today's revised versions, because no free official source gives the first versions in one place.</p>
+    <p>The phase is worked out with today's rule and today's OECD numbers. It is a look back, not what people knew at the time.{{ T.old_prices }}</p></section>
     <noscript><p class="note">This page needs JavaScript. The same numbers are on the <a href="{{ root }}data/">data page</a> as files.</p></noscript>
 {% endblock %}
 {% block scripts %}
-  <script src="{{ root }}assets/charts.js?v={{ assets_version }}"></script>
-  <script src="{{ root }}assets/draft.js?v={{ assets_version }}"></script>
+  <script src="{{ assets }}charts.js?v={{ assets_version }}"></script>
+  <script src="{{ assets }}draft.js?v={{ assets_version }}"></script>
   <script>
     const SERIES = {{ series_json }}, SOURCES = {{ sources_json }}, EVENTS = {{ events_json }}, SCORE = {{ score_json }};
     const { $, el, still } = IEM, G = IEM.draft, { months, N } = G.timeline(SERIES, EVENTS), byKey = Object.fromEntries(SERIES.map((s) => [s.key, s]));

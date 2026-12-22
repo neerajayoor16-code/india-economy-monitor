@@ -1,0 +1,110 @@
+{
+  "_note": "Hand-kept dates. Add only dates confirmed by the official source. The update run raises an alert when fewer than 4 dates are left.",
+  "events": [
+    {
+      "start": "2027-01-08",
+      "end": "2027-01-08",
+      "title": "Labour Force Survey",
+      "desc": "Unemployment and jobs for December 2026, from Statistics Canada.",
+      "source": "Statistics Canada release dates 2026-2027"
+    },
+    {
+      "start": "2027-01-18",
+      "end": "2027-01-18",
+      "title": "Consumer prices (CPI)",
+      "desc": "Inflation for December 2026, from Statistics Canada.",
+      "source": "Statistics Canada release dates 2026-2027"
+    },
+    {
+      "start": "2027-01-27",
+      "end": "2027-01-27",
+      "title": "Bank of Canada rate decision",
+      "desc": "The Bank says whether it changes its policy rate. The statement comes at 9:45 am Eastern time.",
+      "source": "Bank of Canada, 2027 schedule"
+    },
+    {
+      "start": "2027-02-05",
+      "end": "2027-02-05",
+      "title": "Labour Force Survey",
+      "desc": "Unemployment and jobs for January 2027, from Statistics Canada.",
+      "source": "Statistics Canada release dates 2026-2027"
+    },
+    {
+      "start": "2027-02-16",
+      "end": "2027-02-16",
+      "title": "Consumer prices (CPI)",
+      "desc": "Inflation for January 2027, from Statistics Canada.",
+      "source": "Statistics Canada release dates 2026-2027"
+    },
+    {
+      "start": "2027-03-03",
+      "end": "2027-03-03",
+      "title": "Bank of Canada rate decision",
+      "desc": "The Bank says whether it changes its policy rate. The statement comes at 9:45 am Eastern time.",
+      "source": "Bank of Canada, 2027 schedule"
+    },
+    {
+      "start": "2027-03-12",
+      "end": "2027-03-12",
+      "title": "Labour Force Survey",
+      "desc": "Unemployment and jobs for February 2027, from Statistics Canada.",
+      "source": "Statistics Canada release dates 2026-2027"
+    },
+    {
+      "start": "2027-03-15",
+      "end": "2027-03-15",
+      "title": "Consumer prices (CPI)",
+      "desc": "Inflation for February 2027, from Statistics Canada.",
+      "source": "Statistics Canada release dates 2026-2027"
+    },
+    {
+      "start": "2027-04-09",
+      "end": "2027-04-09",
+      "title": "Labour Force Survey",
+      "desc": "Unemployment and jobs for March 2027, from Statistics Canada.",
+      "source": "Statistics Canada release dates 2026-2027"
+    },
+    {
+      "start": "2027-04-28",
+      "end": "2027-04-28",
+      "title": "Bank of Canada rate decision",
+      "desc": "The Bank says whether it changes its policy rate. The statement comes at 9:45 am Eastern time.",
+      "source": "Bank of Canada, 2027 schedule"
+    },
+    {
+      "start": "2027-06-02",
+      "end": "2027-06-02",
+      "title": "Bank of Canada rate decision",
+      "desc": "The Bank says whether it changes its policy rate. The statement comes at 9:45 am Eastern time.",
+      "source": "Bank of Canada, 2027 schedule"
+    },
+    {
+      "start": "2027-07-21",
+      "end": "2027-07-21",
+      "title": "Bank of Canada rate decision",
+      "desc": "The Bank says whether it changes its policy rate. The statement comes at 9:45 am Eastern time.",
+      "source": "Bank of Canada, 2027 schedule"
+    },
+    {
+      "start": "2027-09-08",
+      "end": "2027-09-08",
+      "title": "Bank of Canada rate decision",
+      "desc": "The Bank says whether it changes its policy rate. The statement comes at 9:45 am Eastern time.",
+      "source": "Bank of Canada, 2027 schedule"
+    },
+    {
+      "start": "2027-10-27",
+      "end": "2027-10-27",
+      "title": "Bank of Canada rate decision",
+      "desc": "The Bank says whether it changes its policy rate. The statement comes at 9:45 am Eastern time.",
+      "source": "Bank of Canada, 2027 schedule"
+    },
+    {
+      "start": "2027-12-08",
+      "end": "2027-12-08",
+      "title": "Bank of Canada rate decision",
+      "desc": "The Bank says whether it changes its policy rate. The statement comes at 9:45 am Eastern time.",
+      "source": "Bank of Canada, 2027 schedule"
+    }
+  ]
+}

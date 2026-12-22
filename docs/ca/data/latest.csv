@@ -1,0 +1,16 @@
+indicator,value,period,signal,source,source_url
+Consumer inflation (CPI),2.4% YoY,Nov 2026,Good,"Statistics Canada, table 18-10-0004",https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401
+Core inflation (Bank of Canada),1.85% YoY,Nov 2026,Good,"Bank of Canada, average of CPI-median and CPI-trim",https://www.bankofcanada.ca/rates/indicators/capacity-and-inflation-pressures/
+Producer prices (IPPI),8.6% YoY,Nov 2026,Warning sign,"Statistics Canada, table 18-10-0265",https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810026501
+Unemployment rate,6.4%,Nov 2026,Good,"Statistics Canada, table 14-10-0287",https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410028701
+Bank credit growth,4.1% YoY,Q2 2026,Good,Bank for International Settlements,https://data.bis.org/topics/TOTAL_CREDIT
+Bank of Canada policy rate,2.75%,"Dec 21, 2026",Good,"Bank of Canada, target for the overnight rate",https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/
+Factory output,-0.2% YoY,Sep 2026,Watch closely,"OECD, from Statistics Canada",https://data-explorer.oecd.org/
+Retail sales (after inflation),+2.5% YoY,Oct 2026,Good,"OECD, from Statistics Canada",https://data-explorer.oecd.org/
+Goods exports,+14.3% YoY,Oct 2026,Good,"OECD, from Statistics Canada",https://data-explorer.oecd.org/
+Job growth,-0.1% YoY,Nov 2026,Warning sign,"Statistics Canada, table 14-10-0287",https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410028701
+GDP growth,1.6% YoY,Q3 2026,Good,"OECD, from Statistics Canada",https://data-explorer.oecd.org/
+Home building,-1.8% YoY,Nov 2026,Watch closely,"OECD, from Canada Mortgage and Housing Corporation",https://data-explorer.oecd.org/
+Yield curve (10-year minus 3-month),+109 bps,Nov 2026,Good,"OECD, monthly averages",https://data-explorer.oecd.org/
+Household outlook (Bank of Canada),-0.70,Q3 2026,Watch closely,"Bank of Canada, Canadian Survey of Consumer Expectations",https://www.bankofcanada.ca/publications/canadian-survey-of-consumer-expectations/
+OECD leading index (CLI),101.51,Nov 2026,Watch closely,OECD Data Explorer,https://www.oecd.org/en/data/indicators/composite-leading-indicator-cli.html

@@ -1,0 +1,108 @@
+{
+  "breakdown": {
+    "divisions": {
+      "Food and beverages": 3.2,
+      "Housing": 3.6,
+      "Apparel": 3.8,
+      "Transportation": 5.5,
+      "Medical care": 1.6,
+      "Recreation": 4.3,
+      "Education and communication": 2.2,
+      "Other goods and services": 4.2
+    },
+    "period_end": "2026-11-30",
+    "period": "Nov 2026"
+  },
+  "prices": [
+    {
+      "name": "Consumer prices (CPI)",
+      "month": {
+        "now": -0.1,
+        "before": 0.4,
+        "period": "Nov 2026",
+        "end": "2026-11-30",
+        "average": 0.3
+      },
+      "year": {
+        "now": 3.7,
+        "before": 3.7,
+        "period": "Nov 2026",
+        "end": "2026-11-30",
+        "average": 3.3
+      },
+      "level": []
+    },
+    {
+      "name": "CPI without food and energy",
+      "month": {
+        "now": 0.2,
+        "before": 0.3,
+        "period": "Nov 2026",
+        "end": "2026-11-30",
+        "average": 0.2
+      },
+      "year": {
+        "now": 2.9,
+        "before": 2.6,
+        "period": "Nov 2026",
+        "end": "2026-11-30",
+        "average": 2.6
+      },
+      "level": []
+    },
+    {
+      "name": "Producer prices (PPI)",
+      "month": {
+        "now": -0.1,
+        "before": 0.1,
+        "period": "Nov 2026",
+        "end": "2026-11-30",
+        "average": 0.5
+      },
+      "year": {
+        "now": 5.7,
+        "before": 6.3,
+        "period": "Nov 2026",
+        "end": "2026-11-30",
+        "average": 5.0
+      },
+      "level": []
+    },
+    {
+      "name": "PPI without food and energy",
+      "month": {
+        "now": 0.4,
+        "before": -0.0,
+        "period": "Nov 2026",
+        "end": "2026-11-30",
+        "average": 0.4
+      },
+      "year": {
+        "now": 4.9,
+        "before": 4.7,
+        "period": "Nov 2026",
+        "end": "2026-11-30",
+        "average": 4.4
+      },
+      "level": []
+    },
+    {
+      "name": "PPI without food, energy and trade",
+      "month": {
+        "now": 0.4,
+        "before": 0.4,
+        "period": "Nov 2026",
+        "end": "2026-11-30",
+        "average": 0.4
+      },
+      "year": {
+        "now": 4.9,
+        "before": 4.8,
+        "period": "Nov 2026",
+        "end": "2026-11-30",
+        "average": 4.4
+      },
+      "level": []
+    }
+  ]
+}

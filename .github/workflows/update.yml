@@ -1,9 +1,12 @@
 # Fetches new official numbers, checks them, rebuilds the site and publishes it.
 #
-# Schedule (GitHub uses UTC; IST = UTC + 5:30).
-# What we ASK for:  every 30 minutes, 09:30 to 18:30 IST, Monday to Friday (light run), and 18:45 IST daily (full run).
+# Schedule (GitHub uses UTC; IST = UTC + 5:30; US Eastern = UTC - 5, in summer UTC - 4).
+# What we ASK for:  India: every 30 minutes, 09:30 to 18:30 IST, Monday to Friday, and a full run at 18:45 IST daily.
+#                   US and Canada: 08:45, 09:45, 11:45 and 14:15 Eastern (numbers come out at 08:30, the Fed speaks at
+#                   14:00), and a full run at 18:30 Eastern daily, after the Treasury has published its yields.
 # What we GET:      GitHub skips most of these at busy times. Seen in practice: 1 to 6 runs a day. So a new number
 #                   appears within hours, sometimes the next day. Asking often is the best way to get some runs.
+# scripts/run_all.py decides which countries are due. Each one runs on its own; a crash in one never stops the others.
 # Scheduled runs only happen on the default branch (main).
 name: Update data
 
@@ -12,10 +15,13 @@ on:
     - cron: "*/30 4-12 * * 1-5"
     - cron: "0 13 * * 1-5"
     - cron: "15 13 * * *"
+    - cron: "45 13,14,16 * * 1-5"
+    - cron: "15 19 * * 1-5"
+    - cron: "30 23 * * *"
   workflow_dispatch:
     inputs:
       full:
-        description: "Full run (also search for new RBI surveys)"
+        description: "Full run of all countries (also asks for the slow files)"
         type: boolean
         default: true
 
@@ -53,14 +59,14 @@ jobs:
         id: run
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
         run: |
           set +e
-          MODE="--light"
-          if [ "${{ github.event.schedule }}" = "15 13 * * *" ] || [ "${{ inputs.full }}" = "true" ]; then MODE=""; fi
-          python scripts/update.py $MODE
+          FULL=""
+          if [ "${{ inputs.full }}" = "true" ]; then FULL="--full"; fi
+          python scripts/run_all.py --schedule "${{ github.event.schedule }}" $FULL
           code=$?
-          echo "code=$code" >> "$GITHUB_OUTPUT"
-          if [ $code -eq 1 ]; then echo "::error::The update crashed. The site was not changed."; exit 1; fi
+          if [ $code -ne 0 ] && [ $code -ne 2 ]; then echo "::error::The program that runs all countries crashed. The site was not changed."; exit 1; fi
           exit 0
 
       - name: Keep the run log for 30 days
@@ -82,7 +88,7 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "Nothing changed."
           else
-            git commit -q -m "Data update $(TZ=Asia/Kolkata date '+%d %b %Y %H:%M IST')" -m "$(sed -n '/## Changes/,/## Alerts/p' reports/last-run.md | head -40)"
+            git commit -q -m "Data update $(TZ=Asia/Kolkata date '+%d %b %Y %H:%M IST')" -m "$(grep -vE '^(To undo|$)' logs/report.md | sed '/^## Sources/,/^# /{/^# /!d}' | head -60)"
             if ! git push; then
               # main changed while this run was working (for example a merge). Publish nothing now;
               # the next run starts from the new main and publishes. This is not a data problem.
@@ -105,7 +111,7 @@ jobs:
             num=$(gh issue create --title "Update log" --label update-log --body "Each automatic site update adds a comment here." | grep -o '[0-9]*$')
           fi
           {
-            cat reports/last-run.md
+            cat logs/report.md
             echo
             echo "Commit: ${{ github.server_url }}/${{ github.repository }}/commit/${{ steps.commit.outputs.sha }}"
             echo "To undo: Actions → 'Revert an update' → Run workflow → paste ${{ steps.commit.outputs.sha }}"
@@ -127,8 +133,8 @@ jobs:
             exit 0
           fi
           gh label create data-alert --color d93f0b --description "Something needs a human look" --force
-          mark="alerts-$(sha256sum reports/alerts.md | cut -c1-16)"
-          { echo "These checks need a look. The site keeps the last good numbers."; echo; cat reports/alerts.md; echo; echo "<!-- $mark -->"; } > alert.md
+          mark="alerts-$(sha256sum logs/alerts.md | cut -c1-16)"
+          { echo "These checks need a look. The site keeps the last good numbers."; echo; cat logs/alerts.md; echo; echo "<!-- $mark -->"; } > alert.md
           if [ -z "$num" ]; then
             gh issue create --title "Data alerts" --label data-alert --body-file alert.md
           elif gh issue view "$num" --json body,comments -q '[.body, (.comments[].body)] | last' | grep -q "$mark"; then
@@ -136,3 +142,10 @@ jobs:
           else
             gh issue comment "$num" --body-file alert.md
           fi
+
+      # Last, so that the finished countries are already live and the alert is written.
+      - name: Say loudly that a country crashed
+        if: always() && steps.run.outputs.crashed != ''
+        run: |
+          echo "::error::The update crashed for: ${{ steps.run.outputs.crashed }}. Their pages keep the last good version."
+          exit 1

@@ -2,6 +2,8 @@ Licences of the parts of this site that others made
 ===================================================
 
 Map of India (india.svg): MapSVG, https://mapsvg.com/maps/india, Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/). Shapes simplified and drawn in 3D here.
+Map of Canada (canada.svg): MapSVG, https://mapsvg.com/maps/canada, Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/). View changed from Mercator to conic, simplified, drawn in 3D here.
+Map of the United States (usa.svg): state shapes of the US Census Bureau, by way of us-atlas 3.0.1 (ISC licence, Copyright 2013-2019 Michael Bostock). Simplified, drawn in 3D here.
 Land shapes on the globe (land-110m.json): Natural Earth, public domain, through the world-atlas package (ISC, Copyright 2013-2019 Michael Bostock).
 d3-array.min.js, d3-geo.min.js, topojson-client.min.js: ISC licence, Copyright Mike Bostock (d3-geo also: 2008-2012 Charles Karney, MIT licence).
 earcut.min.js:

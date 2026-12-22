@@ -128,7 +128,7 @@ def oecd_series(start: str) -> dict[str, list[tuple[str, float, str]]]:
     return out
 
 
-COUNTRIES = {"IND": "India", "CHN": "China", "USA": "United States", "IDN": "Indonesia", "BRA": "Brazil", "VNM": "Vietnam"}
+COUNTRIES = {"IND": "India", "CHN": "China", "USA": "United States", "CAN": "Canada", "IDN": "Indonesia", "BRA": "Brazil", "VNM": "Vietnam"}
 _OECD_COUNTRIES = "+".join(k for k in COUNTRIES if k != "VNM")  # OECD's G20 tables do not cover Vietnam
 
 
@@ -184,7 +184,7 @@ def world_bank() -> dict:
 
 BIS = "https://stats.bis.org/api/v1/data/WS_CBPOL/M.{areas}?startPeriod={start}&format=csv"
 BIS_DEBT = "https://stats.bis.org/api/v1/data/WS_TC/Q.{areas}.G.A.N.770.A?startPeriod={start}&format=csv"  # nominal value, % of GDP
-_BIS_CODES = {"IN": "IND", "CN": "CHN", "US": "USA", "ID": "IDN", "BR": "BRA"}
+_BIS_CODES = {"IN": "IND", "CN": "CHN", "US": "USA", "CA": "CAN", "ID": "IDN", "BR": "BRA"}
 
 
 def parse_bis(text: str, area: str = "REF_AREA") -> dict[str, list[tuple[str, float]]]:

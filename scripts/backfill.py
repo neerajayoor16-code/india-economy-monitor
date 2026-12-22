@@ -11,9 +11,11 @@ These are today's versions of old numbers (after revisions), not what was publis
 
 Run:  python scripts/backfill.py              (all jobs)
       python scripts/backfill.py cpi wpi      (only these)
+      python scripts/backfill.py --country usa   (United States or Canada: everything since 1985)
 """
 from __future__ import annotations
 
+import argparse
 import concurrent.futures as cf
 import csv
 import datetime as dt
@@ -27,9 +29,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
+import countries  # noqa: E402
 import history  # noqa: E402
-from fetchers import extras, mospi, rbi, siam  # noqa: E402
-from fetchers.common import MONTH_NUM, FetchError, html_lines, http_get, month_end  # noqa: E402
+from countries import cfg  # noqa: E402
+from fetchers import extras, mospi, northam, oecd, rbi, siam  # noqa: E402
+from fetchers.common import MONTH_NUM, FetchError, SourceRefused, html_lines, http_get, month_end  # noqa: E402
 
 TODAY = dt.date.today()
 OECD = "https://sdmx.oecd.org/public/rest/data/"
@@ -250,8 +254,41 @@ def cpi_details(months=14):
 JOBS = {f.__name__: f for f in (cpi, wpi, iip, unemployment, gdp, oecd_cli, markets, exports, gst, vehicles, surveys, cpi_details)}
 
 
+TAGS = {"bls": "bls", "statcan": "statcan", "boc_core": "boc", "boc_survey": "boc", "treasury_curve": "treasury", "nyfed_survey": "nyfed", "bis_bank_credit": "bis_credit", "rate": "bis"}
+
+
+def northam_jobs(area: str) -> dict:
+    """First load for the United States or Canada: the same readers as the update run, from 1985 on."""
+    first = cfg.FIRST_YEAR
+
+    def job(group, load):
+        return lambda: {k: [(*p, TAGS.get(group, "oecd")) for p in pts if int(p[0][:4]) >= first] for k, pts in load(first).items()}
+
+    def cli():
+        r = oecd.fetch_cli(area, f"{first}-01")
+        return {"oecd_cli": [(month_end(*map(int, m.split("-"))).isoformat(), v, lab(*map(int, m.split("-"))), "oecd") for m, v in r.details["history"]]}
+    jobs = {g: job(g, load) for g, (_, load) in northam.loaders(area).items()}
+    if area == "USA":  # OECD has the same two series; they are used only when BLS does not answer
+        def bls_or_oecd():
+            try:
+                return job("bls", northam.us_prices_jobs)()
+            except SourceRefused as e:
+                print(f"  note: {e}. Inflation and unemployment come from OECD; core inflation, producer prices and jobs are still missing")
+                return job("backup", lambda y: northam.second_source("USA", y))()
+        jobs["bls"] = bls_or_oecd
+    return jobs | {"rate": job("rate", lambda y: northam.rate_history(area, y)), "cli": cli}
+
+
 def main() -> int:
-    names = sys.argv[1:] or list(JOBS)
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--country", choices=countries.CODES, default="ind")
+    ap.add_argument("jobs", nargs="*")
+    args = ap.parse_args()
+    countries.use(args.country)
+    if args.country != "ind":
+        JOBS.clear()
+        JOBS.update(northam_jobs(cfg.CODE))
+    names = args.jobs or list(JOBS)
     unknown = set(names) - set(JOBS)
     if unknown:
         print(f"unknown jobs {sorted(unknown)}; choose from {sorted(JOBS)}", file=sys.stderr)

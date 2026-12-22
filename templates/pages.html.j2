@@ -73,7 +73,7 @@
     <!--/review--></div>
 {%- elif kind == "review" %}
     <div class="prose"><!--review-->
-    <div class="title"><h1>India's economy in {{ month_label }}: {{ site.phaseHeadline }}</h1>
+    <div class="title"><h1>{{ T.economy_in }} {{ month_label }}: {{ site.phaseHeadline }}</h1>
     <p class="lead">{{ site.verdictSummary }}</p>
     <p class="muted">This page is rebuilt from the official numbers until the month ends, then it stays as the record for {{ month_label }}. Last rebuilt {{ site.asOf }}.</p></div>
     {%- for step, label in steps %}
@@ -97,9 +97,9 @@
     <h1>Methodology</h1>
     <p class="lead">This page explains where every number comes from, how it is checked, and how the signals are decided. The rules below are the same rules the code uses.</p>
     <h2>How numbers are collected</h2>
-    <p>A program on GitHub's servers asks every official source for new numbers, usually one to six times a day. GitHub decides the exact times. A new number normally appears here within hours of its release, and at the latest a day or so later. Sources: MoSPI (CPI, WPI, factory output, unemployment, GDP), the Reserve Bank of India (repo rate, bond yields, Nifty 50 as republished by RBI, bank credit, consumer and business surveys), OECD (leading indicator), PIB (core industries, railway freight), GSTN (GST revenue) and SIAM (vehicle sales).</p>
+    <p>A program on GitHub's servers asks every official source for new numbers, usually one to six times a day. GitHub decides the exact times. A new number normally appears here within hours of its release, and at the latest a day or so later. Sources: {{ T.method_sources }}</p>
     <h2>How numbers are checked</h2>
-    <p>A new number goes live only if it is a real number inside a sane range for that indicator, its period is not older than the number already shown, and it did not jump more than a set limit since the last value. If a check fails, the old number stays and the owner gets an alert. Where a source states its own growth rate, the program computes the rate itself and the two must match.</p>
+    <p>A new number goes live only if it is a real number inside a sane range for that indicator, its period is not older than the number already shown, and it did not jump more than a set limit since the last value. If a check fails, the old number stays and the owner gets an alert. {{ T.cross_check }}</p>
     <h2>How the phase is decided</h2>
     <p>{{ phase_doc }}</p>
     <h2>How risks are decided</h2>
@@ -110,13 +110,13 @@
     {%- endfor %}
     </ul>
     <h2>Evidence for and against the phase</h2>
-    <p>The OECD index sets the phase. The other indicators then count as evidence: in an expansion or recovery a "Good" signal supports the phase and any other signal speaks against it. In a slowdown or contraction it is the other way round. An indicator with insufficient data counts for neither side. Inflation, bank credit and the repo rate are left out, because they decide whether an expansion is called late-stage.</p>
+    <p>The OECD index sets the phase. The other indicators then count as evidence: in an expansion or recovery a "Good" signal supports the phase and any other signal speaks against it. In a slowdown or contraction it is the other way round. An indicator with insufficient data counts for neither side. {{ T.left_out }} are left out, because they decide whether an expansion is called late-stage.</p>
     <h2>Revisions</h2>
-    <p>Official numbers change after they are first published. The site shows the latest version and keeps the first one next to it. This started in November 2026; for older periods only today's version exists here.</p>
+    <p>Official numbers change after they are first published. The site shows the latest version and keeps the first one next to it. This started in {{ T.started }}; for older periods only today's version exists here.</p>
     <h2>Health score</h2>
     <p>The <a href="{{ root }}score/">health score</a> is experimental. Its page shows the weights, the data coverage and the result of its test.</p>
     <h2>How each signal is decided</h2>
-    <p>"Insufficient data" means that the number is official, but there is not enough history to judge it. For example, the Nifty 50 rule needs about three months of saved values.</p>
+    <p>"Insufficient data" means that the number is official, but there is not enough history to judge it. {{ T.nodata_example }}</p>
     {%- for i in indicators %}
     <h3>{{ i.name }}</h3>
     <p>{{ rules_doc[i.key] }}</p>
@@ -129,7 +129,7 @@
 {%- elif kind == "about" %}
     <div class="prose">
     <h1>About this site</h1>
-    <p class="lead">{{ cfg.site_name }} explains where India's economy stands in the business cycle, in plain English. It tracks 16 official indicators in three steps: what already happened (lagging), what is happening now (coincident), and what may come next (leading). You can also <a href="{{ root }}compare/">compare them</a> back to 2005, <a href="{{ root }}time-machine/">visit an earlier month</a>, and <a href="{{ root }}affects-me/">work out what it means for you</a>.</p>
+    <p class="lead">{{ cfg.site_name }} explains where {{ T.economy }} stands in the business cycle, in plain English. It tracks 16 official indicators in three steps: what already happened (lagging), what is happening now (coincident), and what may come next (leading). You can also <a href="{{ root }}compare/">compare them</a> back to {{ T.first_year }}, <a href="{{ root }}time-machine/">visit an earlier month</a>, and <a href="{{ root }}affects-me/">work out what it means for you</a>.</p>
     <p>Every number is taken from an official source and linked on its page. Numbers update automatically after each official release and pass automatic checks first. See the <a href="{{ root }}methodology/">methodology</a> for the exact rules.</p>
     {%- if cfg.owner_name %}
     <h2>Who runs it</h2>
@@ -146,7 +146,7 @@
 {% endblock %}
 {% block scripts %}
 {%- if kind == "indicator" and chart %}
-  <script src="{{ root }}assets/charts.js?v={{ assets_version }}"></script>
+  <script src="{{ assets }}charts.js?v={{ assets_version }}"></script>
   <script>
     const S = {{ chart_json }};
     IEM.lineChart(document.getElementById("historyChart"), { points: S.points, unit: S.unit, digits: S.digits, freq: S.freq, refs: S.refs, label: S.name, height: 260,

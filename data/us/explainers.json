@@ -1,0 +1,146 @@
+{
+  "cpi": {
+    "name": "Consumer inflation (CPI)",
+    "step": "past",
+    "plainEnglishDefinition": "Measures how fast everyday prices (food, rent, gas, health care) are rising compared to one year ago.",
+    "whyItMatters": "The Federal Reserve aims for prices that rise 2% a year. Prices usually jump only after strong demand has been running for a while, so inflation works like a rear-view mirror. When it stays above the goal, the Fed keeps interest rates high.",
+    "exampleGeneric": "At 3% inflation, a family that spends $5,000 a month needs $150 more each month for the same things a year later. If the paycheck does not rise as fast, the family can buy less.",
+    "officialSource": "",
+    "id": 1
+  },
+  "core_cpi": {
+    "name": "Core inflation (without food and energy)",
+    "step": "past",
+    "plainEnglishDefinition": "The same price index without food and energy, whose prices jump with weather and oil.",
+    "whyItMatters": "It shows the lasting part of inflation. The Fed watches it closely, because one expensive month at the gas station does not tell much about next year, but rising rents and services do.",
+    "exampleGeneric": "A cold winter can double a heating bill and then the price falls again. Rent, haircuts and car insurance rarely fall back. Core inflation follows this second group.",
+    "officialSource": "",
+    "id": 2
+  },
+  "ppi": {
+    "name": "Producer prices (PPI)",
+    "step": "past",
+    "plainEnglishDefinition": "Measures what producers get for goods, services and construction, before the shop adds its margin.",
+    "whyItMatters": "Higher prices at the factory gate and in transport often reach consumers some months later. It is an early hint for the next consumer price numbers.",
+    "exampleGeneric": "When steel, diesel and packaging get dearer, a maker of washing machines first accepts a smaller profit. After some months the price in the store goes up too.",
+    "officialSource": "",
+    "id": 3
+  },
+  "unemployment": {
+    "name": "Unemployment rate",
+    "step": "past",
+    "plainEnglishDefinition": "The share of people who want to work and look for a job, but do not have one.",
+    "whyItMatters": "Companies cut jobs only after business has been weak for a while, so this number confirms a trend. A small but steady rise matters more than the level: a rise of half a point has come with every recent recession.",
+    "exampleGeneric": "When unemployment is low, a cook or a nurse can change jobs quickly and ask for better pay. When it rises, people stay in a job they do not like, and wages grow more slowly.",
+    "officialSource": "",
+    "id": 4
+  },
+  "bank_credit": {
+    "name": "Bank credit growth",
+    "step": "past",
+    "plainEnglishDefinition": "How fast bank lending to companies and households grows compared to one year ago.",
+    "whyItMatters": "Steady lending pays for homes, cars and machines. Very fast lending can feed bubbles, and shrinking lending chokes the economy, as in 2009 and 2010.",
+    "exampleGeneric": "When banks lend freely, a couple gets its mortgage in days and a bakery gets a loan for a new oven. When banks hold back, both hear no, even with good income.",
+    "officialSource": "",
+    "id": 5
+  },
+  "policy_rate": {
+    "name": "Fed policy rate",
+    "step": "past",
+    "plainEnglishDefinition": "The range in which the Federal Reserve wants banks to lend to each other overnight.",
+    "whyItMatters": "It is the main brake and gas pedal of the economy. The Fed raises it to cool prices and cuts it to help jobs. What counts is the rate after inflation, so this site judges it that way.",
+    "exampleGeneric": "Credit card and home equity rates follow the Fed within a month or two. A 30-year mortgage does not follow it directly: it moves with long-term bond yields.",
+    "officialSource": "",
+    "id": 6
+  },
+  "factory_output": {
+    "name": "Factory output",
+    "step": "present",
+    "plainEnglishDefinition": "How much more factories produce than one year ago, measured in volume and not in dollars.",
+    "whyItMatters": "Factories feel a change in demand quickly, because shops order less as soon as shelves stay full. It is one of the first numbers to turn.",
+    "exampleGeneric": "When a truck maker in Ohio adds a shift, its suppliers of seats, glass and bolts hire too. When it stops a line, the whole chain feels it within weeks.",
+    "officialSource": "",
+    "id": 7
+  },
+  "retail_sales": {
+    "name": "Retail sales (after inflation)",
+    "step": "present",
+    "plainEnglishDefinition": "How much more people buy in shops and online than one year ago, with price rises taken out. Cars are not included.",
+    "whyItMatters": "Spending by households is about two thirds of the US economy. If people buy more things, and not only pay higher prices, the economy really grows.",
+    "exampleGeneric": "If a family pays $210 for groceries that cost $200 last year, sales in dollars go up, but the family did not buy more. This number leaves such price rises out.",
+    "officialSource": "",
+    "id": 8
+  },
+  "exports": {
+    "name": "Goods exports",
+    "step": "present",
+    "plainEnglishDefinition": "How much more the country sells abroad than one year ago, in US dollars.",
+    "whyItMatters": "Exports bring in money from other countries and support jobs in farming, energy and manufacturing. They fall when the world economy weakens or when trade gets harder.",
+    "exampleGeneric": "A soybean farmer in Iowa and an aircraft engineer in Washington state both depend on buyers in other countries. A trade fight shows up in their orders first.",
+    "officialSource": "",
+    "id": 9
+  },
+  "jobs": {
+    "name": "Job growth",
+    "step": "present",
+    "plainEnglishDefinition": "How many more people are on payrolls than one year ago, in percent.",
+    "whyItMatters": "More paychecks mean more spending. When job growth falls to zero, the economy usually has a problem, even if unemployment still looks low.",
+    "exampleGeneric": "In a town where the hospital and the warehouse both hire, the diner and the hardware store get busier as well. When hiring stops, they notice within weeks.",
+    "officialSource": "",
+    "id": 10
+  },
+  "gdp": {
+    "name": "GDP growth",
+    "step": "present",
+    "plainEnglishDefinition": "The value of everything the country produces, compared to the same quarter one year ago, after inflation.",
+    "whyItMatters": "It is the widest measure of the economy, but it comes late and is revised. News reports often quote a yearly pace instead, which is a different and more jumpy number.",
+    "exampleGeneric": "GDP counts the coffee you bought, the bridge that was built and the software that was sold. If it grows by 2%, the country as a whole has about 2% more to share than last year.",
+    "officialSource": "",
+    "id": 11
+  },
+  "home_building": {
+    "name": "Home building",
+    "step": "future",
+    "plainEnglishDefinition": "How many more homes builders started than one year ago. The site uses a 3-month average, because single months jump.",
+    "whyItMatters": "Home building reacts to interest rates before most other things. It often falls well before a recession and rises before the recovery.",
+    "exampleGeneric": "Every new house keeps carpenters, electricians and truck drivers busy, and later sells a kitchen and a sofa. When mortgage rates rise, builders wait, and all of them feel it.",
+    "officialSource": "",
+    "id": 12
+  },
+  "share_prices": {
+    "name": "Share prices",
+    "step": "future",
+    "plainEnglishDefinition": "A monthly average of US share prices, with 2015 set to 100.",
+    "whyItMatters": "Share prices show what investors expect for the next months. They often turn before the economy does, but they also give false alarms.",
+    "exampleGeneric": "If you have a 401(k), part of your retirement savings moves with this number. A fall hurts on paper; it becomes a loss only if you sell.",
+    "officialSource": "",
+    "id": 13
+  },
+  "yield_spread": {
+    "name": "Yield curve (10-year minus 3-month)",
+    "step": "future",
+    "plainEnglishDefinition": "The yield of a 10-year government bond minus that of a 3-month bill. 100 basis points are one percentage point.",
+    "whyItMatters": "Normally long loans pay more than short ones. When the difference turns negative, investors expect the Fed to cut rates in a weaker economy. That happened before each US recession since the 1960s, but not every time was followed by one soon.",
+    "exampleGeneric": "Your bank pays you a short-term rate on savings and earns a long-term rate on mortgages. When the long rate is lower than the short one, lending pays less, and the bank gets picky.",
+    "officialSource": "",
+    "id": 14
+  },
+  "household_outlook": {
+    "name": "Household outlook (New York Fed)",
+    "step": "future",
+    "plainEnglishDefinition": "100 plus the share of households that expect to be better off in a year, minus the share that expect to be worse off. The survey is from the New York Fed; this sum is ours.",
+    "whyItMatters": "People who worry about next year put off big purchases now. Since they pay for most of the economy, their mood is an early signal.",
+    "exampleGeneric": "A family that expects a raise books a trip and replaces the old car. A family that fears a layoff keeps the car for another year. Millions of such choices add up.",
+    "officialSource": "",
+    "id": 15
+  },
+  "oecd_cli": {
+    "name": "OECD leading index (CLI)",
+    "step": "future",
+    "plainEnglishDefinition": "One index that combines several early signals. 100 is the long-term trend of the economy.",
+    "whyItMatters": "It is built to turn six to nine months before the economy does. The site uses it to decide the phase: above or below 100, rising or falling.",
+    "exampleGeneric": "Think of it as the weather forecast for the economy. It does not say how hard it will rain, but it tells you when to take an umbrella.",
+    "officialSource": "",
+    "id": 16
+  }
+}
