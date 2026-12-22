@@ -1737,14 +1737,31 @@
     }
 
     /* Menu, monthly changes, evidence */
-    .top-nav { display: flex; gap: 4px 20px; overflow-x: auto; scrollbar-width: none; margin-top: -8px; }
+    .top-nav { display: flex; gap: 4px 20px; overflow-x: auto; scrollbar-width: none; }
     .top-nav::-webkit-scrollbar { display: none; }
     .top-nav a { color: #cbd5e1; text-decoration: none; font-size: 0.875rem; white-space: nowrap; padding: 8px 0; border-bottom: 2px solid transparent; }
     .top-nav a:hover { color: #ffffff; }
     .top-nav a[aria-current="page"] { color: #ffffff; border-bottom-color: #cbd5e1; }
     .theme-btn { font: inherit; font-size: 0.8125rem; color: #e2e8f0; background: transparent; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 8px; padding: 8px 12px; cursor: pointer; }
     .theme-btn:hover { background: rgba(255, 255, 255, 0.1); }
-    .hero-right { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .menu-btn { display: none; }
+    .hero-top-row { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 4px 8px; }
+    .menu-panel { display: contents; }
+    .top-nav { grid-column: 1 / -1; grid-row: 2; min-width: 0; }
+    [data-theme-toggle] { grid-row: 1; grid-column: -2; }
+    @media (max-width: 860px) {
+      .js .menu-btn { display: block; grid-row: 1; grid-column: -2; min-height: 44px; }
+      .menu-panel { display: block; grid-column: 1 / -1; padding-top: 8px; }
+      .js .menu-panel { display: none; }
+      .js .menu-panel.open { display: block; }
+      .top-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; margin: 0 0 12px; border-top: 1px solid rgba(255, 255, 255, 0.16); }
+      .top-nav a { min-height: 44px; display: flex; align-items: center; font-size: 1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
+      .top-nav a[aria-current="page"] { border-bottom-color: #ffffff; font-weight: 600; }
+      .menu-panel [data-theme-toggle] { width: 100%; min-height: 44px; }
+    }
+    @media (max-width: 860px) {
+      .js .date-pill { grid-row: 3; grid-column: 1 / -1; justify-self: start; margin-top: 8px; }
+    }
     .hero-note { margin: 0; font-size: 0.875rem; color: #cbd5e1; }
     .hero-note a, .hero-note button { color: #ffffff; font: inherit; background: none; border: 0; padding: 4px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
     a:focus-visible, button:focus-visible { outline: 2px solid #818cf8; outline-offset: 2px; }
@@ -1789,7 +1806,7 @@
       :root { --bg-page: #fff; --bg-card: #fff; --bg-soft: #fff; --ink-strong: #000; --text-primary: #000; --text-secondary: #222; --text-muted: #444; }
       .hero-header, .site-header { background: #fff; color: #000; }
       .hero-title, .verdict-heading, .verdict-summary, .score-tile, .score-label, .brand-kicker, .date-pill, .hero-note { color: #000 !important; }
-      .top-nav, .theme-btn, .hero-actions, .mobile-nav, .controls-stack, .modal-backdrop, .toast, .link-row, .hero-note { display: none !important; }
+      .menu-panel, .menu-btn, .hero-actions, .mobile-nav, .controls-stack, .modal-backdrop, .toast, .link-row, .hero-note { display: none !important; }
       .card, .ind-card, .gauge-card, tr { break-inside: avoid; box-shadow: none; }
     }
 
@@ -1804,16 +1821,17 @@
     <div class="container hero-inner">
       <div class="hero-top-row">
         <span class="brand-kicker">India Economic Health Monitor</span>
-        <span class="hero-right">
-          <span class="date-pill">Data checked {{ site.asOf }}</span>
-          <button type="button" class="theme-btn" data-theme-toggle>Dark mode</button>
-        </span>
-      </div>
+        <span class="date-pill">Data checked {{ site.asOf }}</span>
+        <button type="button" class="theme-btn menu-btn" data-menu-toggle aria-expanded="false" aria-controls="siteMenu">Menu</button>
+        <div class="menu-panel" id="siteMenu">
       <nav class="top-nav" aria-label="Main">
         {%- for slug, label in nav %}
         <a href="{{ slug or './' }}"{% if not slug %} aria-current="page"{% endif %}>{{ label }}</a>
         {%- endfor %}
       </nav>
+          <button type="button" class="theme-btn" data-theme-toggle>Dark mode</button>
+        </div>
+      </div>
 
       <h1 class="hero-title">Business cycle dashboard</h1>
 

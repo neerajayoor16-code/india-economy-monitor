@@ -28,6 +28,22 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .nav-links a { color: #cbd5e1; text-decoration: none; font-size: 0.875rem; white-space: nowrap; padding: 8px 0; border-bottom: 2px solid transparent; }
 .nav-links a:hover { color: #fff; }
 .nav-links a[aria-current="page"] { color: #fff; border-bottom-color: #cbd5e1; }
+/* Phone and tablet: one Menu button. Without JavaScript all links stay visible. */
+.menu-btn { display: none; }
+.head-row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 8px; }
+.menu-panel { display: contents; }
+.nav-links { grid-column: 1 / -1; grid-row: 2; min-width: 0; }
+[data-theme-toggle] { grid-row: 1; grid-column: -2; }
+@media (max-width: 860px) {
+  .js .menu-btn { display: block; grid-row: 1; grid-column: -2; min-height: 44px; }
+  .menu-panel { display: block; grid-column: 1 / -1; padding-top: 8px; }
+  .js .menu-panel { display: none; }
+  .js .menu-panel.open { display: block; }
+  .nav-links { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; margin: 0 0 12px; border-top: 1px solid rgba(255, 255, 255, 0.16); }
+  .nav-links a { min-height: 44px; display: flex; align-items: center; font-size: 1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
+  .nav-links a[aria-current="page"] { border-bottom-color: #ffffff; font-weight: 600; }
+  .menu-panel [data-theme-toggle] { width: 100%; min-height: 44px; }
+}
 .theme-btn { font: inherit; font-size: 0.8125rem; color: #e2e8f0; background: transparent; border: 1px solid rgba(255,255,255,0.28); border-radius: 8px; padding: 8px 12px; cursor: pointer; white-space: nowrap; }
 .theme-btn:hover { background: rgba(255,255,255,0.1); }
 main.wrap { padding-top: 32px; padding-bottom: 48px; }
