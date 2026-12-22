@@ -6,7 +6,10 @@ cpi_breakdown()   India's inflation by spending category, rural, urban and food 
 state_cpi()       the same month's inflation for every state and union territory (MoSPI)
 market_context()  rupee per US dollar (RBI home page) and foreign exchange reserves (RBI weekly supplement)
 oecd_series()     long monthly series from OECD: rupee, 10-year bond yield, share prices, exports
-world_monthly()   inflation, quarterly GDP growth and overnight interest rates for India and other countries (OECD)
+world_monthly()   inflation and quarterly GDP growth for India and other countries (OECD)
+world_bank()      yearly growth, inflation, unemployment and GDP per person (World Bank)
+world_debt()      government debt as a share of GDP (IMF)
+world_rates()     central bank rates (Bank for International Settlements), and india_policy_rate() for the long history
 """
 from __future__ import annotations
 
@@ -151,3 +154,73 @@ def world_monthly(today: dt.date | None = None) -> dict:
                                    f"Q..{_OECD_COUNTRIES}...B1GQ......GY.", f"{today.year - 1}-Q1"), 1,
                              lambda t: f"{['Jan-Mar', 'Apr-Jun', 'Jul-Sep', 'Oct-Dec'][int(t[-1]) - 1]} {t[:4]}"),
     }
+
+
+WORLD_BANK = {"gdp_growth_year": ("NY.GDP.MKTP.KD.ZG", 1), "inflation_year": ("FP.CPI.TOTL.ZG", 1), "unemployment": ("SL.UEM.TOTL.ZS", 1),
+              "gdp_per_person": ("NY.GDP.PCAP.CD", 0)}
+
+
+def parse_world_bank(reply: list, digits: int) -> dict:
+    """{'IND': {'value':, 'period': '2025'}, ...}: the newest year with a number for each country."""
+    if not isinstance(reply, list) or len(reply) != 2 or not reply[1]:
+        raise FetchError(f"World Bank: unexpected reply {str(reply)[:120]}")
+    out = {}
+    for r in reply[1]:
+        c, year, v = r["countryiso3code"], r["date"], r["value"]
+        if c in COUNTRIES and v is not None and (c not in out or year > out[c]["period"]):
+            out[c] = {"value": round(float(v), digits), "period": year}
+    return out
+
+
+def world_bank() -> dict:
+    out = {}
+    for name, (code, digits) in WORLD_BANK.items():
+        url = f"https://api.worldbank.org/v2/country/{';'.join(COUNTRIES)}/indicator/{code}?format=json&per_page=100&mrv=5"
+        out[name] = parse_world_bank(http_get(url, expect="json").json(), digits)
+        if "IND" not in out[name]:
+            raise FetchError(f"World Bank {code}: no number for India")
+    return out
+
+
+def parse_debt(reply: dict, today: dt.date) -> dict:
+    """The last finished year for each country. The IMF table also holds forecasts for later years; those are not used."""
+    table = (reply.get("values") or {}).get("GGXWDG_NGDP") or {}
+    out = {}
+    for c in COUNTRIES:
+        years = [y for y, v in (table.get(c) or {}).items() if v is not None and int(y) < today.year]
+        if years:
+            out[c] = {"value": round(float(table[c][max(years)]), 1), "period": max(years)}
+    if "IND" not in out:
+        raise FetchError("IMF debt table: no number for India")
+    return out
+
+
+def world_debt(today: dt.date | None = None) -> dict:
+    url = f"https://www.imf.org/external/datamapper/api/v1/GGXWDG_NGDP/{'/'.join(COUNTRIES)}"
+    return {"debt": parse_debt(http_get(url, expect="json").json(), today or dt.date.today())}
+
+
+BIS = "https://stats.bis.org/api/v1/data/WS_CBPOL/M.{areas}?startPeriod={start}&format=csv"
+_BIS_CODES = {"IN": "IND", "CN": "CHN", "US": "USA", "ID": "IDN", "BR": "BRA"}
+
+
+def parse_bis(text: str) -> dict[str, list[tuple[str, float]]]:
+    """{'IND': [('2026-11', 5.5), ...], ...}, oldest first."""
+    out: dict[str, list] = {}
+    for r in csv.DictReader(io.StringIO(text)):
+        code, v = _BIS_CODES.get(r.get("REF_AREA", "")), r.get("OBS_VALUE")
+        if code and v not in (None, "", "NaN"):
+            out.setdefault(code, []).append((r["TIME_PERIOD"], round(float(v), 2)))
+    if "IND" not in out:
+        raise FetchError("BIS policy rates: no rows for India")
+    return {k: sorted(v) for k, v in out.items()}
+
+
+def world_rates(today: dt.date | None = None) -> dict:
+    today = today or dt.date.today()
+    got = parse_bis(http_get(BIS.format(areas="+".join(_BIS_CODES), start=f"{today.year - 1}-01")).text)
+    return {"policy_rate": {c: {"value": v[-1][1], "period": dt.datetime.strptime(v[-1][0], "%Y-%m").strftime("%b %Y")} for c, v in got.items()}}
+
+
+def india_policy_rate(start: str = "2005-01") -> list[tuple[str, float]]:
+    return parse_bis(http_get(BIS.format(areas="IN", start=start)).text)["IND"]

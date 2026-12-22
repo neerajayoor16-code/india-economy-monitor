@@ -1,0 +1,15 @@
+indicator,value,period,signal,source,source_url
+CPI Retail Inflation,6.17% YoY,Nov 2026,Warning sign,MoSPI (base 2024=100),https://esankhyiki.mospi.gov.in/
+WPI Wholesale Inflation,11.92% YoY,Nov 2026,Warning sign,DPIIT via MoSPI (base 2022-23),https://esankhyiki.mospi.gov.in/
+Unemployment Rate (PLFS),4.7%,Nov 2026,Good,"MoSPI PLFS (monthly, age 15+)",https://esankhyiki.mospi.gov.in/
+Bank Credit Growth,20.27% YoY,"Nov 30, 2026",Warning sign,RBI Weekly Statistical Supplement,https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64221
+RBI Repo Rate (Policy Rate),6.00%,"Dec 21, 2026",Watch closely,RBI website (Current Rates),https://www.rbi.org.in/home.aspx
+Index of Core Industries (ICI),+4.5% YoY,Nov 2026,Good,"Office of the Economic Adviser, DPIIT (via PIB)",https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2352445
+Index of Industrial Production (IIP),+13.2% YoY,Oct 2026,Good,MoSPI (base 2022-23),https://esankhyiki.mospi.gov.in/
+Railway Freight Loading,+3.63% YoY,Nov 2026,Good,Ministry of Railways (via PIB),https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2345945
+GST Collections,Rs. 2.17 Lakh Cr,Nov 2026,Good,GSTN monthly revenue report,https://tutorial.gst.gov.in/downloads/news/final_monthly_gst_data_for_nov_2026_for_publishing.pdf
+Real GDP Growth (Reference),7.9% YoY,Q2 FY27,Good,MoSPI National Accounts (base 2022-23),https://esankhyiki.mospi.gov.in/
+Bond Yield Spread (10Y vs Repo),+126 bps,"Dec 21, 2026",Good,RBI website (Government Securities Market),https://www.rbi.org.in/home.aspx
+Consumer Confidence (RBI),113.1,Nov 2026,Good,RBI Urban Consumer Confidence Survey,https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=24132
+Business Expectations (RBI),126.3,Q3 FY27 (expected),Good,RBI Industrial Outlook Survey,https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=24090
+OECD Leading Index (CLI),102.11,Nov 2026,Good,OECD Data Explorer,https://www.oecd.org/en/data/indicators/composite-leading-indicator-cli.html

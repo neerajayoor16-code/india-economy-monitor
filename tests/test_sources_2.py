@@ -193,3 +193,10 @@ def test_change_log_skips_noise(tmp_path, monkeypatch):
         {"indicator": "cpi", "kind": "updated", "from": "6.09%", "to": "6.17%", "period": "Nov 2026"},
         {"indicator": "iip", "kind": "revised for Sep 2026", "from": 6.7, "to": 6.3}], now)
     assert [c["indicator"] for c in json.loads((tmp_path / "changes.json").read_text())] == ["cpi", "iip"]
+
+
+def test_change_equals_the_difference_of_the_printed_numbers():
+    assert insights._change("rail_freight", 8.32, 3.63) == "-4.7 points"   # printed: +8.3% and +3.6%
+    assert insights._change("cpi", 6.09, 6.17) == "+0.08 points"
+    assert insights._change("repo_rate", 6.0, 6.0) == "0"
+    assert insights._change("yield_spread", 123, 126) == "+3 bps"

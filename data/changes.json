@@ -1,29 +1,5 @@
 [
  {
-  "indicator": "repo_rate",
-  "kind": "updated",
-  "from": "6.00%",
-  "to": "6.00%",
-  "period": "Dec 21, 2026",
-  "time": "2026-12-22T14:07+05:30"
- },
- {
-  "indicator": "yield_spread",
-  "kind": "updated",
-  "from": "+123 bps",
-  "to": "+126 bps",
-  "period": "Dec 21, 2026",
-  "time": "2026-12-22T14:07+05:30"
- },
- {
-  "indicator": "nifty",
-  "kind": "updated",
-  "from": "25,728.55",
-  "to": "25,562.55",
-  "period": "Dec 21, 2026",
-  "time": "2026-12-22T14:07+05:30"
- },
- {
   "indicator": "gst",
   "kind": "updated",
   "from": "Rs. 2.31 Lakh Cr",

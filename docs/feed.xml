@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+<title>India Economic Health Monitor: new official numbers</title>
+<link>https://neerajayoor16-code.github.io/india-economy-monitor/</link>
+<atom:link href="https://neerajayoor16-code.github.io/india-economy-monitor/feed.xml" rel="self" type="application/rss+xml"/>
+<description>One entry each time an official number changes.</description><language>en-in</language>
+<item><title>GST Collections: Rs. 2.17 Lakh Cr (Nov 2026)</title><link>https://neerajayoor16-code.github.io/india-economy-monitor/indicators/gst/</link><description>Before: Rs. 2.31 Lakh Cr.</description><pubDate>Tue, 22 Dec 2026 14:07:00 +0530</pubDate><guid isPermaLink="false">gst-2026-12-22T14:07+05:30-Rs. 2.17 Lakh Cr</guid></item>
+<item><title>Passenger Vehicle Sales: 4.36 Lakh Units (Nov 2026)</title><link>https://neerajayoor16-code.github.io/india-economy-monitor/indicators/vehicles/</link><description>Before: 5.19 Lakh Units.</description><pubDate>Tue, 22 Dec 2026 14:07:00 +0530</pubDate><guid isPermaLink="false">vehicles-2026-12-22T14:07+05:30-4.36 Lakh Units</guid></item>
+</channel></rss>

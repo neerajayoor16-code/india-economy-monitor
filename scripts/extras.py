@@ -6,7 +6,8 @@ These numbers add background. They never change a signal, the phase or the score
 in the run report but never stops the update. The old number stays, with its own date shown on the page.
   - inflation by category and by state: fetched again when MoSPI publishes a new CPI month
   - rupee and reserves: every run
-  - OECD series, country comparison and MoSPI's release calendar: once a day (full runs)
+  - OECD series, monthly country numbers and MoSPI's release calendar: once a day (full runs)
+  - World Bank, IMF and BIS country numbers: once a month
 """
 from __future__ import annotations
 
@@ -17,11 +18,12 @@ import time
 import traceback
 from pathlib import Path
 
-import history
-from fetchers import NoNewRelease, SourceRefused
-from fetchers import extras as fx
-from fetchers import rbi, release_calendar
-from fetchers.common import FetchError, get_once
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import history  # noqa: E402
+from fetchers import NoNewRelease, SourceRefused  # noqa: E402
+from fetchers import extras as fx  # noqa: E402
+from fetchers import rbi, release_calendar  # noqa: E402
+from fetchers.common import FetchError, get_once  # noqa: E402
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 
@@ -116,8 +118,11 @@ def refresh(cpi: dict | None, today: dt.date, light: bool, log: list, bank_credi
         step("oecd_series", series)
         step("world_monthly", world)
         step("release_calendar", cal)
-        if hasattr(fx, "world_annual") and (state.get("world_annual") or {}).get("checked", "")[:7] != iso[:7]:
-            step("world_annual", lambda: state.__setitem__("world_annual", {**fx.world_annual(today), "checked": iso}))
+        # Yearly numbers change a few times a year, so they are asked for once a month. Each source is its own step:
+        # if one says no, the others still work and the page simply leaves that row out.
+        for name, fn in (("world_bank", fx.world_bank), ("world_debt", fx.world_debt), ("world_rates", fx.world_rates)):
+            if (state.get(name) or {}).get("checked", "")[:7] != iso[:7]:
+                step(name, lambda name=name, fn=fn: state.__setitem__(name, {**fn(), "checked": iso}))
     save(state)
 
 

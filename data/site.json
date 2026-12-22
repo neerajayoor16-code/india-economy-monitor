@@ -210,18 +210,6 @@
   "monthly": {
     "rows": [
       {
-        "key": "cpi",
-        "name": "CPI Retail Inflation",
-        "move": "worse",
-        "latest": "6.17%",
-        "latestPeriod": "Nov 2026",
-        "previous": "6.09%",
-        "previousPeriod": "Oct 2026",
-        "change": "+0.08 points",
-        "signal": "warn",
-        "isNew": true
-      },
-      {
         "key": "bank_credit",
         "name": "Bank Credit Growth",
         "move": "worse",
@@ -253,7 +241,7 @@
         "latestPeriod": "Nov 2026",
         "previous": "+8.3%",
         "previousPeriod": "Oct 2026",
-        "change": "-4.69 points",
+        "change": "-4.7 points",
         "signal": "good",
         "isNew": true
       },
@@ -266,18 +254,6 @@
         "previous": "+12.4%",
         "previousPeriod": "Oct 2026",
         "change": "-6.7 points",
-        "signal": "good",
-        "isNew": true
-      },
-      {
-        "key": "consumer_confidence",
-        "name": "Consumer Confidence (RBI)",
-        "move": "worse",
-        "latest": "113.1",
-        "latestPeriod": "Nov 2026",
-        "previous": "113.5",
-        "previousPeriod": "Sep 2026",
-        "change": "-0.4 points",
         "signal": "good",
         "isNew": true
       },
@@ -330,30 +306,6 @@
         "isNew": true
       },
       {
-        "key": "gdp",
-        "name": "Real GDP Growth (Reference)",
-        "move": "better",
-        "latest": "7.9%",
-        "latestPeriod": "Q2 FY27",
-        "previous": "7.8%",
-        "previousPeriod": "Q1 FY27",
-        "change": "+0.1 points",
-        "signal": "good",
-        "isNew": true
-      },
-      {
-        "key": "nifty",
-        "name": "Nifty 50 (Stock Market)",
-        "move": "better",
-        "latest": "25,562",
-        "latestPeriod": "Dec 21, 2026",
-        "previous": "25,350",
-        "previousPeriod": "Nov 23, 2026",
-        "change": "+0.8%",
-        "signal": "nodata",
-        "isNew": true
-      },
-      {
         "key": "oecd_cli",
         "name": "OECD Leading Index (CLI)",
         "move": "better",
@@ -373,7 +325,7 @@
         "latestPeriod": "Dec 21, 2026",
         "previous": "5.50%",
         "previousPeriod": "Nov 23, 2026",
-        "change": "+0.5 points",
+        "change": "+0.50 points",
         "signal": "watch",
         "isNew": true
       },
@@ -390,6 +342,54 @@
         "isNew": true
       },
       {
+        "key": "cpi",
+        "name": "CPI Retail Inflation",
+        "move": "same",
+        "latest": "6.17%",
+        "latestPeriod": "Nov 2026",
+        "previous": "6.09%",
+        "previousPeriod": "Oct 2026",
+        "change": "+0.08 points",
+        "signal": "warn",
+        "isNew": true
+      },
+      {
+        "key": "gdp",
+        "name": "Real GDP Growth (Reference)",
+        "move": "same",
+        "latest": "7.9%",
+        "latestPeriod": "Q2 FY27",
+        "previous": "7.8%",
+        "previousPeriod": "Q1 FY27",
+        "change": "+0.1 points",
+        "signal": "good",
+        "isNew": true
+      },
+      {
+        "key": "nifty",
+        "name": "Nifty 50 (Stock Market)",
+        "move": "same",
+        "latest": "25,562",
+        "latestPeriod": "Dec 21, 2026",
+        "previous": "25,350",
+        "previousPeriod": "Nov 23, 2026",
+        "change": "+0.8%",
+        "signal": "nodata",
+        "isNew": true
+      },
+      {
+        "key": "consumer_confidence",
+        "name": "Consumer Confidence (RBI)",
+        "move": "same",
+        "latest": "113.1",
+        "latestPeriod": "Nov 2026",
+        "previous": "113.5",
+        "previousPeriod": "Sep 2026",
+        "change": "-0.4 points",
+        "signal": "good",
+        "isNew": true
+      },
+      {
         "key": "industrial_outlook",
         "name": "Business Expectations (RBI)",
         "move": "better",
@@ -402,11 +402,11 @@
         "isNew": false
       }
     ],
-    "better": 7,
-    "worse": 6,
+    "better": 5,
+    "worse": 4,
     "text": {
-      "improved": "WPI Wholesale Inflation (12.29% to 11.92%); Unemployment Rate (PLFS) (4.9% to 4.7%); Index of Industrial Production (IIP) (+6.3% to +13.2%); GST Collections (+22.9% to +27.2%); Real GDP Growth (Reference) (7.8% to 7.9%); Nifty 50 (Stock Market) (25,350 to 25,562); OECD Leading Index (CLI) (101.92 to 102.11)",
-      "worsened": "CPI Retail Inflation (6.09% to 6.17%); Bank Credit Growth (19.31% to 20.27%); Index of Core Industries (ICI) (+11.6% to +4.5%); Railway Freight Loading (+8.3% to +3.6%); Passenger Vehicle Sales (+12.4% to +5.7%); Consumer Confidence (RBI) (113.5 to 113.1)",
+      "improved": "WPI Wholesale Inflation (12.29% to 11.92%); Unemployment Rate (PLFS) (4.9% to 4.7%); Index of Industrial Production (IIP) (+6.3% to +13.2%); GST Collections (+22.9% to +27.2%); OECD Leading Index (CLI) (101.92 to 102.11)",
+      "worsened": "Bank Credit Growth (19.31% to 20.27%); Index of Core Industries (ICI) (+11.6% to +4.5%); Railway Freight Loading (+8.3% to +3.6%); Passenger Vehicle Sales (+12.4% to +5.7%)",
       "watch": "Inflationary pressure: retail inflation is 6.17% and wholesale inflation is 11.92%; Credit overheating: bank credit is growing 20.27%",
       "neutral": "RBI Repo Rate (Policy Rate) (5.50% to 6.00%); Bond Yield Spread (10Y vs Repo) (+171 bps to +126 bps)"
     },
@@ -604,8 +604,8 @@
       "unit": "%",
       "display": "8.64% YoY",
       "period": "Nov 2026",
-      "previous": "",
-      "previousPeriod": "",
+      "previous": "8.51% YoY",
+      "previousPeriod": "Oct 2026",
       "source": "MoSPI",
       "meaning": "How fast food prices are rising. Food is the largest part of most household budgets."
     },
@@ -615,8 +615,8 @@
       "unit": "%",
       "display": "6.74% YoY",
       "period": "Nov 2026",
-      "previous": "",
-      "previousPeriod": "",
+      "previous": "6.63% YoY",
+      "previousPeriod": "Oct 2026",
       "source": "MoSPI",
       "meaning": "Retail inflation in villages. When it is above the national rate, rural budgets are squeezed more."
     },

@@ -109,7 +109,11 @@ def build(out_dir: Path) -> list[Path]:
     check_site(site, phases)
     phases = {k: dict(v) for k, v in phases.items()}
     phases[site["phaseKey"]]["badge"] = site["youAreHereBadge"]
+    phases[site["phaseKey"]]["title"] += " · India today"
+    if [e for e in phases.values() if "today)" in e["title"]]:
+        raise BuildError("phases.json titles must not say 'today': the build adds it to the current phase")
 
+    import pages
     env = Environment(
         loader=FileSystemLoader(TEMPLATES),
         autoescape=True,
@@ -124,16 +128,19 @@ def build(out_dir: Path) -> list[Path]:
         phase_key_json=js_json(site["phaseKey"]),
         site=site,
         cfg=cfg,
+        nav=pages.NAV,
+        foot=pages.FOOT,
+        theme_js=Markup((TEMPLATES / "assets" / "theme.js").read_text("utf8")),
     )
     out_dir.mkdir(parents=True, exist_ok=True)
     target = out_dir / "index.html"
     target.write_text(html, "utf8")
 
-    import pages
-    import rules
     latest = load_json("latest.json")
-    written = pages.build_pages(env, out_dir, DATA, indicators, site, cfg, rules.RULES_DOC, rules.PHASE_DOC,
-                                latest.get("readings", {}))
+    try:
+        written = pages.build_pages(env, out_dir, TEMPLATES / "assets", indicators, site, cfg, latest.get("readings", {}))
+    except (ValueError, KeyError, StopIteration) as e:
+        raise BuildError(f"{type(e).__name__}: {e}") from e
     leftover = [p for p in [target, *written] if p.suffix == ".html" and ("{{" in p.read_text("utf8") or "{%" in p.read_text("utf8"))]
     if leftover:
         raise BuildError(f"unfilled template code in {leftover}")

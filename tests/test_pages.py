@@ -1,0 +1,204 @@
+"""Tests for the reader pages: calculators, downloads, feed, calendar, world, states, Hindi, and the built files."""
+import csv
+import datetime as dt
+import json
+import re
+import shutil
+import subprocess
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
+import build  # noqa: E402
+import extras  # noqa: E402
+import history  # noqa: E402
+import pages  # noqa: E402
+import pages_tools as tools  # noqa: E402
+import rules  # noqa: E402
+import series  # noqa: E402
+from fetchers import FetchError  # noqa: E402
+from fetchers import extras as fx  # noqa: E402
+
+CFG = json.loads((ROOT / "data" / "site_config.json").read_text("utf8"))
+SITE = json.loads((ROOT / "data" / "site.json").read_text("utf8"))
+
+
+@pytest.fixture(scope="module")
+def out(tmp_path_factory):
+    folder = tmp_path_factory.mktemp("docs")
+    build.build(folder)
+    return folder
+
+
+# --------------------------------------------------------------------- calculators (the browser's own code, run by node)
+def js(expr):
+    if not shutil.which("node"):
+        pytest.skip("node is not installed")
+    code = f"const c=require({json.dumps(str(ROOT / 'templates/assets/calculators.js'))});console.log(JSON.stringify({expr}))"
+    return json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
+
+
+def test_real_raise_example_from_the_plan():
+    assert round(js("c.real(5, 6)"), 2) == -0.94          # Rs. 50,000, raise 5%, inflation 6%
+
+
+def test_loan_sums_match_a_month_by_month_run():
+    emi = js("c.emi(4000000, 8.5, 240)")
+    bal = 4_000_000.0
+    for _ in range(240):
+        bal = bal * (1 + 0.085 / 12) - emi
+    assert abs(bal) < 0.01                                 # the loan is exactly paid off after the last payment
+    assert js("c.emi(1200, 0, 12)") == 100
+    assert abs(js("c.monthsFor(4000000, 8.5, c.emi(4000000, 8.5, 240))") - 240) < 1e-6
+    assert js("c.monthsFor(4000000, 12, 30000) === Infinity")  # payment below the monthly interest: never repaid
+
+
+def test_saving_and_retirement_sums():
+    save = js("c.monthlySaving(1000000, 6, 60)")
+    total = 0.0
+    for _ in range(60):
+        total = total * 1.005 + save
+    assert abs(total - 1_000_000) < 0.01
+    assert js("c.lasts(120000, 10000, 0, 0)") == 12        # Rs. 1.2 lakh at Rs. 10,000 a month lasts 12 months
+    assert js("c.lasts(100000000, 1000, 6, 0)") == 720     # capped at 60 years
+
+
+def test_personal_basket():
+    b = js("c.basket([{spend:1100, rate:10},{spend:1000, rate:0}])")
+    assert b["now"] == 2100 and abs(b["before"] - 2000) < 1e-6 and abs(b["rate"] - 5) < 1e-6
+
+
+# --------------------------------------------------------------------- downloads, feed, calendar
+def test_downloads_match_the_saved_history(out):
+    for f in (out / "data").glob("*.csv"):
+        rows = list(csv.DictReader(f.open(encoding="utf8")))
+        assert rows, f.name
+        if f.stem != "latest":
+            assert len(rows) == len(history.read(f.stem))
+    names = {f.stem for f in (out / "data").glob("*.csv")}
+    assert not names & set(series.NOT_OFFERED), "licensed data must not be offered as a file"
+    latest = (out / "data" / "latest.csv").read_text("utf8")
+    assert "Nifty" not in latest and "Passenger" not in latest and "CPI Retail Inflation" in latest
+
+
+def test_feed_is_valid_and_quiet():
+    names = {"cpi": "CPI & more", "nifty": "Nifty"}
+    root = ET.fromstring(tools.feed_xml(CFG, names).encode("utf8"))
+    assert root.tag == "rss"
+
+
+def test_feed_leaves_out_noise(tmp_path, monkeypatch):
+    t = "2026-12-22T14:07+05:30"
+    (tmp_path / "changes.json").write_text(json.dumps([
+        {"indicator": "cpi", "kind": "updated", "from": "6.09%", "to": "6.17%", "period": "Nov 2026", "time": t},
+        {"indicator": "cpi", "kind": "updated", "from": "6%", "to": "6%", "period": "Nov 2026", "time": t},
+        {"indicator": "nifty", "kind": "updated", "from": "1", "to": "2", "period": "x", "time": t},
+        {"indicator": "gone", "kind": "updated", "from": "1", "to": "2", "period": "x", "time": t}]), "utf8")
+    monkeypatch.setattr(extras, "DATA", tmp_path)
+    items = ET.fromstring(tools.feed_xml(CFG, {"cpi": "CPI <&>", "nifty": "Nifty"}).encode("utf8")).findall(".//item")
+    assert [i.find("title").text for i in items] == ["CPI <&>: 6.17% (Nov 2026)"]
+
+
+def test_calendar_file_follows_the_format():
+    raw = tools.calendar_ics(CFG, dt.date(2026, 12, 22))
+    lines = raw.split("\r\n")
+    assert lines[0] == "BEGIN:VCALENDAR" and lines[-2] == "END:VCALENDAR"
+    assert all(len(x.encode("utf8")) <= 75 for x in lines)
+    assert raw.count("BEGIN:VEVENT") == raw.count("END:VEVENT") > 10
+    uids = re.findall(r"UID:(\S+)", raw)
+    assert len(uids) == len(set(uids)), "two events share one identity: a calendar app would drop one"
+
+
+# --------------------------------------------------------------------- world and states
+def test_world_bank_uses_the_newest_year_with_a_number():
+    row = lambda c, y, v: {"countryiso3code": c, "date": y, "value": v}  # noqa: E731
+    got = fx.parse_world_bank([{}, [row("IND", "2025", None), row("IND", "2024", 6.49), row("USA", "2025", 2.1), row("FRA", "2025", 1)]], 1)
+    assert got == {"IND": {"value": 6.5, "period": "2024"}, "USA": {"value": 2.1, "period": "2025"}}
+    with pytest.raises(FetchError):
+        fx.parse_world_bank([{"message": "error"}], 1)
+
+
+def test_debt_never_uses_a_forecast_year():
+    reply = {"values": {"GGXWDG_NGDP": {"IND": {"2024": 81.0, "2025": 80.4, "2026": 79.9, "2030": 75}}}}
+    assert fx.parse_debt(reply, dt.date(2026, 12, 22)) == {"IND": {"value": 80.4, "period": "2025"}}
+    with pytest.raises(FetchError):
+        fx.parse_debt({"values": {}}, dt.date(2026, 12, 22))
+
+
+def test_policy_rates_from_bis():
+    text = "FREQ,REF_AREA,TIME_PERIOD,OBS_VALUE\nM,IN,2026-11,5.75\nM,IN,2026-10,5.5\nM,US,2026-11,3.6\nM,CN,2026-11,NaN\n"
+    assert fx.parse_bis(text) == {"IND": [("2026-10", 5.5), ("2026-11", 5.75)], "USA": [("2026-11", 3.6)]}
+    with pytest.raises(FetchError):
+        fx.parse_bis("REF_AREA,TIME_PERIOD,OBS_VALUE\nUS,2026-11,3.6\n")
+
+
+def test_world_page_works_when_a_source_is_missing(monkeypatch):
+    monthly = {"inflation": {c: {"value": 1.0, "period": "Nov 2026"} for c in ("IND", "CHN", "USA")}}
+    monkeypatch.setattr(extras, "load", lambda: {"world_monthly": monthly, "world_bank": {}})
+    page = tools.world_page()
+    assert [m["key"] for m in page["measures"]] == ["inflation"]
+    assert "Vietnam" in page["charts"][0]["note"]          # a missing country is named, not hidden
+    monkeypatch.setattr(extras, "load", lambda: {})
+    with pytest.raises(ValueError):
+        tools.world_page()
+
+
+def test_every_state_has_its_own_tile():
+    places = [(c, r) for _, _, c, r in tools.TILES.values()]
+    assert len(tools.TILES) == 36 and len(set(places)) == 36 and len({t[0] for t in tools.TILES.values()}) == 36
+
+
+def test_unknown_state_name_stops_the_build(monkeypatch):
+    monkeypatch.setattr(extras, "load", lambda: {"states": {"values": {"New State": 5.0}, "period": "Nov 2026", "period_end": "2026-11-30"}})
+    with pytest.raises(ValueError, match="New State"):
+        tools.states_page({})
+
+
+# --------------------------------------------------------------------- Hindi
+def test_hindi_covers_everything_the_site_can_say():
+    assert {i["key"] for i in build.load_json("indicators.json")} == set(tools.HI_NAMES)
+    assert set(tools.HI_SIGNAL) == set(rules.LABEL)
+    r = lambda cpi, wpi, credit: {"cpi": {"value": cpi}, "wpi": {"value": wpi}, "bank_credit": {"value": credit}, "unemployment": {"value": 9}}  # noqa: E731
+    bad = {k: "warn" for k in rules.ACTIVITY + ["unemployment"]}
+    risks = [x for v in ((7, 9, 25), (-1, 1, 5)) for x in rules.risks_for(r(*v), bad)]
+    assert {x["key"] for x in risks} == set(tools.HI_RISK)
+    heads = {rules.phase_for({"value": v, "details": {"rising": up}}, risks if hot else [])[1]
+             for v in (99, 101) for up in (True, False) for hot in (True, False)}
+    assert heads == set(tools.HI_PHASE)
+
+
+# --------------------------------------------------------------------- built files
+def test_every_internal_link_leads_somewhere(out):
+    broken = []
+    for page in out.rglob("*.html"):
+        body = re.sub(r"<script\b.*?</script>", "", page.read_text("utf8"), flags=re.S)
+        for link in re.findall(r'(?:href|src)="([^"#?]+)', body):
+            if re.match(r"[a-z]+:|//", link):
+                continue
+            target = (page.parent / link).resolve()
+            if not (target.is_file() or (target / "index.html").is_file()):
+                broken.append(f"{page.relative_to(out)} -> {link}")
+    # Reviews of earlier months are written once and stay on the live site; this fresh folder does not have them.
+    assert not [b for b in broken if "reviews/20" not in b.split(" -> ")[1]], broken[:5]
+
+
+def test_pages_say_nothing_outdated(out):
+    text = " ".join(p.read_text("utf8") for p in out.rglob("*.html"))
+    for old in ("HSBC", "Conference Board", "every 30 minutes", "pmi.spglobal", "November 22, 2026"):
+        assert old.lower() not in text.lower(), old
+
+
+def test_score_page_uses_the_same_score_as_the_home_page(out):
+    s = SITE["score"]["score"]
+    assert f"Health score {s} of 100" in (out / "index.html").read_text("utf8")
+    assert "Experimental" in (out / "score" / "index.html").read_text("utf8")
+
+
+def test_history_chart_needs_two_points():
+    row = lambda d, v: {"period_end": d, "value": v, "period_label": d}  # noqa: E731
+    assert pages.svg_chart([row("2026-01-31", 1)]) == ""
+    assert pages.svg_chart([row("2026-01-31", 1), row("2026-02-28", 1)]).count("<circle") == 2

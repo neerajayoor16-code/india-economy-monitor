@@ -6,67 +6,34 @@
   <title>Methodology | India Economic Health Monitor</title>
   <meta name="description" content="Where every number comes from, how it is checked, and how the signals are decided." />
   <link rel="canonical" href="https://neerajayoor16-code.github.io/india-economy-monitor/methodology/" />
+  <link rel="alternate" type="application/rss+xml" title="New official numbers" href="https://neerajayoor16-code.github.io/india-economy-monitor/feed.xml" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="India Economic Health Monitor" />
   <meta property="og:title" content="Methodology" />
   <meta property="og:description" content="Where every number comes from, how it is checked, and how the signals are decided." />
   <meta property="og:url" content="https://neerajayoor16-code.github.io/india-economy-monitor/methodology/" />
   <meta name="twitter:card" content="summary" />
-  <style>
-    :root {
-      --bg: #f6f8fb; --card: #ffffff; --ink: #0f172a; --ink-2: #334155; --muted: #64748b; --line: #e2e8f0;
-      --navy: #081121; --good: #047857; --good-bg: #ecfdf5; --watch: #b45309; --watch-bg: #fffbeb;
-      --warn: #be123c; --warn-bg: #fff1f2; --accent: #4f46e5;
-      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: var(--font); background: var(--bg); color: var(--ink); line-height: 1.6; }
-    a { color: var(--ink); text-underline-offset: 3px; }
-    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    header { background: var(--navy); color: #fff; padding: 16px 0; }
-    header a { color: #e2e8f0; text-decoration: none; font-size: 0.875rem; }
-    header a:hover { color: #fff; }
-    .wrap { max-width: 880px; margin: 0 auto; padding: 0 16px; }
-    .nav { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; justify-content: space-between; }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 8px 16px; }
-    .brand { font-weight: 600; color: #fff !important; font-size: 0.9375rem; }
-    main { padding: 32px 0 48px; }
-    h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 8px; font-weight: 600; }
-    h2 { font-size: 1.25rem; margin: 32px 0 8px; font-weight: 600; }
-    h3 { font-size: 1rem; margin: 20px 0 4px; font-weight: 600; }
-    p { margin: 0 0 12px; color: var(--ink-2); }
-    .muted { color: var(--muted); font-size: 0.875rem; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin: 16px 0; }
-    .value { font-size: 2rem; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.2; }
-    .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.8125rem; font-weight: 500; border: 1px solid transparent; }
-    .badge-good { background: var(--good-bg); color: var(--good); border-color: #a7f3d0; }
-    .badge-watch { background: var(--watch-bg); color: var(--watch); border-color: #fde68a; }
-    .badge-warn { background: var(--warn-bg); color: var(--warn); border-color: #fecdd3; }
-    .stale { background: var(--watch-bg); border: 1px solid #fde68a; color: var(--watch); border-radius: 10px; padding: 8px 12px; font-size: 0.875rem; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
-    th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); }
-    th { color: var(--muted); font-weight: 500; }
-    td.num, th.num { text-align: right; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
-    .tile { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; text-decoration: none; }
-    .tile:hover { border-color: #cbd5e1; }
-    .tile .name { font-weight: 600; font-size: 0.9375rem; }
-    .chart { width: 100%; height: auto; display: block; }
-    footer { border-top: 1px solid var(--line); background: #fff; padding: 20px 0; font-size: 0.8125rem; color: var(--muted); }
-    footer p { color: var(--muted); }
-  </style>
+  <script src="../assets/theme.js?v=539c7560fa"></script>
+  <link rel="stylesheet" href="../assets/site.css?v=539c7560fa" />
   
 </head>
 <body>
-  <header>
-    <div class="wrap nav">
-      <a class="brand" href="../">India Economic Health Monitor</a>
+  <header class="site-head">
+    <div class="wrap wide">
+      <div class="head-row">
+        <a class="brand" href="../">India Economic Health Monitor</a>
+        <button type="button" class="theme-btn" data-theme-toggle>Dark mode</button>
+      </div>
       <nav class="nav-links" aria-label="Main">
         <a href="../">Dashboard</a>
         <a href="../indicators/">Indicators</a>
-        <a href="../reviews/">Monthly reviews</a>
-        <a href="../methodology/">Methodology</a>
-        <a href="../about/">About</a>
+        <a href="../compare/">Compare</a>
+        <a href="../time-machine/">Time machine</a>
+        <a href="../score/">Health score</a>
+        <a href="../affects-me/">How it affects me</a>
+        <a href="../world/">World</a>
+        <a href="../states/">States</a>
+        <a href="../data/">Data</a>
       </nav>
     </div>
   </header>
@@ -75,12 +42,29 @@
     <h1>Methodology</h1>
     <p>This page explains where every number comes from, how it is checked, and how the signals are decided. The rules below are the same rules the code uses.</p>
     <h2>How numbers are collected</h2>
-    <p>A program checks every official source every 30 minutes on weekdays from 09:30 to 18:30 IST, and runs a full check once a day. Sources: MoSPI (CPI, WPI, factory output, unemployment, GDP), the Reserve Bank of India (repo rate, bond yields, Nifty 50 as republished by RBI, bank credit, consumer and business surveys), OECD (leading indicator), PIB (core industries, railway freight), GSTN (GST revenue) and SIAM (vehicle sales).</p>
+    <p>A program on GitHub's servers asks every official source for new numbers, usually one to six times a day. GitHub decides the exact times. A new number normally appears here within hours of its release, and at the latest a day or so later. Sources: MoSPI (CPI, WPI, factory output, unemployment, GDP), the Reserve Bank of India (repo rate, bond yields, Nifty 50 as republished by RBI, bank credit, consumer and business surveys), OECD (leading indicator), PIB (core industries, railway freight), GSTN (GST revenue) and SIAM (vehicle sales).</p>
     <h2>How numbers are checked</h2>
     <p>A new number goes live only if it is a real number inside a sane range for that indicator, its period is not older than the number already shown, and it did not jump more than a set limit since the last value. If a check fails, the old number stays and the owner gets an alert. Where a source states its own growth rate, the program computes the rate itself and the two must match.</p>
     <h2>How the phase is decided</h2>
     <p>The phase follows the OECD&#39;s rule on its composite leading indicator (CLI) for India: above 100 and rising means expansion; above 100 and falling means slowdown; below 100 and falling means contraction; below 100 and rising means recovery. An expansion is called late-stage only when there is an overheating risk: inflationary pressure or credit overheating. Weak prices or slow credit never count as overheating.</p>
+    <h2>How risks are decided</h2>
+    <p>High inflation and weak inflation are different problems, so each risk has its own rule and its own direction.</p>
+    <ul>
+      <li><strong>Inflationary pressure</strong>: Moderate when retail inflation is above 4.5% or wholesale inflation is above 8%. High when retail inflation is above 6%.</li>
+      <li><strong>Weak price growth</strong>: Moderate when retail inflation is below 2%. High when it is below 0%.</li>
+      <li><strong>Credit overheating</strong>: Moderate when bank credit grows by more than 16%. High above 20%.</li>
+      <li><strong>Credit slowdown</strong>: Moderate when bank credit grows by less than 12%. High below 8%.</li>
+      <li><strong>Weak demand</strong>: Counts activity signals that are not Good (GDP, factory output, core industries, railway freight, GST, vehicles). Moderate at 2, high at 4 or when 2 are Warning signs.</li>
+      <li><strong>Employment deterioration</strong>: Moderate when the unemployment signal is Watch closely, high when it is a Warning sign.</li>
+    </ul>
+    <h2>Evidence for and against the phase</h2>
+    <p>The OECD index sets the phase. The other indicators then count as evidence: in an expansion or recovery a "Good" signal supports the phase and any other signal speaks against it. In a slowdown or contraction it is the other way round. An indicator with insufficient data counts for neither side. Inflation, bank credit and the repo rate are left out, because they decide whether an expansion is called late-stage.</p>
+    <h2>Revisions</h2>
+    <p>Official numbers change after they are first published. The site shows the latest version and keeps the first one next to it. This started in November 2026; for older periods only today's version exists here.</p>
+    <h2>Health score</h2>
+    <p>The <a href="../score/">health score</a> is experimental. Its page shows the weights, the data coverage and the result of its test.</p>
     <h2>How each signal is decided</h2>
+    <p>"Insufficient data" means that the number is official, but there is not enough history to judge it. For example, the Nifty 50 rule needs about three months of saved values.</p>
     <h3>CPI Retail Inflation</h3>
     <p>Good 2% to 4.5%. Watch closely 4.5% to 6%, or below 2%. Warning sign above 6% (RBI target 4%, tolerance band 2% to 6%).</p>
     <h3>WPI Wholesale Inflation</h3>
@@ -116,13 +100,24 @@
     <h2>How the text is written</h2>
     <p>The short texts on each card are written from the numbers. When AI writing is on, an AI model drafts the text, and it goes live only if every number in it is in the official data, it gives no investment advice and no certain predictions, it describes the direction of change correctly, and a second independent check confirms it matches the data. Otherwise the card uses plain fill-in sentences.</p>
     <h2>Limits</h2>
-    <p>Signals are simple rules, not forecasts. Official numbers are often revised; the site shows the latest published value. Nothing on this site is investment advice.</p>
+    <p>Signals are simple rules, not forecasts. Nothing on this site is investment advice.</p>
 
   </main>
-  <footer>
-    <div class="wrap">
-      <p>Data checked December 22, 2026. Numbers come from official sources, linked on each page. Educational and informational use only; not investment advice.</p>
+  <footer class="site-foot">
+    <div class="wrap wide">
+      <div class="foot-links">
+        <a href="../reviews/">Monthly reviews</a>
+        <a href="../methodology/">Methodology</a>
+        <a href="../about/">About</a>
+        <a href="../data/">Downloads</a>
+        <a href="../feed.xml">News feed (RSS)</a>
+        <a href="../calendar.ics">Release calendar</a>
+        <a href="../hi/">हिन्दी</a>
+      </div>
+      <p>Data checked December 22, 2026. Numbers come from official sources, linked on each page. For education and information only; not investment advice.</p>
     </div>
   </footer>
+
+
 </body>
 </html>

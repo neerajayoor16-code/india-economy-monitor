@@ -1,0 +1,171 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//India Economic Health Monitor//Release calendar//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:India economic releases
+BEGIN:VEVENT
+UID:2026-11-30-factory-output--iip--for-october@india-economy-monitor
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20261130
+DTEND;VALUE=DATE:20261201
+SUMMARY:Factory output (IIP) for October
+DESCRIPTION:Shows whether factories\, mines and power plants produced mor
+ e than a year ago. https://neerajayoor16-code.github.io/india-economy-mon
+ itor/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-11-30-gdp-growth-for-q2-fy27@india-economy-monitor
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20261130
+DTEND;VALUE=DATE:20261201
+SUMMARY:GDP growth for Q2 FY27
+DESCRIPTION:The main measure of how fast the whole economy grew in the qu
+ arter. https://neerajayoor16-code.github.io/india-economy-monitor/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-02-rbi-monetary-policy-committee-decision@india-economy-monit
+ or
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261202
+DTEND;VALUE=DATE:20261205
+SUMMARY:RBI Monetary Policy Committee decision
+DESCRIPTION:The repo rate decision. With retail inflation above the 6% up
+ per limit\, watch whether RBI changes rates or its stance. https://neeraj
+ ayoor16-code.github.io/india-economy-monitor/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-14-retail-inflation--cpi--for-november@india-economy-monitor
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261214
+DTEND;VALUE=DATE:20261215
+SUMMARY:Retail inflation (CPI) for November
+DESCRIPTION:Shows how fast household prices are rising. RBI's target is 4
+ %\, with a 2% to 6% band. https://neerajayoor16-code.github.io/india-econ
+ omy-monitor/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-15-unemployment-rate-for-november@india-economy-monitor
+DTSTAMP:20261215T000000Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:Unemployment rate for November
+DESCRIPTION:Shows the share of people who want work and cannot find it. h
+ ttps://neerajayoor16-code.github.io/india-economy-monitor/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-28-factory-output--iip--for-november@india-economy-monitor
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Factory output (IIP) for November
+DESCRIPTION:Shows whether factories\, mines and power plants produced mor
+ e than a year ago. https://neerajayoor16-code.github.io/india-economy-mon
+ itor/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-07-first-advance-estimate-of-gdp-for-fy27@india-economy-monit
+ or
+DTSTAMP:20270107T000000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:First advance estimate of GDP for FY27
+DESCRIPTION:The government's early estimate of growth for the full financ
+ ial year. https://neerajayoor16-code.github.io/india-economy-monitor/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-12-retail-inflation--cpi--for-december@india-economy-monitor
+DTSTAMP:20270112T000000Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+SUMMARY:Retail inflation (CPI) for December
+DESCRIPTION:Shows how fast household prices are rising. RBI's target is 4
+ %\, with a 2% to 6% band. https://neerajayoor16-code.github.io/india-econ
+ omy-monitor/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-15-unemployment-rate-for-december@india-economy-monitor
+DTSTAMP:20270115T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Unemployment rate for December
+DESCRIPTION:Shows the share of people who want work and cannot find it. h
+ ttps://neerajayoor16-code.github.io/india-economy-monitor/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-28-factory-output--iip--for-december@india-economy-monitor
+DTSTAMP:20270128T000000Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+SUMMARY:Factory output (IIP) for December
+DESCRIPTION:Shows whether factories\, mines and power plants produced mor
+ e than a year ago. https://neerajayoor16-code.github.io/india-economy-mon
+ itor/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-12-retail-inflation--cpi--for-january@india-economy-monitor
+DTSTAMP:20270212T000000Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:Retail inflation (CPI) for January
+DESCRIPTION:Shows how fast household prices are rising. RBI's target is 4
+ %\, with a 2% to 6% band. https://neerajayoor16-code.github.io/india-econ
+ omy-monitor/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-15-unemployment-rate-for-january@india-economy-monitor
+DTSTAMP:20270215T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:Unemployment rate for January
+DESCRIPTION:Shows the share of people who want work and cannot find it. h
+ ttps://neerajayoor16-code.github.io/india-economy-monitor/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-26-gdp-growth-for-q3-fy27@india-economy-monitor
+DTSTAMP:20270226T000000Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270227
+SUMMARY:GDP growth for Q3 FY27
+DESCRIPTION:The main measure of how fast the whole economy grew in the qu
+ arter. https://neerajayoor16-code.github.io/india-economy-monitor/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-01-factory-output--iip--for-january@india-economy-monitor
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Factory output (IIP) for January
+DESCRIPTION:Shows whether factories\, mines and power plants produced mor
+ e than a year ago. https://neerajayoor16-code.github.io/india-economy-mon
+ itor/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-12-retail-inflation--cpi--for-february@india-economy-monitor
+DTSTAMP:20270312T000000Z
+DTSTART;VALUE=DATE:20270312
+DTEND;VALUE=DATE:20270313
+SUMMARY:Retail inflation (CPI) for February
+DESCRIPTION:Shows how fast household prices are rising. RBI's target is 4
+ %\, with a 2% to 6% band. https://neerajayoor16-code.github.io/india-econ
+ omy-monitor/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-15-unemployment-rate-for-february@india-economy-monitor
+DTSTAMP:20270315T000000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:Unemployment rate for February
+DESCRIPTION:Shows the share of people who want work and cannot find it. h
+ ttps://neerajayoor16-code.github.io/india-economy-monitor/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-29-factory-output--iip--for-february@india-economy-monitor
+DTSTAMP:20270329T000000Z
+DTSTART;VALUE=DATE:20270329
+DTEND;VALUE=DATE:20270330
+SUMMARY:Factory output (IIP) for February
+DESCRIPTION:Shows whether factories\, mines and power plants produced mor
+ e than a year ago. https://neerajayoor16-code.github.io/india-economy-mon
+ itor/
+END:VEVENT
+END:VCALENDAR

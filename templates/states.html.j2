@@ -1,0 +1,39 @@
+{% extends "base.html.j2" %}
+{% block content %}
+    <h1>Inflation by state</h1>
+    <p>Prices do not rise at the same speed everywhere. In {{ period }}, retail inflation ran from {{ "%.2f" | format(rows[-1].value) }}% in {{ rows[-1].name }} to {{ "%.2f" | format(rows[0].value) }}% in {{ rows[0].name }}. The national rate was {{ "%.2f" | format(india) }}%.</p>
+    <div class="card">
+      <h3 style="margin-top:0;">Where prices rise fastest, {{ period }}</h3>
+      <div class="legend">
+        {%- for b in bins %}
+        <span><i class="{{ b.cls }}"></i>{{ b.label }}</span>
+        {%- endfor %}
+      </div>
+      <div class="tile-map" role="group" aria-label="States and union territories, placed roughly as on a map">
+        {%- for t in tiles %}
+        <button type="button" class="{{ t.cls }}" style="grid-column:{{ t.col }};grid-row:{{ t.row }};" data-code="{{ t.code }}" aria-label="{{ t.name }}: {{ t.text }}" aria-pressed="false"><b>{{ t.code }}</b>{{ t.short }}</button>
+        {%- endfor %}
+      </div>
+      <p id="tileRead" aria-live="polite" style="margin-top:12px;">Select a tile to read its name and number.</p>
+      <p class="muted">Each tile is one state or union territory in its rough position. This is not a map and shows no borders.</p>
+    </div>
+    <h2>All {{ rows | length }}, highest first</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">State or union territory</th><th scope="col" style="width:40%;"></th><th scope="col" class="num">Inflation</th><th scope="col" class="num">Against India</th></tr></thead>
+      <tbody>
+      {%- for r in rows %}
+        <tr><th scope="row" style="font-weight:500;">{{ r.name }}</th><td style="vertical-align:middle;"><div class="bar" style="background:none;"><span style="width:{{ r.width }}%;"></span></div></td><td class="num">{{ "%.2f" | format(r.value) }}%</td><td class="num">{{ "%+.2f" | format(r.value - india) }}</td></tr>
+      {%- endfor %}
+      </tbody>
+    </table></div>
+    <p class="muted" style="margin-top:12px;">Source: MoSPI, consumer price index, base 2024, rural and urban together. Small territories have small samples, so their rate can jump from month to month. Only inflation is shown by state: MoSPI publishes it every month for all of them. State GDP comes once a year and later.</p>
+{% endblock %}
+{% block scripts %}
+  <script>
+    const tiles = document.querySelectorAll(".tile-map button"), read = document.getElementById("tileRead");
+    tiles.forEach((b) => b.addEventListener("click", () => {
+      tiles.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      read.textContent = b.getAttribute("aria-label") + ".";
+    }));
+  </script>
+{% endblock %}

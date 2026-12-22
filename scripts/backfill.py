@@ -247,7 +247,14 @@ def cpi_details(months=14):
             for name, part in (("food_inflation", "food"), ("rural_inflation", "rural"))}
 
 
-JOBS = {f.__name__: f for f in (cpi, wpi, iip, unemployment, gdp, oecd_cli, markets, exports, gst, vehicles, surveys, cpi_details)}
+def repo_rate():
+    """The month-end repo rate since 2005, from the Bank for International Settlements."""
+    first_live = min(r["period_end"] for r in history.read("repo_rate") if r["source"] == "live")
+    rows = [p for p in monthly(extras.india_policy_rate(), "bis") if p[0] < first_live]
+    return {"repo_rate": rows}
+
+
+JOBS = {f.__name__: f for f in (cpi, wpi, iip, unemployment, gdp, oecd_cli, markets, exports, gst, vehicles, surveys, cpi_details, repo_rate)}
 
 
 def main() -> int:

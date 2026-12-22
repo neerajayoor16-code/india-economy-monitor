@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import re
 from pathlib import Path
 
 import history
@@ -38,7 +39,11 @@ def _change(key, old, new):
         return f"{(new / old - 1) * 100:+.1f}%"
     if key == "yield_spread":
         return f"{d:+.0f} bps"
-    return f"{d:+.2f}".rstrip("0").rstrip(".") + f" {UNIT.get(key, 'points')}" if abs(d) > 1e-9 else "0"
+    # The difference of the two numbers as printed, so that a reader who checks the sum gets the same answer.
+    printed = re.search(r"\.(\d+)", _show(key, new))
+    digits = len(printed.group(1)) if printed else 0
+    d = round(round(new, digits) - round(old, digits), digits)
+    return f"{d:+.{digits}f} {UNIT.get(key, 'points')}" if d else "0"
 
 
 def previous_point(key: str, rows: list[dict]) -> dict | None:

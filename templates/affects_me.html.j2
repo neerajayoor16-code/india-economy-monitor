@@ -1,0 +1,103 @@
+{% extends "base.html.j2" %}
+{% block content %}
+    <h1>How does this affect me?</h1>
+    <p>Put in your own numbers. Everything is worked out on your device: nothing you type is sent or saved. The starting amounts are examples. The rates come from the latest official data.</p>
+
+    <div class="chips" role="tablist" aria-label="Choose what fits you" id="tabs" style="margin:16px 0;">
+      {%- for id, label in personas %}
+      <button type="button" class="chip" role="tab" id="tab-{{ id }}" aria-controls="p-{{ id }}" data-tab="{{ id }}" aria-selected="{{ 'true' if loop.first else 'false' }}">{{ label }}</button>
+      {%- endfor %}
+    </div>
+
+    <section class="card" role="tabpanel" id="p-salaried" aria-labelledby="tab-salaried">
+      <h2 style="margin-top:0;">Did my raise beat inflation?</h2>
+      <div class="fields">
+        <label>Monthly salary before the raise (Rs.) <input type="number" id="sal" value="50000" min="1" step="1000" inputmode="decimal" /></label>
+        <label>Raise (%) <input type="number" id="hike" value="5" step="0.5" inputmode="decimal" /></label>
+        <label>Inflation (%) <input type="number" data-inflation id="salInf" value="{{ facts.cpi }}" step="0.1" inputmode="decimal" /></label>
+      </div>
+      <div class="result" aria-live="polite" id="outSalaried"></div>
+    </section>
+
+    <section class="card" role="tabpanel" id="p-loan" aria-labelledby="tab-loan">
+      <h2 style="margin-top:0;">What does a repo rate change do to my home loan?</h2>
+      <p>RBI's repo rate is {{ facts.repo }}% ({{ facts.repo_when }}). Since October 2019, new floating-rate home loans from banks follow an outside rate, usually the repo rate. Fixed-rate loans do not change. Older loans can work differently, so check your loan paper.</p>
+      <div class="fields">
+        <label>Loan still to pay (Rs.) <input type="number" id="lp" value="3000000" min="1" step="50000" inputmode="decimal" /></label>
+        <label>Years left <input type="number" id="ly" value="18" min="1" max="40" step="1" inputmode="decimal" /></label>
+        <label>Your rate now (%) <input type="number" id="lr" value="8.5" min="0" step="0.05" inputmode="decimal" /></label>
+        <label>Change in the rate (points) <input type="number" id="ld" value="{{ facts.repo_change }}" step="0.25" inputmode="decimal" /></label>
+      </div>
+      <div class="result" aria-live="polite" id="outLoan"></div>
+    </section>
+
+    <section class="card" role="tabpanel" id="p-student" aria-labelledby="tab-student">
+      <h2 style="margin-top:0;">What will my course cost later?</h2>
+      <p>Prices of education services rose {{ facts.education }}% in the year to {{ facts.cpi_when }}. Your college can raise its fees faster. The unemployment rate is {{ facts.unemployment }}% ({{ facts.unemployment_when }}).</p>
+      <div class="fields">
+        <label>Cost of the course today (Rs.) <input type="number" id="cc" value="500000" min="1" step="10000" inputmode="decimal" /></label>
+        <label>Years until it starts <input type="number" id="cy" value="5" min="0" max="25" step="1" inputmode="decimal" /></label>
+        <label>Fee increase each year (%) <input type="number" id="cg" value="{{ facts.education }}" step="0.5" inputmode="decimal" /></label>
+        <label>Return on savings each year (%) <input type="number" id="cr" value="6.5" step="0.5" inputmode="decimal" /></label>
+      </div>
+      <div class="result" aria-live="polite" id="outStudent"></div>
+    </section>
+
+    <section class="card" role="tabpanel" id="p-business" aria-labelledby="tab-business">
+      <h2 style="margin-top:0;">What do higher costs do to my margin?</h2>
+      <p>Wholesale prices rose {{ facts.wpi }}% in the year to {{ facts.wpi_when }}. That is an average. Your own materials can rise more or less.</p>
+      <div class="fields">
+        <label>Monthly sales (Rs.) <input type="number" id="bs" value="500000" min="1" step="10000" inputmode="decimal" /></label>
+        <label>Monthly costs (Rs.) <input type="number" id="bc" value="400000" min="0" step="10000" inputmode="decimal" /></label>
+        <label>Rise in your costs (%) <input type="number" id="bw" value="{{ facts.wpi }}" step="0.5" inputmode="decimal" /></label>
+        <label>Rise in your prices (%) <input type="number" id="bp" value="5" step="0.5" inputmode="decimal" /></label>
+      </div>
+      <div class="result" aria-live="polite" id="outBusiness"></div>
+    </section>
+
+    <section class="card" role="tabpanel" id="p-retiree" aria-labelledby="tab-retiree">
+      <h2 style="margin-top:0;">How long will my savings last?</h2>
+      <div class="fields">
+        <label>Savings (Rs.) <input type="number" id="rs" value="5000000" min="1" step="100000" inputmode="decimal" /></label>
+        <label>Monthly spending today (Rs.) <input type="number" id="rm" value="35000" min="0" step="1000" inputmode="decimal" /></label>
+        <label>Interest you earn each year (%) <input type="number" id="ri" value="7" step="0.25" inputmode="decimal" /></label>
+        <label>Inflation (%) <input type="number" data-inflation id="rf" value="{{ facts.cpi }}" step="0.1" inputmode="decimal" /></label>
+      </div>
+      <div class="result" aria-live="polite" id="outRetiree"></div>
+    </section>
+
+    <section class="card" role="tabpanel" id="p-investor" aria-labelledby="tab-investor">
+      <h2 style="margin-top:0;">What is my return worth after inflation?</h2>
+      <div class="fields">
+        <label>Amount (Rs.) <input type="number" id="ia" value="100000" min="1" step="10000" inputmode="decimal" /></label>
+        <label>Return each year (%) <input type="number" id="ir" value="10" step="0.5" inputmode="decimal" /></label>
+        <label>Years <input type="number" id="iy" value="10" min="1" max="50" step="1" inputmode="decimal" /></label>
+        <label>Inflation (%) <input type="number" data-inflation id="if" value="{{ facts.cpi }}" step="0.1" inputmode="decimal" /></label>
+      </div>
+      <div class="result" aria-live="polite" id="outInvestor"></div>
+    </section>
+
+    <h2>My own inflation rate</h2>
+    <p>The official rate is an average. If you spend more on food or eating out than most people, your prices rise faster. Put in what you spend in a month. The rates are MoSPI's for {{ facts.cpi_when }}.</p>
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">What you spend on</th><th scope="col" class="num">Prices rose</th><th scope="col" class="num">Rs. a month</th></tr></thead>
+          <tbody id="basket">
+          {%- for c in facts.categories %}
+            <tr><th scope="row"><label for="cat{{ loop.index0 }}" style="font-weight:500;">{{ c.name }}</label></th><td class="num">{{ "%.2f" | format(c.rate) }}%</td>
+              <td class="num"><input type="number" id="cat{{ loop.index0 }}" data-rate="{{ c.rate }}" value="{{ c.example }}" min="0" step="100" inputmode="decimal" class="spend" /></td></tr>
+          {%- endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="result" aria-live="polite" id="outBasket"></div>
+      <p class="no-print" style="margin-top:12px;"><button type="button" class="btn" id="useMine">Use my rate in the calculators above</button></p>
+    </div>
+    <p class="muted">Housing here means rent, water, electricity and cooking fuel. A home loan payment is not part of inflation, so leave it out.</p>
+    <p class="muted">These are sums, not advice. They leave out tax, fees and changes in your habits.</p>
+    <noscript><p class="note">The calculators need JavaScript, because they run on your device.</p></noscript>
+{% endblock %}
+{% block scripts %}
+  <script src="{{ root }}assets/calculators.js?v={{ assets_version }}"></script>
+{% endblock %}
