@@ -18,7 +18,8 @@ import csv
 import datetime as dt
 from pathlib import Path
 
-HISTORY = Path(__file__).resolve().parent.parent / "data" / "history"
+import countries
+
 FIELDS = ["period_end", "value", "period_label", "source", "first_value", "revised_on"]
 SOURCES = {
     "live": "Saved by this site when the source published it",
@@ -39,7 +40,7 @@ SOURCES = {
 
 
 def path(key: str, folder: Path | None = None) -> Path:
-    return (folder or HISTORY) / f"{key}.csv"
+    return (folder or countries.data_dir() / "history") / f"{key}.csv"
 
 
 def read(key: str, folder: Path | None = None) -> list[dict]:

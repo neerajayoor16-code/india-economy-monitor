@@ -14,12 +14,14 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
 import build  # noqa: E402
+import countries  # noqa: E402
 import extras  # noqa: E402
 import history  # noqa: E402
 import pages  # noqa: E402
 import pages_tools as tools  # noqa: E402
 import rules  # noqa: E402
 import series  # noqa: E402
+from countries import cfg  # noqa: E402
 from fetchers import FetchError  # noqa: E402
 from fetchers import extras as fx  # noqa: E402
 
@@ -80,7 +82,7 @@ def test_downloads_match_the_saved_history(out):
         if f.stem != "latest":
             assert len(rows) == len(history.read(f.stem))
     names = {f.stem for f in (out / "data").glob("*.csv")}
-    assert not names & set(series.NOT_OFFERED), "licensed data must not be offered as a file"
+    assert not names & set(cfg.NOT_OFFERED), "licensed data must not be offered as a file"
     latest = (out / "data" / "latest.csv").read_text("utf8")
     assert "Nifty" not in latest and "Passenger" not in latest and "CPI Retail Inflation" in latest
 
@@ -98,7 +100,7 @@ def test_feed_leaves_out_noise(tmp_path, monkeypatch):
         {"indicator": "cpi", "kind": "updated", "from": "6%", "to": "6%", "period": "Nov 2026", "time": t},
         {"indicator": "nifty", "kind": "updated", "from": "1", "to": "2", "period": "x", "time": t},
         {"indicator": "gone", "kind": "updated", "from": "1", "to": "2", "period": "x", "time": t}]), "utf8")
-    monkeypatch.setattr(extras, "DATA", tmp_path)
+    monkeypatch.setattr(countries, "data_dir", lambda: tmp_path)
     items = ET.fromstring(tools.feed_xml(CFG, {"cpi": "CPI <&>", "nifty": "Nifty"}).encode("utf8")).findall(".//item")
     assert [i.find("title").text for i in items] == ["CPI <&>: 6.17% (Nov 2026)"]
 
@@ -163,14 +165,14 @@ def test_india_policy_rate_is_the_one_on_the_home_page(monkeypatch):
 
 
 def test_every_state_has_its_own_place_on_the_map():
-    codes = [c for c, _ in tools.STATES.values()]
+    codes = [c for c, _ in cfg.STATES.values()]
     assert len(codes) == len(set(codes)) == 36
     shapes = {{"or": "OD", "ct": "CG", "ut": "UK", "dn": "DD"}.get(i, i.upper()) for i in re.findall(r'id="([a-z]{2})"', (ROOT / "templates/assets/india.svg").read_text("utf8"))}
     assert set(codes) - shapes == {"LA"}      # the map is older than 2019: Ladakh is drawn as a round block (map3d.js, PIN)
 
 
 def test_a_state_without_a_number_is_named(monkeypatch):
-    values = {k: 5.0 for k in tools.STATES if k != "Goa"}
+    values = {k: 5.0 for k in cfg.STATES if k != "Goa"}
     monkeypatch.setattr(extras, "load", lambda: {"states": {"values": values, "period": "Nov 2026", "period_end": "2026-11-30"}})
     page = tools.states_page({})
     assert page["missing"] == ["Goa"] and len(page["rows"]) == 35 and ["GA", "Goa", None] in page["map"]["states"]
@@ -183,7 +185,7 @@ def test_a_state_without_a_number_is_named(monkeypatch):
     (-23.1, 7.22, "The economy is 23.1% smaller than a year ago. Prices stand 1.22 points above RBI's band."),
 ])
 def test_the_sentence_under_the_headline_follows_the_numbers(gdp, cpi, words):
-    assert tools.lead({"gdp": {"value": gdp}, "cpi": {"value": cpi}}) == words
+    assert cfg.lead({"gdp": {"value": gdp}, "cpi": {"value": cpi}}) == words
 
 
 def test_the_globe_has_the_numbers_of_the_table(out):
@@ -211,7 +213,7 @@ def test_unknown_state_name_stops_the_build(monkeypatch):
 def test_a_renamed_state_does_not_stop_the_site(tmp_path, monkeypatch):
     good = {"states": {"values": {"Goa": 5.0}, "period_end": "2026-10-31", "period": "Oct 2026"}, "breakdown": {"period_end": "2026-11-30"}}
     (tmp_path / "extras.json").write_text(json.dumps(good), "utf8")
-    monkeypatch.setattr(extras, "DATA", tmp_path)
+    monkeypatch.setattr(countries, "data_dir", lambda: tmp_path)
     monkeypatch.setattr(fx, "state_cpi", lambda y, m: {"Goa Renamed": 5.1})
     monkeypatch.setattr(extras, "get_once", lambda *a: (_ for _ in ()).throw(FetchError("offline test")))
     monkeypatch.setattr(extras.rbi, "find_in_feed", lambda *a: None)

@@ -9,15 +9,15 @@
     </section>
 
     <section class="stack" aria-label="Four key gauges">
-      {%- set main = site.gauges | selectattr("name", "equalto", "CPI Retail Inflation") | first %}
+      {%- set main = site.gauges | selectattr("name", "equalto", T.main_gauge) | first %}
       {%- set lo = main.axis[0] | replace("%", "") | float %}{% set hi = main.axis[2] | replace("%", "") | float %}
       <button type="button" class="gauge fig squared pick" data-open-indicator="{{ main.id }}" aria-label="{{ main.name }}: {{ main.display }}, {{ main.period }}. {{ main.signalLabel }}. {{ main.refTitle }}. Open the explanation.">
         <span class="big-gauge" style="display:block;">
           <span class="axis">{% for n in range(5) %}<i style="left:{{ n * 25 }}%;"></i><span class="{{ 'first' if loop.first else 'last' if loop.last }}" style="left:{{ n * 25 }}%;">{{ "%g" | format(lo + (hi - lo) * n / 4) }}%</span>{% endfor %}</span>
           <span class="zone-box" style="left:{{ main.zoneLeft }}%;width:{{ main.zoneWidth }}%;"></span>
-          <span class="dim" style="left:{{ main.zoneLeft }}%;width:{{ main.zoneWidth }}%;"><span>RBI’s band</span></span>
+          <span class="dim" style="left:{{ main.zoneLeft }}%;width:{{ main.zoneWidth }}%;"><span>{{ T.band }}</span></span>
           <span class="pole" style="left:{{ main.dotLeft }}%;"></span>
-          <span class="read{% if main.dotLeft < 50 %} right{% endif %}" style="left:{{ main.dotLeft }}%;"><b>{{ main.display }}</b><span>Retail inflation, {{ main.period.split(' (')[0] }}</span></span>
+          <span class="read{% if main.dotLeft < 50 %} right{% endif %}" style="left:{{ main.dotLeft }}%;"><b>{{ main.display }}</b><span>{{ T.cpi_name }}, {{ main.period.split(' (')[0] }}</span></span>
           <span class="corner">{{ badge(main.signal, main.signalLabel) }}</span>
         </span>
       </button>
@@ -35,7 +35,7 @@
 
     <section class="lead-two" aria-label="Chart, risks and next releases">
       <div class="fig">
-        <div class="chart-head"><div class="chart-read" aria-live="off"><b id="readValue"></b><span id="readWhen"></span></div><div class="chips" id="spans" role="group" aria-label="Period"><button type="button" class="chip" data-years="5">5 years</button><button type="button" class="chip" data-years="10">10 years</button><button type="button" class="chip" data-years="0">Since 2005</button></div></div>
+        <div class="chart-head"><div class="chart-read" aria-live="off"><b id="readValue"></b><span id="readWhen"></span></div><div class="chips" id="spans" role="group" aria-label="Period"><button type="button" class="chip" data-years="5">5 years</button><button type="button" class="chip" data-years="10">10 years</button><button type="button" class="chip" data-years="0">Since {{ T.first_year }}</button></div></div>
         <div class="chart-box" id="homeChart"></div>
         <div class="chips" id="lines" role="group" aria-label="What to draw" style="margin-top:16px;"></div>
         <noscript><p>The chart needs JavaScript. The numbers are on the <a href="{{ root }}data/">data page</a>.</p></noscript>
@@ -57,7 +57,7 @@
           <div class="chips scroll-x" role="group" aria-label="Filter by signal"><button type="button" class="chip" data-signal-filter="all" aria-pressed="true">All signals, {{ site.counts.total }}</button>
             {%- for k, t in [("good", "Good"), ("watch", "Watch closely"), ("warn", "Warning signs"), ("nodata", "Insufficient data")] if site.counts[k] %}<button type="button" class="chip" data-signal-filter="{{ k }}" aria-pressed="false">{{ t }}, {{ site.counts[k] }}</button>{% endfor %}</div>
         </div>
-        <label>Search<input type="search" id="indicatorSearch" placeholder="For example GST or jobs" autocomplete="off" /></label>
+        <label>Search<input type="search" id="indicatorSearch" placeholder="{{ T.search_hint }}" autocomplete="off" /></label>
       </div>
       <p id="resultsCount" class="muted" aria-live="polite">Showing 16 of 16 indicators</p>
       {%- for meta in step_meta %}
@@ -79,7 +79,7 @@
     </section>
 
     <section class="stack" aria-label="The economic cycle">
-      <div class="title"><h2>Where India sits in the cycle</h2><p>Select a part of the curve to see how growth, jobs, prices and everyday life behave there.</p></div>
+      <div class="title"><h2>{{ T.cycle_title }}</h2><p>Select a part of the curve to see how growth, jobs, prices and everyday life behave there.</p></div>
       <div class="fig squared"><div class="wave" role="group" aria-label="Economic cycle. {{ site.marker.label }}.">
         {%- set zones = [("recovery", "1. Recovery", 72), ("expansion", "2. Expansion", 247), ("slowdown", "3. Slowdown", 422), ("contraction", "4. Contraction", 597)] %}
         {%- for key, label, x in zones %}
@@ -92,18 +92,18 @@
       {%- for key, p in phases.items() %}
       <div data-phase-panel="{{ key }}"{% if key != site.phaseKey %} hidden{% endif %} class="stack">
         <div class="row-between"><h3>{{ p.title }}</h3><span class="badge badge-plain">{{ p.badge }}</span></div>
-        <div class="facts">{% for t, k in [("Growth", "growth"), ("Jobs", "jobs"), ("Prices", "prices"), ("Borrowing and rates", "borrowing"), ("Everyday life in India", "everyday")] %}<div><h3>{{ t }}</h3><p>{{ p[k] }}</p></div>{% endfor %}</div>
+        <div class="facts">{% for t, k in [("Growth", "growth"), ("Jobs", "jobs"), ("Prices", "prices"), ("Borrowing and rates", "borrowing"), (T.everyday_life, "everyday")] %}<div><h3>{{ t }}</h3><p>{{ p[k] }}</p></div>{% endfor %}</div>
       </div>
       {%- endfor %}
       <div class="three">
-        <div class="stack tight"><h3>Why “{{ site.phaseHeadline }}”</h3><p>{{ site.phaseReason }}</p><p class="muted">The OECD index sets the phase. The other indicators show how far to trust it. Prices, bank credit and the repo rate are not in these lists: they decide only whether an expansion is “late-stage”.</p></div>
+        <div class="stack tight"><h3>Why “{{ site.phaseHeadline }}”</h3><p>{{ site.phaseReason }}</p><p class="muted">The OECD index sets the phase. The other indicators show how far to trust it. {{ T.not_evidence }} are not in these lists: they decide only whether an expansion is “late-stage”.</p></div>
         <div class="stack tight"><h3>Evidence for it, {{ site.evidence.supports | length }}</h3>{% if site.evidence.supports %}<ul>{% for e in site.evidence.supports %}<li>{{ e.name }}</li>{% endfor %}</ul>{% else %}<p>None of the other indicators supports it.</p>{% endif %}</div>
         <div class="stack tight"><h3>Evidence against it, {{ site.evidence.conflicts | length }}</h3>{% if site.evidence.conflicts %}<ul>{% for e in site.evidence.conflicts %}<li>{{ e.name }}</li>{% endfor %}</ul>{% else %}<p>No indicator speaks against it now.</p>{% endif %}{% if site.evidence.unknown %}<p class="muted">Cannot say yet: {{ site.evidence.unknown | map(attribute="name") | join(", ") }}.</p>{% endif %}</div>
       </div>
     </section>
 
     <section class="stack" id="secChanges">
-      <div class="title"><h2>What changed in the last 31 days</h2><p>New official numbers against the ones before them. “Better” and “worse” follow <a href="{{ root }}methodology/">fixed rules</a>: for example, inflation is better when it moves closer to 4%.</p></div>
+      <div class="title"><h2>What changed in the last 31 days</h2><p>New official numbers against the ones before them. “Better” and “worse” follow <a href="{{ root }}methodology/">fixed rules</a>: {{ T.better_example }}</p></div>
       <div class="two">
         {%- for title, move, empty in [("Better", "better", "No clear improvement."), ("Worse", "worse", "No clear worsening.")] %}
         {%- set rows = site.monthly.rows | selectattr("isNew") | selectattr("move", "equalto", move) | list %}
@@ -127,7 +127,7 @@
           {%- endfor %}
           </tbody>
         </table></div>
-        <p class="muted" style="margin-top:12px;">Small moves inside normal monthly noise count as “little changed”. Repo rate, bond gap and Nifty are compared with about a month earlier.
+        <p class="muted" style="margin-top:12px;">Small moves inside normal monthly noise count as “little changed”. {{ T.daily_note }}
         {%- if site.monthly.revised %} Revised by the official source: {% for v in site.monthly.revised %}{{ v.name }} {{ v.period }}, {{ v.from }} to {{ v.to }}{{ "; " if not loop.last }}{% endfor %}.{% endif %}</p>
       </details>
     </section>
@@ -144,17 +144,17 @@
     {%- endif %}
 
     <section class="stack" id="secCalendar">
-      <div class="title"><h2>When new numbers come out</h2><p>This page updates by itself. Dates come from MoSPI’s official calendar and RBI; a public holiday can move one by a day. <a href="{{ root }}calendar.ics">Add all dates to my calendar</a></p></div>
+      <div class="title"><h2>When new numbers come out</h2><p>This page updates by itself. {{ T.calendar_note }} <a href="{{ root }}calendar.ics">Add all dates to my calendar</a></p></div>
       <div class="facts">
-        <div><h3>1st to 10th</h3><p>GST collections (1st), railway freight and OECD’s leading index (first ten days). RBI’s rate decision comes every two months.</p></div>
-        <div><h3>12th to 15th</h3><p>Retail inflation (12th), wholesale inflation (14th), car sales (about the 14th) and unemployment (15th). A weekend date moves to Monday.</p></div>
-        <div><h3>20th to month end</h3><p>Core industries (about the 20th) and factory output (28th). Quarterly GDP comes at the end of February, May, August and November.</p></div>
+        {%- for when, what in T.calendar_facts %}
+        <div><h3>{{ when }}</h3><p>{{ what }}</p></div>
+        {%- endfor %}
       </div>
       <details>
         <summary>How the numbers get here, and the official sources</summary>
         <p>A program reads each official source below, usually one to six times a day. New numbers normally appear within hours of their release, at the latest a day or so later. A new number goes live only after automatic checks: it must be a real number in a sane range, not older than the number shown, and not a sudden jump. If a source fails, the card keeps its last number and shows a warning when it gets too old. The signals use fixed rules, explained on the <a href="{{ root }}methodology/">methodology page</a>.</p>
         <ul style="margin-top:12px;">
-          {%- for name, url, what in [("Reserve Bank of India", "https://www.rbi.org.in", "repo rate, bond yields, bank credit, surveys, reserves"), ("MoSPI e-Sankhyiki", "https://esankhyiki.mospi.gov.in", "GDP, retail inflation, factory output, jobs"), ("DPIIT, Office of the Economic Adviser", "https://eaindustry.nic.in", "wholesale inflation and core industries"), ("OECD Data Explorer", "https://data-explorer.oecd.org", "India’s leading index"), ("GST portal", "https://www.gst.gov.in", "monthly GST collections"), ("Press Information Bureau", "https://www.pib.gov.in", "core industries, railway freight"), ("SIAM", "https://www.siam.in", "monthly passenger vehicle sales")] %}
+          {%- for name, url, what in T.sources %}
           <li><a href="{{ url }}" rel="noopener noreferrer">{{ name }}</a>: {{ what }}</li>
           {%- endfor %}
         </ul>
@@ -170,17 +170,17 @@
     <dialog class="sheet-box" id="guideModal" tabindex="-1" aria-labelledby="guideTitle">
       <div class="box-head" data-drag><h2 id="guideTitle">How to read this dashboard</h2><button type="button" class="chip" data-close>Close</button></div>
       <div class="box-body">
-        <p>Think of India’s economy as a car on a highway. Three kinds of clues together show where it is.</p>
+        <p>{{ T.guide_intro }} Three kinds of clues together show where it is.</p>
         <div class="box-part"><h3>1. Past: the rear-view mirror</h3><p>Inflation, unemployment and the central bank’s rate change after a trend is already under way. They confirm what the economy has been doing.</p></div>
-        <div class="box-part"><h3>2. Present: the speedometer</h3><p>Factory output, GST collections, car sales and GDP show how fast the economy moves right now.</p></div>
-        <div class="box-part"><h3>3. Future: the headlights</h3><p>Share prices, bond yields, surveys of households and companies, and the OECD leading index show where the road turns next.</p></div>
+        <div class="box-part"><h3>2. Present: the speedometer</h3><p>{{ T.guide_present }}</p></div>
+        <div class="box-part"><h3>3. Future: the headlights</h3><p>{{ T.guide_future }}</p></div>
         <div class="box-part"><h3>What the signals look like</h3><div class="chips">{{ badge("good", "Good") }}{{ badge("watch", "Watch closely") }}{{ badge("warn", "Warning sign") }}{{ badge("nodata", "Insufficient data") }}</div><p style="margin-top:8px;">A thin line means good, hatching means watch closely, a solid field means a warning sign, and a dashed line means that there is not enough data yet.</p></div>
       </div>
     </dialog>
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 {% endblock %}
 {% block scripts %}
-  <script src="{{ root }}assets/charts.js?v={{ assets_version }}"></script>
+  <script src="{{ assets }}charts.js?v={{ assets_version }}"></script>
   <script>
       const PHASES = {{ phases_json }};
 
@@ -190,5 +190,5 @@
 
       window.HOME = { indicators: INDICATORS, chart: {{ chart_json }}, whatsapp: {{ whatsapp_json }}, root: "{{ root }}" };
   </script>
-  <script src="{{ root }}assets/home.js?v={{ assets_version }}"></script>
+  <script src="{{ assets }}home.js?v={{ assets_version }}"></script>
 {% endblock %}

@@ -15,40 +15,21 @@ from __future__ import annotations
 
 import datetime as dt
 import statistics
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from countries import cfg  # noqa: E402
 
 MIN_COVERAGE = 70
-GROUPS = [
-    ("growth", "Economic growth", {"gdp": 8, "iip": 5, "core_industries": 5, "rail_freight": 3, "industrial_outlook": 4, "oecd_cli": 5}),
-    ("jobs", "Employment", {"unemployment": 15}),
-    ("prices", "Inflation", {"cpi": 14, "wpi": 6}),
-    ("markets", "Financial conditions", {"bank_credit": 5, "repo_rate": 3, "yield_spread": 4, "nifty": 3}),
-    ("demand", "Consumer demand", {"gst": 8, "vehicles": 6, "consumer_confidence": 6}),
-]
-WEIGHTS = {k: w for _, _, g in GROUPS for k, w in g.items()}
-ANCHORS = {  # (value, points). Between two points the line is straight; outside the ends it is flat.
-    "gdp": [(0, 0), (5, 40), (6.5, 70), (8.5, 100)],
-    "iip": [(-6, 0), (0, 40), (4, 70), (10, 100)],
-    "core_industries": [(-6, 0), (0, 40), (4, 70), (10, 100)],
-    "rail_freight": [(-6, 0), (0, 40), (3, 70), (8, 100)],
-    "industrial_outlook": [(80, 0), (100, 40), (110, 70), (130, 100)],
-    "oecd_cli": [(97, 0), (99, 40), (100, 70), (102, 100)],
-    "unemployment": [(4, 100), (5.5, 70), (7, 40), (10, 0)],
-    "cpi": [(-3, 0), (0, 40), (2, 70), (3, 100), (4, 100), (4.5, 70), (6, 40), (10, 0)],
-    "wpi": [(-8, 0), (-4, 40), (-1, 70), (1, 100), (2.5, 100), (4, 70), (8, 40), (16, 0)],
-    "bank_credit": [(2, 0), (8, 40), (12, 70), (13, 100), (15, 100), (16, 70), (20, 40), (30, 0)],
-    "repo_rate": [(-4, 0), (-1, 40), (0.5, 70), (1, 100), (2, 100), (2.5, 70), (4, 40), (7, 0)],   # real rate: repo minus CPI
-    "yield_spread": [(-100, 0), (0, 40), (100, 70), (200, 100)],
-    "nifty": [(-25, 0), (-10, 40), (-5, 70), (5, 100)],                                              # % change over 3 months
-    "gst": [(-10, 0), (0, 40), (8, 70), (15, 100)],
-    "vehicles": [(-15, 0), (0, 40), (5, 70), (15, 100)],
-    "consumer_confidence": [(80, 0), (100, 40), (110, 70), (125, 100)],
-}
-NOTE = {"repo_rate": "repo rate minus retail inflation, in points", "nifty": "% change over about 3 months"}
-assert sum(WEIGHTS.values()) == 100 and set(WEIGHTS) == set(ANCHORS)
+
+
+def weights() -> dict[str, int]:
+    return {k: w for _, _, g in cfg.SCORE_GROUPS for k, w in g.items()}
 
 
 def points(key: str, x: float) -> float:
-    a = ANCHORS[key]
+    a = cfg.ANCHORS[key]
     if x <= a[0][0]:
         return float(a[0][1])
     for (x0, y0), (x1, y1) in zip(a, a[1:]):
@@ -64,7 +45,7 @@ def label(v: float) -> str:
 def combine(inputs: dict[str, float | None]) -> dict:
     """inputs: indicator -> number to score, or None when it cannot be used."""
     groups, used, total = [], 0, 0.0
-    for gid, name, members in GROUPS:
+    for gid, name, members in cfg.SCORE_GROUPS:
         parts = [(k, w, points(k, inputs[k])) for k, w in members.items() if inputs.get(k) is not None]
         w = sum(p[1] for p in parts)
         s = sum(p[1] * p[2] for p in parts)
@@ -76,9 +57,9 @@ def combine(inputs: dict[str, float | None]) -> dict:
             "raw": total / used if used else None}
 
 
-def current(readings: dict, signals: dict, stale: dict, nifty_history: list[tuple[str, float]]) -> dict:
-    inputs, detail = {}, []
-    for key in WEIGHTS:
+def current(readings: dict, signals: dict, stale: dict, share_history: list[tuple[str, float]]) -> dict:
+    inputs, detail, weight = {}, [], weights()
+    for key in weight:
         r, x, why = readings.get(key), None, ""
         if not r:
             why = "no data"
@@ -86,18 +67,18 @@ def current(readings: dict, signals: dict, stale: dict, nifty_history: list[tupl
             why = "too old"
         elif signals.get(key) in (None, "nodata"):
             why = "not enough history"
-        elif key == "repo_rate":
+        elif key == cfg.POLICY:
             x = round(r["value"] - readings["cpi"]["value"], 2)
-        elif key == "nifty":
+        elif key == cfg.SHARES:
             cutoff = (dt.date.fromisoformat(r["period_end"]) - dt.timedelta(days=90)).isoformat()
-            past = [v for d, v in nifty_history if d <= cutoff]
+            past = [v for d, v in share_history if d <= cutoff]
             x = round((r["value"] / past[-1] - 1) * 100, 1) if past else None
             why = "" if past else "not enough history"
         else:
             x = r["value"]
         inputs[key] = x
-        detail.append({"key": key, "weight": WEIGHTS[key], "input": x, "points": None if x is None else round(points(key, x)), "why": why,
-                       "note": NOTE.get(key, "")})
+        detail.append({"key": key, "weight": weight[key], "input": x, "points": None if x is None else round(points(key, x)), "why": why,
+                       "note": cfg.SCORE_NOTE.get(key, "")})
     out = combine(inputs)
     out.pop("raw")
     out["detail"] = detail
@@ -106,13 +87,6 @@ def current(readings: dict, signals: dict, stale: dict, nifty_history: list[tupl
 
 
 # --------------------------------------------------------------------------- backtest
-BACKTEST_SERIES = ["gdp", "iip", "oecd_cli", "cpi", "wpi"]  # the ones with official history back to 2006
-STRESS = [
-    ("Global financial crisis", "2008-10", "2009-06", True),
-    ("Demonetisation", "2016-11", "2017-06", False),
-    ("COVID-19 lockdown", "2020-04", "2020-09", True),
-    ("Inflation surge of 2022", "2022-04", "2022-09", True),
-]
 
 
 def _ranks(xs):
@@ -135,14 +109,15 @@ def spearman(a, b):
 def monthly_scores(hist: dict[str, dict[str, float]]) -> list[tuple[str, float]]:
     """[(month 'YYYY-MM', score)] using only BACKTEST_SERIES. GDP of a quarter is used for its three months."""
     q_end = {1: 3, 2: 3, 3: 3, 4: 6, 5: 6, 6: 6, 7: 9, 8: 9, 9: 9, 10: 12, 11: 12, 12: 12}
-    months = sorted(set(hist["cpi"]) & set(hist["wpi"]) & set(hist["iip"]) & set(hist["oecd_cli"]))
+    monthly = [k for k in cfg.BACKTEST_SERIES if k != "gdp"]
+    months = sorted(set.intersection(*(set(hist[k]) for k in monthly)))
     out = []
     for m in months:
         y, mm = int(m[:4]), int(m[5:])
         g = hist["gdp"].get(f"{y}-{q_end[mm]:02d}")
         if g is None:
             continue
-        inputs = {k: None for k in WEIGHTS} | {k: hist[k][m] for k in ("iip", "oecd_cli", "cpi", "wpi")} | {"gdp": g}
+        inputs = {k: None for k in weights()} | {k: hist[k][m] for k in monthly} | {"gdp": g}
         out.append((m, combine(inputs)["raw"]))
     return out
 
@@ -151,14 +126,14 @@ def backtest(read) -> dict:
     """read(key) returns history rows. Tests were fixed before looking at the result:
     1. In each known bad period, is the average score at least 10 points below the median of all months?
     2. Does the score go together with GDP growth two quarters later, better than GDP growth itself does?"""
-    hist = {k: {r["period_end"][:7]: r["value"] for r in read(k)} for k in BACKTEST_SERIES}
+    hist = {k: {r["period_end"][:7]: r["value"] for r in read(k)} for k in cfg.BACKTEST_SERIES}
     scores = monthly_scores(hist)
     if len(scores) < 100:
         raise ValueError(f"backtest needs at least 100 months, got {len(scores)}")
     vals = dict(scores)
     med = statistics.median(vals.values())
     events = []
-    for name, a, b, shock in STRESS:
+    for name, a, b, shock in cfg.STRESS:
         inside = [v for m, v in scores if a <= m <= b]
         if inside:
             avg = statistics.mean(inside)
@@ -182,7 +157,7 @@ def backtest(read) -> dict:
     passed_lead = rel_calm["score"] >= 0.3 and rel_calm["score"] > rel_calm["gdp"]
     return {
         "months": len(scores), "first": scores[0][0], "last": scores[-1][0], "median": round(med),
-        "weightTested": sum(WEIGHTS[k] for k in BACKTEST_SERIES), "events": events, "caught": len(caught), "expected": len(expected),
+        "weightTested": sum(weights()[k] for k in cfg.BACKTEST_SERIES), "events": events, "caught": len(caught), "expected": len(expected),
         "relation": rel, "relationWithoutCovid": rel_calm, "passedEvents": passed_events, "passedLead": passed_lead,
         "series": [[m, round(v, 1)] for m, v in scores],
     }

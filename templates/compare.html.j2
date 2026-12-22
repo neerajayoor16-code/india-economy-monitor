@@ -26,8 +26,9 @@
     <ul>
       <li>Two lines that move together do not prove that one causes the other.</li>
       <li>Old numbers are today's revised versions. They are not always what was published at the time.</li>
-      <li>Retail inflation before 2014 comes from OECD and uses a different price basket. Do not compare it closely with later years.</li>
-      <li>Factory output, GST and car sales swing strongly in 2020 and 2021 because of the lockdown.</li>
+      {%- for note in T.compare_notes %}
+      <li>{{ note }}</li>
+      {%- endfor %}
       {%- if short %}
       <li>These have less than {{ min_points }} saved periods, so they are not offered yet: {{ short | join(", ") }}.</li>
       {%- endif %}
@@ -35,11 +36,11 @@
     <noscript><p class="note">The charts need JavaScript. The same numbers are on the <a href="{{ root }}data/">data page</a> as files.</p></noscript>
 {% endblock %}
 {% block scripts %}
-  <script src="{{ root }}assets/charts.js?v={{ assets_version }}"></script>
+  <script src="{{ assets }}charts.js?v={{ assets_version }}"></script>
   <script>
     const SERIES = {{ series_json }}, SOURCES = {{ sources_json }}, MAX = 4;
     const byKey = Object.fromEntries(SERIES.map((s) => [s.key, s]));
-    const state = { keys: ["gdp", "cpi", "iip"], years: 5 };
+    const state = { keys: {{ T.compare_start | tojson }}, years: 5 };
     // The address keeps the choice (#s=cpi,gdp&y=10), so a comparison can be shared as a link.
     const hash = new URLSearchParams(location.hash.slice(1));
     if (hash.get("s")) { const k = hash.get("s").split(",").filter((x) => byKey[x]).slice(0, MAX); if (k.length) state.keys = k; }

@@ -19,36 +19,27 @@ import traceback
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import countries  # noqa: E402
 import history  # noqa: E402
+from countries import cfg  # noqa: E402
 from fetchers import NoNewRelease, SourceRefused  # noqa: E402
 from fetchers import extras as fx  # noqa: E402
 from fetchers import rbi, release_calendar  # noqa: E402
 from fetchers.common import FetchError, get_once  # noqa: E402
 
-DATA = Path(__file__).resolve().parent.parent / "data"
-
-# key: (name, unit, how to show it, sane range, source, plain meaning)
-CONTEXT = {
-    "food_inflation": ("Food inflation", "%", "{:.2f}% YoY", (-10, 30), "MoSPI", "How fast food prices are rising. Food is the largest part of most household budgets."),
-    "rural_inflation": ("Rural inflation", "%", "{:.2f}% YoY", (-5, 20), "MoSPI", "Retail inflation in villages. When it is above the national rate, rural budgets are squeezed more."),
-    "usd_inr": ("Rupees per US dollar", "Rs", "Rs. {:.2f}", (40, 200), "RBI reference rate", "A higher number means a weaker rupee: imports such as fuel cost more."),
-    "fx_reserves": ("Foreign exchange reserves", "US$ bn", "US$ {:.1f} bn", (200, 1500), "RBI weekly supplement", "Dollars, gold and other assets RBI holds. More reserves mean more protection in a crisis."),
-    "bond_10y": ("10-year government bond yield", "%", "{:.2f}%", (3, 15), "OECD (monthly average)", "The rate the government pays to borrow for 10 years. It guides home loan and company loan rates."),
-    "exports": ("Goods exports", "%", "{:+.1f}% YoY", (-90, 300), "OECD (in US dollars)", "Growth of goods sold to other countries. Strong exports support factory jobs."),
-}
 
 
 def load() -> dict:
-    p = DATA / "extras.json"
+    p = countries.data_dir() / "extras.json"
     return json.loads(p.read_text("utf8")) if p.exists() else {}
 
 
 def save(obj: dict) -> None:
-    (DATA / "extras.json").write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", "utf8")
+    (countries.data_dir() / "extras.json").write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", "utf8")
 
 
 def _add(key: str, points: list[tuple[str, float, str]], today: str) -> None:
-    lo, hi = CONTEXT[key][3] if key in CONTEXT else (0, 10_000)
+    lo, hi = cfg.CONTEXT[key][3] if key in cfg.CONTEXT else (0, 10_000)
     bad = [p for p in points if not lo <= p[1] <= hi]
     if bad:
         raise FetchError(f"{key}: {len(bad)} values outside the sane range {lo} to {hi}, for example {bad[0]}")
@@ -72,11 +63,10 @@ def check_names(what: str, got, known) -> None:
     still updates. (The build checks the same thing again and stops, but that must never be needed.)"""
     unknown = sorted(set(got) - set(known))
     if unknown:
-        raise FetchError(f"MoSPI uses unknown {what}: {unknown}. Add them in scripts/pages_tools.py")
+        raise FetchError(f"MoSPI uses unknown {what}: {unknown}. Add them in countries/ind.py")
 
 
 def refresh(cpi: dict | None, today: dt.date, light: bool, log: list, bank_credit_url: str = "") -> None:
-    import pages_tools  # here, because pages_tools itself imports this file
     state, iso = load(), today.isoformat()
 
     def step(name, fn):
@@ -103,14 +93,14 @@ def refresh(cpi: dict | None, today: dt.date, light: bool, log: list, bank_credi
             b = fx.cpi_breakdown(year, month)
             if abs(b["headline"] - cpi["value"]) > 0.005:
                 raise FetchError(f"category table says {b['headline']}%, the headline is {cpi['value']}%")
-            check_names("price categories", b["divisions"], pages_tools.EXAMPLE_SPEND)
+            check_names("price categories", b["divisions"], cfg.EXAMPLE_SPEND)
             state["breakdown"] = {**b, "period_end": end, "period": label}
             _add("food_inflation", [(end, b["food"], label)], iso)
             _add("rural_inflation", [(end, b["rural"], label)], iso)
 
         def states():
             values = fx.state_cpi(year, month)
-            check_names("states", values, pages_tools.STATES)
+            check_names("states", values, cfg.STATES)
             state["states"] = {"values": values, "period_end": end, "period": label}
         if (state.get("breakdown") or {}).get("period_end") != end:
             step("cpi_categories", breakdown)
@@ -138,7 +128,7 @@ def refresh(cpi: dict | None, today: dt.date, light: bool, log: list, bank_credi
 
         def cal():
             events = release_calendar.fetch_calendar()
-            (DATA / "calendar_mospi.json").write_text(json.dumps({"events": events}, ensure_ascii=False, indent=2) + "\n", "utf8")
+            (countries.data_dir() / "calendar_mospi.json").write_text(json.dumps({"events": events}, ensure_ascii=False, indent=2) + "\n", "utf8")
         step("oecd_series", series)
         step("world_monthly", world)
         step("release_calendar", cal)
@@ -155,7 +145,7 @@ def refresh(cpi: dict | None, today: dt.date, light: bool, log: list, bank_credi
 def context_rows() -> list[dict]:
     """The background numbers for the home page: latest value, date, and the value before it."""
     out = []
-    for key, (name, unit, fmt, _, source, meaning) in CONTEXT.items():
+    for key, (name, unit, fmt, _, source, meaning) in cfg.CONTEXT.items():
         rows = history.read(key)
         if key == "usd_inr":  # the newest daily rate, compared with the last full month's average
             rows = rows[-1:] + history.read("usd_inr_daily")[-1:]
@@ -171,8 +161,8 @@ def context_rows() -> list[dict]:
 def calendar() -> dict:
     """Hand-kept dates (data/calendar.json: RBI) plus MoSPI's own calendar, sorted, without duplicates."""
     events = []
-    for name in ("calendar.json", "calendar_mospi.json"):
-        p = DATA / name
+    for name in cfg.CALENDAR_FILES:
+        p = countries.data_dir() / name
         if p.exists():
             events += json.loads(p.read_text("utf8"))["events"]
     seen, out = set(), []

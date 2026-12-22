@@ -21,15 +21,24 @@ from markupsafe import Markup
 
 import history
 import pages_tools as tools
-import rules
 import series
+from countries import cfg as country
 
 STEPS = [("past", "Step 1: Past / lagging"), ("present", "Step 2: Present / coincident"), ("future", "Step 3: Future / leading")]
-NAV = [("", "Dashboard"), ("indicators/", "Indicators"), ("compare/", "Compare"), ("time-machine/", "Time machine"), ("score/", "Health score"),
-       ("affects-me/", "How it affects me"), ("world/", "Globe"), ("states/", "States"), ("data/", "Data")]
 FOOT = [("reviews/", "Monthly reviews"), ("methodology/", "Methodology"), ("about/", "About"), ("data/", "Downloads"),
         ("feed.xml", "News feed (RSS)"), ("calendar.ics", "Release calendar")]
-DAILY = {"nifty": ("Nifty 50", "", 0, "daily", None), "yield_spread": ("10-year bond yield minus repo rate", "bps", 0, "daily", (0, "Zero: a warning below"))}
+
+
+def texts() -> dict:
+    """The active country's words. They are written by hand in countries/, so an apostrophe stays an apostrophe."""
+    def safe(v):
+        return Markup(v) if isinstance(v, str) else type(v)(safe(x) for x in v) if isinstance(v, (list, tuple)) else v
+    return {k: safe(v) for k, v in country.T.items()}
+
+
+def assets_path(path: str) -> str:
+    """Where the shared style and scripts are, seen from a page. Every country uses the same ones."""
+    return ("../" * (path.count("/") + bool(country.SLUG)) or "./") + "assets/"
 
 
 def svg_chart(rows: list[dict], unit: str = "") -> str:
@@ -104,12 +113,12 @@ def old_review(html: str) -> dict:
 
 def build_pages(env: Environment, out: Path, version: str, indicators: list[dict], site: dict, cfg: dict, readings: dict) -> list[Path]:
     written: list[Path] = []
-    today = dt.date.today()
+    today, T, words = dt.date.today(), country.T, texts()
     names = {i["key"]: i["name"] for i in indicators}
 
     def write(path: str, template: str = "pages.html.j2", **ctx):
         html = env.get_template(template).render(cfg=cfg, site=site, root="../" * path.count("/") or "./", path=path, steps=STEPS,
-                                                 nav=NAV, foot=FOOT, assets_version=version, **ctx)
+                                                 T=words, assets=assets_path(path), nav=country.NAV, foot=FOOT, assets_version=version, **ctx)
         target = out / path / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(html, "utf8")
@@ -117,58 +126,58 @@ def build_pages(env: Environment, out: Path, version: str, indicators: list[dict
 
     for ind in indicators:
         key = ind["key"]
-        name, unit, digits, freq, ref = (series.SERIES | DAILY)[key]
+        name, unit, digits, freq, ref = (country.SERIES | country.DAILY_CHARTS)[key]
         hist = history.read(key)
         chart = {"name": name, "unit": unit, "digits": digits, "freq": freq, "points": [[r["period_end"], r["value"]] for r in hist],
                  "refs": [{"value": ref[0], "label": ref[1]}] if ref else []}
         rows = [{**r, "text": f"{r['value']:,.{digits}f}", "first": f"{r['first_value']:,.{digits}f}"
                  if r["first_value"] is not None and abs(r["first_value"] - r["value"]) > 1e-9 else ""} for r in reversed(hist)]
         write(f"indicators/{key}/", kind="indicator", ind=ind, title=f"{ind['name']}: {ind['value']} ({ind['period']})",
-              description=f"{ind['name']} in India: {ind['value']} for {ind['period']}. {ind['signalLabel']}. "
+              description=f"{ind['name']} in {T['in_name']}: {ind['value']} for {ind['period']}. {ind['signalLabel']}. "
                           f"What it means, why it matters, and its history, from {ind['officialSource']}.",
               chart=svg_chart(hist, "%" if unit == "%" else ""), chart_json=compact_json(chart), chart_name=name, history=rows,
-              unit=unit, rule=rules.RULES_DOC[key], download=key not in series.NOT_OFFERED and key in series.SERIES,
+              unit=unit, rule=country.RULES_DOC[key], download=key not in country.NOT_OFFERED and key in country.SERIES,
               source_notes=[history.SOURCES[t] for t in dict.fromkeys(r["source"] for r in hist)])
     write("indicators/", kind="indicators", wide=True, indicators=indicators, context=site["context"], title="All indicators",
-          description="India's 16 key economic indicators with their latest official values and signals, plus background numbers.")
+          description=f"{T['the_16']} with their latest official values and signals, plus background numbers.")
 
     month_slug, month_label = today.strftime("%Y-%m"), today.strftime("%B %Y")
     write(f"reviews/{month_slug}/", kind="review", indicators=indicators, month_label=month_label,
-          title=f"India's economy in {month_label}", description=f"{month_label}: {site['phaseHeadline']}. {site['verdictSummary'][:140]}")
+          title=f"{T['economy_in']} {month_label}", description=f"{month_label}: {site['phaseHeadline']}. {site['verdictSummary'][:140]}")
     reviews = sorted((p.name for p in (out / "reviews").iterdir() if p.is_dir()), reverse=True)
     for slug in reviews:
         if slug != month_slug:
             write(f"reviews/{slug}/", kind="old_review", **old_review((out / "reviews" / slug / "index.html").read_text("utf8")))
-    write("reviews/", kind="reviews", title="Monthly reviews", description="Monthly reviews of India's business cycle.",
+    write("reviews/", kind="reviews", title="Monthly reviews", description=f"Monthly reviews of {T['cycle']}.",
           reviews=[{"slug": s, "label": dt.datetime.strptime(s, "%Y-%m").strftime("%B %Y")} for s in reviews])
 
     data = tools.tools_data()
     sources_json = compact_json(data["sources"])
     write("compare/", "compare.html.j2", wide=True, title="Compare indicators over time",
-          description="Put up to four of India's economic indicators on one time line, back to 2005: GDP, inflation, factory output, the rupee and more.",
+          description=T["compare_text"],
           series_json=compact_json(data["catalog"]), sources_json=sources_json, short=data["short"], min_points=series.MIN_POINTS)
     sc = tools.score_page(site, names, readings)
     write("time-machine/", "time_machine.html.j2", wide=True, title="Economic time machine",
-          description="Pick any month since 2005 and compare India's economy with today: the 2008 crisis, demonetisation, GST, the lockdown and the 2022 inflation surge.",
-          series_json=compact_json([s for s in data["catalog"]]), sources_json=sources_json, events_json=compact_json(tools.EVENTS),
+          description=T["machine_text"],
+          series_json=compact_json([s for s in data["catalog"]]), sources_json=sources_json, events_json=compact_json(country.EVENTS),
           score_json=compact_json(sc["b"]["series"]))
     write("score/", "score.html.j2", wide=True, title="Economic health score (experimental)",
-          description="One number from 0 to 100 for India's economy, with its weights, its data coverage and an open test against past crises.",
+          description=f"One number from 0 to 100 for {T['economy']}, with its weights, its data coverage and an open test against past crises.",
           model_json=compact_json(sc["model"]), bt_series_json=compact_json(sc["bt_series"]), bands_json=compact_json(sc["bands"]), **{
               k: sc[k] for k in ("s", "b", "detail", "bt_first", "bt_last", "min_coverage")})
     write("affects-me/", "affects_me.html.j2", wide=True, title="How does this affect me?",
-          description="Work out your real raise, your home loan payment after a repo rate change, your own inflation rate and more. Runs on your device.",
-          facts=tools.facts(readings, site), personas=tools.PERSONAS)
+          description=T["affects_text"],
+          facts=country.facts(readings, site), personas=country.PERSONAS)
     write("world/", "world.html.j2", wide=True, title="India and the world",
           description="India next to China, Indonesia, Vietnam, Brazil and the United States: growth, inflation and more, with the period of every number.",
           **tools.world_page(readings))
     states = tools.states_page(readings)
     write("states/", "states.html.j2", wide=True, title="Inflation by state", description="A 3D map of retail inflation in every Indian state and union territory, from MoSPI, with the full list.",
           states_json=compact_json(states.pop("map")), **states)
-    write("data/", "data.html.j2", title="Download the data", description="Free CSV files of India's main economic indicators, back to 2005, with their sources.",
+    write("data/", "data.html.j2", title="Download the data", description=f"Free CSV files of {T['main_indicators']}, back to {T['first_year']}, with their sources.",
           files=tools.write_downloads(out, indicators))
 
-    write("methodology/", kind="methodology", indicators=indicators, rules_doc=rules.RULES_DOC, phase_doc=rules.PHASE_DOC, risk_doc=rules.RISK_DOC,
+    write("methodology/", kind="methodology", indicators=indicators, rules_doc=country.RULES_DOC, phase_doc=country.PHASE_DOC, risk_doc=country.RISK_DOC,
           title="Methodology", description="Where every number comes from, how it is checked, and how the signals are decided.")
     write("about/", kind="about", title="About", description=cfg["description"])
 

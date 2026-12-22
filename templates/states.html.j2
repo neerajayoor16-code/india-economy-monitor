@@ -28,7 +28,7 @@
 {% endblock %}
 {% block scripts %}
   <script>window.STATES = {{ states_json }};</script>
-  <script src="{{ root }}assets/draft.js?v={{ assets_version }}"></script>
-  <script src="{{ root }}assets/earcut.min.js?v={{ assets_version }}"></script>
-  <script src="{{ root }}assets/map3d.js?v={{ assets_version }}"></script>
+  <script src="{{ assets }}draft.js?v={{ assets_version }}"></script>
+  <script src="{{ assets }}earcut.min.js?v={{ assets_version }}"></script>
+  <script src="{{ assets }}map3d.js?v={{ assets_version }}"></script>
 {% endblock %}

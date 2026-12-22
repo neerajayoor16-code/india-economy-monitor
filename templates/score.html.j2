@@ -82,7 +82,7 @@
     </table></div></section>
 {% endblock %}
 {% block scripts %}
-  <script src="{{ root }}assets/charts.js?v={{ assets_version }}"></script>
+  <script src="{{ assets }}charts.js?v={{ assets_version }}"></script>
   <script>
     const MODEL = {{ model_json }}, SERIES = {{ bt_series_json }}, BANDS = {{ bands_json }};
     IEM.lineChart(document.getElementById("btChart"), { points: SERIES, unit: "", digits: 0, freq: "monthly", label: "Partial health score", height: 220, bands: BANDS,

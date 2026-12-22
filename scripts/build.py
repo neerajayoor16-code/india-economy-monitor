@@ -20,7 +20,10 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from markupsafe import Markup
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "data"
+sys.path[:0] = [p for p in (str(ROOT), str(ROOT / "scripts")) if p not in sys.path]
+import countries  # noqa: E402
+from countries import cfg as country  # noqa: E402
+
 TEMPLATES = ROOT / "templates"
 OUT = ROOT / "docs"
 
@@ -39,7 +42,7 @@ class BuildError(Exception):
 
 
 def load_json(name: str):
-    path = DATA / name
+    path = countries.data_dir() / name
     try:
         return json.loads(path.read_text("utf8"))
     except FileNotFoundError as e:
@@ -109,7 +112,7 @@ def build(out_dir: Path) -> list[Path]:
     check_site(site, phases)
     phases = {k: dict(v) for k, v in phases.items()}
     phases[site["phaseKey"]]["badge"] = site["youAreHereBadge"]
-    phases[site["phaseKey"]]["title"] += ": India today"
+    phases[site["phaseKey"]]["title"] += country.T["phase_today"]
     if [e for e in phases.values() if "today)" in e["title"]]:
         raise BuildError("phases.json titles must not say 'today': the build adds it to the current phase")
 
@@ -124,7 +127,7 @@ def build(out_dir: Path) -> list[Path]:
     readings = latest.get("readings", {})
     try:
         version = pages.write_assets(out_dir, TEMPLATES / "assets", readings)
-        lead, chart = pages.tools.lead(readings), pages.tools.home_chart(pages.series.catalog()[0])
+        lead, chart = country.lead(readings), pages.tools.home_chart(pages.series.catalog()[0])
     except (ValueError, KeyError, StopIteration) as e:
         raise BuildError(f"{type(e).__name__}: {e}") from e
     html = env.get_template("index.html.j2").render(
@@ -134,8 +137,8 @@ def build(out_dir: Path) -> list[Path]:
         whatsapp_json=js_json(site["whatsapp"]),
         phase_key_json=js_json(site["phaseKey"]),
         phases=phases, indicators=indicators, step_meta=steps, lead=lead, chart_json=pages.compact_json(chart),
-        site=site, cfg=cfg, nav=pages.NAV, foot=pages.FOOT, root="./", path="", wide=True, assets_version=version,
-        title=f"India's economy today: {site['phaseHeadline']}", description=cfg["description"],
+        site=site, cfg=cfg, T=pages.texts(), nav=country.NAV, foot=pages.FOOT, root="./", assets=pages.assets_path(""), path="", wide=True, assets_version=version,
+        title=country.T["home_title"].format(phase=site["phaseHeadline"]), description=cfg["description"],
     )
     target = out_dir / "index.html"
     target.write_text(html, "utf8")
