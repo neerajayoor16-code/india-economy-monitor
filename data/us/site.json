@@ -299,10 +299,10 @@
         "name": "Yield curve (10-year minus 3-month)",
         "move": "neutral",
         "latest": "+57 bps",
-        "latestPeriod": "Dec 22, 2026",
-        "previous": "+55 bps",
-        "previousPeriod": "Nov 24, 2026",
-        "change": "+2 bps",
+        "latestPeriod": "Dec 23, 2026",
+        "previous": "+51 bps",
+        "previousPeriod": "Nov 25, 2026",
+        "change": "+6 bps",
         "signal": "watch",
         "isNew": true
       },
@@ -397,7 +397,7 @@
       "improved": "Producer prices (PPI) (6.3% to 5.7%); Unemployment rate (4.1% to 4.0%); Bank credit growth (4.2% to 4.7%); Household outlook (New York Fed) (88.6 to 96.8)",
       "worsened": "Core inflation (without food and energy) (2.6% to 2.9%); Goods exports (+12.5% to +11.4%); Home building (-3.2% to -6.2%)",
       "watch": "Inflationary pressure: consumer inflation is 3.7%",
-      "neutral": "Fed policy rate (3.88% to 4.12%); Yield curve (10-year minus 3-month) (+55 bps to +57 bps)"
+      "neutral": "Fed policy rate (3.88% to 4.12%); Yield curve (10-year minus 3-month) (+51 bps to +57 bps)"
     },
     "revised": []
   },
@@ -579,9 +579,9 @@
       "name": "10-year yield after inflation",
       "unit": "%",
       "display": "2.86%",
-      "period": "Dec 22, 2026",
-      "previous": "2.87%",
-      "previousPeriod": "Dec 21, 2026",
+      "period": "Dec 23, 2026",
+      "previous": "2.86%",
+      "previousPeriod": "Dec 22, 2026",
       "source": "US Treasury, real par yields",
       "meaning": "What the government pays for 10 years on top of inflation. When it rises, every long loan gets dearer."
     },
@@ -589,10 +589,10 @@
       "key": "breakeven_10y",
       "name": "Inflation that bond buyers expect",
       "unit": "%",
-      "display": "2.16%",
-      "period": "Dec 22, 2026",
-      "previous": "2.15%",
-      "previousPeriod": "Dec 21, 2026",
+      "display": "2.17%",
+      "period": "Dec 23, 2026",
+      "previous": "2.16%",
+      "previousPeriod": "Dec 22, 2026",
       "source": "Computed from US Treasury yields",
       "meaning": "The 10-year yield minus the real 10-year yield: average yearly inflation that makes both bonds equal."
     },
