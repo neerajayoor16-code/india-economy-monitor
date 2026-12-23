@@ -1,14 +1,15 @@
-# United States: update run 22 Dec 2026, 22:32 Eastern
+# United States: update run 23 Dec 2026, 14:43 Eastern
 
 Phase: **Late-stage expansion** (OECD leading index 100.94 is above 100 and rising; overheating signs: consumer inflation is 3.7%)
 
 ## Changes
 
-- None
+- policy_rate: updated: 4.00% to 4.25% → 4.00% to 4.25%
+- policy_rate: text (template):  → Fed policy rate: 4.00% to 4.25% on Dec 22, 2026.
 
 ## Alerts (need a human look)
 
-- home_building: new value rejected (period 2026-10-31 is older than the one shown (2026-11-30)); the old value stays on the site
+- None
 
 ## Sources
 
@@ -24,8 +25,5 @@ Phase: **Late-stage expansion** (OECD leading index 100.94 is above 100 and risi
 - oecd_cli: ok
 - nyfed_rate: ok
 - extra_yields: ok
-- extra_price_tables: ok
-- extra_states: ok
-- extra_context: ok
 
 To undo this run: revert its commit in GitHub (Commits → this commit → Revert).

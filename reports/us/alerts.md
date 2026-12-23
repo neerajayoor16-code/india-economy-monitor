@@ -1,1 +1,1 @@
-- home_building: new value rejected (period 2026-10-31 is older than the one shown (2026-11-30)); the old value stays on the site
+None

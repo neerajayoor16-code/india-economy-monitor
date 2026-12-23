@@ -17,7 +17,7 @@
     "everydayIndianExample": "At 3% inflation, a family that spends $5,000 a month needs $150 more each month for the same things a year later. If the paycheck does not rise as fast, the family can buy less.",
     "goodOrBadVerdict": "Watch closely right now: the Fed aims for 2% a year; 1% to 3% is this site's healthy range.",
     "periodEnd": "2026-11-30",
-    "lastChecked": "2026-12-22",
+    "lastChecked": "2026-12-23",
     "stale": ""
   },
   {
@@ -38,7 +38,7 @@
     "everydayIndianExample": "A cold winter can double a heating bill and then the price falls again. Rent, haircuts and car insurance rarely fall back. Core inflation follows this second group.",
     "goodOrBadVerdict": "Good right now: the Fed aims for 2% a year; 1% to 3% is this site's healthy range.",
     "periodEnd": "2026-11-30",
-    "lastChecked": "2026-12-22",
+    "lastChecked": "2026-12-23",
     "stale": ""
   },
   {
@@ -59,7 +59,7 @@
     "everydayIndianExample": "When steel, diesel and packaging get dearer, a maker of washing machines first accepts a smaller profit. After some months the price in the store goes up too.",
     "goodOrBadVerdict": "Watch closely right now: producer price rises above 4% reach the shops later; a rise above 8% is a warning.",
     "periodEnd": "2026-11-30",
-    "lastChecked": "2026-12-22",
+    "lastChecked": "2026-12-23",
     "stale": ""
   },
   {
@@ -80,7 +80,7 @@
     "everydayIndianExample": "When unemployment is low, a cook or a nurse can change jobs quickly and ask for better pay. When it rises, people stay in a job they do not like, and wages grow more slowly.",
     "goodOrBadVerdict": "Good right now: the 3-month average is 0 points above its lowest value of the past year; a rise of 0.5 points has come with past recessions.",
     "periodEnd": "2026-11-30",
-    "lastChecked": "2026-12-22",
+    "lastChecked": "2026-12-23",
     "stale": ""
   },
   {
@@ -111,18 +111,18 @@
     "stepLabel": "Step 1: Past / lagging",
     "name": "Fed policy rate",
     "value": "4.00% to 4.25%",
-    "period": "Dec 21, 2026",
+    "period": "Dec 22, 2026",
     "signal": "good",
     "signalLabel": "Good",
-    "summary": "Fed policy rate: 4.00% to 4.25% on Dec 21, 2026.",
+    "summary": "Fed policy rate: 4.00% to 4.25% on Dec 22, 2026.",
     "officialSource": "Federal Reserve Bank of New York",
     "sourceUrl": "https://www.newyorkfed.org/markets/reference-rates/effr",
     "plainEnglishDefinition": "The range in which the Federal Reserve wants banks to lend to each other overnight.",
     "whyItMatters": "It is the main brake and gas pedal of the economy. The Fed raises it to cool prices and cuts it to help jobs. What counts is the rate after inflation, so this site judges it that way.",
     "everydayIndianExample": "Credit card and home equity rates follow the Fed within a month or two. A 30-year mortgage does not follow it directly: it moves with long-term bond yields.",
     "goodOrBadVerdict": "Good right now: after inflation the rate is +0.42 points, inside the 0 to 2 range that neither pushes nor brakes hard.",
-    "periodEnd": "2026-12-21",
-    "lastChecked": "2026-12-22",
+    "periodEnd": "2026-12-22",
+    "lastChecked": "2026-12-23",
     "stale": ""
   },
   {
@@ -143,7 +143,7 @@
     "everydayIndianExample": "When a truck maker in Ohio adds a shift, its suppliers of seats, glass and bolts hire too. When it stops a line, the whole chain feels it within weeks.",
     "goodOrBadVerdict": "Good right now: growth of 1% or more is healthy; below -1% is a clear fall.",
     "periodEnd": "2026-11-30",
-    "lastChecked": "2026-12-22",
+    "lastChecked": "2026-12-23",
     "stale": ""
   },
   {
@@ -164,7 +164,7 @@
     "everydayIndianExample": "If a family pays $210 for groceries that cost $200 last year, sales in dollars go up, but the family did not buy more. This number leaves such price rises out.",
     "goodOrBadVerdict": "Good right now: growth of 1% or more is healthy; below -1% is a clear fall.",
     "periodEnd": "2026-09-30",
-    "lastChecked": "2026-12-22",
+    "lastChecked": "2026-12-23",
     "stale": ""
   },
   {
@@ -185,7 +185,7 @@
     "everydayIndianExample": "A soybean farmer in Iowa and an aircraft engineer in Washington state both depend on buyers in other countries. A trade fight shows up in their orders first.",
     "goodOrBadVerdict": "Good right now: growth of 2% or more is healthy; below -3% is a clear fall.",
     "periodEnd": "2026-10-31",
-    "lastChecked": "2026-12-22",
+    "lastChecked": "2026-12-23",
     "stale": ""
   },
   {
@@ -206,7 +206,7 @@
     "everydayIndianExample": "In a town where the hospital and the warehouse both hire, the diner and the hardware store get busier as well. When hiring stops, they notice within weeks.",
     "goodOrBadVerdict": "Watch closely right now: job growth of 1% or more keeps pace with the workforce; below zero means fewer people at work than a year ago.",
     "periodEnd": "2026-11-30",
-    "lastChecked": "2026-12-22",
+    "lastChecked": "2026-12-23",
     "stale": ""
   },
   {
@@ -227,7 +227,7 @@
     "everydayIndianExample": "GDP counts the coffee you bought, the bridge that was built and the software that was sold. If it grows by 2%, the country as a whole has about 2% more to share than last year.",
     "goodOrBadVerdict": "Good right now: real growth of 2% or more is a normal pace for this economy.",
     "periodEnd": "2026-09-30",
-    "lastChecked": "2026-12-22",
+    "lastChecked": "2026-12-23",
     "stale": ""
   },
   {
@@ -248,7 +248,7 @@
     "everydayIndianExample": "Every new house keeps carpenters, electricians and truck drivers busy, and later sells a kitchen and a sofa. When mortgage rates rise, builders wait, and all of them feel it.",
     "goodOrBadVerdict": "Watch closely right now: home building turns early: a fall of more than 10% often comes before a slowdown.",
     "periodEnd": "2026-11-30",
-    "lastChecked": "2026-12-22",
+    "lastChecked": "2026-12-23",
     "stale": ""
   },
   {
@@ -269,7 +269,7 @@
     "everydayIndianExample": "If you have a 401(k), part of your retirement savings moves with this number. A fall hurts on paper; it becomes a loss only if you sell.",
     "goodOrBadVerdict": "Good right now: -2.9% over about 3 months.",
     "periodEnd": "2026-11-30",
-    "lastChecked": "2026-12-22",
+    "lastChecked": "2026-12-23",
     "stale": ""
   },
   {
@@ -290,7 +290,7 @@
     "everydayIndianExample": "Your bank pays you a short-term rate on savings and earns a long-term rate on mortgages. When the long rate is lower than the short one, lending pays less, and the bank gets picky.",
     "goodOrBadVerdict": "Watch closely right now: a 10-year yield well above the 3-month rate signals normal growth; below zero (inversion) came before past recessions.",
     "periodEnd": "2026-12-22",
-    "lastChecked": "2026-12-22",
+    "lastChecked": "2026-12-23",
     "stale": ""
   },
   {
@@ -332,7 +332,7 @@
     "everydayIndianExample": "Think of it as the weather forecast for the economy. It does not say how hard it will rain, but it tells you when to take an umbrella.",
     "goodOrBadVerdict": "Good right now: above 100 and rising.",
     "periodEnd": "2026-11-30",
-    "lastChecked": "2026-12-22",
+    "lastChecked": "2026-12-23",
     "stale": ""
   }
 ]
