@@ -1,4 +1,4 @@
-# Canada: update run 23 Dec 2026, 18:43 Eastern
+# Canada: update run 23 Dec 2026, 22:37 Eastern
 
 Phase: **Slowdown** (OECD leading index 101.51 is above 100 and falling)
 
@@ -23,5 +23,9 @@ Phase: **Slowdown** (OECD leading index 101.51 is above 100 and falling)
 - boc_survey: no_new_release (the next number is not due before 2027-01-08)
 - oecd_cli: ok
 - boc_rate: ok
+- extra_price_tables: ok
+- extra_states: ok
+- extra_context: ok
+- extra_commodities: ok
 
 To undo this run: revert its commit in GitHub (Commits → this commit → Revert).
