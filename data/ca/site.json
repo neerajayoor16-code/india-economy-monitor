@@ -1,5 +1,5 @@
 {
-  "asOf": "December 23, 2026",
+  "asOf": "December 24, 2026",
   "phaseKey": "slowdown",
   "phaseHeadline": "Slowdown",
   "verdictSummary": "OECD leading index 101.51 is above 100 and falling. 10 of 16 indicators are in good shape. Warning signs: Producer prices (IPPI), Job growth. Watch closely: Factory output, Home building, Household outlook (Bank of Canada), OECD leading index (CLI).",
@@ -118,7 +118,7 @@
       "dateLabel": "Feb 5, 2027"
     }
   ],
-  "whatsapp": "🇨🇦 *Canada Economic Health Monitor* (Dec 23, 2026)\n\n📍 *Verdict: Slowdown*\nOECD leading index 101.51 is above 100 and falling.\n\n📊 *Scorecard:* 10 Good | 4 Watch closely | 2 Warning signs\n\n🔎 *Past / lagging:*\n- Consumer inflation (CPI): 2.4% YoY (Good)\n- Core inflation (Bank of Canada): 1.85% YoY (Good)\n- Producer prices (IPPI): 8.6% YoY (Warning sign)\n- Unemployment rate: 6.4% (Good)\n- Bank credit growth: 4.1% YoY (Good)\n- Bank of Canada policy rate: 2.75% (Good)\n\n⚡ *Present / coincident:*\n- Factory output: -0.2% YoY (Watch closely)\n- Retail sales (after inflation): +2.5% YoY (Good)\n- Goods exports: +14.3% YoY (Good)\n- Job growth: -0.1% YoY (Warning sign)\n- GDP growth: 1.6% YoY (Good)\n\n🔦 *Future / leading:*\n- Home building: -1.8% YoY (Watch closely)\n- Share prices: 245.6 (Good)\n- Yield curve (10-year minus 3-month): +109 bps (Good)\n- Household outlook (Bank of Canada): -0.70 (Watch closely)\n- OECD leading index (CLI): 101.51 (Watch closely)\n\n🗓️ *Watch next:* Jan 8, 2027 Labour Force Survey | Jan 18, 2027 Consumer prices (CPI) | Jan 27, 2027 Bank of Canada rate decision | Feb 5, 2027 Labour Force Survey",
+  "whatsapp": "🇨🇦 *Canada Economic Health Monitor* (Dec 24, 2026)\n\n📍 *Verdict: Slowdown*\nOECD leading index 101.51 is above 100 and falling.\n\n📊 *Scorecard:* 10 Good | 4 Watch closely | 2 Warning signs\n\n🔎 *Past / lagging:*\n- Consumer inflation (CPI): 2.4% YoY (Good)\n- Core inflation (Bank of Canada): 1.85% YoY (Good)\n- Producer prices (IPPI): 8.6% YoY (Warning sign)\n- Unemployment rate: 6.4% (Good)\n- Bank credit growth: 4.1% YoY (Good)\n- Bank of Canada policy rate: 2.75% (Good)\n\n⚡ *Present / coincident:*\n- Factory output: -0.2% YoY (Watch closely)\n- Retail sales (after inflation): +2.5% YoY (Good)\n- Goods exports: +14.3% YoY (Good)\n- Job growth: -0.1% YoY (Warning sign)\n- GDP growth: 1.6% YoY (Good)\n\n🔦 *Future / leading:*\n- Home building: -1.8% YoY (Watch closely)\n- Share prices: 245.6 (Good)\n- Yield curve (10-year minus 3-month): +109 bps (Good)\n- Household outlook (Bank of Canada): -0.70 (Watch closely)\n- OECD leading index (CLI): 101.51 (Watch closely)\n\n🗓️ *Watch next:* Jan 8, 2027 Labour Force Survey | Jan 18, 2027 Consumer prices (CPI) | Jan 27, 2027 Bank of Canada rate decision | Feb 5, 2027 Labour Force Survey",
   "wave": {
     "d": "M 56 212 C 62 216, 66 218, 72 218 C 138 218, 182 184, 247 138 C 312 92, 356 58, 422 58 C 488 58, 532 92, 597 138 C 662 184, 706 218, 772 218 C 782 218, 790 214, 798 208"
   },
@@ -317,7 +317,7 @@
         "name": "Bank of Canada policy rate",
         "move": "neutral",
         "latest": "2.75%",
-        "latestPeriod": "Dec 22, 2026",
+        "latestPeriod": "Dec 23, 2026",
         "previous": "2.50%",
         "previousPeriod": "Oct 2026",
         "change": "+0.25 points",
