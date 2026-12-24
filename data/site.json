@@ -118,7 +118,7 @@
       "dateLabel": "Jan 15, 2027"
     }
   ],
-  "whatsapp": "🇮🇳 *India Economic Health Monitor* (Dec 24, 2026)\n\n📍 *Verdict: Late-stage expansion*\nOECD leading index 102.11 is above 100 and rising; overheating signs: retail inflation is 6.17% and wholesale inflation is 11.92%, bank credit is growing 20.27%.\n\n📊 *Scorecard:* 11 Good | 1 Watch closely | 3 Warning signs | 1 Insufficient data\n\n🔎 *Past / lagging:*\n- CPI Retail Inflation: 6.17% YoY (Warning sign)\n- WPI Wholesale Inflation: 11.92% YoY (Warning sign)\n- Unemployment Rate (PLFS): 4.7% (Good)\n- Bank Credit Growth: 20.27% YoY (Warning sign)\n- RBI Repo Rate (Policy Rate): 6.00% (Watch closely)\n\n⚡ *Present / coincident:*\n- Index of Core Industries (ICI): +4.5% YoY (Good)\n- Index of Industrial Production (IIP): +13.2% YoY (Good)\n- Railway Freight Loading: +3.63% YoY (Good)\n- GST Collections: Rs. 2.17 Lakh Cr (Good)\n- Passenger Vehicle Sales: 4.36 Lakh Units (Good)\n- Real GDP Growth (Reference): 7.9% YoY (Good)\n\n🔦 *Future / leading:*\n- Nifty 50 (Stock Market): 25,465.20 (Insufficient data)\n- Bond Yield Spread (10Y vs Repo): +128 bps (Good)\n- Consumer Confidence (RBI): 113.1 (Good)\n- Business Expectations (RBI): 126.3 (Good)\n- OECD Leading Index (CLI): 102.11 (Good)\n\n🗓️ *Watch next:* Dec 28, 2026 Factory output (IIP) for November | Jan 7, 2027 First advance estimate of GDP for FY27 | Jan 12, 2027 Retail inflation (CPI) for December | Jan 15, 2027 Unemployment rate for December",
+  "whatsapp": "🇮🇳 *India Economic Health Monitor* (Dec 24, 2026)\n\n📍 *Verdict: Late-stage expansion*\nOECD leading index 102.11 is above 100 and rising; overheating signs: retail inflation is 6.17% and wholesale inflation is 11.92%, bank credit is growing 20.27%.\n\n📊 *Scorecard:* 11 Good | 1 Watch closely | 3 Warning signs | 1 Insufficient data\n\n🔎 *Past / lagging:*\n- CPI Retail Inflation: 6.17% YoY (Warning sign)\n- WPI Wholesale Inflation: 11.92% YoY (Warning sign)\n- Unemployment Rate (PLFS): 4.7% (Good)\n- Bank Credit Growth: 20.27% YoY (Warning sign)\n- RBI Repo Rate (Policy Rate): 6.00% (Watch closely)\n\n⚡ *Present / coincident:*\n- Index of Core Industries (ICI): +4.5% YoY (Good)\n- Index of Industrial Production (IIP): +13.2% YoY (Good)\n- Railway Freight Loading: +3.63% YoY (Good)\n- GST Collections: Rs. 2.17 Lakh Cr (Good)\n- Passenger Vehicle Sales: 4.36 Lakh Units (Good)\n- Real GDP Growth (Reference): 7.9% YoY (Good)\n\n🔦 *Future / leading:*\n- Nifty 50 (Stock Market): 25,526.00 (Insufficient data)\n- Bond Yield Spread (10Y vs Repo): +125 bps (Good)\n- Consumer Confidence (RBI): 113.1 (Good)\n- Business Expectations (RBI): 126.3 (Good)\n- OECD Leading Index (CLI): 102.11 (Good)\n\n🗓️ *Watch next:* Dec 28, 2026 Factory output (IIP) for November | Jan 7, 2027 First advance estimate of GDP for FY27 | Jan 12, 2027 Retail inflation (CPI) for December | Jan 15, 2027 Unemployment rate for December",
   "wave": {
     "d": "M 56 212 C 62 216, 66 218, 72 218 C 138 218, 182 184, 247 138 C 312 92, 356 58, 422 58 C 488 58, 532 92, 597 138 C 662 184, 706 218, 772 218 C 782 218, 790 214, 798 208"
   },
@@ -258,6 +258,18 @@
         "isNew": true
       },
       {
+        "key": "nifty",
+        "name": "Nifty 50 (Stock Market)",
+        "move": "worse",
+        "latest": "25,526",
+        "latestPeriod": "Dec 23, 2026",
+        "previous": "25,819",
+        "previousPeriod": "Nov 25, 2026",
+        "change": "-1.1%",
+        "signal": "nodata",
+        "isNew": true
+      },
+      {
         "key": "wpi",
         "name": "WPI Wholesale Inflation",
         "move": "better",
@@ -322,9 +334,9 @@
         "name": "RBI Repo Rate (Policy Rate)",
         "move": "neutral",
         "latest": "6.00%",
-        "latestPeriod": "Dec 22, 2026",
+        "latestPeriod": "Dec 23, 2026",
         "previous": "5.50%",
-        "previousPeriod": "Nov 23, 2026",
+        "previousPeriod": "Nov 25, 2026",
         "change": "+0.50 points",
         "signal": "watch",
         "isNew": true
@@ -333,11 +345,11 @@
         "key": "yield_spread",
         "name": "Bond Yield Spread (10Y vs Repo)",
         "move": "neutral",
-        "latest": "+128 bps",
-        "latestPeriod": "Dec 22, 2026",
-        "previous": "+171 bps",
-        "previousPeriod": "Nov 23, 2026",
-        "change": "-43 bps",
+        "latest": "+125 bps",
+        "latestPeriod": "Dec 23, 2026",
+        "previous": "+166 bps",
+        "previousPeriod": "Nov 25, 2026",
+        "change": "-41 bps",
         "signal": "good",
         "isNew": true
       },
@@ -366,18 +378,6 @@
         "isNew": true
       },
       {
-        "key": "nifty",
-        "name": "Nifty 50 (Stock Market)",
-        "move": "same",
-        "latest": "25,465",
-        "latestPeriod": "Dec 22, 2026",
-        "previous": "25,350",
-        "previousPeriod": "Nov 23, 2026",
-        "change": "+0.5%",
-        "signal": "nodata",
-        "isNew": true
-      },
-      {
         "key": "consumer_confidence",
         "name": "Consumer Confidence (RBI)",
         "move": "same",
@@ -403,12 +403,12 @@
       }
     ],
     "better": 5,
-    "worse": 4,
+    "worse": 5,
     "text": {
       "improved": "WPI Wholesale Inflation (12.29% to 11.92%); Unemployment Rate (PLFS) (4.9% to 4.7%); Index of Industrial Production (IIP) (+6.3% to +13.2%); GST Collections (+22.9% to +27.2%); OECD Leading Index (CLI) (101.92 to 102.11)",
-      "worsened": "Bank Credit Growth (19.31% to 20.27%); Index of Core Industries (ICI) (+11.6% to +4.5%); Railway Freight Loading (+8.3% to +3.6%); Passenger Vehicle Sales (+12.4% to +5.7%)",
+      "worsened": "Bank Credit Growth (19.31% to 20.27%); Index of Core Industries (ICI) (+11.6% to +4.5%); Railway Freight Loading (+8.3% to +3.6%); Passenger Vehicle Sales (+12.4% to +5.7%); Nifty 50 (Stock Market) (25,819 to 25,526)",
       "watch": "Inflationary pressure: retail inflation is 6.17% and wholesale inflation is 11.92%; Credit overheating: bank credit is growing 20.27%",
-      "neutral": "RBI Repo Rate (Policy Rate) (5.50% to 6.00%); Bond Yield Spread (10Y vs Repo) (+171 bps to +128 bps)"
+      "neutral": "RBI Repo Rate (Policy Rate) (5.50% to 6.00%); Bond Yield Spread (10Y vs Repo) (+166 bps to +125 bps)"
     },
     "revised": [
       {
@@ -557,7 +557,7 @@
       {
         "key": "yield_spread",
         "weight": 4,
-        "input": 128.0,
+        "input": 125.0,
         "points": 78,
         "why": "",
         "note": ""
@@ -624,8 +624,8 @@
       "key": "usd_inr",
       "name": "Rupees per US dollar",
       "unit": "Rs",
-      "display": "Rs. 92.91",
-      "period": "Dec 23, 2026",
+      "display": "Rs. 92.83",
+      "period": "Dec 24, 2026",
       "previous": "Rs. 93.58",
       "previousPeriod": "Nov 2026",
       "source": "RBI reference rate",
