@@ -911,21 +911,17 @@
     },
     "yield_spread": {
       "indicator": "yield_spread",
-      "value": 57,
+      "value": 58,
       "unit": "bps",
-      "display": "+57 bps",
-      "period_label": "Dec 23, 2026",
-      "period_end": "2026-12-23",
+      "display": "+58 bps",
+      "period_label": "Dec 24, 2026",
+      "period_end": "2026-12-24",
       "source_name": "US Treasury, par yields",
       "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
       "previous": 57,
-      "previous_label": "Dec 22, 2026",
+      "previous_label": "Dec 23, 2026",
       "details": {
         "history": [
-          [
-            "Nov 19, 2026",
-            70
-          ],
           [
             "Nov 20, 2026",
             60
@@ -1017,10 +1013,14 @@
           [
             "Dec 23, 2026",
             57
+          ],
+          [
+            "Dec 24, 2026",
+            58
           ]
         ]
       },
-      "fetched_at": "2026-12-23T23:43:52+00:00"
+      "fetched_at": "2026-12-24T23:27:22+00:00"
     },
     "household_outlook": {
       "indicator": "household_outlook",
@@ -3563,7 +3563,7 @@
     },
     "yield_spread": {
       "last_checked": "2026-12-24",
-      "last_updated": "2026-12-23"
+      "last_updated": "2026-12-24"
     },
     "household_outlook": {
       "last_checked": "2026-12-22",
@@ -3683,10 +3683,10 @@
       "writer": "template"
     },
     "yield_spread": {
-      "summary": "Yield curve (10-year minus 3-month): +57 bps on Dec 23, 2026, the same as on Dec 22, 2026.",
+      "summary": "Yield curve (10-year minus 3-month): +58 bps on Dec 24, 2026, up from +57 bps on Dec 23, 2026.",
       "goodOrBadVerdict": "Watch closely right now: a 10-year yield well above the 3-month rate signals normal growth; below zero (inversion) came before past recessions.",
       "everydayIndianExample": "Your bank pays you a short-term rate on savings and earns a long-term rate on mortgages. When the long rate is lower than the short one, lending pays less, and the bank gets picky.",
-      "fingerprint": "57|2026-12-23|57|watch|3",
+      "fingerprint": "58|2026-12-24|57|watch|3",
       "writer": "template"
     },
     "household_outlook": {
