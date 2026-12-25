@@ -1,4 +1,5 @@
-period_end,value,period_label
-2026-10-31,19.54,"Oct 31, 2026"
-2026-11-15,19.31,"Nov 15, 2026"
-2026-11-30,20.27,"Nov 30, 2026"
+period_end,value,period_label,source,first_value,revised_on
+2026-10-31,19.54,"Oct 31, 2026",live,,
+2026-11-15,19.31,"Nov 15, 2026",live,,
+2026-11-30,20.27,"Nov 30, 2026",live,,
+2026-12-15,19.54,"Dec 15, 2026",live,19.54,

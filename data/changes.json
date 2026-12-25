@@ -1,5 +1,13 @@
 [
  {
+  "indicator": "bank_credit",
+  "kind": "updated",
+  "from": "20.27% YoY",
+  "to": "19.54% YoY",
+  "period": "Dec 15, 2026",
+  "time": "2026-12-26T00:44+05:30"
+ },
+ {
   "indicator": "gst",
   "kind": "updated",
   "from": "Rs. 2.31 Lakh Cr",

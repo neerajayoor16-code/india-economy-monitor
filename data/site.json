@@ -1,12 +1,12 @@
 {
-  "asOf": "December 25, 2026",
+  "asOf": "December 26, 2026",
   "phaseKey": "expansion",
   "phaseHeadline": "Late-stage expansion",
-  "verdictSummary": "OECD leading index 102.11 is above 100 and rising; overheating signs: retail inflation is 6.17% and wholesale inflation is 11.92%, bank credit is growing 20.27%. 11 of 16 indicators are in good shape. Warning signs: CPI Retail Inflation, WPI Wholesale Inflation, Bank Credit Growth. Watch closely: RBI Repo Rate (Policy Rate). Not enough data to judge: Nifty 50 (Stock Market).",
+  "verdictSummary": "OECD leading index 102.11 is above 100 and rising; overheating signs: retail inflation is 6.17% and wholesale inflation is 11.92%, bank credit is growing 19.54%. 11 of 16 indicators are in good shape. Warning signs: CPI Retail Inflation, WPI Wholesale Inflation. Watch closely: Bank Credit Growth, RBI Repo Rate (Policy Rate). Not enough data to judge: Nifty 50 (Stock Market).",
   "counts": {
     "good": 11,
-    "watch": 1,
-    "warn": 3,
+    "watch": 2,
+    "warn": 2,
     "nodata": 1,
     "total": 16
   },
@@ -50,15 +50,15 @@
     {
       "id": 4,
       "name": "Bank Credit Growth",
-      "signal": "warn",
-      "signalLabel": "Warning sign",
-      "period": "Nov 30, 2026 (RBI)",
-      "display": "20.27%",
+      "signal": "watch",
+      "signalLabel": "Watch closely",
+      "period": "Dec 15, 2026 (RBI)",
+      "display": "19.54%",
       "zoneLeft": 35.0,
       "zoneWidth": 20.0,
       "refLeft": 55.0,
       "refTitle": "Upper healthy limit 16%",
-      "dotLeft": 76.3,
+      "dotLeft": 72.7,
       "axis": [
         "5%",
         "Healthy: 12% to 16%",
@@ -118,7 +118,7 @@
       "dateLabel": "Jan 15, 2027"
     }
   ],
-  "whatsapp": "🇮🇳 *India Economic Health Monitor* (Dec 25, 2026)\n\n📍 *Verdict: Late-stage expansion*\nOECD leading index 102.11 is above 100 and rising; overheating signs: retail inflation is 6.17% and wholesale inflation is 11.92%, bank credit is growing 20.27%.\n\n📊 *Scorecard:* 11 Good | 1 Watch closely | 3 Warning signs | 1 Insufficient data\n\n🔎 *Past / lagging:*\n- CPI Retail Inflation: 6.17% YoY (Warning sign)\n- WPI Wholesale Inflation: 11.92% YoY (Warning sign)\n- Unemployment Rate (PLFS): 4.7% (Good)\n- Bank Credit Growth: 20.27% YoY (Warning sign)\n- RBI Repo Rate (Policy Rate): 6.00% (Watch closely)\n\n⚡ *Present / coincident:*\n- Index of Core Industries (ICI): +4.5% YoY (Good)\n- Index of Industrial Production (IIP): +13.2% YoY (Good)\n- Railway Freight Loading: +3.63% YoY (Good)\n- GST Collections: Rs. 2.17 Lakh Cr (Good)\n- Passenger Vehicle Sales: 4.36 Lakh Units (Good)\n- Real GDP Growth (Reference): 7.9% YoY (Good)\n\n🔦 *Future / leading:*\n- Nifty 50 (Stock Market): 25,526.00 (Insufficient data)\n- Bond Yield Spread (10Y vs Repo): +125 bps (Good)\n- Consumer Confidence (RBI): 113.1 (Good)\n- Business Expectations (RBI): 126.3 (Good)\n- OECD Leading Index (CLI): 102.11 (Good)\n\n🗓️ *Watch next:* Dec 28, 2026 Factory output (IIP) for November | Jan 7, 2027 First advance estimate of GDP for FY27 | Jan 12, 2027 Retail inflation (CPI) for December | Jan 15, 2027 Unemployment rate for December",
+  "whatsapp": "🇮🇳 *India Economic Health Monitor* (Dec 26, 2026)\n\n📍 *Verdict: Late-stage expansion*\nOECD leading index 102.11 is above 100 and rising; overheating signs: retail inflation is 6.17% and wholesale inflation is 11.92%, bank credit is growing 19.54%.\n\n📊 *Scorecard:* 11 Good | 2 Watch closely | 2 Warning signs | 1 Insufficient data\n\n🔎 *Past / lagging:*\n- CPI Retail Inflation: 6.17% YoY (Warning sign)\n- WPI Wholesale Inflation: 11.92% YoY (Warning sign)\n- Unemployment Rate (PLFS): 4.7% (Good)\n- Bank Credit Growth: 19.54% YoY (Watch closely)\n- RBI Repo Rate (Policy Rate): 6.00% (Watch closely)\n\n⚡ *Present / coincident:*\n- Index of Core Industries (ICI): +4.5% YoY (Good)\n- Index of Industrial Production (IIP): +13.2% YoY (Good)\n- Railway Freight Loading: +3.63% YoY (Good)\n- GST Collections: Rs. 2.17 Lakh Cr (Good)\n- Passenger Vehicle Sales: 4.36 Lakh Units (Good)\n- Real GDP Growth (Reference): 7.9% YoY (Good)\n\n🔦 *Future / leading:*\n- Nifty 50 (Stock Market): 25,526.00 (Insufficient data)\n- Bond Yield Spread (10Y vs Repo): +125 bps (Good)\n- Consumer Confidence (RBI): 113.1 (Good)\n- Business Expectations (RBI): 126.3 (Good)\n- OECD Leading Index (CLI): 102.11 (Good)\n\n🗓️ *Watch next:* Dec 28, 2026 Factory output (IIP) for November | Jan 7, 2027 First advance estimate of GDP for FY27 | Jan 12, 2027 Retail inflation (CPI) for December | Jan 15, 2027 Unemployment rate for December",
   "wave": {
     "d": "M 56 212 C 62 216, 66 218, 72 218 C 138 218, 182 184, 247 138 C 312 92, 356 58, 422 58 C 488 58, 532 92, 597 138 C 662 184, 706 218, 772 218 C 782 218, 790 214, 798 208"
   },
@@ -130,7 +130,7 @@
     "label": "You are here: Late-stage expansion"
   },
   "youAreHereBadge": "You are here (Dec 2026)",
-  "phaseReason": "OECD leading index 102.11 is above 100 and rising; overheating signs: retail inflation is 6.17% and wholesale inflation is 11.92%, bank credit is growing 20.27%.",
+  "phaseReason": "OECD leading index 102.11 is above 100 and rising; overheating signs: retail inflation is 6.17% and wholesale inflation is 11.92%, bank credit is growing 19.54%.",
   "risks": [
     {
       "key": "inflation_up",
@@ -141,8 +141,8 @@
     {
       "key": "credit_hot",
       "label": "Credit overheating",
-      "level": "high",
-      "reason": "bank credit is growing 20.27%"
+      "level": "moderate",
+      "reason": "bank credit is growing 19.54%"
     }
   ],
   "evidence": {
@@ -209,18 +209,6 @@
   },
   "monthly": {
     "rows": [
-      {
-        "key": "bank_credit",
-        "name": "Bank Credit Growth",
-        "move": "worse",
-        "latest": "20.27%",
-        "latestPeriod": "Nov 30, 2026",
-        "previous": "19.31%",
-        "previousPeriod": "Nov 15, 2026",
-        "change": "+0.96 points",
-        "signal": "warn",
-        "isNew": true
-      },
       {
         "key": "core_industries",
         "name": "Index of Core Industries (ICI)",
@@ -291,6 +279,18 @@
         "previousPeriod": "Oct 2026",
         "change": "-0.2 points",
         "signal": "good",
+        "isNew": true
+      },
+      {
+        "key": "bank_credit",
+        "name": "Bank Credit Growth",
+        "move": "better",
+        "latest": "19.54%",
+        "latestPeriod": "Dec 15, 2026",
+        "previous": "20.27%",
+        "previousPeriod": "Nov 30, 2026",
+        "change": "-0.73 points",
+        "signal": "watch",
         "isNew": true
       },
       {
@@ -402,12 +402,12 @@
         "isNew": false
       }
     ],
-    "better": 5,
-    "worse": 5,
+    "better": 6,
+    "worse": 4,
     "text": {
-      "improved": "WPI Wholesale Inflation (12.29% to 11.92%); Unemployment Rate (PLFS) (4.9% to 4.7%); Index of Industrial Production (IIP) (+6.3% to +13.2%); GST Collections (+22.9% to +27.2%); OECD Leading Index (CLI) (101.92 to 102.11)",
-      "worsened": "Bank Credit Growth (19.31% to 20.27%); Index of Core Industries (ICI) (+11.6% to +4.5%); Railway Freight Loading (+8.3% to +3.6%); Passenger Vehicle Sales (+12.4% to +5.7%); Nifty 50 (Stock Market) (25,819 to 25,526)",
-      "watch": "Inflationary pressure: retail inflation is 6.17% and wholesale inflation is 11.92%; Credit overheating: bank credit is growing 20.27%",
+      "improved": "WPI Wholesale Inflation (12.29% to 11.92%); Unemployment Rate (PLFS) (4.9% to 4.7%); Bank Credit Growth (20.27% to 19.54%); Index of Industrial Production (IIP) (+6.3% to +13.2%); GST Collections (+22.9% to +27.2%); OECD Leading Index (CLI) (101.92 to 102.11)",
+      "worsened": "Index of Core Industries (ICI) (+11.6% to +4.5%); Railway Freight Loading (+8.3% to +3.6%); Passenger Vehicle Sales (+12.4% to +5.7%); Nifty 50 (Stock Market) (25,819 to 25,526)",
+      "watch": "Inflationary pressure: retail inflation is 6.17% and wholesale inflation is 11.92%; Credit overheating: bank credit is growing 19.54%",
       "neutral": "RBI Repo Rate (Policy Rate) (5.50% to 6.00%); Bond Yield Spread (10Y vs Repo) (+166 bps to +125 bps)"
     },
     "revised": [
@@ -453,7 +453,7 @@
         "name": "Financial conditions",
         "weight": 15,
         "coverage": 80,
-        "score": 56
+        "score": 58
       },
       {
         "id": "demand",
@@ -541,8 +541,8 @@
       {
         "key": "bank_credit",
         "weight": 5,
-        "input": 20.27,
-        "points": 39,
+        "input": 19.54,
+        "points": 43,
         "why": "",
         "note": ""
       },
@@ -635,10 +635,10 @@
       "key": "fx_reserves",
       "name": "Foreign exchange reserves",
       "unit": "US$ bn",
-      "display": "US$ 702.0 bn",
-      "period": "Dec 11, 2026",
-      "previous": "",
-      "previousPeriod": "",
+      "display": "US$ 700.9 bn",
+      "period": "Dec 18, 2026",
+      "previous": "US$ 702.0 bn",
+      "previousPeriod": "Dec 11, 2026",
       "source": "RBI weekly supplement",
       "meaning": "Dollars, gold and other assets RBI holds. More reserves mean more protection in a crisis."
     },

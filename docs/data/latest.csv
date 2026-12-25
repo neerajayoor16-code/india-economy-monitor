@@ -2,7 +2,7 @@ indicator,value,period,signal,source,source_url
 CPI Retail Inflation,6.17% YoY,Nov 2026,Warning sign,MoSPI (base 2024=100),https://esankhyiki.mospi.gov.in/
 WPI Wholesale Inflation,11.92% YoY,Nov 2026,Warning sign,DPIIT via MoSPI (base 2022-23),https://esankhyiki.mospi.gov.in/
 Unemployment Rate (PLFS),4.7%,Nov 2026,Good,"MoSPI PLFS (monthly, age 15+)",https://esankhyiki.mospi.gov.in/
-Bank Credit Growth,20.27% YoY,"Nov 30, 2026",Warning sign,RBI Weekly Statistical Supplement,https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64221
+Bank Credit Growth,19.54% YoY,"Dec 15, 2026",Watch closely,RBI Weekly Statistical Supplement,https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64256
 RBI Repo Rate (Policy Rate),6.00%,"Dec 23, 2026",Watch closely,RBI website (Current Rates),https://www.rbi.org.in/home.aspx
 Index of Core Industries (ICI),+4.5% YoY,Nov 2026,Good,"Office of the Economic Adviser, DPIIT (via PIB)",https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2352445
 Index of Industrial Production (IIP),+13.2% YoY,Oct 2026,Good,MoSPI (base 2022-23),https://esankhyiki.mospi.gov.in/
