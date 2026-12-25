@@ -1,4 +1,4 @@
-# India: update run 25 Dec 2026, 16:50 IST
+# India: update run 25 Dec 2026, 23:24 IST
 
 Phase: **Late-stage expansion** (OECD leading index 102.11 is above 100 and rising; overheating signs: retail inflation is 6.17% and wholesale inflation is 11.92%, bank credit is growing 20.27%)
 
@@ -18,15 +18,15 @@ Phase: **Late-stage expansion** (OECD leading index 102.11 is above 100 and risi
 - mospi_unemployment: ok
 - mospi_gdp: ok
 - oecd_cli: ok
-- rbi_home: ok
-- rbi_bank_credit: no_new_release (WSS extract not in RBI's latest 10 press releases; will retry next run)
-- rbi_consumer_confidence: no_new_release (no feed item for 'Urban Consumer Confidence Survey'; full search skipped on light runs)
-- rbi_industrial_outlook: no_new_release (no feed item for 'Industrial Outlook Survey'; full search skipped on light runs)
+- rbi_home: refused (https://www.rbi.org.in/home.aspx declined the request (HTTP 418); it is asked again in the next run)
+- rbi_bank_credit: refused (https://www.rbi.org.in/pressreleases_rss.xml declined the request (HTTP 418); it is asked again in the next run)
+- rbi_consumer_confidence: refused (https://www.rbi.org.in/pressreleases_rss.xml declined the request (HTTP 418); it is asked again in the next run)
+- rbi_industrial_outlook: refused (https://www.rbi.org.in/pressreleases_rss.xml declined the request (HTTP 418); it is asked again in the next run)
 - pib_core_industries: no_new_release (Core industries release not in PIB's latest feed items; will retry next run)
 - pib_rail_freight: no_new_release (Rail freight release not in PIB's latest feed items; will retry next run)
 - gstn_gst: ok
 - siam_vehicles: ok
-- extra_rupee: ok
-- extra_reserves: no_new_release (weekly supplement not in RBI's latest press releases)
+- extra_rupee: refused (https://www.rbi.org.in/home.aspx declined the request (HTTP 418); it is asked again in the next run)
+- extra_reserves: refused (https://www.rbi.org.in/pressreleases_rss.xml declined the request (HTTP 418); it is asked again in the next run)
 
 To undo this run: revert its commit in GitHub (Commits → this commit → Revert).

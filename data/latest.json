@@ -364,15 +364,15 @@
       "last_updated": "2026-12-06"
     },
     "consumer_confidence": {
-      "last_checked": "2026-12-08",
+      "last_checked": "2026-12-25",
       "seeded_from": "official page saved 22 Nov 2026",
       "last_updated": "2026-12-07",
-      "last_error": "could not read https://www.rbi.org.in/pressreleases_rss.xml after 4 tries: HTTP 418 from https://www.rbi.org.in/pressreleases_rss.xml"
+      "last_error": "https://www.rbi.org.in/pressreleases_rss.xml declined the request (HTTP 418); it is asked again in the next run"
     },
     "industrial_outlook": {
-      "last_checked": "2026-12-08",
+      "last_checked": "2026-12-25",
       "seeded_from": "official page saved 22 Nov 2026",
-      "last_error": "could not read https://www.rbi.org.in/pressreleases_rss.xml after 4 tries: HTTP 418 from https://www.rbi.org.in/pressreleases_rss.xml"
+      "last_error": "https://www.rbi.org.in/pressreleases_rss.xml declined the request (HTTP 418); it is asked again in the next run"
     },
     "vehicles": {
       "last_checked": "2026-12-25",
@@ -405,19 +405,23 @@
     },
     "repo_rate": {
       "last_checked": "2026-12-25",
-      "last_updated": "2026-12-24"
+      "last_updated": "2026-12-24",
+      "last_error": "https://www.rbi.org.in/home.aspx declined the request (HTTP 418); it is asked again in the next run"
     },
     "yield_spread": {
       "last_checked": "2026-12-25",
-      "last_updated": "2026-12-24"
+      "last_updated": "2026-12-24",
+      "last_error": "https://www.rbi.org.in/home.aspx declined the request (HTTP 418); it is asked again in the next run"
     },
     "nifty": {
       "last_checked": "2026-12-25",
-      "last_updated": "2026-12-24"
+      "last_updated": "2026-12-24",
+      "last_error": "https://www.rbi.org.in/home.aspx declined the request (HTTP 418); it is asked again in the next run"
     },
     "bank_credit": {
-      "last_checked": "2026-12-21",
-      "last_updated": "2026-12-18"
+      "last_checked": "2026-12-25",
+      "last_updated": "2026-12-18",
+      "last_error": "https://www.rbi.org.in/pressreleases_rss.xml declined the request (HTTP 418); it is asked again in the next run"
     },
     "gst": {
       "last_checked": "2026-12-25",
