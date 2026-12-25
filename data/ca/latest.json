@@ -3546,27 +3546,27 @@
   },
   "status": {
     "factory_output": {
-      "last_checked": "2026-12-24",
+      "last_checked": "2026-12-25",
       "last_updated": "2026-12-22"
     },
     "retail_sales": {
-      "last_checked": "2026-12-24",
+      "last_checked": "2026-12-25",
       "last_updated": "2026-12-22"
     },
     "exports": {
-      "last_checked": "2026-12-24",
+      "last_checked": "2026-12-25",
       "last_updated": "2026-12-22"
     },
     "home_building": {
-      "last_checked": "2026-12-24",
+      "last_checked": "2026-12-25",
       "last_updated": "2026-12-22"
     },
     "gdp": {
-      "last_checked": "2026-12-24",
+      "last_checked": "2026-12-25",
       "last_updated": "2026-12-22"
     },
     "share_prices": {
-      "last_checked": "2026-12-24",
+      "last_checked": "2026-12-25",
       "last_updated": "2026-12-22"
     },
     "bank_credit": {
@@ -3574,27 +3574,27 @@
       "last_updated": "2026-12-22"
     },
     "cpi": {
-      "last_checked": "2026-12-24",
+      "last_checked": "2026-12-25",
       "last_updated": "2026-12-22"
     },
     "ppi": {
-      "last_checked": "2026-12-24",
+      "last_checked": "2026-12-25",
       "last_updated": "2026-12-22"
     },
     "unemployment": {
-      "last_checked": "2026-12-24",
+      "last_checked": "2026-12-25",
       "last_updated": "2026-12-22"
     },
     "jobs": {
-      "last_checked": "2026-12-24",
+      "last_checked": "2026-12-25",
       "last_updated": "2026-12-22"
     },
     "core_cpi": {
-      "last_checked": "2026-12-24",
+      "last_checked": "2026-12-25",
       "last_updated": "2026-12-22"
     },
     "yield_spread": {
-      "last_checked": "2026-12-24",
+      "last_checked": "2026-12-25",
       "last_updated": "2026-12-22"
     },
     "household_outlook": {
@@ -3602,11 +3602,11 @@
       "last_updated": "2026-12-22"
     },
     "oecd_cli": {
-      "last_checked": "2026-12-24",
+      "last_checked": "2026-12-25",
       "last_updated": "2026-12-22"
     },
     "policy_rate": {
-      "last_checked": "2026-12-24",
+      "last_checked": "2026-12-25",
       "last_updated": "2026-12-24"
     }
   },
@@ -3809,5 +3809,5 @@
     "headline": "Slowdown",
     "reason": "OECD leading index 101.51 is above 100 and falling"
   },
-  "last_run": "2026-12-24"
+  "last_run": "2026-12-25"
 }
