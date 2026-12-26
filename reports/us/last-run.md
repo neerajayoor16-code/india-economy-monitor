@@ -1,4 +1,4 @@
-# United States: update run 25 Dec 2026, 18:26 Eastern
+# United States: update run 25 Dec 2026, 22:17 Eastern
 
 Phase: **Late-stage expansion** (OECD leading index 100.94 is above 100 and rising; overheating signs: consumer inflation is 3.7%)
 
@@ -8,7 +8,7 @@ Phase: **Late-stage expansion** (OECD leading index 100.94 is above 100 and risi
 
 ## Alerts (need a human look)
 
-- home_building: new value rejected (period 2026-10-31 is older than the one shown (2026-11-30)); the old value stays on the site
+- None
 
 ## Sources
 
@@ -24,5 +24,8 @@ Phase: **Late-stage expansion** (OECD leading index 100.94 is above 100 and risi
 - oecd_cli: ok
 - nyfed_rate: ok
 - extra_yields: ok
+- extra_price_tables: ok
+- extra_states: ok
+- extra_context: ok
 
 To undo this run: revert its commit in GitHub (Commits → this commit → Revert).
