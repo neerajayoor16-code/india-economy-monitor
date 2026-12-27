@@ -1,4 +1,4 @@
-# United States: update run 25 Dec 2026, 22:17 Eastern
+# United States: update run 26 Dec 2026, 21:44 Eastern
 
 Phase: **Late-stage expansion** (OECD leading index 100.94 is above 100 and rising; overheating signs: consumer inflation is 3.7%)
 

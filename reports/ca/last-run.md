@@ -1,4 +1,4 @@
-# Canada: update run 25 Dec 2026, 22:17 Eastern
+# Canada: update run 26 Dec 2026, 21:45 Eastern
 
 Phase: **Slowdown** (OECD leading index 101.51 is above 100 and falling)
 
