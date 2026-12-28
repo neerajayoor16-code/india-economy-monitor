@@ -1,11 +1,11 @@
 {
-  "asOf": "December 27, 2026",
+  "asOf": "December 28, 2026",
   "phaseKey": "expansion",
   "phaseHeadline": "Late-stage expansion",
-  "verdictSummary": "OECD leading index 102.11 is above 100 and rising; overheating signs: retail inflation is 6.17% and wholesale inflation is 11.92%, bank credit is growing 19.54%. 11 of 16 indicators are in good shape. Warning signs: CPI Retail Inflation, WPI Wholesale Inflation. Watch closely: Bank Credit Growth, RBI Repo Rate (Policy Rate). Not enough data to judge: Nifty 50 (Stock Market).",
+  "verdictSummary": "OECD leading index 102.11 is above 100 and rising; overheating signs: retail inflation is 6.17% and wholesale inflation is 11.92%, bank credit is growing 19.54%. 10 of 16 indicators are in good shape. Warning signs: CPI Retail Inflation, WPI Wholesale Inflation. Watch closely: Bank Credit Growth, RBI Repo Rate (Policy Rate), Index of Industrial Production (IIP). Not enough data to judge: Nifty 50 (Stock Market).",
   "counts": {
-    "good": 11,
-    "watch": 2,
+    "good": 10,
+    "watch": 3,
     "warn": 2,
     "nodata": 1,
     "total": 16
@@ -118,7 +118,7 @@
       "dateLabel": "Jan 15, 2027"
     }
   ],
-  "whatsapp": "🇮🇳 *India Economic Health Monitor* (Dec 27, 2026)\n\n📍 *Verdict: Late-stage expansion*\nOECD leading index 102.11 is above 100 and rising; overheating signs: retail inflation is 6.17% and wholesale inflation is 11.92%, bank credit is growing 19.54%.\n\n📊 *Scorecard:* 11 Good | 2 Watch closely | 2 Warning signs | 1 Insufficient data\n\n🔎 *Past / lagging:*\n- CPI Retail Inflation: 6.17% YoY (Warning sign)\n- WPI Wholesale Inflation: 11.92% YoY (Warning sign)\n- Unemployment Rate (PLFS): 4.7% (Good)\n- Bank Credit Growth: 19.54% YoY (Watch closely)\n- RBI Repo Rate (Policy Rate): 6.00% (Watch closely)\n\n⚡ *Present / coincident:*\n- Index of Core Industries (ICI): +4.5% YoY (Good)\n- Index of Industrial Production (IIP): +13.2% YoY (Good)\n- Railway Freight Loading: +3.63% YoY (Good)\n- GST Collections: Rs. 2.17 Lakh Cr (Good)\n- Passenger Vehicle Sales: 4.36 Lakh Units (Good)\n- Real GDP Growth (Reference): 7.9% YoY (Good)\n\n🔦 *Future / leading:*\n- Nifty 50 (Stock Market): 25,526.00 (Insufficient data)\n- Bond Yield Spread (10Y vs Repo): +125 bps (Good)\n- Consumer Confidence (RBI): 113.1 (Good)\n- Business Expectations (RBI): 126.3 (Good)\n- OECD Leading Index (CLI): 102.11 (Good)\n\n🗓️ *Watch next:* Dec 28, 2026 Factory output (IIP) for November | Jan 7, 2027 First advance estimate of GDP for FY27 | Jan 12, 2027 Retail inflation (CPI) for December | Jan 15, 2027 Unemployment rate for December",
+  "whatsapp": "🇮🇳 *India Economic Health Monitor* (Dec 28, 2026)\n\n📍 *Verdict: Late-stage expansion*\nOECD leading index 102.11 is above 100 and rising; overheating signs: retail inflation is 6.17% and wholesale inflation is 11.92%, bank credit is growing 19.54%.\n\n📊 *Scorecard:* 10 Good | 3 Watch closely | 2 Warning signs | 1 Insufficient data\n\n🔎 *Past / lagging:*\n- CPI Retail Inflation: 6.17% YoY (Warning sign)\n- WPI Wholesale Inflation: 11.92% YoY (Warning sign)\n- Unemployment Rate (PLFS): 4.7% (Good)\n- Bank Credit Growth: 19.54% YoY (Watch closely)\n- RBI Repo Rate (Policy Rate): 6.00% (Watch closely)\n\n⚡ *Present / coincident:*\n- Index of Core Industries (ICI): +4.5% YoY (Good)\n- Index of Industrial Production (IIP): +2.8% YoY (Watch closely)\n- Railway Freight Loading: +3.63% YoY (Good)\n- GST Collections: Rs. 2.17 Lakh Cr (Good)\n- Passenger Vehicle Sales: 4.36 Lakh Units (Good)\n- Real GDP Growth (Reference): 7.9% YoY (Good)\n\n🔦 *Future / leading:*\n- Nifty 50 (Stock Market): 25,280.40 (Insufficient data)\n- Bond Yield Spread (10Y vs Repo): +127 bps (Good)\n- Consumer Confidence (RBI): 113.1 (Good)\n- Business Expectations (RBI): 126.3 (Good)\n- OECD Leading Index (CLI): 102.11 (Good)\n\n🗓️ *Watch next:* Dec 28, 2026 Factory output (IIP) for November | Jan 7, 2027 First advance estimate of GDP for FY27 | Jan 12, 2027 Retail inflation (CPI) for December | Jan 15, 2027 Unemployment rate for December",
   "wave": {
     "d": "M 56 212 C 62 216, 66 218, 72 218 C 138 218, 182 184, 247 138 C 312 92, 356 58, 422 58 C 488 58, 532 92, 597 138 C 662 184, 706 218, 772 218 C 782 218, 790 214, 798 208"
   },
@@ -150,11 +150,6 @@
       {
         "key": "gdp",
         "name": "Real GDP Growth (Reference)",
-        "signal": "good"
-      },
-      {
-        "key": "iip",
-        "name": "Index of Industrial Production (IIP)",
         "signal": "good"
       },
       {
@@ -198,7 +193,13 @@
         "signal": "good"
       }
     ],
-    "conflicts": [],
+    "conflicts": [
+      {
+        "key": "iip",
+        "name": "Index of Industrial Production (IIP)",
+        "signal": "watch"
+      }
+    ],
     "unknown": [
       {
         "key": "nifty",
@@ -219,6 +220,18 @@
         "previousPeriod": "Oct 2026",
         "change": "-7.1 points",
         "signal": "good",
+        "isNew": true
+      },
+      {
+        "key": "iip",
+        "name": "Index of Industrial Production (IIP)",
+        "move": "worse",
+        "latest": "+2.8%",
+        "latestPeriod": "Nov 2026",
+        "previous": "+14.2%",
+        "previousPeriod": "Oct 2026",
+        "change": "-11.4 points",
+        "signal": "watch",
         "isNew": true
       },
       {
@@ -249,11 +262,11 @@
         "key": "nifty",
         "name": "Nifty 50 (Stock Market)",
         "move": "worse",
-        "latest": "25,526",
-        "latestPeriod": "Dec 23, 2026",
-        "previous": "25,819",
-        "previousPeriod": "Nov 25, 2026",
-        "change": "-1.1%",
+        "latest": "25,280",
+        "latestPeriod": "Dec 24, 2026",
+        "previous": "25,884",
+        "previousPeriod": "Nov 26, 2026",
+        "change": "-2.3%",
         "signal": "nodata",
         "isNew": true
       },
@@ -294,18 +307,6 @@
         "isNew": true
       },
       {
-        "key": "iip",
-        "name": "Index of Industrial Production (IIP)",
-        "move": "better",
-        "latest": "+13.2%",
-        "latestPeriod": "Oct 2026",
-        "previous": "+6.3%",
-        "previousPeriod": "Sep 2026",
-        "change": "+6.9 points",
-        "signal": "good",
-        "isNew": true
-      },
-      {
         "key": "gst",
         "name": "GST Collections",
         "move": "better",
@@ -334,9 +335,9 @@
         "name": "RBI Repo Rate (Policy Rate)",
         "move": "neutral",
         "latest": "6.00%",
-        "latestPeriod": "Dec 23, 2026",
+        "latestPeriod": "Dec 24, 2026",
         "previous": "5.50%",
-        "previousPeriod": "Nov 25, 2026",
+        "previousPeriod": "Nov 26, 2026",
         "change": "+0.50 points",
         "signal": "watch",
         "isNew": true
@@ -345,11 +346,11 @@
         "key": "yield_spread",
         "name": "Bond Yield Spread (10Y vs Repo)",
         "move": "neutral",
-        "latest": "+125 bps",
-        "latestPeriod": "Dec 23, 2026",
-        "previous": "+166 bps",
-        "previousPeriod": "Nov 25, 2026",
-        "change": "-41 bps",
+        "latest": "+127 bps",
+        "latestPeriod": "Dec 24, 2026",
+        "previous": "+174 bps",
+        "previousPeriod": "Nov 26, 2026",
+        "change": "-47 bps",
         "signal": "good",
         "isNew": true
       },
@@ -402,13 +403,13 @@
         "isNew": false
       }
     ],
-    "better": 6,
-    "worse": 4,
+    "better": 5,
+    "worse": 5,
     "text": {
-      "improved": "WPI Wholesale Inflation (12.29% to 11.92%); Unemployment Rate (PLFS) (4.9% to 4.7%); Bank Credit Growth (20.27% to 19.54%); Index of Industrial Production (IIP) (+6.3% to +13.2%); GST Collections (+22.9% to +27.2%); OECD Leading Index (CLI) (101.92 to 102.11)",
-      "worsened": "Index of Core Industries (ICI) (+11.6% to +4.5%); Railway Freight Loading (+8.3% to +3.6%); Passenger Vehicle Sales (+12.4% to +5.7%); Nifty 50 (Stock Market) (25,819 to 25,526)",
+      "improved": "WPI Wholesale Inflation (12.29% to 11.92%); Unemployment Rate (PLFS) (4.9% to 4.7%); Bank Credit Growth (20.27% to 19.54%); GST Collections (+22.9% to +27.2%); OECD Leading Index (CLI) (101.92 to 102.11)",
+      "worsened": "Index of Core Industries (ICI) (+11.6% to +4.5%); Index of Industrial Production (IIP) (+14.2% to +2.8%); Railway Freight Loading (+8.3% to +3.6%); Passenger Vehicle Sales (+12.4% to +5.7%); Nifty 50 (Stock Market) (25,884 to 25,280)",
       "watch": "Inflationary pressure: retail inflation is 6.17% and wholesale inflation is 11.92%; Credit overheating: bank credit is growing 19.54%",
-      "neutral": "RBI Repo Rate (Policy Rate) (5.50% to 6.00%); Bond Yield Spread (10Y vs Repo) (+166 bps to +125 bps)"
+      "neutral": "RBI Repo Rate (Policy Rate) (5.50% to 6.00%); Bond Yield Spread (10Y vs Repo) (+174 bps to +127 bps)"
     },
     "revised": [
       {
@@ -422,6 +423,12 @@
         "period": "Sep 2026",
         "from": "+6.7%",
         "to": "+6.3%"
+      },
+      {
+        "name": "Index of Industrial Production (IIP)",
+        "period": "Oct 2026",
+        "from": "+13.2%",
+        "to": "+14.2%"
       }
     ]
   },
@@ -432,7 +439,7 @@
         "name": "Economic growth",
         "weight": 30,
         "coverage": 100,
-        "score": 90
+        "score": 83
       },
       {
         "id": "jobs",
@@ -464,7 +471,7 @@
       }
     ],
     "coverage": 97,
-    "score": 72,
+    "score": 70,
     "detail": [
       {
         "key": "gdp",
@@ -477,8 +484,8 @@
       {
         "key": "iip",
         "weight": 5,
-        "input": 13.2,
-        "points": 100,
+        "input": 2.8,
+        "points": 61,
         "why": "",
         "note": ""
       },
@@ -557,7 +564,7 @@
       {
         "key": "yield_spread",
         "weight": 4,
-        "input": 125.0,
+        "input": 127.0,
         "points": 78,
         "why": "",
         "note": ""
@@ -624,8 +631,8 @@
       "key": "usd_inr",
       "name": "Rupees per US dollar",
       "unit": "Rs",
-      "display": "Rs. 92.83",
-      "period": "Dec 24, 2026",
+      "display": "Rs. 93.37",
+      "period": "Dec 28, 2026",
       "previous": "Rs. 93.58",
       "previousPeriod": "Nov 2026",
       "source": "RBI reference rate",

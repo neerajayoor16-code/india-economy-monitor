@@ -1,5 +1,20 @@
 [
  {
+  "indicator": "iip",
+  "kind": "updated",
+  "from": "+13.2% YoY",
+  "to": "+2.8% YoY",
+  "period": "Nov 2026",
+  "time": "2026-12-28T18:19+05:30"
+ },
+ {
+  "indicator": "iip",
+  "kind": "revised for Oct 2026",
+  "from": 13.2,
+  "to": 14.2,
+  "time": "2026-12-28T18:19+05:30"
+ },
+ {
   "indicator": "bank_credit",
   "kind": "updated",
   "from": "20.27% YoY",
