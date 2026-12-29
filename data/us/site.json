@@ -1,5 +1,5 @@
 {
-  "asOf": "December 28, 2026",
+  "asOf": "December 29, 2026",
   "phaseKey": "expansion",
   "phaseHeadline": "Late-stage expansion",
   "verdictSummary": "OECD leading index 100.94 is above 100 and rising; overheating signs: consumer inflation is 3.7%. 10 of 16 indicators are in good shape. Watch closely: Consumer inflation (CPI), Producer prices (PPI), Job growth, Home building, Yield curve (10-year minus 3-month), Household outlook (New York Fed).",
@@ -118,7 +118,7 @@
       "dateLabel": "Jan 27, 2027"
     }
   ],
-  "whatsapp": "🇺🇸 *United States Economic Health Monitor* (Dec 28, 2026)\n\n📍 *Verdict: Late-stage expansion*\nOECD leading index 100.94 is above 100 and rising; overheating signs: consumer inflation is 3.7%.\n\n📊 *Scorecard:* 10 Good | 6 Watch closely | 0 Warning signs\n\n🔎 *Past / lagging:*\n- Consumer inflation (CPI): 3.7% YoY (Watch closely)\n- Core inflation (without food and energy): 2.9% YoY (Good)\n- Producer prices (PPI): 5.7% YoY (Watch closely)\n- Unemployment rate: 4.0% (Good)\n- Bank credit growth: 4.7% YoY (Good)\n- Fed policy rate: 4.00% to 4.25% (Good)\n\n⚡ *Present / coincident:*\n- Factory output: +2.0% YoY (Good)\n- Retail sales (after inflation): +2.7% YoY (Good)\n- Goods exports: +11.4% YoY (Good)\n- Job growth: +0.5% YoY (Watch closely)\n- GDP growth: 2.3% YoY (Good)\n\n🔦 *Future / leading:*\n- Home building: -6.2% YoY (Watch closely)\n- Share prices: 224.1 (Good)\n- Yield curve (10-year minus 3-month): +54 bps (Watch closely)\n- Household outlook (New York Fed): 96.8 (Watch closely)\n- OECD leading index (CLI): 100.94 (Good)\n\n🗓️ *Watch next:* Jan 8, 2027 Jobs report | Jan 13, 2027 Consumer prices (CPI) | Jan 14, 2027 Producer prices (PPI) | Jan 27, 2027 Fed rate decision",
+  "whatsapp": "🇺🇸 *United States Economic Health Monitor* (Dec 29, 2026)\n\n📍 *Verdict: Late-stage expansion*\nOECD leading index 100.94 is above 100 and rising; overheating signs: consumer inflation is 3.7%.\n\n📊 *Scorecard:* 10 Good | 6 Watch closely | 0 Warning signs\n\n🔎 *Past / lagging:*\n- Consumer inflation (CPI): 3.7% YoY (Watch closely)\n- Core inflation (without food and energy): 2.9% YoY (Good)\n- Producer prices (PPI): 5.7% YoY (Watch closely)\n- Unemployment rate: 4.0% (Good)\n- Bank credit growth: 4.7% YoY (Good)\n- Fed policy rate: 4.00% to 4.25% (Good)\n\n⚡ *Present / coincident:*\n- Factory output: +2.0% YoY (Good)\n- Retail sales (after inflation): +2.7% YoY (Good)\n- Goods exports: +11.4% YoY (Good)\n- Job growth: +0.5% YoY (Watch closely)\n- GDP growth: 2.3% YoY (Good)\n\n🔦 *Future / leading:*\n- Home building: -6.2% YoY (Watch closely)\n- Share prices: 224.1 (Good)\n- Yield curve (10-year minus 3-month): +60 bps (Watch closely)\n- Household outlook (New York Fed): 96.8 (Watch closely)\n- OECD leading index (CLI): 100.94 (Good)\n\n🗓️ *Watch next:* Jan 8, 2027 Jobs report | Jan 13, 2027 Consumer prices (CPI) | Jan 14, 2027 Producer prices (PPI) | Jan 27, 2027 Fed rate decision",
   "wave": {
     "d": "M 56 212 C 62 216, 66 218, 72 218 C 138 218, 182 184, 247 138 C 312 92, 356 58, 422 58 C 488 58, 532 92, 597 138 C 662 184, 706 218, 772 218 C 782 218, 790 214, 798 208"
   },
@@ -287,9 +287,9 @@
         "name": "Fed policy rate",
         "move": "neutral",
         "latest": "4.12%",
-        "latestPeriod": "Dec 24, 2026",
+        "latestPeriod": "Dec 28, 2026",
         "previous": "3.88%",
-        "previousPeriod": "Oct 2026",
+        "previousPeriod": "Nov 2026",
         "change": "+0.24 points",
         "signal": "good",
         "isNew": true
@@ -298,11 +298,11 @@
         "key": "yield_spread",
         "name": "Yield curve (10-year minus 3-month)",
         "move": "neutral",
-        "latest": "+54 bps",
-        "latestPeriod": "Dec 28, 2026",
-        "previous": "+61 bps",
-        "previousPeriod": "Nov 30, 2026",
-        "change": "-7 bps",
+        "latest": "+60 bps",
+        "latestPeriod": "Dec 29, 2026",
+        "previous": "+74 bps",
+        "previousPeriod": "Dec 01, 2026",
+        "change": "-14 bps",
         "signal": "watch",
         "isNew": true
       },
@@ -397,7 +397,7 @@
       "improved": "Producer prices (PPI) (6.3% to 5.7%); Unemployment rate (4.1% to 4.0%); Bank credit growth (4.2% to 4.7%); Household outlook (New York Fed) (88.6 to 96.8)",
       "worsened": "Core inflation (without food and energy) (2.6% to 2.9%); Goods exports (+12.5% to +11.4%); Home building (-3.2% to -6.2%)",
       "watch": "Inflationary pressure: consumer inflation is 3.7%",
-      "neutral": "Fed policy rate (3.88% to 4.12%); Yield curve (10-year minus 3-month) (+61 bps to +54 bps)"
+      "neutral": "Fed policy rate (3.88% to 4.12%); Yield curve (10-year minus 3-month) (+74 bps to +60 bps)"
     },
     "revised": []
   },
@@ -533,8 +533,8 @@
       {
         "key": "yield_spread",
         "weight": 5,
-        "input": 54,
-        "points": 56,
+        "input": 60,
+        "points": 58,
         "why": "",
         "note": ""
       },
@@ -578,10 +578,10 @@
       "key": "real_10y",
       "name": "10-year yield after inflation",
       "unit": "%",
-      "display": "2.87%",
-      "period": "Dec 28, 2026",
+      "display": "2.89%",
+      "period": "Dec 29, 2026",
       "previous": "2.87%",
-      "previousPeriod": "Dec 24, 2026",
+      "previousPeriod": "Dec 28, 2026",
       "source": "US Treasury, real par yields",
       "meaning": "What the government pays for 10 years on top of inflation. When it rises, every long loan gets dearer."
     },
@@ -589,10 +589,10 @@
       "key": "breakeven_10y",
       "name": "Inflation that bond buyers expect",
       "unit": "%",
-      "display": "2.17%",
-      "period": "Dec 28, 2026",
+      "display": "2.18%",
+      "period": "Dec 29, 2026",
       "previous": "2.17%",
-      "previousPeriod": "Dec 24, 2026",
+      "previousPeriod": "Dec 28, 2026",
       "source": "Computed from US Treasury yields",
       "meaning": "The 10-year yield minus the real 10-year yield: average yearly inflation that makes both bonds equal."
     },
