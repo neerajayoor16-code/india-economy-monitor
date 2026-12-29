@@ -1,10 +1,15 @@
-# India: update run 29 Dec 2026, 04:50 IST
+# India: update run 29 Dec 2026, 17:30 IST
 
 Phase: **Late-stage expansion** (OECD leading index 102.11 is above 100 and rising; overheating signs: retail inflation is 6.17% and wholesale inflation is 11.92%, bank credit is growing 19.54%)
 
 ## Changes
 
-- None
+- repo_rate: updated: 6.00% → 6.00%
+- yield_spread: updated: +127 bps → +127 bps
+- nifty: updated: 25,280.40 → 25,390.65
+- repo_rate: text (template):  → RBI Repo Rate (Policy Rate): 6.00% on Dec 28, 2026.
+- nifty: text (template):  → Nifty 50 (Stock Market): 25,390.65 on Dec 28, 2026.
+- yield_spread: text (template):  → Bond Yield Spread (10Y vs Repo): +127 bps on Dec 28, 2026.
 
 ## Alerts (need a human look)
 
@@ -20,16 +25,13 @@ Phase: **Late-stage expansion** (OECD leading index 102.11 is above 100 and risi
 - oecd_cli: ok
 - rbi_home: ok
 - rbi_bank_credit: no_new_release (WSS extract not in RBI's latest 10 press releases; will retry next run)
-- rbi_consumer_confidence: no_new_release (no feed item for 'Urban Consumer Confidence Survey'; the next round cannot be out before 2027-01-24)
-- rbi_industrial_outlook: no_new_release (no feed item for 'Industrial Outlook Survey'; the next round cannot be out before 2027-01-01)
+- rbi_consumer_confidence: no_new_release (no feed item for 'Urban Consumer Confidence Survey'; full search skipped on light runs)
+- rbi_industrial_outlook: no_new_release (no feed item for 'Industrial Outlook Survey'; full search skipped on light runs)
 - pib_core_industries: no_new_release (Core industries release not in PIB's latest feed items; will retry next run)
 - pib_rail_freight: no_new_release (Rail freight release not in PIB's latest feed items; will retry next run)
 - gstn_gst: ok
 - siam_vehicles: ok
 - extra_rupee: ok
 - extra_reserves: no_new_release (weekly supplement not in RBI's latest press releases)
-- extra_oecd_series: ok
-- extra_world_monthly: ok
-- extra_release_calendar: ok
 
 To undo this run: revert its commit in GitHub (Commits → this commit → Revert).
