@@ -1,15 +1,10 @@
-# India: update run 30 Dec 2026, 17:04 IST
+# India: update run 31 Dec 2026, 05:08 IST
 
 Phase: **Late-stage expansion** (OECD leading index 102.11 is above 100 and rising; overheating signs: retail inflation is 6.17% and wholesale inflation is 11.92%, bank credit is growing 19.54%)
 
 ## Changes
 
-- repo_rate: updated: 6.00% → 6.00%
-- yield_spread: updated: +127 bps → +131 bps
-- nifty: updated: 25,390.65 → 25,274.85
-- repo_rate: text (template):  → RBI Repo Rate (Policy Rate): 6.00% on Dec 29, 2026.
-- nifty: text (template):  → Nifty 50 (Stock Market): 25,274.85 on Dec 29, 2026.
-- yield_spread: text (template):  → Bond Yield Spread (10Y vs Repo): +131 bps on Dec 29, 2026.
+- None
 
 ## Alerts (need a human look)
 
