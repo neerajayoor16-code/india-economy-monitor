@@ -914,18 +914,14 @@
       "value": 60,
       "unit": "bps",
       "display": "+60 bps",
-      "period_label": "Dec 29, 2026",
-      "period_end": "2026-12-29",
+      "period_label": "Dec 30, 2026",
+      "period_end": "2026-12-30",
       "source_name": "US Treasury, par yields",
       "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
-      "previous": 54,
-      "previous_label": "Dec 28, 2026",
+      "previous": 60,
+      "previous_label": "Dec 29, 2026",
       "details": {
         "history": [
-          [
-            "Nov 24, 2026",
-            55
-          ],
           [
             "Nov 25, 2026",
             51
@@ -1017,10 +1013,14 @@
           [
             "Dec 29, 2026",
             60
+          ],
+          [
+            "Dec 30, 2026",
+            60
           ]
         ]
       },
-      "fetched_at": "2026-12-29T20:58:55+00:00"
+      "fetched_at": "2026-12-30T23:38:59+00:00"
     },
     "household_outlook": {
       "indicator": "household_outlook",
@@ -3172,8 +3172,8 @@
       "value": 4.125,
       "unit": "%",
       "display": "4.00% to 4.25%",
-      "period_label": "Dec 28, 2026",
-      "period_end": "2026-12-28",
+      "period_label": "Dec 29, 2026",
+      "period_end": "2026-12-29",
       "source_name": "Federal Reserve Bank of New York",
       "source_url": "https://www.newyorkfed.org/markets/reference-rates/effr",
       "previous": null,
@@ -3182,7 +3182,7 @@
         "lower": 4.0,
         "upper": 4.25
       },
-      "fetched_at": "2026-12-29T20:58:55+00:00"
+      "fetched_at": "2026-12-30T23:38:59+00:00"
     },
     "core_cpi": {
       "indicator": "core_cpi",
@@ -3526,35 +3526,35 @@
   },
   "status": {
     "cpi": {
-      "last_checked": "2026-12-29",
+      "last_checked": "2026-12-30",
       "last_updated": "2026-12-22"
     },
     "unemployment": {
-      "last_checked": "2026-12-29",
+      "last_checked": "2026-12-30",
       "last_updated": "2026-12-22"
     },
     "factory_output": {
-      "last_checked": "2026-12-29",
+      "last_checked": "2026-12-30",
       "last_updated": "2026-12-22"
     },
     "retail_sales": {
-      "last_checked": "2026-12-29",
+      "last_checked": "2026-12-30",
       "last_updated": "2026-12-22"
     },
     "exports": {
-      "last_checked": "2026-12-29",
+      "last_checked": "2026-12-30",
       "last_updated": "2026-12-22"
     },
     "home_building": {
-      "last_checked": "2026-12-29",
+      "last_checked": "2026-12-30",
       "last_updated": "2026-12-22"
     },
     "gdp": {
-      "last_checked": "2026-12-29",
+      "last_checked": "2026-12-30",
       "last_updated": "2026-12-22"
     },
     "share_prices": {
-      "last_checked": "2026-12-29",
+      "last_checked": "2026-12-30",
       "last_updated": "2026-12-22"
     },
     "bank_credit": {
@@ -3562,31 +3562,31 @@
       "last_updated": "2026-12-22"
     },
     "yield_spread": {
-      "last_checked": "2026-12-29",
-      "last_updated": "2026-12-29"
+      "last_checked": "2026-12-30",
+      "last_updated": "2026-12-30"
     },
     "household_outlook": {
       "last_checked": "2026-12-22",
       "last_updated": "2026-12-22"
     },
     "oecd_cli": {
-      "last_checked": "2026-12-29",
+      "last_checked": "2026-12-30",
       "last_updated": "2026-12-22"
     },
     "policy_rate": {
-      "last_checked": "2026-12-29",
-      "last_updated": "2026-12-29"
+      "last_checked": "2026-12-30",
+      "last_updated": "2026-12-30"
     },
     "core_cpi": {
-      "last_checked": "2026-12-29",
+      "last_checked": "2026-12-30",
       "last_updated": "2026-12-22"
     },
     "ppi": {
-      "last_checked": "2026-12-29",
+      "last_checked": "2026-12-30",
       "last_updated": "2026-12-22"
     },
     "jobs": {
-      "last_checked": "2026-12-29",
+      "last_checked": "2026-12-30",
       "last_updated": "2026-12-22"
     }
   },
@@ -3627,10 +3627,10 @@
       "writer": "template"
     },
     "policy_rate": {
-      "summary": "Fed policy rate: 4.00% to 4.25% on Dec 28, 2026.",
+      "summary": "Fed policy rate: 4.00% to 4.25% on Dec 29, 2026.",
       "goodOrBadVerdict": "Good right now: after inflation the rate is +0.42 points, inside the 0 to 2 range that neither pushes nor brakes hard.",
       "everydayIndianExample": "Credit card and home equity rates follow the Fed within a month or two. A 30-year mortgage does not follow it directly: it moves with long-term bond yields.",
-      "fingerprint": "4.125|2026-12-28|None|good|3",
+      "fingerprint": "4.125|2026-12-29|None|good|3",
       "writer": "template"
     },
     "factory_output": {
@@ -3683,10 +3683,10 @@
       "writer": "template"
     },
     "yield_spread": {
-      "summary": "Yield curve (10-year minus 3-month): +60 bps on Dec 29, 2026, up from +54 bps on Dec 28, 2026.",
+      "summary": "Yield curve (10-year minus 3-month): +60 bps on Dec 30, 2026, the same as on Dec 29, 2026.",
       "goodOrBadVerdict": "Watch closely right now: a 10-year yield well above the 3-month rate signals normal growth; below zero (inversion) came before past recessions.",
       "everydayIndianExample": "Your bank pays you a short-term rate on savings and earns a long-term rate on mortgages. When the long rate is lower than the short one, lending pays less, and the bank gets picky.",
-      "fingerprint": "60|2026-12-29|54|watch|3",
+      "fingerprint": "60|2026-12-30|60|watch|3",
       "writer": "template"
     },
     "household_outlook": {
@@ -3770,7 +3770,7 @@
       "reason": "above 100 and rising"
     }
   },
-  "last_run": "2026-12-29",
+  "last_run": "2026-12-30",
   "risks": [
     {
       "key": "inflation_up",

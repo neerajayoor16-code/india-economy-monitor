@@ -1,10 +1,13 @@
-# United States: update run 29 Dec 2026, 22:40 Eastern
+# United States: update run 30 Dec 2026, 18:38 Eastern
 
 Phase: **Late-stage expansion** (OECD leading index 100.94 is above 100 and rising; overheating signs: consumer inflation is 3.7%)
 
 ## Changes
 
-- None
+- yield_spread: updated: +60 bps → +60 bps
+- policy_rate: updated: 4.00% to 4.25% → 4.00% to 4.25%
+- policy_rate: text (template):  → Fed policy rate: 4.00% to 4.25% on Dec 29, 2026.
+- yield_spread: text (template):  → Yield curve (10-year minus 3-month): +60 bps on Dec 30, 2026, the same as on Dec 29, 2026.
 
 ## Alerts (need a human look)
 
@@ -24,8 +27,5 @@ Phase: **Late-stage expansion** (OECD leading index 100.94 is above 100 and risi
 - oecd_cli: ok
 - nyfed_rate: ok
 - extra_yields: ok
-- extra_price_tables: ok
-- extra_states: ok
-- extra_context: ok
 
 To undo this run: revert its commit in GitHub (Commits → this commit → Revert).
