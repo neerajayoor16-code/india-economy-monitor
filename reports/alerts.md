@@ -1,3 +1,1 @@
-- nifty: new value rejected (period 2026-12-28 is older than the one shown (2026-12-30)); the old value stays on the site
-- repo_rate: new value rejected (period 2026-12-28 is older than the one shown (2026-12-30)); the old value stays on the site
-- yield_spread: new value rejected (period 2026-12-28 is older than the one shown (2026-12-30)); the old value stays on the site
+None
