@@ -1,13 +1,10 @@
-# United States: update run 30 Dec 2026, 18:38 Eastern
+# United States: update run 30 Dec 2026, 19:27 Eastern
 
 Phase: **Late-stage expansion** (OECD leading index 100.94 is above 100 and rising; overheating signs: consumer inflation is 3.7%)
 
 ## Changes
 
-- yield_spread: updated: +60 bps → +60 bps
-- policy_rate: updated: 4.00% to 4.25% → 4.00% to 4.25%
-- policy_rate: text (template):  → Fed policy rate: 4.00% to 4.25% on Dec 29, 2026.
-- yield_spread: text (template):  → Yield curve (10-year minus 3-month): +60 bps on Dec 30, 2026, the same as on Dec 29, 2026.
+- None
 
 ## Alerts (need a human look)
 

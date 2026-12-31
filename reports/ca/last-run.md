@@ -1,11 +1,10 @@
-# Canada: update run 30 Dec 2026, 18:39 Eastern
+# Canada: update run 30 Dec 2026, 19:27 Eastern
 
 Phase: **Slowdown** (OECD leading index 101.51 is above 100 and falling)
 
 ## Changes
 
-- policy_rate: updated: 2.75% → 2.75%
-- policy_rate: text (template):  → Bank of Canada policy rate: 2.75% on Dec 29, 2026.
+- None
 
 ## Alerts (need a human look)
 
