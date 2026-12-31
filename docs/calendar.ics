@@ -4,25 +4,6 @@ PRODID:-//India Economic Health Monitor//Release calendar//EN
 CALSCALE:GREGORIAN
 X-WR-CALNAME:India economic releases
 BEGIN:VEVENT
-UID:2026-11-30-factory-output--iip--for-october@india-economy-monitor
-DTSTAMP:20261130T000000Z
-DTSTART;VALUE=DATE:20261130
-DTEND;VALUE=DATE:20261201
-SUMMARY:Factory output (IIP) for October
-DESCRIPTION:Shows whether factories\, mines and power plants produced mor
- e than a year ago. https://neerajayoor16-code.github.io/india-economy-mon
- itor/
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-11-30-gdp-growth-for-q2-fy27@india-economy-monitor
-DTSTAMP:20261130T000000Z
-DTSTART;VALUE=DATE:20261130
-DTEND;VALUE=DATE:20261201
-SUMMARY:GDP growth for Q2 FY27
-DESCRIPTION:The main measure of how fast the whole economy grew in the qu
- arter. https://neerajayoor16-code.github.io/india-economy-monitor/
-END:VEVENT
-BEGIN:VEVENT
 UID:2026-12-02-rbi-monetary-policy-committee-decision@india-economy-monit
  or
 DTSTAMP:20261202T000000Z
