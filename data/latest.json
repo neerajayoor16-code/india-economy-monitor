@@ -405,15 +405,18 @@
     },
     "repo_rate": {
       "last_checked": "2027-01-01",
-      "last_updated": "2026-12-31"
+      "last_updated": "2026-12-31",
+      "last_error": "rejected: period 2026-12-28 is older than the one shown (2026-12-30)"
     },
     "yield_spread": {
       "last_checked": "2027-01-01",
-      "last_updated": "2026-12-31"
+      "last_updated": "2026-12-31",
+      "last_error": "rejected: period 2026-12-28 is older than the one shown (2026-12-30)"
     },
     "nifty": {
       "last_checked": "2027-01-01",
-      "last_updated": "2026-12-31"
+      "last_updated": "2026-12-31",
+      "last_error": "rejected: period 2026-12-28 is older than the one shown (2026-12-30)"
     },
     "bank_credit": {
       "last_checked": "2026-12-27",

@@ -1,4 +1,4 @@
-# India: update run 01 Jan 2027, 01:10 IST
+# India: update run 01 Jan 2027, 01:57 IST
 
 Phase: **Late-stage expansion** (OECD leading index 102.11 is above 100 and rising; overheating signs: retail inflation is 6.17% and wholesale inflation is 11.92%, bank credit is growing 19.54%)
 
@@ -8,7 +8,9 @@ Phase: **Late-stage expansion** (OECD leading index 102.11 is above 100 and risi
 
 ## Alerts (need a human look)
 
-- None
+- repo_rate: new value rejected (period 2026-12-28 is older than the one shown (2026-12-30)); the old value stays on the site
+- yield_spread: new value rejected (period 2026-12-28 is older than the one shown (2026-12-30)); the old value stays on the site
+- nifty: new value rejected (period 2026-12-28 is older than the one shown (2026-12-30)); the old value stays on the site
 
 ## Sources
 
