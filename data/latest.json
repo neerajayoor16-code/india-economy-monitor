@@ -364,15 +364,15 @@
       "last_updated": "2026-12-06"
     },
     "consumer_confidence": {
-      "last_checked": "2026-12-25",
+      "last_checked": "2027-01-01",
       "seeded_from": "official page saved 22 Nov 2026",
       "last_updated": "2026-12-07",
-      "last_error": "https://www.rbi.org.in/pressreleases_rss.xml declined the request (HTTP 418); it is asked again in the next run"
+      "last_error": "RBI feed is not valid XML (not well-formed (invalid token): line 1, column 54); first bytes: b'<!DOCTYPE html><html lang=\"en\" data-beas'"
     },
     "industrial_outlook": {
-      "last_checked": "2026-12-25",
+      "last_checked": "2027-01-01",
       "seeded_from": "official page saved 22 Nov 2026",
-      "last_error": "https://www.rbi.org.in/pressreleases_rss.xml declined the request (HTTP 418); it is asked again in the next run"
+      "last_error": "RBI feed is not valid XML (not well-formed (invalid token): line 1, column 54); first bytes: b'<!DOCTYPE html><html lang=\"en\" data-beas'"
     },
     "vehicles": {
       "last_checked": "2027-01-01",
@@ -405,23 +405,28 @@
     },
     "repo_rate": {
       "last_checked": "2027-01-01",
-      "last_updated": "2026-12-31"
+      "last_updated": "2026-12-31",
+      "last_error": "RBI home: policy repo rate ('Policy Repo Rate') not found"
     },
     "yield_spread": {
       "last_checked": "2027-01-01",
-      "last_updated": "2026-12-31"
+      "last_updated": "2026-12-31",
+      "last_error": "RBI home: policy repo rate ('Policy Repo Rate') not found"
     },
     "nifty": {
       "last_checked": "2027-01-01",
-      "last_updated": "2026-12-31"
+      "last_updated": "2026-12-31",
+      "last_error": "RBI home: policy repo rate ('Policy Repo Rate') not found"
     },
     "bank_credit": {
-      "last_checked": "2026-12-27",
-      "last_updated": "2026-12-26"
+      "last_checked": "2027-01-01",
+      "last_updated": "2026-12-26",
+      "last_error": "RBI feed is not valid XML (not well-formed (invalid token): line 1, column 54); first bytes: b'<!DOCTYPE html><html lang=\"en\" data-beas'"
     },
     "gst": {
       "last_checked": "2027-01-01",
-      "last_updated": "2026-12-22"
+      "last_updated": "2026-12-22",
+      "last_error": "GST PDF: could not read the two monthly totals unambiguously from '174,550 216,363'"
     }
   },
   "texts": {

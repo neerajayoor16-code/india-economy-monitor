@@ -1,1 +1,5 @@
-None
+- gstn_gst: GST PDF: could not read the two monthly totals unambiguously from '174,550 216,363'
+- rbi_bank_credit: RBI feed is not valid XML (not well-formed (invalid token): line 1, column 54); first bytes: b'<!DOCTYPE html><html lang="en" data-beas'
+- rbi_consumer_confidence: RBI feed is not valid XML (not well-formed (invalid token): line 1, column 54); first bytes: b'<!DOCTYPE html><html lang="en" data-beas'
+- rbi_home: RBI home: policy repo rate ('Policy Repo Rate') not found
+- rbi_industrial_outlook: RBI feed is not valid XML (not well-formed (invalid token): line 1, column 54); first bytes: b'<!DOCTYPE html><html lang="en" data-beas'
