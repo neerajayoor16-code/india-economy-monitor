@@ -1,4 +1,4 @@
-# India: update run 02 Jan 2027, 02:13 IST
+# India: update run 02 Jan 2027, 02:20 IST
 
 Phase: **Late-stage expansion** (OECD leading index 102.11 is above 100 and rising; overheating signs: retail inflation is 6.17% and wholesale inflation is 11.92%, bank credit is growing 19.54%)
 
@@ -32,5 +32,11 @@ Phase: **Late-stage expansion** (OECD leading index 102.11 is above 100 and risi
 - siam_vehicles: ok
 - extra_rupee: error (RBI home: rupee reference rate ('INR / 1 USD') not found)
 - extra_reserves: error (RBI feed is not valid XML (not well-formed (invalid token): line 1, column 54); first bytes: b'<!DOCTYPE html><html lang="en" data-beas')
+- extra_oecd_series: ok
+- extra_world_monthly: ok
+- extra_release_calendar: ok
+- extra_world_debt: error (could not read https://stats.bis.org/api/v1/data/WS_TC/Q.IN+CN+US+CA+ID+BR.G.A.N.770.A?startPeriod=2026-Q1&format=csv after 4 tries: HTTP 503)
+- extra_world_rates: error (could not read https://stats.bis.org/api/v1/data/WS_CBPOL/M.IN+CN+US+CA+ID+BR?startPeriod=2026-01&format=csv after 4 tries: HTTP 503)
+- extra_repo_rate history: error (could not read https://stats.bis.org/api/v1/data/WS_CBPOL/M.IN?startPeriod=2005-01&format=csv after 4 tries: HTTP 503)
 
 To undo this run: revert its commit in GitHub (Commits → this commit → Revert).
