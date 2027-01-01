@@ -1,4 +1,4 @@
-# India: update run 01 Jan 2027, 17:42 IST
+# India: update run 02 Jan 2027, 01:46 IST
 
 Phase: **Late-stage expansion** (OECD leading index 102.11 is above 100 and rising; overheating signs: retail inflation is 6.17% and wholesale inflation is 11.92%, bank credit is growing 19.54%)
 
