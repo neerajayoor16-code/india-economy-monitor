@@ -1,1 +1,1 @@
-None
+- treasury_curve: could not read https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value_month=202701 after 1 tries: HTTP 404 from https
