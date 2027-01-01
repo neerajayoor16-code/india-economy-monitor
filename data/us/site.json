@@ -622,10 +622,10 @@
       "key": "stress",
       "name": "Financial stress index",
       "unit": "",
-      "display": "-2.32",
-      "period": "Dec 28, 2026",
-      "previous": "-2.39",
-      "previousPeriod": "Dec 25, 2026",
+      "display": "-2.38",
+      "period": "Dec 29, 2026",
+      "previous": "-2.32",
+      "previousPeriod": "Dec 28, 2026",
       "source": "US Treasury, Office of Financial Research",
       "meaning": "Zero is normal. Above zero, markets are more nervous than on average; the 2008 crisis reached about 30."
     }
