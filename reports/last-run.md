@@ -1,4 +1,4 @@
-# India: update run 02 Jan 2027, 02:20 IST
+# India: update run 03 Jan 2027, 00:26 IST
 
 Phase: **Late-stage expansion** (OECD leading index 102.11 is above 100 and rising; overheating signs: retail inflation is 6.17% and wholesale inflation is 11.92%, bank credit is growing 19.54%)
 
@@ -8,7 +8,7 @@ Phase: **Late-stage expansion** (OECD leading index 102.11 is above 100 and risi
 
 ## Alerts (need a human look)
 
-- rbi_home: RBI home: policy repo rate ('Policy Repo Rate') not found
+- rbi_home: RBI home: date line for government securities ('# as on ...') not found
 - rbi_bank_credit: RBI feed is not valid XML (not well-formed (invalid token): line 1, column 54); first bytes: b'<!DOCTYPE html><html lang="en" data-beas'
 - rbi_consumer_confidence: RBI feed is not valid XML (not well-formed (invalid token): line 1, column 54); first bytes: b'<!DOCTYPE html><html lang="en" data-beas'
 - rbi_industrial_outlook: RBI feed is not valid XML (not well-formed (invalid token): line 1, column 54); first bytes: b'<!DOCTYPE html><html lang="en" data-beas'
@@ -22,7 +22,7 @@ Phase: **Late-stage expansion** (OECD leading index 102.11 is above 100 and risi
 - mospi_unemployment: ok
 - mospi_gdp: ok
 - oecd_cli: ok
-- rbi_home: error (RBI home: policy repo rate ('Policy Repo Rate') not found)
+- rbi_home: error (RBI home: date line for government securities ('# as on ...') not found)
 - rbi_bank_credit: error (RBI feed is not valid XML (not well-formed (invalid token): line 1, column 54); first bytes: b'<!DOCTYPE html><html lang="en" data-beas')
 - rbi_consumer_confidence: error (RBI feed is not valid XML (not well-formed (invalid token): line 1, column 54); first bytes: b'<!DOCTYPE html><html lang="en" data-beas')
 - rbi_industrial_outlook: error (RBI feed is not valid XML (not well-formed (invalid token): line 1, column 54); first bytes: b'<!DOCTYPE html><html lang="en" data-beas')
