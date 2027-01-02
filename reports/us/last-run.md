@@ -1,4 +1,4 @@
-# United States: update run 01 Jan 2027, 19:41 Eastern
+# United States: update run 01 Jan 2027, 22:38 Eastern
 
 Phase: **Late-stage expansion** (OECD leading index 100.94 is above 100 and rising; overheating signs: consumer inflation is 3.7%)
 
@@ -24,5 +24,8 @@ Phase: **Late-stage expansion** (OECD leading index 100.94 is above 100 and risi
 - oecd_cli: ok
 - nyfed_rate: ok
 - extra_yields: error (could not read https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value_month=2)
+- extra_price_tables: ok
+- extra_states: ok
+- extra_context: ok
 
 To undo this run: revert its commit in GitHub (Commits → this commit → Revert).
