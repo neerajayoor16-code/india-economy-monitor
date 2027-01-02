@@ -1,4 +1,4 @@
-# United States: update run 01 Jan 2027, 16:02 Eastern
+# United States: update run 01 Jan 2027, 19:41 Eastern
 
 Phase: **Late-stage expansion** (OECD leading index 100.94 is above 100 and rising; overheating signs: consumer inflation is 3.7%)
 

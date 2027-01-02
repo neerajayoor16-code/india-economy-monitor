@@ -1,4 +1,4 @@
-# Canada: update run 01 Jan 2027, 16:02 Eastern
+# Canada: update run 01 Jan 2027, 19:41 Eastern
 
 Phase: **Slowdown** (OECD leading index 101.51 is above 100 and falling)
 
